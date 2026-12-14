@@ -52,31 +52,31 @@ val ExamHallTypography = Typography(
     bodyLarge = TextStyle(
         fontFamily = BodyFont,
         fontWeight = FontWeight.Normal,
-        fontSize = 15.sp,
-        lineHeight = 22.sp
+        fontSize = 16.sp,
+        lineHeight = 23.sp
     ),
     bodyMedium = TextStyle(
         fontFamily = BodyFont,
         fontWeight = FontWeight.Normal,
-        fontSize = 13.5.sp,
-        lineHeight = 20.sp
+        fontSize = 14.5.sp,
+        lineHeight = 21.sp
     ),
     labelLarge = TextStyle(
         fontFamily = BodyFont,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 18.sp
+        fontSize = 14.5.sp,
+        lineHeight = 19.sp
     ),
     labelMedium = TextStyle(
-        fontFamily = MonoFont,
+        fontFamily = BodyFont,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 13.sp,
+        lineHeight = 17.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = BodyFont,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = MonoFont,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 14.sp
     )
 )
