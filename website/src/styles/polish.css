@@ -1269,6 +1269,42 @@ button.mini-link:hover {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
+.gnews-logo-plate {
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  padding: 10px;
+}
+
+.domain-logo-img {
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+}
+
+.domain-logo-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--omr);
+  font-family: var(--display);
+  font-weight: 800;
+}
+
+.source-mono {
+  background: #ffffff !important;
+  border: 1px solid var(--rule) !important;
+  overflow: hidden;
+  padding: 4px !important;
+}
+
 .gnews-cat {
   position: absolute;
   top: 0.65rem;
@@ -1297,6 +1333,9 @@ button.mini-link:hover {
   font-family: var(--body);
   font-size: 0.8125rem;
   color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .gnews-source strong {

@@ -2,8 +2,52 @@ import { useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
-import { MILESTONES, NOTICES, SOURCES, SECTORS, emblemForFamily } from "../lib/data";
+import { SOURCES, SECTORS } from "../lib/data";
 import newsFeed from "../data/news-feed.json";
+
+function DomainLogo({
+  domain,
+  label,
+  size = 44,
+}: {
+  domain: string;
+  label: string;
+  size?: number;
+}) {
+  const [failed, setFailed] = useState(false);
+  const cleanHost = domain.replace(/^https?:\/\//, "").split("/")[0];
+  const initials = label
+    .replace(/[^A-Za-z0-9 ]/g, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() || "")
+    .join("") || cleanHost.slice(0, 2).toUpperCase();
+
+  if (failed || !cleanHost) {
+    return (
+      <span
+        className="domain-logo-fallback"
+        style={{ width: size, height: size, fontSize: Math.max(12, Math.round(size * 0.34)) }}
+        aria-hidden="true"
+      >
+        {initials}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      className="domain-logo-img"
+      src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanHost)}&sz=128`}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
 type NewsItem = {
   id: string;
@@ -109,7 +153,6 @@ export function SourcesPage() {
 
         <div className="news-hscroll" role="region" aria-label="Horizontal exam news feed">
           {filteredNews.map((item) => {
-            const thumb = emblemForFamily(item.conductingBody.toLowerCase());
             return (
               <a
                 className="gnews-card"
@@ -119,7 +162,9 @@ export function SourcesPage() {
                 rel="noopener noreferrer"
               >
                 <div className="gnews-thumb-wrap">
-                  <img className="gnews-thumb" src={thumb} alt="" loading="lazy" />
+                  <div className="gnews-logo-plate">
+                    <DomainLogo domain={item.officialDomain} label={item.conductingBody} size={56} />
+                  </div>
                   <span className="gnews-cat">{item.category}</span>
                 </div>
                 <div className="gnews-body">
@@ -231,7 +276,7 @@ export function SourcesPage() {
           return (
             <li key={s.id} className={`source-row ${on ? "" : "is-off"}`}>
               <div className={`source-mono ${s.tier === 1 ? "official" : "discovery"}`}>
-                {s.tier === 1 ? <Icon name="stamp" size={18} /> : <Icon name="list" size={18} />}
+                <DomainLogo domain={host} label={s.name} size={34} />
               </div>
               <div className="source-main">
                 <div className="source-top">
