@@ -143,10 +143,7 @@ export function BoardPage() {
       <section className="hero" aria-labelledby="hero-h">
         <div className="hero-copy">
           <p className="hero-kicker">
-            <span className="live-dot" />
-            <span className="hero-free-inline" style={{ marginLeft: 0 }}>
-              100% free
-            </span>
+            <span className="live-dot" /> Exam Hall Notice Board · India
           </p>
           <h1 id="hero-h">
             Know <span className="hero-serif">before</span>
@@ -212,7 +209,20 @@ export function BoardPage() {
           </div>
         </div>
 
-        <Mascot />
+        <div className="hero-visual-col">
+          <div className="hero-free-callout" aria-label="100% free">
+            <span>100% free</span>
+            <svg viewBox="0 0 180 18" fill="none" aria-hidden="true">
+              <path
+                d="M4 13C48 4 118 3 176 11"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+          <Mascot />
+        </div>
       </section>
 
       <nav className="start-strip" aria-label="How JobDedo works">
