@@ -1208,6 +1208,30 @@ button.mini-link:hover {
   color: var(--ink-soft);
 }
 
+.pyq-controls {
+  margin-top: 1.15rem;
+}
+
+.pyq-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+}
+
+.pyq-search-wrap input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  outline: none;
+}
+
 /* Dark theme ("night") adjustments */
 /* Clear, high-contrast links & buttons */
 .btn-cta {

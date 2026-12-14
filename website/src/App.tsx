@@ -9,6 +9,7 @@ import { NoticePage } from "./pages/Notice";
 import { ExamPage } from "./pages/Exam";
 import { CalendarPage } from "./pages/Calendar";
 import { SourcesPage } from "./pages/Sources";
+import { PyqsPage } from "./pages/Pyqs";
 import { EligibilityPage } from "./pages/Eligibility";
 import { SearchPage } from "./pages/Search";
 import {
@@ -40,6 +41,9 @@ function Screen() {
       break;
     case "sources":
       page = <SourcesPage />;
+      break;
+    case "pyqs":
+      page = <PyqsPage />;
       break;
     case "eligibility":
       page = <EligibilityPage />;

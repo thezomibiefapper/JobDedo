@@ -3,6 +3,7 @@ import { Icon } from "../components/Icon";
 import { AdmitHeader } from "../components/Admit";
 import { Emblem, FitBadge, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
+import { pyqRouteForFamily } from "../lib/pyqs";
 import {
   FAMILY_BY_ID,
   FAMILIES,
@@ -157,6 +158,13 @@ export function ExamPage({ id }: { id: string }) {
               {app.profile ? <FitBadge family={family} profile={app.profile} /> : "Slip not filled"}
             </strong>
             <span className="counter-mono">Qualification &amp; age</span>
+            <a
+              className="mini-link"
+              style={{ marginTop: "0.45rem" }}
+              href={pyqRouteForFamily(family.id, family.sector)}
+            >
+              PYQs <Icon name="chevron" size={12} />
+            </a>
           </div>
         </div>
       </AdmitHeader>

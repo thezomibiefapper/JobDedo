@@ -9,6 +9,7 @@ import {
   type Milestone,
 } from "../lib/data";
 import { useApp } from "../lib/store";
+import { pyqRouteForFamily } from "../lib/pyqs";
 
 const LEAD_OPTIONS = [30, 14, 7, 3];
 
@@ -137,6 +138,12 @@ export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; d
             Official <Icon name="external" size={13} />
           </a>
         )}
+        <a
+          className="mini-link"
+          href={pyqRouteForFamily(milestone.family, family?.sector)}
+        >
+          PYQs
+        </a>
         {reminder && (
           <Stamp tone="saved" title="Reminder stored in this browser">
             Reminder set
