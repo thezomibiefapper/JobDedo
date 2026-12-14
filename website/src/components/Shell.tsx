@@ -175,13 +175,18 @@ export function Topbar() {
           </a>
         ))}
       </nav>
-      <div className="pepe-scroll-ribbon" aria-hidden="true">
-        <div className="pepe-ribbon-fill" style={{ width: `${scrollPct}%` }} />
+      <div className="neon-scroll-ribbon" aria-hidden="true">
+        <div className="neon-ribbon-fill" style={{ width: `${scrollPct}%` }} />
         <span
-          className="pepe-ribbon-runner"
+          className="neon-ribbon-sparkle"
           style={{ left: `clamp(10px, ${scrollPct}%, calc(100% - 14px))` }}
         >
-          <img src="/static/img/pepe-ribbon.png" alt="" width={24} height={24} />
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path
+              d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
+              fill="currentColor"
+            />
+          </svg>
         </span>
       </div>
     </header>
