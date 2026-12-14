@@ -179,7 +179,7 @@ export function Topbar() {
           className="pepe-ribbon-runner"
           style={{ left: `clamp(10px, ${scrollPct}%, calc(100% - 14px))` }}
         >
-          <img src="/static/img/jobdedo-mark.svg" alt="" width={18} height={18} />
+          <img src="/static/img/pepe-ribbon.png" alt="" width={24} height={24} />
         </span>
       </div>
     </header>
