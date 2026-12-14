@@ -1055,30 +1055,44 @@ function PathwayCard({ item, compact = false }: { item: ScoredPathway; compact?:
     <article id={`pathway-${p.id}`} className={`pathway-card ${compact ? "compact" : ""}`}>
       <div className="pathway-card-head">
         <span className={`provider-mark ${p.category}`}>{p.providerShort.slice(0, 3).toUpperCase()}</span>
-        <div>
+        <div className="pathway-title-wrap">
           <strong>{p.title}</strong>
           <span>{p.provider}</span>
         </div>
-        <span className="pathway-fit">{item.fit}%</span>
+        <span className="pathway-fit">{item.fit}% match</span>
       </div>
-      <p>{p.why}</p>
+
+      <p className="pathway-summary">{p.why}</p>
+
       <div className="pathway-meta">
         <span>{p.modes.join(" / ")}</span>
         <span>{p.duration}</span>
-        <span className={p.costClass === "free" ? "free" : ""}>{p.costClass === "free" ? "Free to learn" : "Low cost"}</span>
+        <span className={p.costClass === "free" ? "free" : ""}>
+          {p.costClass === "free" ? "Free to learn" : "Low cost"}
+        </span>
       </div>
-      <div className="pathway-cost">{p.cost}</div>
-      <div className="pathway-elig">{p.eligibilityNote}</div>
+
+      <dl className="pathway-specs">
+        <div>
+          <dt>Fee</dt>
+          <dd>{p.cost}</dd>
+        </div>
+        <div>
+          <dt>Eligibility</dt>
+          <dd>{p.eligibilityNote}</dd>
+        </div>
+      </dl>
+
       <div className="pathway-actions">
-        <a className="btn-secondary btn-sm" href={p.officialUrl} target="_blank" rel="noopener noreferrer">
-          Official page <Icon name="external" size={12} />
+        <a className="btn-cta btn-sm" href={p.officialUrl} target="_blank" rel="noopener noreferrer">
+          Official page <Icon name="external" size={13} />
         </a>
         {p.admissionsUrl && p.admissionsUrl !== p.officialUrl && (
           <a className="mini-link" href={p.admissionsUrl} target="_blank" rel="noopener noreferrer">
             Admissions <Icon name="arrow" size={12} />
           </a>
         )}
-        <span className="pathway-verified">Verified {p.verifiedOn}</span>
+        <span className="pathway-verified">Checked {p.verifiedOn}</span>
       </div>
     </article>
   );
