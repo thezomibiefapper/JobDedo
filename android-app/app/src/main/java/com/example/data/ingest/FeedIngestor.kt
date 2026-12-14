@@ -1,5 +1,6 @@
 package com.example.data.ingest
 
+import android.content.Context
 import android.util.Xml
 import com.example.data.local.JobAlertDao
 import com.example.data.model.NoticeDateEntity
@@ -15,9 +16,11 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.xmlpull.v1.XmlPullParser
 import java.io.StringReader
+import java.net.URI
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
@@ -37,7 +40,8 @@ data class FeedCandidate(
     val applicationModeOverride: String? = null,
     val salaryHintOverride: String? = null,
     val ageLimitHintOverride: String? = null,
-    val structuredDates: List<ExtractedDate> = emptyList()
+    val structuredDates: List<ExtractedDate> = emptyList(),
+    val preVerifiedOfficial: Boolean = false
 )
 
 data class ScanSummary(
@@ -71,6 +75,22 @@ class FeedIngestor(private val dao: JobAlertDao) {
             }
         }
         dao.deleteUnverifiedNotificationDates()
+    }
+
+    /**
+     * Ingests the bundled triple-verified news_feed.json asset so Android consumes
+     * the verification pipeline output immediately even before a remote scan.
+     */
+    suspend fun ingestBundledNewsFeed(context: Context): Pair<Int, Int> = withContext(Dispatchers.IO) {
+        val raw = runCatching {
+            context.assets.open("news_feed.json").bufferedReader().use { it.readText() }
+        }.getOrNull() ?: return@withContext 0 to 0
+        ingestJsonCatalogPayload(
+            raw = raw,
+            sourceId = "bundled-news-feed",
+            sourceName = "Verified Exam News Feed",
+            sourceUrl = "https://jobdedo.app/news-feed.json"
+        )
     }
 
     suspend fun scanEnabledFeeds(
@@ -200,16 +220,39 @@ class FeedIngestor(private val dao: JobAlertDao) {
             onProgress("Checking official portal ${source.name}…")
             val startedAt = IstTime.nowIsoUtc()
             try {
-                val req = Request.Builder()
+                val reqBuilder = Request.Builder()
                     .url(source.homepage)
                     .header("User-Agent", "jobalert-android/2.0 (Independent Student Utility)")
-                    .build()
-                client.newCall(req).execute().use { response ->
+                source.etag?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-None-Match", it) }
+                source.lastModified?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-Modified-Since", it) }
+                client.newCall(reqBuilder.build()).execute().use { response ->
                     val code = response.code
                     val finishedAt = IstTime.nowIsoUtc()
-                    if (response.isSuccessful) {
-                        val html = response.body?.string().orEmpty().take(600_000)
-                        val candidates = extractOfficialHtmlNotices(html, source.homepage).take(12)
+                    if (code == 304) {
+                        succeeded++
+                        dao.updateSource(
+                            source.copy(
+                                lastSuccessAt = finishedAt,
+                                lastHttpStatus = 304,
+                                lastError = null,
+                                failureCount = 0
+                            )
+                        )
+                        dao.insertScanRun(
+                            ScanRunEntity(
+                                sourceId = source.id,
+                                startedAt = startedAt,
+                                finishedAt = finishedAt,
+                                status = "ok",
+                                httpStatus = 304,
+                                itemsSeen = 0,
+                                itemsNew = 0,
+                                error = null
+                            )
+                        )
+                    } else if (response.isSuccessful) {
+                        val html = response.body?.string().orEmpty().take(2 * 1024 * 1024)
+                        val candidates = extractOfficialHtmlNotices(html, source.homepage).take(15)
                         var added = 0
                         for (c in candidates) {
                             if (ingestCandidate(source, c)) added++
@@ -219,11 +262,25 @@ class FeedIngestor(private val dao: JobAlertDao) {
                         totalNew += added
                         dao.updateSource(
                             source.copy(
+                                etag = response.header("ETag") ?: source.etag,
+                                lastModified = response.header("Last-Modified") ?: source.lastModified,
                                 lastSuccessAt = finishedAt,
                                 lastHttpStatus = code,
                                 lastError = null,
                                 failureCount = 0,
                                 itemsSeenLast = candidates.size
+                            )
+                        )
+                        dao.insertScanRun(
+                            ScanRunEntity(
+                                sourceId = source.id,
+                                startedAt = startedAt,
+                                finishedAt = finishedAt,
+                                status = if (added > 0) "changed" else "ok",
+                                httpStatus = code,
+                                itemsSeen = candidates.size,
+                                itemsNew = added,
+                                error = null
                             )
                         )
                     } else {
@@ -245,87 +302,198 @@ class FeedIngestor(private val dao: JobAlertDao) {
     }
 
     private suspend fun fetchStaticJsonCatalog(url: String): Pair<Int, Int> {
-        val req = Request.Builder()
+        val startedAt = IstTime.nowIsoUtc()
+        val reqBuilder = Request.Builder()
             .url(url)
             .header("Accept", "application/json")
-            .build()
-        client.newCall(req).execute().use { res ->
-            if (!res.isSuccessful) return 0 to 0
-            val raw = res.body?.string().orEmpty().take(2 * 1024 * 1024)
-            val root = org.json.JSONObject(raw)
-            val arr = root.optJSONArray("items") ?: root.optJSONArray("events") ?: return 0 to 0
-            val pseudoSource = SourceEntity(
-                id = "static-json",
-                name = "Zero-Cost Static Feed",
-                homepage = url,
-                feedUrl = url,
-                kind = "official",
-                tier = 1,
-                parser = "json-api",
-                cadence = "6h",
-                enabled = true,
-                officialDomains = "gov.in,nic.in,ac.in,ibps.in,rbi.org.in,sbi.bank.in,nbe.edu.in",
-                notes = "Free static JSON feed"
-            )
-            var added = 0
-            for (i in 0 until arr.length()) {
-                val obj = arr.optJSONObject(i) ?: continue
-                val title = obj.optCleanString("title") ?: continue
-                val link = obj.optCleanString("official_url") ?: obj.optCleanString("url") ?: continue
-                val summary = obj.optCleanString("summary").orEmpty()
-                val pub = parseFeedDate(obj.optCleanString("published_at").orEmpty())
-                val familyId = obj.optCleanString("family_id")
-                val kind = obj.optCleanString("kind")
-                val vacancies = obj.optCleanString("vacancies")
-                val qualification = obj.optCleanString("qualification")
-                val advtNo = obj.optCleanString("advt_no")
-                val location = obj.optCleanString("location")
-                val applicationMode = obj.optCleanString("application_mode")
-                val salaryHint = obj.optCleanString("salary_hint")
-                val ageLimitHint = obj.optCleanString("age_limit_hint")
-
-                val parsedDates = mutableListOf<ExtractedDate>()
-                val datesArr = obj.optJSONArray("dates")
-                if (datesArr != null) {
-                    for (j in 0 until datesArr.length()) {
-                        val dObj = datesArr.optJSONObject(j) ?: continue
-                        val stage = dObj.optCleanString("stage") ?: continue
-                        val rawDate = dObj.optCleanString("event_date") ?: dObj.optCleanString("date") ?: continue
-                        val eventDate = parseFeedDate(rawDate) ?: continue
-                        val conf = dObj.optCleanString("confidence") ?: "official"
-                        val note = dObj.optCleanString("note")
-                        parsedDates += ExtractedDate(
-                            stage = stage,
-                            eventDate = eventDate,
-                            note = note,
-                            needsReview = conf != "official"
+        lastStaticJsonEtag[url]?.let { reqBuilder.header("If-None-Match", it) }
+        return try {
+            client.newCall(reqBuilder.build()).execute().use { res ->
+                val finishedAt = IstTime.nowIsoUtc()
+                if (res.code == 304) {
+                    dao.insertScanRun(
+                        ScanRunEntity(
+                            sourceId = "static-json",
+                            startedAt = startedAt,
+                            finishedAt = finishedAt,
+                            status = "ok",
+                            httpStatus = 304,
+                            itemsSeen = 0,
+                            itemsNew = 0,
+                            error = null
                         )
-                    }
+                    )
+                    return 0 to 0
                 }
-
-                val candidate = FeedCandidate(
-                    title = title,
-                    url = link,
-                    publishedAt = pub,
-                    summary = summary,
-                    categories = emptyList(),
-                    familyIdOverride = familyId,
-                    kindOverride = kind,
-                    vacanciesOverride = vacancies,
-                    qualificationOverride = qualification,
-                    advtNoOverride = advtNo,
-                    locationOverride = location,
-                    applicationModeOverride = applicationMode,
-                    salaryHintOverride = salaryHint,
-                    ageLimitHintOverride = ageLimitHint,
-                    structuredDates = parsedDates
+                if (!res.isSuccessful) {
+                    dao.insertScanRun(
+                        ScanRunEntity(
+                            sourceId = "static-json",
+                            startedAt = startedAt,
+                            finishedAt = finishedAt,
+                            status = "error",
+                            httpStatus = res.code,
+                            itemsSeen = 0,
+                            itemsNew = 0,
+                            error = "HTTP ${res.code}"
+                        )
+                    )
+                    return 0 to 0
+                }
+                res.header("ETag")?.takeIf { it.isNotBlank() }?.let { lastStaticJsonEtag[url] = it }
+                val raw = res.body?.string().orEmpty().take(4 * 1024 * 1024)
+                val (seen, added) = ingestJsonCatalogPayload(
+                    raw = raw,
+                    sourceId = "static-json",
+                    sourceName = "Zero-Cost Static Feed",
+                    sourceUrl = url
                 )
-                if (ingestCandidate(pseudoSource, candidate)) {
-                    added++
+                dao.insertScanRun(
+                    ScanRunEntity(
+                        sourceId = "static-json",
+                        startedAt = startedAt,
+                        finishedAt = finishedAt,
+                        status = if (added > 0) "changed" else "ok",
+                        httpStatus = res.code,
+                        itemsSeen = seen,
+                        itemsNew = added,
+                        error = null
+                    )
+                )
+                seen to added
+            }
+        } catch (e: Exception) {
+            dao.insertScanRun(
+                ScanRunEntity(
+                    sourceId = "static-json",
+                    startedAt = startedAt,
+                    finishedAt = IstTime.nowIsoUtc(),
+                    status = "error",
+                    httpStatus = null,
+                    itemsSeen = 0,
+                    itemsNew = 0,
+                    error = e.message?.take(140) ?: "Static feed error"
+                )
+            )
+            0 to 0
+        }
+    }
+
+    private suspend fun ingestJsonCatalogPayload(
+        raw: String,
+        sourceId: String,
+        sourceName: String,
+        sourceUrl: String
+    ): Pair<Int, Int> {
+        val root = runCatching { org.json.JSONObject(raw) }.getOrNull() ?: return 0 to 0
+        val arr = root.optJSONArray("items") ?: root.optJSONArray("events") ?: return 0 to 0
+        val pseudoSource = SourceEntity(
+            id = sourceId,
+            name = sourceName,
+            homepage = sourceUrl,
+            feedUrl = sourceUrl,
+            kind = "official",
+            tier = 1,
+            parser = "json-api",
+            cadence = "6h",
+            enabled = true,
+            officialDomains = ALL_OFFICIAL_DOMAINS_CSV,
+            notes = "Verified static JSON feed"
+        )
+        var added = 0
+        for (i in 0 until arr.length()) {
+            val obj = arr.optJSONObject(i) ?: continue
+            val verificationStatus = obj.optCleanString("verificationStatus")
+                ?: obj.optCleanString("verification_status")
+            if (verificationStatus.equals("UNVERIFIED_HELD", ignoreCase = true)) continue
+
+            val title = obj.optCleanString("title") ?: continue
+            val link = obj.optCleanString("official_url")
+                ?: obj.optCleanString("officialUrl")
+                ?: obj.optCleanString("url")
+                ?: continue
+            val conductingBody = obj.optCleanString("conductingBody")
+            val category = obj.optCleanString("category")
+            val evidence = obj.optCleanString("googleEvidenceTitle")
+            val summary = obj.optCleanString("summary") ?: buildString {
+                if (!conductingBody.isNullOrBlank()) append(conductingBody)
+                if (!category.isNullOrBlank()) {
+                    if (isNotEmpty()) append(" · ")
+                    append(category)
+                }
+                if (!verificationStatus.isNullOrBlank()) {
+                    if (isNotEmpty()) append(" · ")
+                    append(verificationStatus.replace('_', ' '))
+                }
+                if (!evidence.isNullOrBlank()) {
+                    if (isNotEmpty()) append(" — ")
+                    append(evidence)
                 }
             }
-            return arr.length() to added
+            val pubRaw = obj.optCleanString("published_at")
+                ?: obj.optCleanString("publishedAt")
+                ?: obj.optCleanString("checkedAt")
+                ?: ""
+            val pub = parseFeedDate(pubRaw)
+            val familyId = obj.optCleanString("family_id") ?: obj.optCleanString("familyId")
+            val kind = obj.optCleanString("kind") ?: when {
+                category.equals("Notification", ignoreCase = true) -> "job"
+                !category.isNullOrBlank() -> "exam"
+                else -> null
+            }
+            val vacancies = obj.optCleanString("vacancies")
+            val qualification = obj.optCleanString("qualification")
+            val advtNo = obj.optCleanString("advt_no")
+            val location = obj.optCleanString("location")
+            val applicationMode = obj.optCleanString("application_mode")
+            val salaryHint = obj.optCleanString("salary_hint")
+            val ageLimitHint = obj.optCleanString("age_limit_hint")
+
+            val parsedDates = mutableListOf<ExtractedDate>()
+            val datesArr = obj.optJSONArray("dates")
+            if (datesArr != null) {
+                for (j in 0 until datesArr.length()) {
+                    val dObj = datesArr.optJSONObject(j) ?: continue
+                    val stage = dObj.optCleanString("stage") ?: continue
+                    val rawDate = dObj.optCleanString("event_date") ?: dObj.optCleanString("date") ?: continue
+                    val eventDate = parseFeedDate(rawDate) ?: continue
+                    val conf = dObj.optCleanString("confidence") ?: "official"
+                    val note = dObj.optCleanString("note")
+                    parsedDates += ExtractedDate(
+                        stage = stage,
+                        eventDate = eventDate,
+                        note = note,
+                        needsReview = conf != "official"
+                    )
+                }
+            }
+
+            val isPreVerified = verificationStatus.equals("TRIPLE_VERIFIED", ignoreCase = true) ||
+                verificationStatus.equals("DOUBLE_VERIFIED", ignoreCase = true)
+
+            val candidate = FeedCandidate(
+                title = title,
+                url = link,
+                publishedAt = pub,
+                summary = summary,
+                categories = listOfNotNull(category),
+                familyIdOverride = familyId,
+                kindOverride = kind,
+                vacanciesOverride = vacancies,
+                qualificationOverride = qualification,
+                advtNoOverride = advtNo,
+                locationOverride = location,
+                applicationModeOverride = applicationMode,
+                salaryHintOverride = salaryHint,
+                ageLimitHintOverride = ageLimitHint,
+                structuredDates = parsedDates,
+                preVerifiedOfficial = isPreVerified
+            )
+            if (ingestCandidate(pseudoSource, candidate)) {
+                added++
+            }
         }
+        return arr.length() to added
     }
 
     private fun org.json.JSONObject.optCleanString(key: String): String? =
@@ -336,17 +504,27 @@ class FeedIngestor(private val dao: JobAlertDao) {
         }
 
     private fun extractOfficialHtmlNotices(html: String, baseUrl: String): List<FeedCandidate> {
+        // Strip navigation, header, footer, script, and style chrome before extracting notice links
+        val cleanedHtml = BOILERPLATE_BLOCK_RE.replace(html, " ")
         val anchorRegex = Regex("""<a\s+[^>]*href=["']([^"'#]+)["'][^>]*>(.*?)</a>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
-        val examKeywords = listOf("notification", "admit card", "result", "answer key", "schedule", "recruitment", "advt", "exam", "corrigendum", "scorecard", "application")
+        val examKeywords = listOf("notification", "admit card", "result", "answer key", "schedule", "recruitment", "advt", "corrigendum", "scorecard", "vacancy", "vacancies")
+        val blockedLinkText = listOf("login", "sign up", "privacy", "terms", "contact us", "about us", "sitemap", "feedback", "rti", "skip to main")
         val results = mutableListOf<FeedCandidate>()
         val seen = mutableSetOf<String>()
         val baseTrim = baseUrl.trimEnd('/')
 
-        for (m in anchorRegex.findAll(html)) {
+        for (m in anchorRegex.findAll(cleanedHtml)) {
             val rawHref = m.groupValues[1].trim()
+            if (rawHref.startsWith("javascript:", ignoreCase = true) ||
+                rawHref.startsWith("mailto:", ignoreCase = true) ||
+                rawHref.startsWith("tel:", ignoreCase = true)
+            ) {
+                continue
+            }
             val text = ExamNormalizer.cleanText(m.groupValues[2], 160)
             if (text.length < 18) continue
-            val lower = text.lowercase()
+            val lower = text.lowercase(Locale.ROOT)
+            if (blockedLinkText.any { lower.contains(it) }) continue
             if (examKeywords.none { lower.contains(it) }) continue
             val resolved = when {
                 rawHref.startsWith("http://") || rawHref.startsWith("https://") -> rawHref
@@ -356,7 +534,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
                 }
                 else -> "$baseTrim/$rawHref"
             }
-            if (seen.add(resolved)) {
+            if (seen.add("$resolved|$lower")) {
                 results += FeedCandidate(
                     title = text,
                     url = resolved,
@@ -426,8 +604,12 @@ class FeedIngestor(private val dao: JobAlertDao) {
         val (detectedFamilyId, paperTag) = ExamNormalizer.identifyFamilyAndPaper(cleanTitle, source.id)
         val familyId = candidate.familyIdOverride ?: detectedFamilyId
 
-        // Check URL or Jaro-Winkler fuzzy match within the same family
-        val existingByUrl = dao.findNoticeByCanonicalUrl(canonicalUrl)
+        // Check URL or Jaro-Winkler fuzzy match within the same family.
+        // Avoid collapsing distinct notices that share a generic conducting-body homepage URL.
+        val rawByUrl = dao.findNoticeByCanonicalUrl(canonicalUrl)
+        val existingByUrl = rawByUrl?.takeIf { prev ->
+            !isShallowPortalUrl(canonicalUrl) || ExamNormalizer.titleSimilarity(prev.title, cleanTitle) >= 0.72
+        }
         val existing = existingByUrl ?: dao.getRecentNoticesForFamily(familyId).firstOrNull { prev ->
             ExamNormalizer.titleSimilarity(prev.title, cleanTitle) >= 0.92
         }
@@ -562,7 +744,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
         val noticeId = UUID.randomUUID().toString()
         val slugBase = ExamNormalizer.slugify(cleanTitle)
         val slug = "$slugBase-${noticeId.take(6)}"
-        val status = if (isOfficialSource && extractedDates.isNotEmpty()) "verified" else "reported"
+        val status = if (isOfficialSource && (extractedDates.isNotEmpty() || candidate.preVerifiedOfficial)) "verified" else "reported"
         val yearLabel = (candidate.publishedAt?.year ?: IstTime.today().year).toString()
 
         val meta = ExamNormalizer.extractJobMetadata(cleanTitle, cleanFullText, candidate.categories, source.id)
@@ -705,5 +887,41 @@ class FeedIngestor(private val dao: JobAlertDao) {
         return runCatching { ZonedDateTime.parse(trimmed, DateTimeFormatter.RFC_1123_DATE_TIME).toLocalDate() }.getOrNull()
             ?: runCatching { ZonedDateTime.parse(trimmed, DateTimeFormatter.ISO_DATE_TIME).toLocalDate() }.getOrNull()
             ?: runCatching { LocalDate.parse(trimmed.take(10)) }.getOrNull()
+            ?: runCatching {
+                val datePart = trimmed.substringBefore(",").trim()
+                LocalDate.parse(datePart, IST_HUMAN_DATE_FMT)
+            }.getOrNull()
+    }
+
+    private fun isShallowPortalUrl(canonicalUrl: String): Boolean = runCatching {
+        val uri = URI(canonicalUrl)
+        val path = uri.rawPath.orEmpty().trim('/')
+        uri.rawQuery.isNullOrBlank() && (
+            path.isEmpty() ||
+                path.equals("careers", ignoreCase = true) ||
+                path.equals("careers.html", ignoreCase = true) ||
+                path.equals("web/careers", ignoreCase = true) ||
+                path.equals("web/careers/current-openings", ignoreCase = true) ||
+                path.equals("en/careers/recruitment", ignoreCase = true)
+            )
+    }.getOrDefault(false)
+
+    companion object {
+        private val lastStaticJsonEtag = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+        private val IST_HUMAN_DATE_FMT: DateTimeFormatter =
+            DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
+
+        private val BOILERPLATE_BLOCK_RE = Regex(
+            """<(script|style|nav|header|footer|aside|noscript)\b[^>]*>.*?</\1>""",
+            setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
+        )
+
+        private const val ALL_OFFICIAL_DOMAINS_CSV =
+            "gov.in,nic.in,ac.in,res.in,edu.in,org.in,ibps.in,rbi.org.in,sbi.bank.in,sbi.co.in,bank.sbi," +
+                "nbe.edu.in,natboard.edu.in,licindia.in,nabard.org,cdac.in,ongcindia.com,iocl.com," +
+                "ntpc.co.in,bhel.in,powergrid.in,bel-india.in,hal-india.co.in,gailonline.com," +
+                "coalindia.in,sailcareers.com,nhpcindia.com,delhimetrorail.com,aai.aero," +
+                "newindia.co.in,sidbi.in,uiic.co.in"
     }
 }

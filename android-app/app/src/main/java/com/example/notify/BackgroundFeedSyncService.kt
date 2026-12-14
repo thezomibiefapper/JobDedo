@@ -38,14 +38,20 @@ class BackgroundFeedSyncService : JobService() {
 
     companion object {
         private const val JOB_ID = 7401
+        private const val SYNC_INTERVAL_MS = 60L * 60L * 1000L // Every 1 hour when online
+        private const val SYNC_FLEX_MS = 15L * 60L * 1000L
 
         fun schedulePeriodicSync(context: Context) {
             val scheduler = context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as? JobScheduler ?: return
-            if (scheduler.getPendingJob(JOB_ID) != null) return
+            val existing = scheduler.getPendingJob(JOB_ID)
+            if (existing != null && existing.intervalMillis == SYNC_INTERVAL_MS) return
+            if (existing != null) {
+                runCatching { scheduler.cancel(JOB_ID) }
+            }
             val component = ComponentName(context, BackgroundFeedSyncService::class.java)
             val info = JobInfo.Builder(JOB_ID, component)
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPeriodic(6L * 60L * 60L * 1000L) // Every 6 hours when online
+                .setPeriodic(SYNC_INTERVAL_MS, SYNC_FLEX_MS)
                 .setRequiresBatteryNotLow(true)
                 .build()
             runCatching { scheduler.schedule(info) }
