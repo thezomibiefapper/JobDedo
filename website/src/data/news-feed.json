@@ -1,367 +1,444 @@
 {
-  "lastCheckedIst": "14 Dec 2026, 19:20 IST",
-  "protocol": "3-Step Verification: Adda247 & Testbook discovery -> Google News cross-check -> Official portal check",
-  "disclaimer": "Adda247 and Testbook are used only as discovery signals. JobDedo cross-checks headlines via Google News and official domains and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
+  "lastCheckedIst": "14 Dec 2026, 21:28 IST",
+  "contentHash": "5cc0eddf00f30d64",
+  "preservedPreviousFeed": false,
+  "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
+  "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
   "discoveryHealth": {
-    "Adda247": true,
+    "SSC Official API": false,
+    "UPSC Official RSS": true,
+    "Google News India RSS": true,
+    "Adda247": false,
     "Testbook": false
   },
-  "boardAudit": {
-    "officialUrlsChecked": 0,
-    "officialUrlsLive": 0
+  "verificationStats": {
+    "candidatesEvaluated": 30,
+    "publishedCount": 18,
+    "heldUnverified": 12
   },
+  "boardAudit": {
+    "officialUrlsChecked": 7,
+    "officialUrlsLive": 6,
+    "androidCatalogUrlsChecked": 40,
+    "androidCatalogUrlsLive": 26,
+    "tlsWarningCount": 1,
+    "failedUrls": [
+      {
+        "url": "https://www.ibps.in/",
+        "status": null,
+        "error": "timed out"
+      }
+    ]
+  },
+  "warnings": [
+    "Adda247 (https://www.adda247.com/jobs/): HTTP Error 403: Forbidden",
+    "Adda247 (https://www.adda247.com/jobs/admit-card/): HTTP Error 403: Forbidden",
+    "Adda247 (https://www.adda247.com/jobs/result/): HTTP Error 403: Forbidden"
+  ],
   "items": [
     {
-      "id": "ssc-cpo-notification-2026",
-      "title": "SSC CPO Notification 2026",
-      "category": "Notification",
-      "conductingBody": "SSC",
-      "officialDomain": "ssc.gov.in",
-      "officialUrl": "https://ssc.gov.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "SSC CHSL Admit Card 2026 Out, Tier 1 Hall Ticket Download Link - Adda247",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "rrb-ntpc-notification-2026",
-      "title": "RRB NTPC Notification 2026",
-      "category": "Notification",
-      "conductingBody": "Railway Recruitment Board",
-      "officialDomain": "indianrailways.gov.in",
-      "officialUrl": "https://indianrailways.gov.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "RRB NTPC City Intimation Slip 2026 Out, Download Graduate CBT 1 City Slip - Adda247",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "rrb-technician-notification-2026",
-      "title": "RRB Technician Notification 2026",
-      "category": "Notification",
-      "conductingBody": "Railway Recruitment Board",
-      "officialDomain": "indianrailways.gov.in",
-      "officialUrl": "https://indianrailways.gov.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "RRB NTPC City Intimation Slip 2026 Out, Download Graduate CBT 1 City Slip - Adda247",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "ibps-rrb-po-prelims-score-card-2026-soon-check-o",
-      "title": "IBPS RRB PO Prelims Score Card 2026 Soon, Check Officer Scale 1 Marks Link",
-      "category": "Result",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelim Result 2026 Awaited, No Official Update, Mains Exam on December 27 - Shiksha.com",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "sbi-sco-notification-2026-out-today-12-dec-is-la",
-      "title": "SBI SCO Notification 2026 Out, Today (12 Dec) Is Last Date To Apply Online",
-      "category": "Notification",
-      "conductingBody": "SBI",
-      "officialDomain": "sbi.co.in",
-      "officialUrl": "https://sbi.co.in/web/careers",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "SBI Rajbhasha Adhikari Recruitment 2026 Out, Apply Online Starts For 21 SCO Posts - Adda247",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "ibps-rrb-po-prelims-expected-cut-off-2026-check",
-      "title": "IBPS RRB PO Prelims Expected Cut Off 2026, Check Category Wise Minimum Qualifying Marks",
-      "category": "Exam Update",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelim Result 2026 Awaited, No Official Update, Mains Exam on December 27 - Shiksha.com",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "ibps-so-mains-cut-off-2026-check-category-wise-a",
-      "title": "IBPS SO Mains Cut Off 2026, Check Category-Wise and Post-Wise Marks",
-      "category": "Exam Update",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelim Result 2026 Awaited, No Official Update, Mains Exam on December 27 - Shiksha.com",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "ibps-rrb-po-prelims-result-2026-date-download-li",
-      "title": "IBPS RRB PO Prelims Result 2026 Date, Download Link Active Shortly @ibps.in",
-      "category": "Result",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelim Result 2026 Awaited, No Official Update, Mains Exam on December 27 - Shiksha.com",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "ssc-chsl-2026-exam-date",
-      "title": "SSC CHSL 2026 Exam Date",
-      "category": "Notification",
-      "conductingBody": "SSC",
-      "officialDomain": "ssc.gov.in",
-      "officialUrl": "https://ssc.gov.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "SSC CHSL Admit Card 2026 Out, Tier 1 Hall Ticket Download Link - Adda247",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "sbi-po-admit-card-2026",
-      "title": "SBI PO Admit Card 2026",
+      "id": "joint-csir-ugc-net-admit-card-2026-out-csirnet-n",
+      "title": "Joint CSIR UGC NET Admit Card 2026 OUT @csirnet.nta.nic.in; Get Link to Download December Hall Ticket",
       "category": "Admit Card",
-      "conductingBody": "SBI",
-      "officialDomain": "sbi.co.in",
-      "officialUrl": "https://sbi.co.in/web/careers",
+      "kind": "exam",
+      "conductingBody": "NTA UGC NET",
+      "officialDomain": "ugcnet.nta.nic.in",
+      "officialUrl": "https://ugcnet.nta.nic.in",
+      "official_url": "https://ugcnet.nta.nic.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "Shiksha.com",
+        "India Today",
+        "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "SBI Clerk Mains Admit Card 2026 Out @sbi.bank.in, Download Call Letter for 26 and 27 November Exam - Adda247",
+      "googleEvidenceTitle": "CSIR UGC NET december 2026 admit card out at csirnet.nta.nic.in: Direct link to download hall ticket here - India Today",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "NTA UGC NET · Admit Card (Triple Verified). Verify directly on ugcnet.nta.nic.in."
     },
     {
-      "id": "sbi-clerk-prelims-result-2026",
-      "title": "SBI Clerk Prelims Result 2026",
-      "category": "Result",
-      "conductingBody": "SBI",
-      "officialDomain": "sbi.co.in",
-      "officialUrl": "https://sbi.co.in/web/careers",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "SBI Clerk Mains Result 2026 at sbi.bank.in: Download Score Card PDF Link shortly - Jagran Josh",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "rrb-group-d-exam-date-2026",
-      "title": "RRB Group D Exam Date 2026",
+      "id": "rbi-grade-a-notification-2026-out-for-40-posts-a",
+      "title": "RBI Grade A Notification 2026 Out for 40 Posts, Apply Online Till 24 December",
       "category": "Notification",
-      "conductingBody": "Railway Recruitment Board",
-      "officialDomain": "indianrailways.gov.in",
-      "officialUrl": "https://indianrailways.gov.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "RRB NTPC City Intimation Slip 2026 Out, Download Graduate CBT 1 City Slip - Adda247",
-      "officialPortalLive": true,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
-    },
-    {
-      "id": "rbi-assistant-notification-2026",
-      "title": "RBI Assistant Notification 2026",
-      "category": "Notification",
+      "kind": "job",
       "conductingBody": "RBI",
       "officialDomain": "rbi.org.in",
       "officialUrl": "https://opportunities.rbi.org.in",
+      "official_url": "https://opportunities.rbi.org.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "Adda247",
+        "The Indian Express"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "RBI Grade A Notification 2026 Out for 40 Posts, Apply Online Till 24 December - Adda247",
+      "googleEvidenceTitle": "RBI Grade A recruitment 2026: Applications open for 40 posts, exam on January 18 - The Indian Express",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "RBI · Notification (Triple Verified). Verify directly on rbi.org.in."
     },
     {
-      "id": "isro-admit-card-2026-out-for-udc-pa-and-stenogra",
-      "title": "ISRO Admit Card 2026 Out For UDC, PA and Stenographer, Hall Ticket Download Link",
-      "category": "Admit Card",
-      "conductingBody": "ISRO",
-      "officialDomain": "isro.gov.in",
-      "officialUrl": "https://www.isro.gov.in/Careers.html",
+      "id": "ssc-je-answer-key-2026-released-for-telecommunic",
+      "title": "SSC JE Answer Key 2026 Released for Telecommunication Paper; Vacancies Revised",
+      "category": "Answer Key",
+      "kind": "exam",
+      "conductingBody": "SSC",
+      "officialDomain": "ssc.gov.in",
+      "officialUrl": "https://ssc.gov.in",
+      "official_url": "https://ssc.gov.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "Telegraph India",
+        "India Today",
+        "Jagran Josh"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "ISRO ICRB admit card 2026 soon at isro.gov.in: Steps to download hall tickets here - India Today",
+      "googleEvidenceTitle": "SSC JE 2026 Telecommunication paper answer key out at ssc.gov.in; check direct link and objection deadline - India Today",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "SSC · Answer Key (Triple Verified). Verify directly on ssc.gov.in."
     },
     {
-      "id": "rbi-assistant-mains-admit-card-2026-out-at-rbi-o",
-      "title": "RBI Assistant Mains Admit Card 2026 Out at rbi.org.in, Check Call Letter Download Link",
+      "id": "upsc-epfo-apfc-admit-card-2026-released-at-upsco",
+      "title": "UPSC EPFO APFC Admit Card 2026 Released at upsconline.nic.in: Download Hall Ticket & Check Exam Timings",
       "category": "Admit Card",
-      "conductingBody": "RBI",
-      "officialDomain": "rbi.org.in",
-      "officialUrl": "https://opportunities.rbi.org.in",
+      "kind": "exam",
+      "conductingBody": "UPSC",
+      "officialDomain": "upsc.gov.in",
+      "officialUrl": "https://upsc.gov.in",
+      "official_url": "https://upsc.gov.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "Drishti IAS",
+        "Hindustan Times",
+        "Education Times",
+        "Careers360"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "UPSC EPFO Admit Card 2026 for written test out at upsc.gov.in, download link here | Competitive Exams - Hindustan Times",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "UPSC · Admit Card (Triple Verified). Verify directly on upsc.gov.in."
+    },
+    {
+      "id": "upsc-advertisement-no-14-2026",
+      "title": "UPSC Advertisement No. 14 - 2026",
+      "category": "Exam Update",
+      "kind": "exam",
+      "conductingBody": "UPSC",
+      "officialDomain": "upsc.gov.in",
+      "officialUrl": "https://www.upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf",
+      "official_url": "https://www.upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf",
+      "published_at": "2026-12-14",
+      "discoveredOn": [
+        "UPSC Official"
       ],
       "googleCrossChecked": false,
       "googleEvidenceTitle": "",
       "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "UPSC · Exam Update (Double Verified). Verify directly on upsc.gov.in."
     },
     {
-      "id": "cbse-recruitment-tier-2-admit-card-2026-check-di",
-      "title": "CBSE Recruitment Tier 2 Admit Card 2026, Check Direct Download Link, Exam Date",
+      "id": "upsc-advertisement-no-15-2026",
+      "title": "UPSC Advertisement No. 15 - 2026",
+      "category": "Exam Update",
+      "kind": "exam",
+      "conductingBody": "UPSC",
+      "officialDomain": "upsc.gov.in",
+      "officialUrl": "https://www.upsc.gov.in/uploads/2026/12/AdvtNo-15-2026-Engl-111226.pdf",
+      "official_url": "https://www.upsc.gov.in/uploads/2026/12/AdvtNo-15-2026-Engl-111226.pdf",
+      "published_at": "2026-12-14",
+      "discoveredOn": [
+        "UPSC Official"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "UPSC · Exam Update (Double Verified). Verify directly on upsc.gov.in."
+    },
+    {
+      "id": "allahabad-high-court-stays-single-bench-orders-c",
+      "title": "Allahabad High Court stays single Bench orders cancelling three UPPSC recruitment results",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "UPPSC",
+      "officialDomain": "uppsc.up.nic.in",
+      "officialUrl": "https://uppsc.up.nic.in",
+      "official_url": "https://uppsc.up.nic.in",
+      "published_at": "2026-12-14",
+      "discoveredOn": [
+        "The Hindu"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "Allahabad High Court Stays Orders Quashing UPPSC PCS-2024, PCS-2025 and APO-2025 Results Over Reservation Dispute - Lexp",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "UPPSC · Notification (Double Verified). Verify directly on uppsc.up.nic.in."
+    },
+    {
+      "id": "csir-ugc-net-december-2026-admit-card-out-for-al",
+      "title": "CSIR UGC NET December 2026 Admit Card Out for All Exam Dates; Check Subject-Wise Schedule",
       "category": "Admit Card",
-      "conductingBody": "CBSE / CTET",
+      "kind": "exam",
+      "conductingBody": "NTA UGC NET",
+      "officialDomain": "ugcnet.nta.nic.in",
+      "officialUrl": "https://ugcnet.nta.nic.in",
+      "official_url": "https://ugcnet.nta.nic.in",
+      "published_at": "2026-12-14",
+      "discoveredOn": [
+        "Telegraph India"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CSIR UGC NET december 2026 admit card out at csirnet.nta.nic.in: Direct link to download hall ticket here - India Today",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "NTA UGC NET · Admit Card (Double Verified). Verify directly on ugcnet.nta.nic.in."
+    },
+    {
+      "id": "csir-ugc-net-december-2026-nta-releases-admit-ca",
+      "title": "CSIR UGC NET December 2026: NTA releases admit card; check exam dates, timings",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "NTA UGC NET",
+      "officialDomain": "ugcnet.nta.nic.in",
+      "officialUrl": "https://ugcnet.nta.nic.in",
+      "official_url": "https://ugcnet.nta.nic.in",
+      "published_at": "2026-12-14",
+      "discoveredOn": [
+        "Education Times"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CSIR UGC NET December 2026 Admit Card Out for All Exam Dates; Check Subject-Wise Schedule - Telegraph India",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "NTA UGC NET · Admit Card (Double Verified). Verify directly on ugcnet.nta.nic.in."
+    },
+    {
+      "id": "ctet-2026-admit-card-released-steps-to-download",
+      "title": "CTET 2026 Admit Card released: Steps to download from ctet.nic.in",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
       "officialDomain": "ctet.nic.in",
       "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "FlipItMoney"
       ],
-      "googleCrossChecked": false,
-      "googleEvidenceTitle": "",
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET Admit Card 2026 OUT @ctet.nic.in; Get Direct Link to Download Hall Ticket - Shiksha.com",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
-      "id": "rbi-office-attendant-admit-card-2026-out-for-1st",
-      "title": "RBI Office Attendant Admit Card 2026 Out for 1st March Exam, Cal Letter Direct Link",
+      "id": "ctet-admit-card-2026-out-ctet-nic-in-download-de",
+      "title": "CTET Admit Card 2026 OUT @ctet.nic.in , Download December Hall Ticket PDF",
       "category": "Admit Card",
-      "conductingBody": "RBI",
-      "officialDomain": "rbi.org.in",
-      "officialUrl": "https://opportunities.rbi.org.in",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
         "Adda247"
       ],
-      "googleCrossChecked": false,
-      "googleEvidenceTitle": "",
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET Admit Card 2026 OUT @ctet.nic.in; Get Direct Link to Download Hall Ticket - Shiksha.com",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
-      "id": "ibps-so-interview-call-letter-2025-out-phase-3-a",
-      "title": "IBPS SO Interview Call Letter 2025 Out, Phase 3 Admit Card Link",
+      "id": "ctet-admit-card-2026-released-at-ctet-nic-in-dow",
+      "title": "CTET Admit Card 2026 released at ctet.nic.in, download link here | Competitive Exams",
       "category": "Admit Card",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "Hindustan Times"
       ],
-      "googleCrossChecked": false,
-      "googleEvidenceTitle": "",
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET Admit Card 2026 released at ctet.nic.in: How to download hall ticket - Business Standard",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
-      "id": "ibps-po-interview-call-letter-2025-out-download",
-      "title": "IBPS PO Interview Call Letter 2025 Out, Download Phase 3 Admit Card",
+      "id": "ctet-admit-card-2026-released-for-december-12-13",
+      "title": "CTET admit card 2026 released for December 12, 13 exams at ctet.nic.in: Direct link to download hall tick",
       "category": "Admit Card",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "The Times of India"
       ],
-      "googleCrossChecked": false,
-      "googleEvidenceTitle": "",
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET Admit Card 2026 released at ctet.nic.in: How to download hall ticket - Business Standard",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
-      "id": "ibps-so-admit-card-2025-out-download-prelims-cal",
-      "title": "IBPS SO Admit Card 2025 Out, Download Prelims Call Letter",
+      "id": "ctet-admit-card-2026-released-for-download",
+      "title": "CTET Admit Card 2026 Released for Download",
       "category": "Admit Card",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "The CSR Journal"
       ],
-      "googleCrossChecked": false,
-      "googleEvidenceTitle": "",
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET Admit Card 2026 released at ctet.nic.in: How to download hall ticket - Business Standard",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
-      "id": "rbi-office-attendant-scorecard-2026-out-rbi-org",
-      "title": "RBI Office Attendant Scorecard 2026 Out @rbi.org.in, Download Merit List PDF with Roll Number",
+      "id": "ctet-december-2026-admit-card-released-check-exa",
+      "title": "CTET December 2026 admit card released; check exam day guidelines",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "published_at": "2026-12-14",
+      "discoveredOn": [
+        "Deccan Herald"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET Admit Card December 2026 released at ctet.nic.in; two download links available, biometric consent sought - EdexLive",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
+    },
+    {
+      "id": "ctet-december-2026-result-date-from-24-to-50-day",
+      "title": "CTET December 2026 Result Date: From 24 to 50 days, how long did CBSE take to declare results in previous editions?",
       "category": "Result",
-      "conductingBody": "RBI",
-      "officialDomain": "rbi.org.in",
-      "officialUrl": "https://opportunities.rbi.org.in",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "EdexLive"
       ],
-      "googleCrossChecked": false,
-      "googleEvidenceTitle": "",
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET City Intimation Slip 2026 (OUT): Download December Exam City Details at ctet.nic.in - Jagran Josh",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "CBSE CTET · Result (Double Verified). Verify directly on ctet.nic.in."
     },
     {
-      "id": "isro-result-2026-out-download-udc-and-assistant",
-      "title": "ISRO Result 2026 Out, Download UDC and Assistant Merit List PDF",
-      "category": "Result",
-      "conductingBody": "ISRO",
-      "officialDomain": "isro.gov.in",
-      "officialUrl": "https://www.isro.gov.in/Careers.html",
+      "id": "ctet-exam-2026-begins-tomorrow-check-admit-card",
+      "title": "CTET Exam 2026 begins tomorrow- check admit card link, dress code, exam timings and other exam day guidelines | Competitive Exams",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "published_at": "2026-12-14",
       "discoveredOn": [
-        "Adda247"
+        "Hindustan Times"
       ],
-      "googleCrossChecked": false,
-      "googleEvidenceTitle": "",
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET 2026 Begins Tomorrow: Check Exam Pattern, Centre Rules And Do's And Don'ts - NDTV",
       "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "14 Dec 2026, 19:20 IST"
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
+    },
+    {
+      "id": "esic-mo-recruitment-2026-apply-for-871-insurance",
+      "title": "ESIC MO recruitment 2026: Apply for 871 Insurance Medical Officer posts through UPSC CMSE at esic.gov.in",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "UPSC",
+      "officialDomain": "upsc.gov.in",
+      "officialUrl": "https://upsc.gov.in",
+      "official_url": "https://upsc.gov.in",
+      "published_at": "2026-12-14",
+      "discoveredOn": [
+        "India Today"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "ESIC MO Recruitment 2026 through UPSC CMSE: Apply for 871 Insurance Medical Officer posts at esic.gov.in, details here |",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 21:28 IST",
+      "summary": "UPSC · Notification (Double Verified). Verify directly on upsc.gov.in."
     }
   ]
 }

@@ -104,8 +104,40 @@ export type Source = {
   degraded: boolean;
 };
 
-export const SITE_TODAY = "2026-12-14";
-export const MAX_TICKER_DATE = "2027-09-30";
+function currentIstDateIso(): string {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
+    const y = parts.find((p) => p.type === "year")?.value;
+    const m = parts.find((p) => p.type === "month")?.value;
+    const d = parts.find((p) => p.type === "day")?.value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch {
+    // Fallback if Intl timeZone is unavailable
+  }
+  const ist = new Date(Date.now() + 5.5 * 3600_000);
+  return ist.toISOString().slice(0, 10);
+}
+
+function addDaysIso(iso: string, days: number): string {
+  const ms = new Date(`${iso}T00:00:00+05:30`).getTime() + days * 86_400_000;
+  return new Date(ms + 5.5 * 3600_000).toISOString().slice(0, 10);
+}
+
+function computeDaysLeft(iso: string, fromIso: string): number {
+  const a = new Date(`${iso}T00:00:00+05:30`).getTime();
+  const b = new Date(`${fromIso}T00:00:00+05:30`).getTime();
+  return Math.round((a - b) / 86_400_000);
+}
+
+export const SITE_TODAY = currentIstDateIso();
+const dynamicTickerHorizon = addDaysIso(SITE_TODAY, 300);
+export const MAX_TICKER_DATE =
+  dynamicTickerHorizon > "2027-09-30" ? dynamicTickerHorizon : "2027-09-30";
 
 export const STATES = statesJson as { code: string; label: string }[];
 export const QUALIFICATIONS = qualsJson as { code: string; label: string }[];
@@ -130,10 +162,33 @@ const titleFixes: Record<string, string> = {
   "upsc-capf": "UPSC CAPF 2027",
 };
 
-export const MILESTONES: Milestone[] = (boardJson as Milestone[]).map((m) => ({
-  ...m,
-  displayTitle: titleFixes[m.family] || m.displayTitle,
-}));
+const hydratedMilestones: Milestone[] = (boardJson as Milestone[])
+  .map((m) => {
+    const daysLeft = m.date ? computeDaysLeft(m.date, SITE_TODAY) : m.daysLeft;
+    const daysNum =
+      daysLeft === 0 ? "NOW" : daysLeft < 0 ? `${Math.abs(daysLeft)}` : String(daysLeft);
+    const daysSub =
+      daysLeft === 0
+        ? "TODAY"
+        : daysLeft === 1
+          ? "DAY LEFT"
+          : daysLeft < 0
+            ? "DAYS AGO"
+            : "DAYS LEFT";
+    return {
+      ...m,
+      daysLeft,
+      daysNum,
+      daysSub,
+      displayTitle: titleFixes[m.family] || m.displayTitle,
+    };
+  })
+  .sort((a, b) => a.daysLeft - b.daysLeft);
+
+const activeMilestones = hydratedMilestones.filter((m) => m.daysLeft >= 0);
+
+export const MILESTONES: Milestone[] =
+  activeMilestones.length > 0 ? activeMilestones : hydratedMilestones;
 
 /** One row per distinct notice, for directory-style lists. */
 export const UNIQUE_NOTICES = Array.from(

@@ -73,6 +73,7 @@ class JobAlertRepository(context: Context) {
 
     suspend fun ensureSeeded() {
         SeedData.seedIfEmpty(appContext, dao)
+        runCatching { ingestor.ingestBundledNewsFeed(appContext) }
         runCatching { ingestor.purgeNonJobDiscoveryNotices() }
     }
 

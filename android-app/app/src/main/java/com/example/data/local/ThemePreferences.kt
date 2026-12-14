@@ -61,7 +61,7 @@ class ThemePreferences(private val context: Context) {
     }
 
     val remoteCatalogUrl: Flow<String> = context.dataStore.data.map { prefs ->
-        prefs[keyRemoteCatalogUrl].orEmpty()
+        prefs[keyRemoteCatalogUrl]?.takeIf { it.isNotBlank() } ?: DEFAULT_REMOTE_CATALOG_URL
     }
 
     val isOperatorMode: Flow<Boolean> = context.dataStore.data.map { prefs ->
@@ -83,7 +83,8 @@ class ThemePreferences(private val context: Context) {
     }
 
     suspend fun getRemoteCatalogUrlOnce(): String =
-        context.dataStore.data.first()[keyRemoteCatalogUrl].orEmpty()
+        context.dataStore.data.first()[keyRemoteCatalogUrl]?.takeIf { it.isNotBlank() }
+            ?: DEFAULT_REMOTE_CATALOG_URL
 
     suspend fun setNightMode(enabled: Boolean) {
         context.dataStore.edit { it[keyNightMode] = enabled }
@@ -149,5 +150,10 @@ class ThemePreferences(private val context: Context) {
 
     suspend fun setOperatorMode(enabled: Boolean) {
         context.dataStore.edit { it[keyOperatorMode] = enabled }
+    }
+
+    companion object {
+        const val DEFAULT_REMOTE_CATALOG_URL =
+            "https://raw.githubusercontent.com/thezomibiefapper/JobDedo/main/android-app/app/src/main/assets/news_feed.json"
     }
 }
