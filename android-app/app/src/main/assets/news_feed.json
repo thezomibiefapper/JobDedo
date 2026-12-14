@@ -1,0 +1,367 @@
+{
+  "lastCheckedIst": "14 Dec 2026, 17:18 IST",
+  "protocol": "3-Step Verification: Adda247 & Testbook discovery -> Google News cross-check -> Official portal check",
+  "disclaimer": "Adda247 and Testbook are used only as discovery signals. JobDedo cross-checks headlines via Google News and official domains and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
+  "discoveryHealth": {
+    "Adda247": true,
+    "Testbook": false
+  },
+  "boardAudit": {
+    "officialUrlsChecked": 0,
+    "officialUrlsLive": 0
+  },
+  "items": [
+    {
+      "id": "ssc-cpo-notification-2026",
+      "title": "SSC CPO Notification 2026",
+      "category": "Notification",
+      "conductingBody": "SSC",
+      "officialDomain": "ssc.gov.in",
+      "officialUrl": "https://ssc.gov.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "SSC CHSL Admit Card 2026 Out, Tier 1 Hall Ticket Download Link - Adda247",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "rrb-ntpc-notification-2026",
+      "title": "RRB NTPC Notification 2026",
+      "category": "Notification",
+      "conductingBody": "Railway Recruitment Board",
+      "officialDomain": "indianrailways.gov.in",
+      "officialUrl": "https://indianrailways.gov.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "RRB NTPC UG Exam Date 2027 Out; Check CBT I Schedule, Admit Card and Aadhaar Rules - Telegraph India",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "rrb-technician-notification-2026",
+      "title": "RRB Technician Notification 2026",
+      "category": "Notification",
+      "conductingBody": "Railway Recruitment Board",
+      "officialDomain": "indianrailways.gov.in",
+      "officialUrl": "https://indianrailways.gov.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "RRB NTPC UG Exam Date 2027 Out; Check CBT I Schedule, Admit Card and Aadhaar Rules - Telegraph India",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "ibps-rrb-po-prelims-score-card-2026-soon-check-o",
+      "title": "IBPS RRB PO Prelims Score Card 2026 Soon, Check Officer Scale 1 Marks Link",
+      "category": "Result",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Prelim Result 2026 Awaited, No Official Update, Mains Exam on December 27 - Shiksha.com",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "sbi-sco-notification-2026-out-today-12-dec-is-la",
+      "title": "SBI SCO Notification 2026 Out, Today (12 Dec) Is Last Date To Apply Online",
+      "category": "Notification",
+      "conductingBody": "SBI",
+      "officialDomain": "sbi.co.in",
+      "officialUrl": "https://sbi.co.in/web/careers",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "SBI Rajbhasha Adhikari Recruitment 2026 Out, Apply Online Starts For 21 SCO Posts - Adda247",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "ibps-rrb-po-prelims-expected-cut-off-2026-check",
+      "title": "IBPS RRB PO Prelims Expected Cut Off 2026, Check Category Wise Minimum Qualifying Marks",
+      "category": "Exam Update",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Prelim Result 2026 Awaited, No Official Update, Mains Exam on December 27 - Shiksha.com",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "ibps-so-mains-cut-off-2026-check-category-wise-a",
+      "title": "IBPS SO Mains Cut Off 2026, Check Category-Wise and Post-Wise Marks",
+      "category": "Exam Update",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Prelim Result 2026 Awaited, No Official Update, Mains Exam on December 27 - Shiksha.com",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "ibps-rrb-po-prelims-result-2026-date-download-li",
+      "title": "IBPS RRB PO Prelims Result 2026 Date, Download Link Active Shortly @ibps.in",
+      "category": "Result",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Prelim Result 2026 Awaited, No Official Update, Mains Exam on December 27 - Shiksha.com",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "ssc-chsl-2026-exam-date",
+      "title": "SSC CHSL 2026 Exam Date",
+      "category": "Notification",
+      "conductingBody": "SSC",
+      "officialDomain": "ssc.gov.in",
+      "officialUrl": "https://ssc.gov.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "SSC CHSL Admit Card 2026 Out, Tier 1 Hall Ticket Download Link - Adda247",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "sbi-po-admit-card-2026",
+      "title": "SBI PO Admit Card 2026",
+      "category": "Admit Card",
+      "conductingBody": "SBI",
+      "officialDomain": "sbi.co.in",
+      "officialUrl": "https://sbi.co.in/web/careers",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "SBI Clerk Mains Admit Card 2026 Out @sbi.bank.in, Download Call Letter for 26 and 27 November Exam - Adda247",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "sbi-clerk-prelims-result-2026",
+      "title": "SBI Clerk Prelims Result 2026",
+      "category": "Result",
+      "conductingBody": "SBI",
+      "officialDomain": "sbi.co.in",
+      "officialUrl": "https://sbi.co.in/web/careers",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "SBI Clerk 2026 Prelims Result OUT Shortly @sbi.bank.in! Here's the official link and steps to check result - E",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "rrb-group-d-exam-date-2026",
+      "title": "RRB Group D Exam Date 2026",
+      "category": "Notification",
+      "conductingBody": "Railway Recruitment Board",
+      "officialDomain": "indianrailways.gov.in",
+      "officialUrl": "https://indianrailways.gov.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "RRB NTPC UG Exam Date 2027 Out; Check CBT I Schedule, Admit Card and Aadhaar Rules - Telegraph India",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "rbi-assistant-notification-2026",
+      "title": "RBI Assistant Notification 2026",
+      "category": "Notification",
+      "conductingBody": "RBI",
+      "officialDomain": "rbi.org.in",
+      "officialUrl": "https://opportunities.rbi.org.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "RBI Grade A Notification 2026 Out for 40 Posts, Apply Online Till 24 December - Adda247",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "isro-admit-card-2026-out-for-udc-pa-and-stenogra",
+      "title": "ISRO Admit Card 2026 Out For UDC, PA and Stenographer, Hall Ticket Download Link",
+      "category": "Admit Card",
+      "conductingBody": "ISRO",
+      "officialDomain": "isro.gov.in",
+      "officialUrl": "https://www.isro.gov.in/Careers.html",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "ISRO ICRB admit card 2026 soon at isro.gov.in: Steps to download hall tickets here - India Today",
+      "officialPortalLive": true,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "rbi-assistant-mains-admit-card-2026-out-at-rbi-o",
+      "title": "RBI Assistant Mains Admit Card 2026 Out at rbi.org.in, Check Call Letter Download Link",
+      "category": "Admit Card",
+      "conductingBody": "RBI",
+      "officialDomain": "rbi.org.in",
+      "officialUrl": "https://opportunities.rbi.org.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "cbse-recruitment-tier-2-admit-card-2026-check-di",
+      "title": "CBSE Recruitment Tier 2 Admit Card 2026, Check Direct Download Link, Exam Date",
+      "category": "Admit Card",
+      "conductingBody": "CBSE / CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "rbi-office-attendant-admit-card-2026-out-for-1st",
+      "title": "RBI Office Attendant Admit Card 2026 Out for 1st March Exam, Cal Letter Direct Link",
+      "category": "Admit Card",
+      "conductingBody": "RBI",
+      "officialDomain": "rbi.org.in",
+      "officialUrl": "https://opportunities.rbi.org.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "ibps-so-interview-call-letter-2025-out-phase-3-a",
+      "title": "IBPS SO Interview Call Letter 2025 Out, Phase 3 Admit Card Link",
+      "category": "Admit Card",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "ibps-po-interview-call-letter-2025-out-download",
+      "title": "IBPS PO Interview Call Letter 2025 Out, Download Phase 3 Admit Card",
+      "category": "Admit Card",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "ibps-so-admit-card-2025-out-download-prelims-cal",
+      "title": "IBPS SO Admit Card 2025 Out, Download Prelims Call Letter",
+      "category": "Admit Card",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "rbi-office-attendant-scorecard-2026-out-rbi-org",
+      "title": "RBI Office Attendant Scorecard 2026 Out @rbi.org.in, Download Merit List PDF with Roll Number",
+      "category": "Result",
+      "conductingBody": "RBI",
+      "officialDomain": "rbi.org.in",
+      "officialUrl": "https://opportunities.rbi.org.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    },
+    {
+      "id": "isro-result-2026-out-download-udc-and-assistant",
+      "title": "ISRO Result 2026 Out, Download UDC and Assistant Merit List PDF",
+      "category": "Result",
+      "conductingBody": "ISRO",
+      "officialDomain": "isro.gov.in",
+      "officialUrl": "https://www.isro.gov.in/Careers.html",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": false,
+      "googleEvidenceTitle": "",
+      "officialPortalLive": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "14 Dec 2026, 17:18 IST"
+    }
+  ]
+}
