@@ -1647,8 +1647,15 @@ button.mini-link:hover {
   align-items: center;
   justify-content: center;
   gap: 1.1rem;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
+}
+
+.hero-visual-col .mascot-stage {
+  width: min(100%, 300px) !important;
+  min-width: 240px;
+  min-height: 250px;
 }
 
 .hero-free-callout {
