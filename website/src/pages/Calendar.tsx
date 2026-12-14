@@ -372,7 +372,7 @@ export function CalendarPage() {
             >
               <strong>{MONTHS[mo].slice(0, 3)}</strong>
               <span>{String(y).slice(2)}</span>
-              <i>{count} events</i>
+              <i>{count} {count === 1 ? "event" : "events"}</i>
             </button>
           );
         })}

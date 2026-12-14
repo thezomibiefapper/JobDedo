@@ -205,16 +205,37 @@ export function stageLabel(stage: string): string {
 }
 
 export function emblemForFamily(familyId: string, sector?: string): string {
-  const found = MILESTONES.find((m) => m.family === familyId);
-  if (found) return found.emblem;
-  const sec = sector || FAMILY_BY_ID.get(familyId)?.sector || "central";
-  if (sec === "police_defence") return "/static/img/emblem-defence.jpg";
-  if (sec === "banking" || sec === "railway")
+  const sec = sector || FAMILY_BY_ID.get(familyId)?.sector || "";
+  const id = familyId.toLowerCase();
+  if (
+    sec === "police_defence" ||
+    /(nda|cds|capf|afcat|agniveer|ssc-gd|constable|police|defence|army|navy|airforce)/.test(id)
+  ) {
+    return "/static/img/emblem-defence.jpg";
+  }
+  if (
+    sec === "banking" ||
+    sec === "railway" ||
+    /(sbi|ibps|rbi|nabard|sebi|rrb|lic|bank|railway)/.test(id)
+  ) {
     return "/static/img/emblem-banking.jpg";
-  if (sec === "engineering" || sec === "psu")
+  }
+  if (
+    sec === "engineering" ||
+    sec === "psu" ||
+    /(gate|ese|ies|isro|barc|drdo|psu|ssc-je|je|ae)/.test(id)
+  ) {
     return "/static/img/emblem-engineering.jpg";
-  if (sec === "teaching" || sec === "medical")
+  }
+  if (
+    sec === "teaching" ||
+    sec === "medical" ||
+    /(ugc|net|ctet|tet|kvs|nvs|neet|aiims|teach|med)/.test(id)
+  ) {
     return "/static/img/emblem-academia.jpg";
+  }
+  const found = MILESTONES.find((m) => m.family === familyId);
+  if (found && !found.emblem.endsWith("emblem-officer.jpg")) return found.emblem;
   return "/static/img/emblem-officer.jpg";
 }
 

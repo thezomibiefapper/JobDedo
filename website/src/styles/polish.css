@@ -1,0 +1,460 @@
+/* ============================================================================
+   JobDedo Editorial Polish Layer
+   Fixes typography scale, contrast, hit targets, card rhythm, hero timeline,
+   ticker alignment, calendar month strip, and footer spacing.
+   ============================================================================ */
+
+/* 1. Hero Timeline Pills (replaces blank empty circles) */
+.hero-strip-wrap {
+  margin-top: 1.5rem;
+}
+
+.hero-strip-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.hero-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.hero-pill strong {
+  font-weight: 700;
+}
+
+.hero-pill span:last-child {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.hero-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.hero-pill.is-today {
+  background: #fff7e0;
+  border-color: #d99b18;
+}
+
+.hero-pill.is-today .hero-pill-dot {
+  background: #d99b18;
+}
+
+.hero-pill.is-hot {
+  background: #fff5f5;
+  border-color: rgba(163, 27, 46, 0.35);
+}
+
+.hero-pill.is-hot .hero-pill-dot {
+  background: var(--crimson);
+}
+
+.hero-pill.is-hot span:last-child {
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+/* 2. 3-Step Start Strip (cleaner spacing & readable subtitle) */
+.start-strip {
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.start-step {
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.start-step:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06);
+}
+
+.start-step strong {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.start-step small {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  margin-top: 0.2rem;
+  line-height: 1.35;
+}
+
+/* 3. Notice-Board Log (Ticker Band) */
+.ticker-band {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+}
+
+.ticker-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--rule-strong);
+}
+
+.ticker-band-head h2 {
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+}
+
+.ticker-head-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ticker-sources-link {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.ticker-sources-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.ticker-inline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .ticker-inline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .ticker-inline {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ticker-item {
+  padding-right: 0.75rem;
+  border-right: 1px dashed var(--rule);
+}
+
+.ticker-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.ticker-item a {
+  display: block;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--crimson);
+  text-decoration: none;
+  margin-bottom: 0.25rem;
+}
+
+.ticker-item a:hover {
+  text-decoration: underline;
+}
+
+.ticker-meta {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* 4. Board Cards & Eligibility Match Rows */
+.board-card {
+  border-radius: 14px;
+  border: 1.5px solid var(--rule-strong);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.04);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.board-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: 0 8px 20px rgba(24, 24, 27, 0.08);
+}
+
+.elig-match {
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  gap: 1rem;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.elig-match:hover {
+  border-color: var(--ink);
+  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.06);
+}
+
+.elig-match-main strong,
+.elig-match-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.elig-match-meta,
+.elig-match-reason {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.84375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.elig-match-date {
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.elig-match-date .date-label {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.78125rem;
+  color: var(--ink-soft);
+}
+
+.elig-match-date strong {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.elig-match-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* 5. Action Pill Links (Remind, Hub >, etc.) */
+.mini-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.mini-link:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  background: #fff;
+}
+
+/* 6. Calendar Month Strip */
+.month-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+}
+
+.month-chip {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.month-chip:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.month-chip strong {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.month-chip span {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.month-chip i {
+  font-style: normal;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.month-chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.month-chip.is-active span,
+.month-chip.is-active i {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* 7. Footer Hierarchy & Collision Fix */
+.site-footer {
+  padding-top: 2.5rem;
+  padding-bottom: 2.25rem;
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.footer-brand-col p {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 34ch;
+}
+
+.footer-account-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.2rem;
+}
+
+.footer-account-cta:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.footer-pledge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: #166534;
+  line-height: 1.4;
+}
+
+.footer-cols h3 {
+  font-size: 0.78125rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin-bottom: 0.7rem;
+}
+
+.footer-cols a {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.footer-cols a:hover {
+  color: var(--crimson);
+}
+
+.footer-base {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+/* Dark theme adjustments for polish tokens */
+html[data-theme="dark"] .hero-pill {
+  background: var(--paper-2);
+  border-color: var(--rule-strong);
+}
+
+html[data-theme="dark"] .hero-pill:hover,
+html[data-theme="dark"] .mini-link:hover,
+html[data-theme="dark"] .footer-account-cta:hover {
+  background: var(--paper);
+}
+
+html[data-theme="dark"] .hero-pill.is-today {
+  background: rgba(217, 155, 24, 0.16);
+}
+
+html[data-theme="dark"] .hero-pill.is-hot {
+  background: rgba(163, 27, 46, 0.2);
+}
+
+html[data-theme="dark"] .footer-pledge {
+  color: #86efac;
+}

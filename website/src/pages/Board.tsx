@@ -188,22 +188,23 @@ export function BoardPage() {
             </div>
           </dl>
           <div className="hero-strip-wrap">
-            <div className="hero-strip" aria-hidden="true">
-              <span className="hero-stop today" />
-              {heroStops.map((m, i) => (
-                <span
-                  key={m.slug + m.date}
-                  className={`hero-stop ${i === 1 || i === 6 ? "on" : ""}`}
-                  title={m.displayTitle}
-                />
-              ))}
-            </div>
-            <div className="hero-strip-labels">
-              <span>Today · 14 Dec</span>
-              <span className="hero-strip-label-mid">
-                {heroStops[1]?.orgLine.split(" · ")[0]} · {heroStops[1]?.daysLeft}d to close
+            <div className="hero-strip-pills" aria-label="Upcoming exam deadlines">
+              <span className="hero-pill is-today">
+                <span className="hero-pill-dot" />
+                <strong>Today</strong>
+                <span>14 Dec</span>
               </span>
-              <span>Deadline</span>
+              {heroStops.slice(0, 3).map((m) => (
+                <a
+                  key={m.slug + m.date}
+                  href={`#/notice/${m.slug}`}
+                  className={`hero-pill ${m.daysLeft <= 10 ? "is-hot" : ""}`}
+                >
+                  <span className="hero-pill-dot" />
+                  <strong>{m.orgLine.split(" · ")[0]}</strong>
+                  <span>{m.daysLeft <= 0 ? "Today" : `${m.daysLeft}d`}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -244,7 +245,12 @@ export function BoardPage() {
           <h2 id="ticker-h">
             <Icon name="stamp" size={15} /> Notice-board log
           </h2>
-          <span className="stamp verified">Checked daily</span>
+          <div className="ticker-head-meta">
+            <a href="#/sources" className="ticker-sources-link">
+              72 official sources · Last scan 14 Dec, 06:00 IST
+            </a>
+            <span className="stamp verified">Checked daily</span>
+          </div>
         </div>
         <ul className="ticker-list ticker-inline">
           {MILESTONES.slice(2, 6).map((m) => (
@@ -256,12 +262,6 @@ export function BoardPage() {
               </div>
             </li>
           ))}
-          <li className="ticker-item ticker-wide">
-            <a href="#/sources">Watching 72 sources</a>
-            <div className="ticker-meta">
-              Last scan 14 Dec, 06:00 IST · official only
-            </div>
-          </li>
         </ul>
       </section>
 
