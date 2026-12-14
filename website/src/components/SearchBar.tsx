@@ -25,7 +25,8 @@ const PAGES: { title: string; meta: string; path: string; group: string }[] = [
   { title: "Eligibility & overlap radar", meta: "Candidate slip, DOB & category", path: "/eligibility", group: "Pages" },
   { title: "Calendar & .ics export", meta: "Month grid + saved filter", path: "/calendar", group: "Pages" },
   { title: "Saved desk", meta: "Your bookmarks & reminders", path: "/saved", group: "Pages" },
-  { title: "News Feed & sources", meta: "Daily triple-checked updates & 72 portals", path: "/sources", group: "Pages" },
+  { title: "Ask AI (Beta)", meta: "Instant career & exam advisor", path: "/ask-ai", group: "Pages" },
+  { title: "News Feed & sources", meta: "Daily updates & 72 portals", path: "/sources", group: "Pages" },
 ];
 
 function buildHits(query: string): Hit[] {

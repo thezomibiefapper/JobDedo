@@ -1660,6 +1660,242 @@ button.mini-link:hover {
   white-space: nowrap;
 }
 
+.nav-beta-sup {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.08rem 0.34rem;
+  border-radius: 5px;
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--omr);
+  font-family: var(--body);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  vertical-align: super;
+}
+
+/* Gemini-inspired Ask AI workspace (no tiny fonts, zero login) */
+.askai-shell {
+  max-width: 860px;
+  margin: 1.75rem auto 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.askai-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.askai-greeting {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.askai-spark {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--omr) 0%, #10b981 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+}
+
+.askai-greeting h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.15;
+}
+
+.askai-sub {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.askai-context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.askai-starters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+@media (max-width: 680px) {
+  .askai-starters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.askai-starter-card {
+  text-align: left;
+  padding: 1.15rem 1.25rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.askai-starter-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--omr);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
+}
+
+.askai-starter-tag {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--omr);
+}
+
+.askai-starter-card strong {
+  font-size: 1.03125rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.38;
+}
+
+.askai-starter-go {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.askai-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.askai-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.askai-user-bubble {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 0.8rem 1.15rem;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--omr);
+  color: #ffffff;
+  font-size: 0.96875rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.askai-ai-card {
+  padding: 1.35rem 1.45rem;
+  border-radius: 18px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.askai-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: var(--omr);
+}
+
+.askai-ai-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.askai-summary {
+  margin: 0;
+  font-size: 0.96875rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.askai-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.askai-step-item {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+}
+
+.askai-step-item strong {
+  display: block;
+  font-size: 0.96875rem;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.askai-step-item p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.askai-links,
+.askai-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.askai-composer {
+  position: sticky;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+}
+
+.askai-composer input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  outline: none;
+}
+
 /* Dark theme ("night") adjustments */
 /* Clear, high-contrast links & buttons */
 .btn-cta {
