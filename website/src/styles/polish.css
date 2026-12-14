@@ -7,28 +7,28 @@
    ============================================================================ */
 
 :root {
-  --paper:          #f8fafc;
+  --paper:          #faf8f5;
   --paper-2:        #ffffff;
-  --surface-subtle: #f1f5f9;
-  --ink:            #0f172a;
-  --ink-soft:       #334155;
-  --ink-muted:      #64748b;
-  --rule:           #e2e8f0;
-  --rule-strong:    #cbd5e1;
-  --omr:            #2563eb;
-  --omr-deep:       #1d4ed8;
+  --surface-subtle: #f3f0ea;
+  --ink:            #111827;
+  --ink-soft:       #374151;
+  --ink-muted:      #6b7280;
+  --rule:           #e5e1d8;
+  --rule-strong:    #d1ccc0;
+  --omr:            #0f766e;
+  --omr-deep:       #115e59;
   --highlighter:    #facc15;
-  --highlighter-ink:#0f172a;
+  --highlighter-ink:#111827;
   --verified:       #059669;
-  --stamp-red:      #e11d48;
+  --stamp-red:      #be123c;
   --amber:          #d97706;
-  --cobalt:         #2563eb;
-  --iris:           #7c3aed;
-  --focus:          #2563eb;
+  --cobalt:         #0f766e;
+  --iris:           #6d28d9;
+  --focus:          #0f766e;
   --display:        "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --body:           "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --serif:          "Playfair Display", Georgia, serif;
-  --shadow:         0 2px 6px rgba(15, 23, 42, .05), 0 12px 28px rgba(15, 23, 42, .06);
+  --shadow:         0 2px 6px rgba(17, 24, 39, .05), 0 12px 28px rgba(17, 24, 39, .06);
 }
 
 [data-theme="night"] {
@@ -98,7 +98,7 @@
 }
 
 .tabbar-link[aria-current="page"] {
-  background: rgba(37, 99, 235, 0.12) !important;
+  background: rgba(15, 118, 110, 0.12) !important;
   color: var(--omr) !important;
   font-weight: 700 !important;
 }
@@ -182,7 +182,7 @@
 }
 
 .brand-dedo {
-  background: linear-gradient(110deg, #1d4ed8 0%, #2563eb 38%, #7c3aed 60%, #f59e0b 75%, #2563eb 100%);
+  background: linear-gradient(110deg, #115e59 0%, #0f766e 40%, #059669 62%, #d97706 78%, #0f766e 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -1215,13 +1215,13 @@ button.mini-link:hover {
   border-color: var(--omr-deep) !important;
   color: #ffffff !important;
   font-weight: 700 !important;
-  box-shadow: 0 3px 12px rgba(37, 99, 235, 0.25) !important;
+  box-shadow: 0 3px 12px rgba(15, 118, 110, 0.24) !important;
 }
 
 .btn-cta:hover {
   background: var(--omr-deep) !important;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32) !important;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.32) !important;
 }
 
 .btn-secondary,
