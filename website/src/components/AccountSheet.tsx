@@ -212,11 +212,8 @@ export function AccountSheet() {
                 <span className="google-badge">
                   <GoogleGlyph size={26} />
                 </span>
-                <h4>Save your exam plan, not your phone number.</h4>
-                <p>
-                  Bookmark exams and jobs so they appear cleanly on your Calendar and Saved desk
-                  across devices.
-                </p>
+                <h4>Save your exam plan</h4>
+                <p>Sync your saved exams, calendar, and reminders across devices.</p>
               </>
             ) : (
               <>
@@ -229,33 +226,18 @@ export function AccountSheet() {
             )}
           </div>
 
-          <ul className="signin-benefits">
+          <ul className="signin-benefits clean-benefits">
             <li>
-              <span className="sb-icon">
-                <Icon name="bookmark" size={16} />
-              </span>
-              <div>
-                <strong>Bookmark jobs &amp; exams you care about</strong>
-                <span>One tap saves them to your personal Saved desk.</span>
-              </div>
+              <Icon name="bookmark" size={16} />
+              <span>Save exams &amp; jobs to your personal desk</span>
             </li>
             <li>
-              <span className="sb-icon">
-                <Icon name="calendar" size={16} />
-              </span>
-              <div>
-                <strong>See only your exams on the Calendar</strong>
-                <span>Filter last dates &amp; exam dates by your saved list.</span>
-              </div>
+              <Icon name="calendar" size={16} />
+              <span>Filter the Calendar to only your exams</span>
             </li>
             <li>
-              <span className="sb-icon">
-                <Icon name="refresh" size={16} />
-              </span>
-              <div>
-                <strong>Keep reminders synced across devices</strong>
-                <span>Restore your profile, saved sheet and OMR reminders with a sync code.</span>
-              </div>
+              <Icon name="refresh" size={16} />
+              <span>Sync reminders &amp; profile across devices</span>
             </li>
           </ul>
 
@@ -270,24 +252,17 @@ export function AccountSheet() {
                 {busy ? <span className="tiny-spinner" /> : <GoogleGlyph size={18} />}
                 {busy ? "Connecting to Google…" : "Continue with Google"}
               </button>
-              <div className="signin-or">
-                <span>or</span>
-              </div>
-              <button type="button" className="device-btn" onClick={() => setMode("device")}>
-                <Icon name="lock" size={16} /> Continue privately on this device
-              </button>
-              <button type="button" className="account-setup-toggle" onClick={() => setShowSetup((v) => !v)}>
-                <Icon name="shield" size={13} />
-                Google sign-in is free for you. Set it up once in this browser.
-                <Icon name="chevron" size={12} />
+              <button
+                type="button"
+                className="signin-device-link"
+                onClick={() => setMode("device")}
+              >
+                Continue on this device without signing in
               </button>
               {showSetup && (
                 <form className="account-setup" onSubmit={saveClientId}>
                   <p>
-                    JobDedo has no paid server. Google OAuth is free - create an OAuth Web Client
-                    ID in Google Cloud (no billing), add this site&apos;s URL to{" "}
-                    <em>Authorised JavaScript origins</em>, then paste the ID here. It stays in
-                    this browser.
+                    Paste your Google OAuth Web Client ID to enable Google sign-in in this browser.
                   </p>
                   <a
                     className="mini-link"
@@ -351,23 +326,20 @@ export function AccountSheet() {
           )}
 
           <p className="signin-privacy">
-            <Icon name="shield" size={13} /> Uses your name &amp; email only. Zero spam, no phone
-            number, no OTP. <span>Preview build: device sync is real; Google activates with a free key.</span>
+            <Icon name="shield" size={14} /> Name &amp; email only. No phone number, no OTP.
+            {mode === "signin" && (
+              <>
+                {" · "}
+                <button
+                  type="button"
+                  className="signin-setup-link"
+                  onClick={() => setShowSetup((v) => !v)}
+                >
+                  OAuth key
+                </button>
+              </>
+            )}
           </p>
-          <div className="signin-perks">
-            <span>
-              <Icon name="bookmark" size={12} /> Saved desk
-            </span>
-            <span>
-              <Icon name="calendar" size={12} /> Calendar filter
-            </span>
-            <span>
-              <Icon name="refresh" size={12} /> Sync code
-            </span>
-            <span>
-              <Icon name="lock" size={12} /> No ads
-            </span>
-          </div>
         </>
       ) : (
         <div className="account-desk">

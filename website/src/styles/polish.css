@@ -719,6 +719,96 @@ button.mini-link:hover {
   padding: 0.45rem 0;
 }
 
+/* Clean Sign-in Modal */
+.signin-hero {
+  padding-bottom: 0.5rem !important;
+}
+
+.signin-hero h4 {
+  font-size: 1.35rem !important;
+  margin-top: 0.65rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.signin-hero p {
+  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-size: 0.9375rem !important;
+  color: var(--ink-soft) !important;
+  max-width: 38ch;
+  margin: 0 auto !important;
+}
+
+.signin-benefits.clean-benefits {
+  background: var(--paper-2) !important;
+  border: 1.5px solid var(--rule-strong) !important;
+  border-radius: 12px !important;
+  padding: 0.85rem 1.1rem !important;
+  gap: 0.65rem !important;
+  margin: 1rem 0 1.15rem !important;
+}
+
+.signin-benefits.clean-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0.15rem 0;
+}
+
+.signin-benefits.clean-benefits li svg {
+  color: var(--crimson);
+  flex-shrink: 0;
+}
+
+.signin-device-link {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.90625rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.signin-device-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.signin-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1rem !important;
+  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-size: 0.84375rem !important;
+  color: var(--ink-soft) !important;
+}
+
+.signin-setup-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--ink-soft);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.signin-setup-link:hover {
+  color: var(--ink);
+}
+
 /* Dark theme ("night") adjustments */
 [data-theme="night"] .brand-sticker {
   background: linear-gradient(145deg, #27272a 0%, #18181b 100%) !important;
