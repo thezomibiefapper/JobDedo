@@ -1716,7 +1716,8 @@ button.mini-link:hover {
   font-family: "Caveat", cursive;
   font-size: clamp(2.4rem, 3.6vw, 3.25rem);
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 1.08;
+  padding: 0.08em 0.24em;
   letter-spacing: 0.01em;
   background: linear-gradient(120deg, #0f766e 0%, #059669 55%, #d97706 100%);
   -webkit-background-clip: text;
