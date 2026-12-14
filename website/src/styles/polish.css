@@ -1732,11 +1732,6 @@ button.mini-link:hover {
   );
 }
 
-.mascot-stage > * {
-  position: relative;
-  z-index: 1;
-}
-
 @keyframes pepeAuraPulse {
   0%, 100% {
     transform: scale(0.96);
