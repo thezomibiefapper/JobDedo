@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
-import { MILESTONES, NOTICES, SOURCES, SECTORS } from "../lib/data";
+import { MILESTONES, NOTICES, SOURCES, SECTORS, emblemForFamily } from "../lib/data";
 import newsFeed from "../data/news-feed.json";
 
 type NewsItem = {
@@ -60,14 +60,13 @@ export function SourcesPage() {
     <>
       <section className="page-head">
         <div>
-          <div className="roll-no">News Feed · Daily Triple-Check Protocol</div>
+          <div className="roll-no">News Feed · Updated daily</div>
           <h1>
-            Verified exam <span className="hero-serif">news</span> &amp; official sources.
+            Latest exam <span className="hero-serif">updates</span> &amp; official sources.
           </h1>
           <p className="lede" style={{ marginBottom: 0 }}>
-            Scanned daily from Adda247 &amp; Testbook, then cross-checked against Google News and
-            official government domains. Nothing is published as confirmed unless an official portal
-            is verified.
+            Daily headlines for admit cards, results, answer keys, and new notifications, linked
+            directly to the conducting body&apos;s official portal.
           </p>
         </div>
         <div className="page-head-stats">
@@ -89,11 +88,10 @@ export function SourcesPage() {
       <section className="news-feed-section" aria-labelledby="live-news-h">
         <div className="section-head">
           <div>
-            <div className="roll-no">Updated daily · {newsFeed.lastCheckedIst}</div>
-            <h2 id="live-news-h">Live Exam News Feed</h2>
-            <p className="hint">{newsFeed.protocol}</p>
+            <div className="roll-no">Top stories · {newsFeed.lastCheckedIst}</div>
+            <h2 id="live-news-h">Exam News Feed</h2>
           </div>
-          <Stamp tone="verified">{newsItems.length} cross-checked</Stamp>
+          <span className="counter-mono">{filteredNews.length} stories</span>
         </div>
 
         <div className="news-feed-filters" role="tablist" aria-label="Filter exam news">
@@ -109,38 +107,37 @@ export function SourcesPage() {
           ))}
         </div>
 
-        <div className="news-feed-grid">
-          {filteredNews.map((item) => (
-            <article className="news-feed-card" key={item.id}>
-              <div className="news-feed-top">
-                <span className="news-cat-pill">{item.category}</span>
-                <span className="news-verify-pill">
-                  {item.verificationStatus === "TRIPLE_VERIFIED"
-                    ? "Triple Verified"
-                    : "Double Verified"}
-                </span>
-              </div>
-              <h3>{item.title}</h3>
-              <div className="news-feed-meta">
-                <strong>{item.conductingBody}</strong> · Official portal:{" "}
-                <code>{item.officialDomain}</code>
-                <br />
-                Discovered: {item.discoveredOn.join(" & ")} · Google check:{" "}
-                {item.googleCrossChecked ? "Matched" : "Portal checked"}
-              </div>
-              <div className="news-feed-foot">
-                <a
-                  className="btn-cta btn-sm"
-                  href={item.officialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Verify on official portal <Icon name="external" size={13} />
-                </a>
-                <span className="pathway-verified">{item.checkedAt}</span>
-              </div>
-            </article>
-          ))}
+        <div className="news-hscroll" role="region" aria-label="Horizontal exam news feed">
+          {filteredNews.map((item) => {
+            const thumb = emblemForFamily(item.conductingBody.toLowerCase());
+            return (
+              <a
+                className="gnews-card"
+                key={item.id}
+                href={item.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="gnews-thumb-wrap">
+                  <img className="gnews-thumb" src={thumb} alt="" loading="lazy" />
+                  <span className="gnews-cat">{item.category}</span>
+                </div>
+                <div className="gnews-body">
+                  <div className="gnews-source">
+                    <strong>{item.conductingBody}</strong>
+                    <span>· {item.officialDomain}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <div className="gnews-foot">
+                    <span>{item.checkedAt}</span>
+                    <span className="gnews-open">
+                      Official <Icon name="external" size={12} />
+                    </span>
+                  </div>
+                </div>
+              </a>
+            );
+          })}
         </div>
 
         <p className="news-disclaimer">
