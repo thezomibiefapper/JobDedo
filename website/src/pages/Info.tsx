@@ -1,0 +1,586 @@
+import { useState } from "react";
+import { Icon } from "../components/Icon";
+import { Stamp } from "../components/Bits";
+import { useApp } from "../lib/store";
+import {
+  FAMILIES,
+  MILESTONES,
+  NOTICES,
+  SOURCES,
+  STATES,
+} from "../lib/data";
+
+function InfoShell({
+  kicker,
+  title,
+  lede,
+  children,
+  aside,
+}: {
+  kicker: string;
+  title: React.ReactNode;
+  lede?: React.ReactNode;
+  children: React.ReactNode;
+  aside?: React.ReactNode;
+}) {
+  return (
+    <>
+      <div className="breadcrumb">
+        <a href="#/">
+          <Icon name="home" size={13} /> All deadlines
+        </a>
+        <span>/</span>
+        <span>Information desk</span>
+      </div>
+      <section className="admit-card info-card">
+        <div className="roll-no">{kicker}</div>
+        <h1 className="admit-title">{title}</h1>
+        {lede && <p className="lede info-lede">{lede}</p>}
+        <div className={aside ? "info-layout" : ""}>
+          <div className="prose">{children}</div>
+          {aside && <aside className="info-aside">{aside}</aside>}
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function AboutPage() {
+  return (
+    <InfoShell
+      kicker="No-ads pledge · built for aspirants"
+      title={
+        <>
+          About <span className="hero-serif">JobDedo</span>
+        </>
+      }
+      lede="JobDedo tracks Indian government exam and recruitment dates cleanly. No coaching ads, no PDF walls, no WhatsApp spam, no user tracking."
+      aside={
+        <div className="side-card">
+          <div className="side-card-head">
+            <span className="roll-no">The quick version</span>
+            <Stamp tone="verified">Est. 2026</Stamp>
+          </div>
+          <dl className="micro-facts">
+            <div>
+              <dt>Boards tracked</dt>
+              <dd>{FAMILIES.length}</dd>
+            </div>
+            <div>
+              <dt>States &amp; UTs</dt>
+              <dd>{STATES.length}</dd>
+            </div>
+            <div>
+              <dt>Verified notices</dt>
+              <dd>{Object.keys(NOTICES).length}</dd>
+            </div>
+            <div>
+              <dt>Sources watched</dt>
+              <dd>{SOURCES.length}</dd>
+            </div>
+            <div>
+              <dt>Accounts required</dt>
+              <dd>0</dd>
+            </div>
+          </dl>
+          <a className="btn-secondary" style={{ width: "100%" }} href="#/sources">
+            Source audit log
+          </a>
+        </div>
+      }
+    >
+      <h2>How verification works</h2>
+      <p>
+        Aggregators publish quickly and occasionally make mistakes. Every milestone on JobDedo
+        carries a confidence label:
+      </p>
+      <ul>
+        <li>
+          <strong>Official date:</strong> parsed from or verified against the conducting body&apos;s
+          own domain (such as <code>upsc.gov.in</code> or <code>gate2027.iitm.ac.in</code>).
+        </li>
+        <li>
+          <strong>Reported:</strong> seen on a discovery feed and queued for an official
+          cross-check. We do not send automatic &ldquo;new notice&rdquo; alerts from a single
+          aggregator alone.
+        </li>
+        <li>
+          <strong>Sample data:</strong> never rendered on the board. If a date is not official, it
+          does not get printed.
+        </li>
+      </ul>
+
+      <h2>Android app, same identity</h2>
+      <p>
+        The JobDedo Android app is the same product in Compose: the same 32 verified deadlines,
+        exam hubs, OMR reminders, eligibility engine, syllabus overlap radar, saved desk and free
+        career counselor. It now carries the same launcher icon as this site — the suited mascot
+        above the <strong>JobDedo</strong> wordmark with the BETA tag — plus the lively portrait and
+        exact-degree profile.
+      </p>
+      <div className="android-parity">
+        <img src="/static/img/app-icon.png" alt="JobDedo app icon: the suited mascot above the JobDedo BETA wordmark" width={92} height={92} />
+        <div>
+          <strong>Same logo, same paper, same compass.</strong>
+          <span className="counter-mono">
+            Launcher + themed icon · six-motion mascot · 27 exact degrees · no paid server
+          </span>
+          <div className="android-parity-links">
+            <a className="btn-secondary btn-sm" href="/downloads/jobdedo-android-update.zip" download>
+              <Icon name="download" size={13} /> Android update (.zip)
+            </a>
+            <a className="btn-secondary btn-sm" href="/downloads/jobdedo-android-update.patch" download>
+              Patch (.diff)
+            </a>
+            <a className="btn-secondary btn-sm" href="/downloads/apply-android-update.sh" download>
+              Apply script
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <h2>How the Career Compass and AI work</h2>
+      <p>
+        The Career Compass is a rule-based engine. It reads your qualification level, exact degree,
+        age and category and matches them against a hand-curated list of official routes: NIOS,
+        IGNOU, DUSOL and state open universities, NPTEL, SWAYAM, Skill India, NAPS and the exams
+        already on the JobDedo board. Every route links to the provider&apos;s own domain and carries
+        a last-verified date.
+      </p>
+      <p>
+        The optional AI counselor is free for JobDedo to host. It uses <strong>Puter.js</strong>, a
+        keyless &ldquo;user-pays&rdquo; AI gateway: there is no API key, no developer token bill and
+        no paid server. Your own Puter account covers any AI usage, and the service may ask you to
+        sign in once. The AI is given only the verified option list and is explicitly instructed not
+        to invent fees, dates or eligibility. If it is unavailable, JobDedo falls back to a
+        deterministic plan built from the same verified list. AI is never the source of truth — the
+        official portal is.
+      </p>
+
+      <h2>Why the OMR bubble strip?</h2>
+      <p>
+        Most deadline apps ask you to pick a &ldquo;notification preference&rdquo;. We wanted the
+        physical act of filling a bubble on an exam answer sheet — tactile, unmistakable, one tap
+        before the deadline. Tap a bubble, arm a reminder, move on with your revision.
+      </p>
+
+      <h2>The design system</h2>
+      <p>
+        Exam Hall Paper is a warm archival cream with a dot-matrix grid, fountain-pen ink rules and
+        sculpted metallic career emblems. The optional Night Before Lamp switches to a midnight
+        indigo study desk. Both themes target WCAG 2.2 AA: keyboard-operable OMR strips, visible
+        focus rings, text labels alongside every status stamp, and support for{" "}
+        <code>prefers-reduced-motion</code>.
+      </p>
+
+      <h2>Accessibility statement</h2>
+      <p>
+        We aim for WCAG 2.2 AA contrast, full keyboard operability, semantic tables and timelines,
+        and no critical function that depends on colour alone. If something blocks you, write to{" "}
+        <code>hello@jobalert.example</code>.
+      </p>
+
+      <h2>Privacy &amp; DPDP Act 2023</h2>
+      <ul>
+        <li>
+          We collect only your delivery channel (email, Telegram chat, or push endpoint), the exams
+          you watch, and a consent timestamp.
+        </li>
+        <li>No analytics cookies, no third-party ad pixels, no selling or sharing contact lists.</li>
+        <li>One click on any unsubscribe link disables alerts and deletes your subscription.</li>
+      </ul>
+      <p>
+        Read our full <a href="#/privacy">Privacy Policy</a>, <a href="#/terms">Terms</a>, or{" "}
+        <a href="#/opt-out">Publisher Opt-out</a>.
+      </p>
+    </InfoShell>
+  );
+}
+
+export function PrivacyPage() {
+  return (
+    <InfoShell
+      kicker="Privacy · DPDP Act 2023 aligned"
+      title="Your slip is yours."
+      lede="Short version: we cannot sell what we never collect. The candidate slip, saved notices and reminders are localStorage objects in your browser."
+      aside={
+        <div className="side-card">
+          <div className="side-card-head">
+            <span className="roll-no">Data at a glance</span>
+          </div>
+          <dl className="micro-facts">
+            <div>
+              <dt>Account required</dt>
+              <dd>No</dd>
+            </div>
+            <div>
+              <dt>Analytics cookies</dt>
+              <dd>None</dd>
+            </div>
+            <div>
+              <dt>Ad pixels</dt>
+              <dd>None</dd>
+            </div>
+            <div>
+              <dt>Server-side storage</dt>
+              <dd>None in this preview</dd>
+            </div>
+            <div>
+              <dt>Data deletion</dt>
+              <dd>Clear your slip</dd>
+            </div>
+          </dl>
+        </div>
+      }
+    >
+      <h2>What we store</h2>
+      <p>
+        In this preview build, everything is client-side: your candidate slip (qualification,
+        exact degree, date of birth, cut-off date, category, state, target exam), bookmarks,
+        watches, source pauses, reminders and — if you choose to create one — your device account
+        name and optional email. These live under <code>jobalert_*_v1</code> keys in{" "}
+        <code>localStorage</code>.
+      </p>
+      <h2>Account and cross-device sync</h2>
+      <p>
+        An account is optional. The <strong>device</strong> option needs only a name and stores
+        everything in this browser. The <strong>Google</strong> option activates when the site owner
+        supplies a free Google OAuth client ID; it requests only your name, email and profile
+        photo, and never your password. Cross-device restore works through a private sync code that
+        you copy yourself — it is encoded locally and is not uploaded to a JobDedo server. Anyone
+        with the code can read the contained slip and saved items, so treat it like a password.
+      </p>
+      <h2>What we never store</h2>
+      <ul>
+        <li>Phone numbers, OTPs, Aadhaar or any identity document.</li>
+        <li>Precise location, browsing history or device fingerprints.</li>
+        <li>Coaching purchase history or financial information.</li>
+      </ul>
+      <h2>Notifications and sounds</h2>
+      <p>
+        Reminders demonstrated here are stored locally and shown in the interface. A production
+        notification would need your explicit channel consent; browser push asks the browser
+        permission prompt. We do not pre-tick marketing consent. Interface sounds are off by
+        default, generated locally with the Web Audio API, and only play if you switch them on.
+      </p>
+      <h2>Your rights</h2>
+      <p>
+        You can inspect, correct, export or delete your slip at any time from the candidate slip
+        dialog. Since there is no account, deletion is immediate. For a production deployment with
+        email delivery, the operator becomes the data fiduciary under the DPDP Act 2023 and must
+        honour access, correction and erasure requests.
+      </p>
+      <h2>Contact</h2>
+      <p>
+        Privacy questions: <code>hello@jobalert.example</code>. We respond to erasure requests
+        within the timeline required by applicable law.
+      </p>
+    </InfoShell>
+  );
+}
+
+export function TermsPage() {
+  return (
+    <InfoShell
+      kicker="Terms of use · last updated 14 Dec 2026"
+      title="A notice board, not an authority."
+      lede="We help you find and plan around official dates. The conducting body's notice always wins."
+    >
+      <h2>Information, not advice</h2>
+      <p>
+        JobDedo summarises publicly available recruitment and examination information. It is not a
+        recruitment agency, does not accept applications, and cannot influence any selection
+        process.
+      </p>
+      <h2>Verify before you act</h2>
+      <p>
+        Dates, fees, eligibility and vacancy counts can change. Always confirm on the conducting
+        body&apos;s official website before paying a fee or travelling to an exam centre. Where our
+        summary and the official notice disagree, the official notice prevails.
+      </p>
+      <h2>No guarantee of alert delivery</h2>
+      <p>
+        Reminders depend on browser, device and (in production) email or push provider behaviour.
+        We aim for reliability but cannot guarantee delivery. Do not treat an alert as the only
+        safeguard for a deadline.
+      </p>
+      <h2>Acceptable use</h2>
+      <ul>
+        <li>Do not scrape or republish the curated board as your own verified product.</li>
+        <li>Do not attempt to disrupt source fetching, caching or the operator desk.</li>
+        <li>Do not misrepresent JobDedo as an official government portal.</li>
+      </ul>
+      <h2>Third-party links and AI</h2>
+      <p>
+        Official links leave this site. Their terms, cookies and privacy practices apply. We link
+        out because the source of truth should always be visible. The optional AI counselor loads
+        Puter.js and may ask you to sign in with Puter; that interaction is governed by
+        Puter&apos;s terms. JobDedo does not receive a Puter AI bill and does not sell your data.
+      </p>
+      <h2>Liability</h2>
+      <p>
+        To the extent permitted by law, JobDedo is provided &ldquo;as is&rdquo; without warranties.
+        We are not liable for missed deadlines, travel costs or recruitment outcomes.
+      </p>
+    </InfoShell>
+  );
+}
+
+export function StatusPage() {
+  const enabled = SOURCES.filter((s) => s.enabled).length;
+  const [soundOn, setSoundOn] = useState(false);
+  const app = useApp();
+  return (
+    <InfoShell
+      kicker="Public telemetry · honesty is a feature"
+      title={
+        <>
+          Status &amp; <span className="hero-serif">integrity</span>
+        </>
+      }
+      lede="No green-washing. This page shows the data we actually hold, how old it is, and what is merely a preview."
+      aside={
+        <div className="side-card">
+          <div className="side-card-head">
+            <span className="roll-no">Release</span>
+            <Stamp tone="verified">Preview</Stamp>
+          </div>
+          <dl className="micro-facts">
+            <div>
+              <dt>Build</dt>
+              <dd>jobalert-web 0.9.4</dd>
+            </div>
+            <div>
+              <dt>Data cycle</dt>
+              <dd>14 Dec 2026</dd>
+            </div>
+            <div>
+              <dt>Runtime</dt>
+              <dd>Static + client-side</dd>
+            </div>
+            <div>
+              <dt>Server bill</dt>
+              <dd>₹0 / month</dd>
+            </div>
+          </dl>
+        </div>
+      }
+    >
+      <div className="status-hero">
+        <span className="status-pill ok">
+          <i /> All public surfaces operational
+        </span>
+        <span className="counter-mono">Checked 14 Dec 2026 · 06:00 IST</span>
+      </div>
+      <div className="status-grid">
+        <div className="status-tile">
+          <Icon name="grid" size={19} />
+          <strong>Board &amp; notice pages</strong>
+          <span className="status-pill ok">
+            <i /> Operational
+          </span>
+          <p>{MILESTONES.length} milestones · {Object.keys(NOTICES).length} official notices</p>
+        </div>
+        <div className="status-tile">
+          <Icon name="list" size={19} />
+          <strong>Source ingest</strong>
+          <span className="status-pill ok">
+            <i /> Healthy
+          </span>
+          <p>{enabled} of {SOURCES.length} sources enabled · 0 degraded</p>
+        </div>
+        <div className="status-tile">
+          <Icon name="target" size={19} />
+          <strong>Eligibility engine</strong>
+          <span className="status-pill ok">
+            <i /> Client-side
+          </span>
+          <p>No server dependency · runs in your tab</p>
+        </div>
+        <div className="status-tile">
+          <Icon name="calendar" size={19} />
+          <strong>Calendar export</strong>
+          <span className="status-pill ok">
+            <i /> Operational
+          </span>
+          <p>RFC 5545 .ics · 10-day alarm in every event</p>
+        </div>
+        <div className="status-tile">
+          <Icon name="bell" size={19} />
+          <strong>Reminder delivery</strong>
+          <span className="status-pill preview">
+            <i /> Preview
+          </span>
+          <p>Stored locally in this build; no email sent</p>
+        </div>
+        <div className="status-tile">
+          <Icon name="compass" size={19} />
+          <strong>Career Compass</strong>
+          <span className="status-pill ok">
+            <i /> Operational
+          </span>
+          <p>17 verified routes · works with zero AI</p>
+        </div>
+        <div className="status-tile">
+          <Icon name="sparkles" size={19} />
+          <strong>Free AI counselor</strong>
+          <span className="status-pill preview">
+            <i /> Optional
+          </span>
+          <p>Keyless Puter gateway · user-pays · offline fallback</p>
+        </div>
+        <div className="status-tile">
+          <Icon name={soundOn ? "sound" : "mute"} size={19} />
+          <strong>Interface sounds</strong>
+          <span className="status-pill ok">
+            <i /> Off by default
+          </span>
+          <p>Local Web Audio only ·</p>
+          <button type="button" className="btn-secondary btn-sm" onClick={() => { setSoundOn(!soundOn); app.toggleSound(); }}>
+            {soundOn ? "Mute sounds" : "Enable subtle sounds"}
+          </button>
+        </div>
+        <div className="status-tile">
+          <Icon name="stamp" size={19} />
+          <strong>Data integrity</strong>
+          <span className="status-pill ok">
+            <i /> Green
+          </span>
+          <p>0 sample notices · 0 undated links stamped with today</p>
+        </div>
+      </div>
+      <h2>What &ldquo;preview&rdquo; means</h2>
+      <p>
+        This build bundles the official cycle data from the JobDedo project so the interface can be
+        reviewed without a Rust server. The scanner itself is not running here, so source freshness
+        and notification delivery are simulated by local state. The eligibility engine, overlap
+        radar, filters, saved sheet, calendar export and candidate slip are all fully functional.
+      </p>
+      <h2>Incident history</h2>
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Surface</th>
+              <th>Note</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>14 Dec 2026</td>
+              <td>Source ingest</td>
+              <td>ETag conditional requests made default for all tier-1 feeds.</td>
+              <td>Resolved</td>
+            </tr>
+            <tr>
+              <td>12 Dec 2026</td>
+              <td>Calendar</td>
+              <td>Added a 10-day VALARM to exported events.</td>
+              <td>Shipped</td>
+            </tr>
+            <tr>
+              <td>09 Dec 2026</td>
+              <td>Eligibility</td>
+              <td>OBC +3 / SC-ST +5 age relaxations applied client-side.</td>
+              <td>Shipped</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </InfoShell>
+  );
+}
+
+export function OptOutPage() {
+  const [submitted, setSubmitted] = useState(false);
+  return (
+    <InfoShell
+      kicker="Publisher relations"
+      title="Opt out of indexing."
+      lede="If you run an official or news source and would prefer JobDedo not to read it, tell us. We will mark it disabled and purge derived links."
+    >
+      {submitted ? (
+        <div className="optout-success">
+          <Stamp tone="verified">Request logged</Stamp>
+          <h2>Thank you — your request is noted.</h2>
+          <p>
+            In this preview no request is sent to a server. In production it would enter the
+            operator desk queue and the source would be paused immediately, with derived links
+            removed from public pages.
+          </p>
+          <button type="button" className="btn-secondary" onClick={() => setSubmitted(false)}>
+            Submit another domain
+          </button>
+        </div>
+      ) : (
+        <form
+          className="prose-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSubmitted(true);
+          }}
+        >
+          <label className="field">
+            <span>Publisher domain</span>
+            <input type="text" placeholder="recruitment.example.gov.in" required />
+          </label>
+          <label className="field">
+            <span>Contact email</span>
+            <input type="email" placeholder="press@example.gov.in" required />
+          </label>
+          <label className="field">
+            <span>Scope</span>
+            <select defaultValue="all">
+              <option value="all">Stop all parsing and remove derived notices</option>
+              <option value="alerts">Stop alert distribution only</option>
+              <option value="mirror">Remove mirrored excerpts, keep outbound links</option>
+            </select>
+          </label>
+          <label className="check-row">
+            <input type="checkbox" required />
+            <span>
+              I am authorised to make this request on behalf of the publisher and understand this
+              preview stores nothing server-side.
+            </span>
+          </label>
+          <div className="actions" style={{ paddingLeft: 0 }}>
+            <button type="submit" className="btn-cta">
+              Submit opt-out request
+            </button>
+            <a className="btn-secondary" href="#/sources">
+              View current sources
+            </a>
+          </div>
+        </form>
+      )}
+    </InfoShell>
+  );
+}
+
+export function NotFoundPage() {
+  return (
+    <section className="admit-card not-found">
+      <div className="not-found-num">404</div>
+      <div>
+        <div className="roll-no">Blank answer sheet · no marks deducted</div>
+        <h1 className="admit-title">This page isn&apos;t on the board.</h1>
+        <p className="hint">
+          The link may be old, or the notice was merged. We don&apos;t invent pages to fill gaps.
+        </p>
+        <div className="side-actions">
+          <a className="btn-cta" href="#/">
+            Back to the verified board
+          </a>
+          <a className="btn-secondary" href="#/search">
+            Search 126 boards
+          </a>
+          <a className="btn-secondary" href="#/calendar">
+            Open the calendar
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

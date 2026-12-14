@@ -1,0 +1,46 @@
+[
+ {
+  "code": "central",
+  "label": "UPSC / SSC / Central Govt (10)"
+ },
+ {
+  "code": "state",
+  "label": "State Govt & PSCs (46)"
+ },
+ {
+  "code": "psu",
+  "label": "PSUs (ONGC, BEL, NTPC, BHEL) (14)"
+ },
+ {
+  "code": "banking",
+  "label": "Banking & Insurance (13)"
+ },
+ {
+  "code": "railway",
+  "label": "Railways & Metro (6)"
+ },
+ {
+  "code": "police_defence",
+  "label": "Police & Defence (15)"
+ },
+ {
+  "code": "teaching",
+  "label": "Teaching & Universities (6)"
+ },
+ {
+  "code": "engineering",
+  "label": "Engineering & GATE (5)"
+ },
+ {
+  "code": "medical",
+  "label": "Medical & Nursing (5)"
+ },
+ {
+  "code": "law_judiciary",
+  "label": "Law & High Courts (1)"
+ },
+ {
+  "code": "private",
+  "label": "Private, Campus & Apprenticeships (5)"
+ }
+]

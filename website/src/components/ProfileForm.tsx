@@ -1,0 +1,298 @@
+import { useMemo } from "react";
+import { Icon } from "./Icon";
+import { StatePicker } from "./Bits";
+import {
+  FAMILIES,
+  MILESTONES,
+  checkEligibility,
+  FAMILY_BY_ID,
+  type CandidateProfile,
+} from "../lib/data";
+import {
+  DEGREES,
+  QUAL_LEVELS,
+  ageOnDate,
+  categoryChip,
+  defaultDegreeForLevel,
+  degreeLabel,
+  degreeShort,
+  degreeStream,
+  degreesForLevel,
+  type QualLevel,
+} from "../lib/degrees";
+
+export const PROFILE_CUTOFF_DEFAULT = "2027-08-01";
+export const PROFILE_DOB_DEFAULT = "2002-07-15";
+
+export function emptyProfile(): CandidateProfile {
+  return {
+    name: "",
+    qualification: "graduate",
+    degree: "ba",
+    stream: "arts",
+    dob: PROFILE_DOB_DEFAULT,
+    ageCutoff: PROFILE_CUTOFF_DEFAULT,
+    finalYear: false,
+    age: ageOnDate(PROFILE_DOB_DEFAULT, PROFILE_CUTOFF_DEFAULT).years,
+    category: "general",
+    state: "",
+    targetExam: "upsc-cse",
+  };
+}
+
+export function normalizeProfile(p: CandidateProfile | null): CandidateProfile {
+  if (!p) return emptyProfile();
+  const level = (p.qualification as QualLevel) || "graduate";
+  const degree = p.degree || defaultDegreeForLevel(level);
+  const dob = p.dob || PROFILE_DOB_DEFAULT;
+  const ageCutoff = p.ageCutoff || PROFILE_CUTOFF_DEFAULT;
+  return {
+    ...p,
+    degree,
+    qualification: p.qualification || level,
+    stream: p.stream || degreeStream(degree),
+    dob,
+    ageCutoff,
+    age: ageOnDate(dob, ageCutoff).years || p.age,
+    finalYear: Boolean(p.finalYear),
+  };
+}
+
+export function ProfileForm({
+  value,
+  onChange,
+  showTarget = true,
+  showMatch = true,
+}: {
+  value: CandidateProfile;
+  onChange: (next: CandidateProfile) => void;
+  showTarget?: boolean;
+  showMatch?: boolean;
+}) {
+  const profile = normalizeProfile(value);
+  const age = ageOnDate(profile.dob || PROFILE_DOB_DEFAULT, profile.ageCutoff || PROFILE_CUTOFF_DEFAULT);
+  const level = profile.qualification as QualLevel;
+  const degreeOptions = degreesForLevel(level);
+  const targetOptions = FAMILIES.filter((f) => f.next_date).concat(
+    FAMILIES.filter((f) => !f.next_date),
+  );
+  const eligible = useMemo(() => {
+    const ids = new Set(MILESTONES.map((m) => m.family));
+    return Array.from(ids).filter((id) => {
+      const family = FAMILY_BY_ID.get(id);
+      return family ? checkEligibility(family, profile).eligible : false;
+    }).length;
+  }, [profile]);
+  const totalFamilies = new Set(MILESTONES.map((m) => m.family)).size;
+
+  const setLevel = (next: QualLevel) => {
+    const degree = defaultDegreeForLevel(next);
+    onChange({
+      ...profile,
+      qualification: next,
+      degree,
+      stream: degreeStream(degree),
+    });
+  };
+
+  const setDegree = (code: string) => {
+    onChange({
+      ...profile,
+      degree: code,
+      qualification: DEGREES.find((d) => d.code === code)?.level || level,
+      stream: degreeStream(code),
+    });
+  };
+
+  return (
+    <div className="profile-form">
+      <div className="pf-row pf-dates">
+        <label className="pf-field">
+          <span>Date of birth</span>
+          <input
+            type="date"
+            value={profile.dob}
+            max={profile.ageCutoff}
+            onChange={(e) => {
+              const dob = e.target.value;
+              onChange({
+                ...profile,
+                dob,
+                age: ageOnDate(dob, profile.ageCutoff || PROFILE_CUTOFF_DEFAULT).years,
+              });
+            }}
+          />
+        </label>
+        <label className="pf-field">
+          <span>Age cut-off date</span>
+          <input
+            type="date"
+            value={profile.ageCutoff}
+            min={profile.dob}
+            onChange={(e) => {
+              const ageCutoff = e.target.value;
+              onChange({
+                ...profile,
+                ageCutoff,
+                age: ageOnDate(profile.dob || PROFILE_DOB_DEFAULT, ageCutoff).years,
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div className="pf-age-card">
+        <div>
+          <span className="pf-mini-label">Age on {formatCutoff(profile.ageCutoff || PROFILE_CUTOFF_DEFAULT)}</span>
+          <strong>
+            {age.years} <small>years</small> · {age.months} <small>months</small> · {age.days}{" "}
+            <small>days</small>
+          </strong>
+        </div>
+        <span className={`pf-fit ${eligible > 0 ? "ok" : ""}`}>
+          <b>{eligible}</b>/{totalFamilies} FIT
+        </span>
+      </div>
+
+      <div className="pf-field">
+        <span>Category (DoPT age relaxation)</span>
+        <div className="pf-chips">
+          {[
+            ["general", "GEN"],
+            ["ews", "EWS"],
+            ["obc", "OBC +3y"],
+            ["sc", "SC +5y"],
+            ["st", "ST +5y"],
+          ].map(([code, label]) => (
+            <button
+              key={code}
+              type="button"
+              className={`pf-chip ${profile.category === code ? "on" : ""}`}
+              onClick={() => onChange({ ...profile, category: code as CandidateProfile["category"] })}
+              aria-pressed={profile.category === code}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <span className="pf-help">
+          Current selection: {categoryChip(profile.category)}. Relaxation is applied locally; always
+          verify the official notice.
+        </span>
+      </div>
+
+      <div className="pf-field">
+        <span>Highest qualification</span>
+        <div className="pf-chips pf-levels">
+          {QUAL_LEVELS.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              className={`pf-chip ${level === l.code ? "on" : ""}`}
+              onClick={() => setLevel(l.code)}
+              aria-pressed={level === l.code}
+              title={l.hint}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="pf-field">
+        <span>
+          Specify your degree <em>— “Graduate” is not enough</em>
+        </span>
+        <div className="pf-degrees">
+          {degreeOptions.map((d) => (
+            <button
+              key={d.code}
+              type="button"
+              className={`pf-degree ${profile.degree === d.code ? "on" : ""}`}
+              onClick={() => setDegree(d.code)}
+              aria-pressed={profile.degree === d.code}
+              title={d.label}
+            >
+              <strong>{d.short}</strong>
+              <span>{d.label.replace(/^.*—\s*/, "")}</span>
+            </button>
+          ))}
+        </div>
+        <div className="pf-selected">
+          <Icon name="stamp" size={13} />
+          Selected: <strong>{degreeLabel(profile.degree)}</strong>
+          <span>· {degreeStream(profile.degree)} stream</span>
+          {["graduate", "postgrad"].includes(profile.qualification) && (
+            <label className="pf-final">
+              <input
+                type="checkbox"
+                checked={profile.finalYear}
+                onChange={(e) => onChange({ ...profile, finalYear: e.target.checked })}
+              />
+              <span>Final year / result awaited</span>
+            </label>
+          )}
+        </div>
+      </div>
+
+      <div className="pf-row">
+        <div className="pf-field">
+          <span>Home State / UT (optional)</span>
+          <StatePicker
+            value={profile.state}
+            onChange={(state) => onChange({ ...profile, state })}
+            allLabel="All India"
+            placeholder="Find your State / UT…"
+          />
+        </div>
+        {showTarget && (
+          <label className="pf-field">
+            <span>Primary target exam</span>
+            <select
+              value={profile.targetExam}
+              onChange={(e) => onChange({ ...profile, targetExam: e.target.value })}
+            >
+              {targetOptions.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.name}
+                  {f.org_abbr ? ` (${f.org_abbr})` : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+
+      <label className="pf-field">
+        <span>Your name (optional, never public)</span>
+        <input
+          value={profile.name}
+          onChange={(e) => onChange({ ...profile, name: e.target.value })}
+          placeholder="Aarav Sharma"
+          autoComplete="name"
+        />
+      </label>
+
+      {showMatch && (
+        <div className="pf-note">
+          <Icon name="shield" size={14} />
+          <span>
+            This slip stays in <code>localStorage</code>. It never asks for your phone, Aadhaar or
+            OTP. Match: <strong>{degreeShort(profile.degree)}</strong>, {age.years} years,{" "}
+            {categoryChip(profile.category)}, {profile.state || "All India"}.
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function formatCutoff(iso: string): string {
+  if (!iso) return "the cut-off";
+  return new Date(`${iso}T00:00:00+05:30`).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  });
+}

@@ -1,0 +1,1430 @@
+[
+ {
+  "id": "upsc",
+  "name": "Union Public Service Commission",
+  "homepage": "https://upsc.gov.in/",
+  "url": "https://upsc.gov.in/rss-feed/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "rss",
+  "cadence": "30m",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ssc",
+  "name": "Staff Selection Commission",
+  "homepage": "https://ssc.gov.in/",
+  "url": "https://ssc.gov.in/api/general-website/portal/notice-boards",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "ssc-api",
+  "cadence": "1h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ibps",
+  "name": "IBPS (Institute of Banking Personnel Selection)",
+  "homepage": "https://www.ibps.in/",
+  "url": "https://www.ibps.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "nta-exams",
+  "name": "NTA Exam Portal",
+  "homepage": "https://exams.nta.ac.in/",
+  "url": "https://exams.nta.ac.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ugcnet",
+  "name": "UGC NET (NTA)",
+  "homepage": "https://ugcnet.nta.ac.in/",
+  "url": "https://ugcnet.nta.ac.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "1h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "csirnet",
+  "name": "CSIR UGC NET (NTA)",
+  "homepage": "https://csirnet.nta.ac.in/",
+  "url": "https://csirnet.nta.ac.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "gate",
+  "name": "GATE 2027 (IIT Madras)",
+  "homepage": "https://gate2027.iitm.ac.in/",
+  "url": "https://gate2027.iitm.ac.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "rrb",
+  "name": "Railway Recruitment Boards (RRB)",
+  "homepage": "https://rrbapply.gov.in/",
+  "url": "https://rrbapply.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "cuet",
+  "name": "CUET UG (NTA)",
+  "homepage": "https://cuet.nta.nic.in/",
+  "url": "https://cuet.nta.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "neet",
+  "name": "NEET UG (NTA)",
+  "homepage": "https://neet.nta.nic.in/",
+  "url": "https://neet.nta.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "nbe",
+  "name": "NBEMS (NEET PG / Medical)",
+  "homepage": "https://nbe.edu.in/",
+  "url": "https://nbe.edu.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ctet",
+  "name": "Central Teacher Eligibility Test (CBSE)",
+  "homepage": "https://ctet.nic.in/",
+  "url": "https://ctet.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "aiims",
+  "name": "AIIMS Examinations",
+  "homepage": "https://aiimsexams.ac.in/",
+  "url": "https://aiimsexams.ac.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "sbi",
+  "name": "SBI Careers",
+  "homepage": "https://sbi.bank.in/web/careers",
+  "url": "https://sbi.bank.in/web/careers",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "rbi",
+  "name": "Reserve Bank of India Opportunities",
+  "homepage": "https://www.rbi.org.in/",
+  "url": "https://www.rbi.org.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "isro",
+  "name": "ISRO Careers",
+  "homepage": "https://www.isro.gov.in/",
+  "url": "https://www.isro.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "drdo",
+  "name": "DRDO Recruitment (CEPTAM / RAC)",
+  "homepage": "https://drdo.gov.in/",
+  "url": "https://drdo.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "indian-army",
+  "name": "Join Indian Army",
+  "homepage": "https://joinindianarmy.nic.in/",
+  "url": "https://joinindianarmy.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "indian-navy",
+  "name": "Join Indian Navy",
+  "homepage": "https://www.joinindiannavy.gov.in/",
+  "url": "https://www.joinindiannavy.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "indian-airforce",
+  "name": "Indian Air Force",
+  "homepage": "https://indianairforce.nic.in/",
+  "url": "https://indianairforce.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "coast-guard",
+  "name": "Indian Coast Guard",
+  "homepage": "https://joinindiancoastguard.cdac.in/",
+  "url": "https://joinindiancoastguard.cdac.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "uppsc",
+  "name": "UPPSC (Uttar Pradesh)",
+  "homepage": "https://uppsc.up.nic.in/",
+  "url": "https://uppsc.up.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "mppsc",
+  "name": "MPPSC (Madhya Pradesh)",
+  "homepage": "https://mppsc.mp.gov.in/",
+  "url": "https://mppsc.mp.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "rpsc",
+  "name": "RPSC (Rajasthan)",
+  "homepage": "https://rpsc.rajasthan.gov.in/",
+  "url": "https://rpsc.rajasthan.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "gpsc",
+  "name": "GPSC (Gujarat)",
+  "homepage": "https://gpsc.gujarat.gov.in/",
+  "url": "https://gpsc.gujarat.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "tnpsc",
+  "name": "TNPSC (Tamil Nadu)",
+  "homepage": "https://www.tnpsc.gov.in/",
+  "url": "https://www.tnpsc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "appsc",
+  "name": "APPSC (Andhra Pradesh)",
+  "homepage": "https://psc.ap.gov.in/",
+  "url": "https://psc.ap.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "keralapsc",
+  "name": "Kerala PSC",
+  "homepage": "https://www.keralapsc.gov.in/",
+  "url": "https://www.keralapsc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "hpsc",
+  "name": "HPSC (Haryana)",
+  "homepage": "https://hpsc.gov.in/",
+  "url": "https://hpsc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "jpsc",
+  "name": "JPSC (Jharkhand)",
+  "homepage": "https://www.jpsc.gov.in/",
+  "url": "https://www.jpsc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ukpsc",
+  "name": "UKPSC (Uttarakhand)",
+  "homepage": "https://psc.uk.gov.in/",
+  "url": "https://psc.uk.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "testbook",
+  "name": "Testbook News",
+  "homepage": "https://testbook.com/news/",
+  "url": "https://testbook.com/news/feed/",
+  "kind": "aggregator",
+  "tier": 2,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "rss",
+  "cadence": "30m",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "freejobalert",
+  "name": "FreeJobAlert",
+  "homepage": "https://www.freejobalert.com/",
+  "url": "https://www.freejobalert.com/feed/",
+  "kind": "aggregator",
+  "tier": 2,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "rss",
+  "cadence": "30m",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "sarkariresult",
+  "name": "SarkariResult",
+  "homepage": "https://www.sarkariresult.com/",
+  "url": "https://www.sarkariresult.com/feed/",
+  "kind": "aggregator",
+  "tier": 2,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "rss",
+  "cadence": "1h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "rojgarresult",
+  "name": "RojgarResult",
+  "homepage": "https://www.rojgarresult.com/",
+  "url": "https://www.rojgarresult.com/feed/",
+  "kind": "aggregator",
+  "tier": 2,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "rss",
+  "cadence": "1h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "indgovtjobs",
+  "name": "IndGovtJobs",
+  "homepage": "https://www.indgovtjobs.in/",
+  "url": "https://www.indgovtjobs.in/feeds/posts/default?alt=rss",
+  "kind": "aggregator",
+  "tier": 2,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "rss",
+  "cadence": "1h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "vacancyjobalert",
+  "name": "VacancyJobAlert (Jobs & Offline Forms)",
+  "homepage": "https://vacancyjobalert.com/",
+  "url": "https://vacancyjobalert.com/feed/",
+  "kind": "aggregator",
+  "tier": 2,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "rss",
+  "cadence": "1h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ncs",
+  "name": "National Career Service",
+  "homepage": "https://www.ncs.gov.in/",
+  "url": "https://www.ncs.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job"
+  ],
+  "parser": "json-api",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "employment-news",
+  "name": "Employment News",
+  "homepage": "https://employmentnews.gov.in/",
+  "url": "https://employmentnews.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "24h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "adda247",
+  "name": "Adda247",
+  "homepage": "https://www.adda247.com/",
+  "url": "https://www.adda247.com/",
+  "kind": "aggregator",
+  "tier": 2,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "24h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "careers360",
+  "name": "Careers360 News",
+  "homepage": "https://news.careers360.com/",
+  "url": "https://news.careers360.com/",
+  "kind": "aggregator",
+  "tier": 2,
+  "category": [
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "24h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "bpsc",
+  "name": "BPSC (Bihar)",
+  "homepage": "https://bpsc.bih.nic.in/",
+  "url": "https://bpsc.bih.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ongc",
+  "name": "ONGC Careers",
+  "homepage": "https://ongcindia.com/",
+  "url": "https://ongcindia.com/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "bhel",
+  "name": "BHEL Careers",
+  "homepage": "https://careers.bhel.in/",
+  "url": "https://careers.bhel.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "pgcil",
+  "name": "Power Grid Corporation (POWERGRID)",
+  "homepage": "https://www.powergrid.in/job-opportunities",
+  "url": "https://www.powergrid.in/job-opportunities",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "hal",
+  "name": "Hindustan Aeronautics (HAL) Careers",
+  "homepage": "https://hal-india.co.in/Career",
+  "url": "https://hal-india.co.in/Career",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "bel",
+  "name": "Bharat Electronics (BEL) Careers",
+  "homepage": "https://bel-india.in/careers/",
+  "url": "https://bel-india.in/careers/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ntpc",
+  "name": "NTPC Careers",
+  "homepage": "https://careers.ntpc.co.in/",
+  "url": "https://careers.ntpc.co.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "iocl",
+  "name": "IndianOil Careers",
+  "homepage": "https://iocl.com/latest-job-opening",
+  "url": "https://iocl.com/latest-job-opening",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "sebi",
+  "name": "SEBI Careers",
+  "homepage": "https://www.sebi.gov.in/sebiweb/other/careerdetail.jsp",
+  "url": "https://www.sebi.gov.in/sebiweb/other/careerdetail.jsp",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "lic",
+  "name": "LIC of India Careers",
+  "homepage": "https://licindia.in/en/web/guest/careers",
+  "url": "https://licindia.in/en/web/guest/careers",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "nabard",
+  "name": "NABARD Careers",
+  "homepage": "https://www.nabard.org/careers-notices1.aspx",
+  "url": "https://www.nabard.org/careers-notices1.aspx",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "kvs",
+  "name": "Kendriya Vidyalaya Sangathan (KVS)",
+  "homepage": "https://kvsangathan.nic.in/announcement/",
+  "url": "https://kvsangathan.nic.in/announcement/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "sci",
+  "name": "Supreme Court of India Recruitments",
+  "homepage": "https://www.sci.gov.in/recruitments/",
+  "url": "https://www.sci.gov.in/recruitments/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "esic",
+  "name": "ESIC Recruitments",
+  "homepage": "https://www.esic.gov.in/recruitments",
+  "url": "https://www.esic.gov.in/recruitments",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "jipmer",
+  "name": "JIPMER Jobs & Exams",
+  "homepage": "https://jipmer.edu.in/announcement/jobs",
+  "url": "https://jipmer.edu.in/announcement/jobs",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "opsc",
+  "name": "OPSC (Odisha)",
+  "homepage": "https://www.opsc.gov.in/",
+  "url": "https://www.opsc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "mpsc-mh",
+  "name": "MPSC (Maharashtra)",
+  "homepage": "https://mpsc.gov.in/",
+  "url": "https://mpsc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "cgpsc",
+  "name": "CGPSC (Chhattisgarh)",
+  "homepage": "https://psc.cg.gov.in/",
+  "url": "https://psc.cg.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "apsc-assam",
+  "name": "APSC (Assam)",
+  "homepage": "https://apsc.nic.in/",
+  "url": "https://apsc.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "dsssb",
+  "name": "DSSSB (Delhi)",
+  "homepage": "https://dsssb.delhi.gov.in/",
+  "url": "https://dsssb.delhi.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "wbpsc",
+  "name": "WBPSC (West Bengal)",
+  "homepage": "https://psc.wb.gov.in/",
+  "url": "https://psc.wb.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "kpsc-ka",
+  "name": "KPSC (Karnataka)",
+  "homepage": "https://kpsc.kar.nic.in/",
+  "url": "https://kpsc.kar.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "tgpsc",
+  "name": "TGPSC (Telangana)",
+  "homepage": "https://www.tgpsc.gov.in/",
+  "url": "https://www.tgpsc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "ppsc",
+  "name": "PPSC (Punjab)",
+  "homepage": "https://ppsc.gov.in/",
+  "url": "https://ppsc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "hppsc",
+  "name": "HPPSC (Himachal Pradesh)",
+  "homepage": "https://www.hppsc.hp.gov.in/",
+  "url": "https://www.hppsc.hp.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "jkssb",
+  "name": "JKSSB (Jammu & Kashmir)",
+  "homepage": "https://jkssb.nic.in/",
+  "url": "https://jkssb.nic.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "rssb",
+  "name": "RSSB / RSMSSB (Rajasthan)",
+  "homepage": "https://rssb.rajasthan.gov.in/",
+  "url": "https://rssb.rajasthan.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "upsssc",
+  "name": "UPSSSC (Uttar Pradesh)",
+  "homepage": "https://upsssc.gov.in/",
+  "url": "https://upsssc.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "exam",
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "apprenticeshipindia",
+  "name": "Apprenticeship India (NAPS / NATS Industry & PSU)",
+  "homepage": "https://www.apprenticeshipindia.gov.in/",
+  "url": "https://www.apprenticeshipindia.gov.in/",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job"
+  ],
+  "parser": "html-list",
+  "cadence": "6h",
+  "enabled": true,
+  "url_verified": true,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "tcs-nextstep",
+  "name": "TCS NextStep / TCS NQT Off-Campus",
+  "homepage": "https://www.tcs.com/careers/india",
+  "url": "https://www.tcs.com/careers/india",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "24h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ },
+ {
+  "id": "infosys-careers",
+  "name": "Infosys Campus & Early Career Hiring",
+  "homepage": "https://www.infosys.com/careers.html",
+  "url": "https://www.infosys.com/careers.html",
+  "kind": "official",
+  "tier": 1,
+  "category": [
+   "job",
+   "exam"
+  ],
+  "parser": "html-list",
+  "cadence": "24h",
+  "enabled": false,
+  "url_verified": false,
+  "last_success": null,
+  "last_error": null,
+  "failure_count": 0,
+  "degraded": false
+ }
+]

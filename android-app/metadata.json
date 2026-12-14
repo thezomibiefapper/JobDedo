@@ -1,0 +1,8 @@
+{
+  "name": "JobDedo",
+  "description": "Ad-free Indian government exam and job deadline alerts with tactile OMR bubble strips, live RSS ingestion, calendar export, and optional Google cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

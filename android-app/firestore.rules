@@ -1,0 +1,142 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email == 'prabhatsingh1020@gmail.com' &&
+             request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.uid is string && data.uid == request.auth.uid &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+             data.email == request.auth.token.email &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 400 && data.photoUrl.matches('^https://.*'))) &&
+             data.qualification is string && data.qualification.size() <= 64 &&
+             data.category is string && data.category.size() <= 32 &&
+             data.homeState is string && data.homeState.size() <= 32 &&
+             data.dobIso is string && data.dobIso.size() <= 24 &&
+             data.signInCount is int && data.signInCount >= 1 && data.signInCount <= 1000000 &&
+             data.firstSignInAt is timestamp && data.firstSignInAt <= request.time &&
+             data.lastSignInAt is timestamp && data.lastSignInAt <= request.time;
+    }
+
+    function isValidSheetConfig(data) {
+      return data.webhookUrl is string && data.webhookUrl.size() <= 500 &&
+             (data.webhookUrl == '' || data.webhookUrl.matches('^https://script\\.google\\.com/macros/s/[a-zA-Z0-9_\\-]+/exec$')) &&
+             data.enabled is bool &&
+             data.updatedBy is string && data.updatedBy.size() <= 160 &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidWatch(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.familyId is string && data.familyId.size() >= 1 && data.familyId.size() <= 64 &&
+             data.noticeTitle is string && data.noticeTitle.size() >= 1 && data.noticeTitle.size() <= 200 &&
+             (!('noticeId' in data) || data.noticeId == null || (data.noticeId is string && data.noticeId.size() <= 128)) &&
+             (!('targetDateIso' in data) || data.targetDateIso == null || (data.targetDateIso is string && data.targetDateIso.size() <= 32)) &&
+             (!('stageLabel' in data) || data.stageLabel == null || (data.stageLabel is string && data.stageLabel.size() <= 64)) &&
+             data.notifyNew is bool &&
+             data.daysBefore is int && data.daysBefore >= 0 && data.daysBefore <= 90 &&
+             data.active is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Registered Gmail user profiles: each user controls only their own doc; owner admin can list all
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isOwner(userId) &&
+                       incoming().keys().hasAll([
+                         'uid', 'email', 'displayName', 'qualification', 'category',
+                         'homeState', 'dobIso', 'signInCount', 'firstSignInAt', 'lastSignInAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'uid', 'email', 'displayName', 'photoUrl', 'qualification', 'category',
+                         'homeState', 'dobIso', 'signInCount', 'firstSignInAt', 'lastSignInAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().uid == existing().uid &&
+                       incoming().firstSignInAt == existing().firstSignInAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'email', 'displayName', 'photoUrl', 'qualification', 'category',
+                         'homeState', 'dobIso', 'signInCount', 'lastSignInAt'
+                       ]);
+
+      allow delete: if isOwner(userId);
+    }
+
+    // Owner-managed Google Sheet Apps Script webhook URL
+    match /app_config/{docId} {
+      allow get: if isSignedIn() && docId == 'sheets_sync';
+      allow create, update: if isAdmin() && docId == 'sheets_sync' &&
+                               incoming().keys().hasAll(['webhookUrl', 'enabled', 'updatedBy', 'updatedAt']) &&
+                               incoming().keys().hasOnly(['webhookUrl', 'enabled', 'updatedBy', 'updatedAt']) &&
+                               isValidSheetConfig(incoming());
+      allow delete: if isAdmin() && docId == 'sheets_sync';
+    }
+
+    match /users/{userId}/watches/{watchId} {
+      allow get: if isOwner(userId) && isValidId(watchId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(watchId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'familyId', 'noticeTitle', 'notifyNew',
+                         'daysBefore', 'active', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'familyId', 'noticeId', 'noticeTitle',
+                         'targetDateIso', 'stageLabel', 'notifyNew',
+                         'daysBefore', 'active', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidWatch(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(watchId) &&
+                       isValidWatch(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'familyId', 'noticeId', 'noticeTitle', 'targetDateIso',
+                         'stageLabel', 'notifyNew', 'daysBefore', 'active', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(watchId);
+    }
+  }
+}

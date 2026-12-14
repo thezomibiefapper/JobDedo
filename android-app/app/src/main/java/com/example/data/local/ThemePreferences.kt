@@ -1,0 +1,153 @@
+package com.example.data.local
+
+import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import com.example.data.model.ExamSkillDomain
+import com.example.data.model.QualificationLevel
+import com.example.data.model.ReservationCategory
+import com.example.data.model.StudentProfile
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+
+private val Context.dataStore by preferencesDataStore(name = "jobalert_prefs")
+
+class ThemePreferences(private val context: Context) {
+    private val keyNightMode = booleanPreferencesKey("night_mode_v3")
+    private val keyLastScanLabel = stringPreferencesKey("last_scan_label")
+    private val keyDobIso = stringPreferencesKey("student_dob_iso")
+    private val keyQual = stringPreferencesKey("student_qualification")
+    private val keyCategory = stringPreferencesKey("student_category")
+    private val keyDegree = stringPreferencesKey("student_degree_code")
+    private val keyHomeState = stringPreferencesKey("student_home_state")
+    private val keyCompletedSyllabus = stringSetPreferencesKey("completed_syllabus_units")
+    private val keyRemoteCatalogUrl = stringPreferencesKey("remote_json_catalog_url")
+    private val keyOperatorMode = booleanPreferencesKey("operator_desk_mode")
+    private val keyOnboardingDone = booleanPreferencesKey("onboarding_done_v2")
+    private val keyPrimaryTargetFamily = stringPreferencesKey("primary_target_family_id")
+    private val keyStudiedDomains = stringSetPreferencesKey("studied_skill_domains")
+
+    // Default to authentic Exam Hall Paper (false); 1-tap toggle to Night Before Desk Lamp (true)
+    val isNightMode: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[keyNightMode] ?: false
+    }
+
+    val lastScanLabel: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[keyLastScanLabel] ?: "Ready · tap refresh"
+    }
+
+    val studentProfile: Flow<StudentProfile> = context.dataStore.data.map { prefs ->
+        val qual = prefs[keyQual]?.let { name ->
+            QualificationLevel.entries.firstOrNull { it.name == name }
+        } ?: QualificationLevel.GRADUATE
+        val cat = prefs[keyCategory]?.let { name ->
+            ReservationCategory.entries.firstOrNull { it.name == name }
+        } ?: ReservationCategory.GENERAL
+        StudentProfile(
+            dobIso = prefs[keyDobIso].orEmpty(),
+            qualification = qual,
+            category = cat,
+            homeStateCode = prefs[keyHomeState]?.takeIf { it.isNotBlank() },
+            degreeCode = prefs[keyDegree].orEmpty()
+        )
+    }
+
+    val completedSyllabusUnits: Flow<Set<String>> = context.dataStore.data.map { prefs ->
+        prefs[keyCompletedSyllabus] ?: emptySet()
+    }
+
+    val remoteCatalogUrl: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[keyRemoteCatalogUrl].orEmpty()
+    }
+
+    val isOperatorMode: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[keyOperatorMode] ?: false
+    }
+
+    val hasCompletedOnboarding: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[keyOnboardingDone] ?: false
+    }
+
+    val primaryTargetFamilyId: Flow<String?> = context.dataStore.data.map { prefs ->
+        prefs[keyPrimaryTargetFamily]?.takeIf { it.isNotBlank() }
+    }
+
+    val studiedDomains: Flow<Set<ExamSkillDomain>> = context.dataStore.data.map { prefs ->
+        (prefs[keyStudiedDomains] ?: emptySet())
+            .mapNotNull { name -> ExamSkillDomain.entries.firstOrNull { it.name == name } }
+            .toSet()
+    }
+
+    suspend fun getRemoteCatalogUrlOnce(): String =
+        context.dataStore.data.first()[keyRemoteCatalogUrl].orEmpty()
+
+    suspend fun setNightMode(enabled: Boolean) {
+        context.dataStore.edit { it[keyNightMode] = enabled }
+    }
+
+    suspend fun setLastScanLabel(label: String) {
+        context.dataStore.edit { it[keyLastScanLabel] = label }
+    }
+
+    suspend fun saveStudentProfile(profile: StudentProfile) {
+        context.dataStore.edit { prefs ->
+            prefs[keyDobIso] = profile.dobIso.trim()
+            prefs[keyQual] = profile.qualification.name
+            prefs[keyCategory] = profile.category.name
+            prefs[keyHomeState] = profile.homeStateCode.orEmpty()
+            prefs[keyDegree] = profile.degreeCode
+            prefs[keyOnboardingDone] = true
+        }
+    }
+
+    suspend fun setOnboardingCompleted(done: Boolean) {
+        context.dataStore.edit { it[keyOnboardingDone] = done }
+    }
+
+    suspend fun resetForFirstTimeUser() {
+        context.dataStore.edit { prefs ->
+            prefs[keyOnboardingDone] = false
+            prefs.remove(keyDobIso)
+            prefs.remove(keyQual)
+            prefs.remove(keyCategory)
+            prefs.remove(keyHomeState)
+            prefs.remove(keyPrimaryTargetFamily)
+        }
+    }
+
+    suspend fun setPrimaryTargetFamilyId(familyId: String?) {
+        context.dataStore.edit { it[keyPrimaryTargetFamily] = familyId.orEmpty() }
+    }
+
+    suspend fun toggleStudiedDomain(domain: ExamSkillDomain) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[keyStudiedDomains] ?: emptySet()
+            prefs[keyStudiedDomains] = if (domain.name in current) current - domain.name else current + domain.name
+        }
+    }
+
+    suspend fun setStudiedDomains(domains: Set<ExamSkillDomain>) {
+        context.dataStore.edit { prefs ->
+            prefs[keyStudiedDomains] = domains.map { it.name }.toSet()
+        }
+    }
+
+    suspend fun toggleSyllabusUnit(unitId: String) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[keyCompletedSyllabus] ?: emptySet()
+            prefs[keyCompletedSyllabus] = if (unitId in current) current - unitId else current + unitId
+        }
+    }
+
+    suspend fun setRemoteCatalogUrl(url: String) {
+        context.dataStore.edit { it[keyRemoteCatalogUrl] = url.trim() }
+    }
+
+    suspend fun setOperatorMode(enabled: Boolean) {
+        context.dataStore.edit { it[keyOperatorMode] = enabled }
+    }
+}
