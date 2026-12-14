@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
-import { SOURCES, SECTORS } from "../lib/data";
+import { MILESTONES, NOTICES, SOURCES, SECTORS } from "../lib/data";
 import newsFeed from "../data/news-feed.json";
 
 function DomainLogo({
