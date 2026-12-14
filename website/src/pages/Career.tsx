@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Emblem, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
@@ -36,7 +36,6 @@ import {
   fmtDate,
   profileAge,
 } from "../lib/data";
-import { askCareerAI, localCareerAnswer, type AIContext } from "../lib/ai";
 import { normalizeProfile } from "../components/ProfileForm";
 
 const GOALS: { code: CareerGoal; label: string; hint: string; icon: "shield" | "stamp" | "spark" | "wallet" }[] = [
@@ -75,12 +74,7 @@ export function CareerPage() {
   const [mode, setMode] = useState<CareerInput["mode"]>("any");
   const [category, setCategory] = useState<string>(normalized.category || "general");
   const [state, setState] = useState(normalized.state || "");
-  const [question, setQuestion] = useState(query.get("q") || "");
   const focusPathway = query.get("focus") || "";
-  const [aiAnswer, setAiAnswer] = useState("");
-  const [aiState, setAiState] = useState<"idle" | "loading" | "done" | "error" | "fallback">("idle");
-  const [aiError, setAiError] = useState("");
-  const aiRef = useRef<HTMLDivElement>(null);
 
   const focusedPathway = focusPathway
     ? PATHWAYS.find((p) => p.id === focusPathway) || null
@@ -166,7 +160,6 @@ export function CareerPage() {
   const profileFit = goal === "govt" && examMatches[0]
     ? Math.max(58, Math.min(96, 66 + Math.min(3, examMatches.length) * 8))
     : nextMove?.fit || 60;
-  const allVisible = [...scored].slice(0, 8);
 
   const planText = useMemo(() => {
     const lines = [
@@ -205,56 +198,6 @@ export function CareerPage() {
     ];
     return lines.join("\n");
   }, [degree, age, category, state, goal, budget, examMatches, degreeRoutes, skillRoutes]);
-
-  const aiContext: AIContext = {
-    profile: {
-      name: normalized.name,
-      degreeLabel: degreeLabel(degree),
-      stream: degreeStream(degree),
-      age,
-      category: categoryChip(category),
-      state: state || "All India",
-      level,
-      goal,
-      budget,
-    },
-    verifiedPathways: allVisible.map((s) => ({
-      title: s.pathway.title,
-      provider: s.pathway.provider,
-      officialUrl: s.pathway.officialUrl,
-      eligibilityNote: s.pathway.eligibilityNote,
-      cost: s.pathway.cost,
-    })),
-    eligibleExams: examMatches.slice(0, 8).map((e) => ({
-      title: e.title,
-      org: e.org,
-      officialUrl: e.officialUrl,
-      why: e.why,
-    })),
-  };
-
-  const ask = async (q?: string) => {
-    const prompt = (q ?? question).trim();
-    if (!prompt) {
-      aiRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-    setQuestion(prompt);
-    setAiState("loading");
-    setAiError("");
-    setAiAnswer("");
-    try {
-      const answer = await askCareerAI(prompt, aiContext);
-      setAiAnswer(answer);
-      setAiState("done");
-    } catch {
-      setAiAnswer(localCareerAnswer(prompt, aiContext));
-      setAiError(
-        "The optional AI is unavailable right now. Here is the same advice built from our official list.",
-      );
-      setAiState("fallback");
-    }
-  };
 
   const setLevelAndDegree = (next: QualLevel) => {
     setLevel(next);
@@ -592,8 +535,8 @@ export function CareerPage() {
                 Open official page <Icon name="external" size={14} />
               </a>
             ) : null}
-            <a className="btn-secondary" href="#/career#ai-counselor">
-              <Icon name="sparkles" size={15} /> Ask the free AI
+            <a className="btn-secondary" href="#/ask-ai">
+              <Icon name="sparkles" size={15} /> Ask AI
             </a>
           </div>
         </div>
@@ -668,7 +611,7 @@ export function CareerPage() {
               )}
               {!examMatches.length && !skillRoutes.length && <span className="plan-empty">Adjust budget or level.</span>}
             </div>
-            <a className="plan-cta" href="#/career#ai-counselor">
+            <a className="plan-cta" href="#/ask-ai">
               Make this week&apos;s checklist <Icon name="arrow" size={13} />
             </a>
           </article>
@@ -849,117 +792,6 @@ export function CareerPage() {
             </p>
           </div>
         )}
-      </section>
-
-      <section className="ai-counselor" id="ai-counselor" ref={aiRef} aria-labelledby="ai-h">
-        <div className="ai-head">
-          <div className="ai-mark">
-            <Icon name="sparkles" size={24} />
-          </div>
-          <div>
-            <div className="roll-no">Optional · free for you</div>
-            <h2 id="ai-h">Ask the Career Compass AI.</h2>
-            <p>
-              It reads only the verified options above - no paid token bill for JobDedo, and no
-              invented dates or fees. Puter&apos;s free user-pays model may ask you to sign in on
-              your first question.
-            </p>
-          </div>
-          <span className="ai-free-badge">₹0 AI</span>
-        </div>
-
-        <div className="ai-chips">
-          {[
-            "What can I do with B.Com and no money?",
-            "Best govt exam after 12th Arts?",
-            "Is IGNOU valid for UPSC and SSC?",
-            "I have 2 years; build a backup plan.",
-          ].map((q) => (
-            <button key={q} type="button" onClick={() => ask(q)} disabled={aiState === "loading"}>
-              {q}
-            </button>
-          ))}
-        </div>
-
-        <form
-          className="ai-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            ask();
-          }}
-        >
-          <Icon name="sparkles" size={18} />
-          <input
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Ask like you would ask a smart senior - “I'm 24, B.Com, no money. What now?”"
-            aria-label="Ask the free AI career counselor"
-            disabled={aiState === "loading"}
-          />
-          <button type="submit" className="btn-cta" disabled={aiState === "loading" || !question.trim()}>
-            {aiState === "loading" ? (
-              <>
-                <span className="tiny-spinner" /> Thinking
-              </>
-            ) : (
-              <>
-                Ask free AI <Icon name="arrow" size={14} />
-              </>
-            )}
-          </button>
-        </form>
-
-        <div className="ai-answer">
-          <div className="ai-answer-head">
-            <span className="roll-no">Your compass notes</span>
-            {aiState === "done" ? (
-              <Stamp tone="verified">AI draft · verify</Stamp>
-            ) : aiState === "fallback" ? (
-              <Stamp tone="reported">Offline plan · verified data</Stamp>
-            ) : (
-              <Stamp tone="reported">Verified plan first</Stamp>
-            )}
-          </div>
-          {aiState === "loading" && (
-            <div className="ai-loading">
-              <span /><span /><span />
-              <p>Reading your level, stream, age and the official option list…</p>
-            </div>
-          )}
-          {(aiState === "error" || aiState === "fallback") && (
-            <div className="ai-error">
-              <Icon name="shield" size={16} />
-              <p>{aiError}</p>
-            </div>
-          )}
-          {(aiState === "done" || aiState === "fallback") && aiAnswer && (
-            <div className="ai-response">{aiAnswer}</div>
-          )}
-          {aiState === "idle" && (
-            <div className="ai-draft">
-              <p className="ai-draft-lead">
-                <strong>Your no-AI plan is ready.</strong> Ask a question above for a warmer, more
-                personal version. The facts stay anchored to the same official list.
-              </p>
-              <pre>{planText.split("\n").slice(0, 14).join("\n")}</pre>
-              <button
-                type="button"
-                className="btn-secondary btn-sm"
-                onClick={() => {
-                  downloadText("jobdedo-career-plan.txt", planText, "text/plain");
-                  app.showToast("Plan downloaded");
-                }}
-              >
-                <Icon name="download" size={14} /> Download this plan
-              </button>
-            </div>
-          )}
-          <p className="ai-disclaimer">
-            <Icon name="shield" size={12} /> AI can make mistakes even with guardrails. For anything
-            involving money, eligibility or a deadline, the official portal wins. JobDedo has no
-            paid server; AI is optional and user-pays through Puter.
-          </p>
-        </div>
       </section>
 
       <section className="career-verify" aria-labelledby="verify-h">
