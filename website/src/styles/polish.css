@@ -1642,6 +1642,24 @@ button.mini-link:hover {
   color: #fde047;
 }
 
+.sticky-card {
+  position: static !important;
+  top: auto !important;
+}
+
+.selected-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+}
+
+.selected-event-actions .text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
 /* Dark theme ("night") adjustments */
 /* Clear, high-contrast links & buttons */
 .btn-cta {
