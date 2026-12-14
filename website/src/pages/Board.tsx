@@ -143,8 +143,10 @@ export function BoardPage() {
       <section className="hero" aria-labelledby="hero-h">
         <div className="hero-copy">
           <p className="hero-kicker">
-            <span className="live-dot" /> Exam Hall Notice Board · India{" "}
-            <span className="hero-free-inline">100% free</span>
+            <span className="live-dot" />
+            <span className="hero-free-inline" style={{ marginLeft: 0 }}>
+              100% free
+            </span>
           </p>
           <h1 id="hero-h">
             Know <span className="hero-serif">before</span>
