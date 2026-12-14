@@ -1590,23 +1590,25 @@ button.mini-link:hover {
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
   background: #ffffff;
   border: 1.5px solid var(--omr);
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   transition: left 0.08s linear;
   pointer-events: none;
 }
 
 .pepe-ribbon-runner img {
-  width: 17px;
-  height: 17px;
-  object-fit: contain;
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 999px;
   display: block;
 }
 
@@ -1619,54 +1621,24 @@ button.mini-link:hover {
   box-shadow: 0 2px 10px rgba(96, 165, 250, 0.35);
 }
 
-/* Cursive "100% free" aesthetic callout in hero blank space */
-.hero {
-  position: relative;
-}
-
-.hero-free-cursive {
-  position: absolute;
-  top: 0.75rem;
-  right: 2.25rem;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  transform: rotate(-7deg);
+/* Anchored inline "100% free" badge inside hero-kicker (never floats or breaks on resize) */
+.hero-free-inline {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.14rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
   color: var(--omr);
-  pointer-events: none;
-  user-select: none;
-  z-index: 2;
-}
-
-.hero-free-cursive span {
   font-family: "Caveat", cursive;
-  font-size: 2.5rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
+  text-transform: none;
   letter-spacing: 0.01em;
 }
 
-.hero-free-cursive svg {
-  width: 122px;
-  height: 14px;
-  margin-top: 2px;
-  opacity: 0.85;
-}
-
-@media (max-width: 900px) {
-  .hero-free-cursive {
-    position: static;
-    align-self: flex-start;
-    margin-bottom: -0.25rem;
-    transform: rotate(-3deg);
-  }
-
-  .hero-free-cursive span {
-    font-size: 2rem;
-  }
-}
-
-[data-theme="night"] .hero-free-cursive {
+[data-theme="night"] .hero-free-inline {
+  background: rgba(250, 204, 21, 0.18);
   color: #fde047;
 }
 

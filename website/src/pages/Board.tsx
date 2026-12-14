@@ -141,20 +141,10 @@ export function BoardPage() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-h">
-        <div className="hero-free-cursive" aria-label="100% free">
-          <span>100% free</span>
-          <svg viewBox="0 0 140 16" fill="none" aria-hidden="true">
-            <path
-              d="M4 11C38 4 92 3 136 9"
-              stroke="currentColor"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
         <div className="hero-copy">
           <p className="hero-kicker">
-            <span className="live-dot" /> Exam Hall Notice Board · India
+            <span className="live-dot" /> Exam Hall Notice Board · India{" "}
+            <span className="hero-free-inline">100% free</span>
           </p>
           <h1 id="hero-h">
             Know <span className="hero-serif">before</span>
