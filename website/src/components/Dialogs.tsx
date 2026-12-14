@@ -167,7 +167,7 @@ export function ReminderDialog() {
           <Icon name="clock" size={15} />
           <span>
             {target.date <= "2026-12-14" ? (
-              <>This deadline is today. It will stay stamped in your reminder sheet — confirm the closing time officially.</>
+              <>This deadline is today. It will stay stamped in your reminder sheet - confirm the closing time officially.</>
             ) : (
               <>
                 We&apos;ll nudge you on <strong>{reminderDate}</strong>, at 09:00 IST.
@@ -254,7 +254,7 @@ export function CandidateSlipDialog() {
   const save = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.degree) {
-      setError("Pick your exact degree — this is what makes the match honest.");
+      setError("Pick your exact degree - this is what makes the match honest.");
       return;
     }
     if (!form.dob) {
@@ -264,7 +264,7 @@ export function CandidateSlipDialog() {
     app.saveProfile({ ...normalizeProfile(form), name: form.name.trim() });
     window.localStorage.setItem("onboarding_done_v1", "1");
     app.closeDialog();
-    app.showToast(`Candidate slip saved — ${eligibleCount}/${total} board families fit you`);
+    app.showToast(`Candidate slip saved - ${eligibleCount}/${total} board families fit you`);
   };
 
   return (
@@ -279,7 +279,7 @@ export function CandidateSlipDialog() {
       <div className="slip-modal-intro">
         <div>
           <p className="hint">
-            We now ask for your exact degree, date of birth and category — &ldquo;Graduate&rdquo;
+            We now ask for your exact degree, date of birth and category - &ldquo;Graduate&rdquo;
             alone hides too much. Everything stays in this browser.
           </p>
         </div>

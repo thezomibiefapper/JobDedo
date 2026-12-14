@@ -76,7 +76,7 @@ export function CalendarPage() {
 
   const exportAll = () => {
     downloadText("jobdedo-all-deadlines.ics", icsForMilestones(rows));
-    app.showToast(`Calendar exported — ${rows.length} verified milestones`);
+    app.showToast(`Calendar exported - ${rows.length} verified milestones`);
   };
 
   return (
@@ -89,7 +89,7 @@ export function CalendarPage() {
           </h1>
           <p className="lede" style={{ marginBottom: 0 }}>
             Every verified closing date, notification and exam day in one month grid. Export the
-            whole cycle to Google, Apple or Samsung Calendar — with a built-in 10-day warning.
+            whole cycle to Google, Apple or Samsung Calendar - with a built-in 10-day warning.
           </p>
         </div>
         <div className="page-head-stats">
@@ -178,7 +178,7 @@ export function CalendarPage() {
           <span>
             Showing only the milestones you saved.{" "}
             {app.saved.length === 0
-              ? "Your saved desk is empty — open the board and tap Save."
+              ? "Your saved desk is empty - open the board and tap Save."
               : `${rows.length} milestone${rows.length === 1 ? "" : "s"} on the calendar.`}
           </span>
           {app.saved.length === 0 && (

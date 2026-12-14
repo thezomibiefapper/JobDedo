@@ -215,7 +215,7 @@ fun ExamCycleForecastSheet(
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
-                        text = "No live notification is open right now — AI analyzed the last release and typical annual cycle below.",
+                        text = "No live notification is open right now - AI analyzed the last release and typical annual cycle below.",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.ink
                     )
@@ -707,7 +707,7 @@ fun ExamCycleForecastSheet(
                     }
 
                     Text(
-                        text = "${forecast.officialPortalHint} AI estimates are based on historical release cycles — always confirm exact dates on the official portal.",
+                        text = "${forecast.officialPortalHint} AI estimates are based on historical release cycles - always confirm exact dates on the official portal.",
                         fontFamily = MonoFont,
                         fontSize = 10.sp,
                         color = colors.inkMuted

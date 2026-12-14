@@ -186,7 +186,7 @@ fun JobAlertApp(
     val credentialManager = remember(context) { CredentialManager.create(context) }
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // Firebase Auth state observer (strictly optional — app runs local-first when signed out)
+    // Firebase Auth state observer (strictly optional - app runs local-first when signed out)
     var currentUser by remember { mutableStateOf<FirebaseUser?>(Firebase.auth.currentUser) }
     DisposableEffect(Unit) {
         val listener = FirebaseAuth.AuthStateListener { auth ->

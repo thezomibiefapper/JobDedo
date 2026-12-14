@@ -54,7 +54,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * JobDedo office frog — six slow, independent motions on ONE portrait.
+ * JobDedo office frog - six slow, independent motions on ONE portrait.
  *
  * The supplied artwork is rendered exactly once (never duplicated or masked),
  * so the face can never ghost into a "third eye". The life comes from:

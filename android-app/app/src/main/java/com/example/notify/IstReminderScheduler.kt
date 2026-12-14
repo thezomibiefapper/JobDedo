@@ -29,7 +29,7 @@ class IstReminderScheduler(private val context: Context) {
         }
         val notifBody = buildString {
             append("${stagePart}Target date is $humanTarget.")
-            if (isLate) append(" (Immediate reminder — chosen day already passed 09:00 IST.)")
+            if (isLate) append(" (Immediate reminder - chosen day already passed 09:00 IST.)")
             append(" Always confirm on the official portal.")
         }
 

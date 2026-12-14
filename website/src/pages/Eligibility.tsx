@@ -81,7 +81,7 @@ export function EligibilityPage() {
       name: active.name.trim(),
     });
     setSavedFlash(true);
-    app.showToast(`${degreeShort(active.degree)} slip saved — ${eligibleCount}/${total} board families fit`);
+    app.showToast(`${degreeShort(active.degree)} slip saved - ${eligibleCount}/${total} board families fit`);
     window.setTimeout(() => setSavedFlash(false), 2400);
   };
 
@@ -205,7 +205,7 @@ export function EligibilityPage() {
                     <span>
                       {hasSaved
                         ? dirty
-                          ? "You changed the slip — save to update the board."
+                          ? "You changed the slip - save to update the board."
                           : "Your saved slip is current. Everything is computed locally."
                         : "Nothing saved yet. Save once and the board remembers your slip."}
                     </span>
@@ -237,7 +237,7 @@ export function EligibilityPage() {
               <div>
                 <h2 id="match-h">Exam eligibility &amp; age margin</h2>
                 <p className="hint">
-                  Official qualification gate + category age relaxation. Match is not a guarantee —
+                  Official qualification gate + category age relaxation. Match is not a guarantee -
                   physical standards, attempts and document rules still apply.
                 </p>
               </div>
@@ -350,7 +350,7 @@ export function EligibilityPage() {
                 <h2 id="how-h">Why specify your degree?</h2>
                 <p className="hint">“Graduate” hides the detail that changes an actual application.</p>
               </div>
-              <Stamp tone="verified">No hallucinated eligibility</Stamp>
+              <Stamp tone="verified">Official rules only</Stamp>
             </div>
             <div className="elig-how-grid">
               <div>
@@ -373,7 +373,7 @@ export function EligibilityPage() {
                 <span>03</span>
                 <strong>Final year is a real status.</strong>
                 <p>
-                  Many exams allow final-year candidates. Mark it and we show “Final-year eligible —
+                  Many exams allow final-year candidates. Mark it and we show “Final-year eligible -
                   verify” instead of a false rejection.
                 </p>
               </div>
@@ -388,7 +388,7 @@ export function EligibilityPage() {
                   <strong>Your degree is more than an eligibility checkbox.</strong>
                   <p>
                     See the open degrees, free skills and exams that fit{" "}
-                    {degreeLabel(active.degree)} — with official links.
+                    {degreeLabel(active.degree)} - with official links.
                   </p>
                 </div>
               </div>

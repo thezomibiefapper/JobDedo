@@ -21,7 +21,7 @@ type Hit = {
 
 const PAGES: { title: string; meta: string; path: string; group: string }[] = [
   { title: "Verified deadline board", meta: "32 official milestones", path: "/", group: "Pages" },
-  { title: "Career Compass — what next?", meta: "Degrees, open schooling & free skills", path: "/career", group: "Pages" },
+  { title: "Career Compass - what next?", meta: "Degrees, open schooling & free skills", path: "/career", group: "Pages" },
   { title: "Eligibility & overlap radar", meta: "Candidate slip, DOB & category", path: "/eligibility", group: "Pages" },
   { title: "Calendar & .ics export", meta: "Month grid + saved filter", path: "/calendar", group: "Pages" },
   { title: "Saved desk", meta: "Your bookmarks & reminders", path: "/saved", group: "Pages" },

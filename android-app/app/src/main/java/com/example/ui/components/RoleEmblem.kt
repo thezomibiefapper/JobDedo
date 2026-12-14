@@ -693,7 +693,7 @@ private fun SubCategoryEmblemCanvas(
 }
 
 /**
- * Minimalist geometric Eligibility Seal glyph — crisp octagonal verification badge + check mark.
+ * Minimalist geometric Eligibility Seal glyph - crisp octagonal verification badge + check mark.
  */
 @Composable
 fun EligibilityGlyph(
@@ -726,7 +726,7 @@ fun EligibilityGlyph(
 }
 
 /**
- * Minimalist geometric Syllabus Folio glyph — crisp twin-page syllabus binder.
+ * Minimalist geometric Syllabus Folio glyph - crisp twin-page syllabus binder.
  */
 @Composable
 fun SyllabusGlyph(

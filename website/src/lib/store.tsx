@@ -300,7 +300,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     (next: Account) => {
       setAccount(next);
       setProfile((prev) => (prev ? prev : null));
-      showToast(`Welcome, ${next.name.split(" ")[0] || "aspirant"} — your desk is ready`);
+      showToast(`Welcome, ${next.name.split(" ")[0] || "aspirant"} - your desk is ready`);
       playChime();
     },
     [showToast],
@@ -341,7 +341,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (Array.isArray(data.saved)) setSaved(data.saved);
         if (Array.isArray(data.reminders)) setReminders(data.reminders);
         if (Array.isArray(data.watched)) setWatched(data.watched);
-        showToast("Desk restored — saved items, reminders and slip are back");
+        showToast("Desk restored - saved items, reminders and slip are back");
         playChime();
         return true;
       } catch {
@@ -358,7 +358,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       JSON.stringify(backupBundle, null, 2),
       "application/json",
     );
-    showToast("Backup downloaded — keep it private");
+    showToast("Backup downloaded - keep it private");
   }, [backupBundle, showToast]);
 
   const importBackup = useCallback(

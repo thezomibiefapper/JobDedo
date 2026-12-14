@@ -178,14 +178,14 @@ export function AccountSheet() {
     window.localStorage.setItem(CLIENT_KEY, value);
     setShowSetup(false);
     setError("");
-    app.showToast("Google client ID saved on this device — try Continue with Google now");
+    app.showToast("Google client ID saved on this device - try Continue with Google now");
   };
 
   const copySync = async () => {
     try {
       await navigator.clipboard.writeText(app.syncCode);
       setCopied(true);
-      app.showToast("Sync code copied — keep it private");
+      app.showToast("Sync code copied - keep it private");
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       app.showToast("Copy failed. Select the code and copy it manually.");
@@ -284,7 +284,7 @@ export function AccountSheet() {
               {showSetup && (
                 <form className="account-setup" onSubmit={saveClientId}>
                   <p>
-                    JobDedo has no paid server. Google OAuth is free — create an OAuth Web Client
+                    JobDedo has no paid server. Google OAuth is free - create an OAuth Web Client
                     ID in Google Cloud (no billing), add this site&apos;s URL to{" "}
                     <em>Authorised JavaScript origins</em>, then paste the ID here. It stays in
                     this browser.
@@ -324,7 +324,7 @@ export function AccountSheet() {
                 />
               </label>
               <label className="pf-field">
-                <span>Email (optional — only stored on this device)</span>
+                <span>Email (optional - only stored on this device)</span>
                 <input
                   type="email"
                   value={email}
@@ -413,21 +413,21 @@ export function AccountSheet() {
             <div>
               <Icon name="bookmark" size={15} />
               <span>
-                <strong>Saved desk</strong> — {savedCount ? `${savedCount} bookmarks ready` : "save your first exam from the board"}
+                <strong>Saved desk</strong> - {savedCount ? `${savedCount} bookmarks ready` : "save your first exam from the board"}
               </span>
               <a href="#/saved" onClick={app.closeDialog}>Open</a>
             </div>
             <div>
               <Icon name="calendar" size={15} />
               <span>
-                <strong>Calendar filter</strong> — see only your saved exams
+                <strong>Calendar filter</strong> - see only your saved exams
               </span>
               <a href="#/calendar" onClick={app.closeDialog}>Filter</a>
             </div>
             <div>
               <Icon name="refresh" size={15} />
               <span>
-                <strong>Sync code</strong> — restore on another phone or browser
+                <strong>Sync code</strong> - restore on another phone or browser
               </span>
               <button type="button" onClick={copySync}>
                 {copied ? "Copied" : "Copy"}
@@ -441,7 +441,7 @@ export function AccountSheet() {
             </summary>
             <p>
               Your data has no paid server. Copy this code to another device, or download a JSON
-              backup. It contains your slip, saved sheet and reminders — treat it like a password.
+              backup. It contains your slip, saved sheet and reminders - treat it like a password.
             </p>
             <textarea readOnly value={app.syncCode} aria-label="Your sync code" rows={3} />
             <div className="sync-actions">

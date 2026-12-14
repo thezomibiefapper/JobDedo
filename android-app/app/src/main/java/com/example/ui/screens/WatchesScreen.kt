@@ -289,7 +289,7 @@ fun WatchesScreen(
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                text = "Tap the bookmark icon on any job or exam on the Board — it will appear here and under \"Saved\" on your Calendar.",
+                                text = "Tap the bookmark icon on any job or exam on the Board - it will appear here and under \"Saved\" on your Calendar.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.inkSoft
                             )

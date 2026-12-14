@@ -172,7 +172,7 @@ export function stateName(code: string): string {
 }
 
 export function fmtDate(iso: string): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const d = new Date(`${iso}T00:00:00+05:30`);
   return d.toLocaleDateString("en-IN", {
     day: "numeric",
@@ -515,7 +515,7 @@ export function icsForMilestones(rows: Milestone[], stamp = new Date()): string 
       `UID:${r.id}-${r.date}@jobdedo`,
       `DTSTAMP:${dt}`,
       `DTSTART;VALUE=DATE:${date}`,
-      `SUMMARY:${r.displayTitle} — ${r.orgLine.split(" · ")[1] || "Deadline"}`,
+      `SUMMARY:${r.displayTitle} - ${r.orgLine.split(" · ")[1] || "Deadline"}`,
       `DESCRIPTION:${r.title}. ${r.note}`,
       `URL:${r.officialUrl || "https://upsc.gov.in/"}`,
       "BEGIN:VALARM",

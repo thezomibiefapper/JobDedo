@@ -153,7 +153,7 @@ export function BoardPage() {
           <p className="hero-sub">Get timely job updates, always.</p>
           <p className="lede">
             Govt exams, all 36 State &amp; UT boards, PSUs, Banking, Railways, Defence, Teaching
-            &amp; vetted campus drives — checked daily against official portals.{" "}
+            &amp; vetted campus drives - checked daily against official portals.{" "}
             <strong>No ads.</strong> Fill a bubble on the strip; we remind you on time.
           </p>
           <div className="hero-actions">
@@ -272,7 +272,7 @@ export function BoardPage() {
         <div className="slip-banner-main">
           <strong>
             {app.profile
-              ? `Slip ready, ${app.profile.name ? app.profile.name.split(" ")[0] : "aspirant"} — ${eligibleIds.size} board families fit you.`
+              ? `Slip ready, ${app.profile.name ? app.profile.name.split(" ")[0] : "aspirant"} - ${eligibleIds.size} board families fit you.`
               : "One honest slip. Every exam door, checked."}
           </strong>
           <div className="counter-mono">
@@ -302,7 +302,7 @@ export function BoardPage() {
             <div className="roll-no">Board 01 · all cycles · updated 06:00 IST</div>
             <h2 id="sheet-h">Verified Jobs &amp; Exams Board</h2>
             <p className="hint">
-              100% official schedules across India — tap any OMR day bubble to set your reminder.
+              100% official schedules across India - tap any OMR day bubble to set your reminder.
             </p>
           </div>
           <div className="sheet-count">
@@ -600,7 +600,7 @@ export function BoardPage() {
             <Icon name="bell" size={20} /> Watch an exam
           </h2>
           <p className="hint">
-            We&apos;ll message you once when a verified notification drops — plus remind you 10 days
+            We&apos;ll message you once when a verified notification drops - plus remind you 10 days
             before the closing date. Zero login.
           </p>
         </div>

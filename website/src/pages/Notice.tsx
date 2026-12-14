@@ -469,7 +469,7 @@ export function NoticePage({ slug }: { slug: string }) {
               onClick={() => app.toggleWatch(notice.family)}
             >
               <Icon name={app.watched.includes(notice.family) ? "check" : "bell"} size={15} />
-              {app.watched.includes(notice.family) ? "Watching — stop alerts" : "Watch this exam"}
+              {app.watched.includes(notice.family) ? "Watching - stop alerts" : "Watch this exam"}
             </button>
           </div>
         </aside>

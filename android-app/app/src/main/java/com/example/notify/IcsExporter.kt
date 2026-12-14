@@ -36,7 +36,7 @@ object IcsExporter {
             for (d in deadlines) {
                 val start = IstTime.parseIsoDate(d.eventDateIso) ?: continue
                 val end = start.plusDays(1)
-                val summary = "${d.title} — ${d.stageLabel} (${d.orgAbbr})"
+                val summary = "${d.title} - ${d.stageLabel} (${d.orgAbbr})"
                 val desc = buildString {
                     append("Confidence: ").append(d.confidence.uppercase())
                     if (d.isSample) append(" (Sample)")

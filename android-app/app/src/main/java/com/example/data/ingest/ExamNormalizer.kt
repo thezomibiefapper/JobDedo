@@ -43,11 +43,11 @@ object ExamNormalizer {
         RegexOption.IGNORE_CASE
     )
     private val rupeeRangeRe = Regex(
-        """(?:₹|rs\.?|inr)\s*(\d{2,3},\d{3}(?:,\d{3})?)(?:\s*(?:to|-|–|—)\s*(?:₹|rs\.?|inr)?\s*(\d{2,3},\d{3}(?:,\d{3})?))?""",
+        """(?:₹|rs\.?|inr)\s*(\d{2,3},\d{3}(?:,\d{3})?)(?:\s*(?:to|-|–|-)\s*(?:₹|rs\.?|inr)?\s*(\d{2,3},\d{3}(?:,\d{3})?))?""",
         RegexOption.IGNORE_CASE
     )
     private val ageRangeRe = Regex(
-        """\b(1[6-9]|2\d|3\d)\s*(?:to|-|–|—)\s*(2\d|3\d|4\d|5\d|6[0-5])\s*(?:years?|yrs?)\b""",
+        """\b(1[6-9]|2\d|3\d)\s*(?:to|-|–|-)\s*(2\d|3\d|4\d|5\d|6[0-5])\s*(?:years?|yrs?)\b""",
         RegexOption.IGNORE_CASE
     )
     private val maxAgeRe = Regex(
@@ -104,7 +104,7 @@ object ExamNormalizer {
         RegexOption.IGNORE_CASE
     )
     private val rangeSameMonthRe = Regex(
-        """\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:to|-|–|—)\s*(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*,?\s*(20\d{2})\b""",
+        """\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:to|-|–|-)\s*(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*,?\s*(20\d{2})\b""",
         RegexOption.IGNORE_CASE
     )
 
@@ -119,7 +119,7 @@ object ExamNormalizer {
             .replace("&apos;", "'")
             .replace("&nbsp;", " ")
             .replace("&#8211;", "–")
-            .replace("&#8212;", "—")
+            .replace("&#8212;", "-")
             .replace("&#8230;", "…")
             .replace("[&#8230;]", "…")
         val trimmed = multiSpaceRe.replace(unescaped, " ").trim()

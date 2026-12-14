@@ -107,7 +107,7 @@ export function SearchPage() {
             autoFocus
             type="search"
             value={q}
-            placeholder="Search 126 boards — try “SSC”, “Banking”, “Bihar”, “B.Tech”…"
+            placeholder="Search 126 boards - try “SSC”, “Banking”, “Bihar”, “B.Tech”…"
             onChange={(e) => {
               setQ(e.target.value);
               setLimit(30);

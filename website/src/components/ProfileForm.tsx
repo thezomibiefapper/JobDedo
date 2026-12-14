@@ -201,7 +201,7 @@ export function ProfileForm({
 
       <div className="pf-field">
         <span>
-          Specify your degree <em>— “Graduate” is not enough</em>
+          Specify your degree <em>- “Graduate” is not enough</em>
         </span>
         <div className="pf-degrees">
           {degreeOptions.map((d) => (
@@ -214,7 +214,7 @@ export function ProfileForm({
               title={d.label}
             >
               <strong>{d.short}</strong>
-              <span>{d.label.replace(/^.*—\s*/, "")}</span>
+              <span>{d.label.replace(/^.*-\s*/, "")}</span>
             </button>
           ))}
         </div>

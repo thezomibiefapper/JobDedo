@@ -96,11 +96,11 @@ object SeedData {
         }
         dao.insertSources(sources)
 
-        // 2. Purge any legacy placeholder / fabricated sample notices immediately — zero fake jobs!
+        // 2. Purge any legacy placeholder / fabricated sample notices immediately - zero fake jobs!
         dao.deleteSampleNotices()
 
         // 3. Upsert ONLY 100% real, verified, officially published 2026-2027 national exam & recruitment calendars
-        //    (grounded strictly in official UPSC, IIT Madras GATE, NTA, and IBPS calendars — live RSS feeds add new jobs automatically).
+        //    (grounded strictly in official UPSC, IIT Madras GATE, NTA, and IBPS calendars - live RSS feeds add new jobs automatically).
         val verifiedNotices = listOf(
             verifiedNotice(
                 id = "01950001-0000-7000-8000-000000000001",
@@ -340,7 +340,7 @@ object SeedData {
                 id = "01950001-0000-7000-8000-000000000013",
                 familyId = "rbi-grade-b",
                 slug = "rbi-grade-a-dr-general-2026-official",
-                title = "RBI Officers in Grade 'A' (DR) General — CSG Cadre 2026",
+                title = "RBI Officers in Grade 'A' (DR) General - CSG Cadre 2026",
                 kind = "job",
                 officialUrl = "https://www.rbi.org.in/",
                 summary = "Official RBI Services Board recruitment (Advt. RBISB/DA/03/2026-27) for 40 Grade 'A' Officers. Apply Dec 4 – Dec 24, 2026 (6:00 PM); online exam on Jan 18, 2027.",

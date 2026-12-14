@@ -250,7 +250,7 @@ export function CareerPage() {
     } catch {
       setAiAnswer(localCareerAnswer(prompt, aiContext));
       setAiError(
-        "The optional AI is unavailable right now — likely a network block or a one-tap Puter sign-in. Here is the same advice as a rule-based plan from our verified list.",
+        "The optional AI is unavailable right now - likely a network block or a one-tap Puter sign-in. Here is the same advice as a rule-based plan from our verified list.",
       );
       setAiState("fallback");
     }
@@ -276,7 +276,7 @@ export function CareerPage() {
             Now <span className="hero-serif">play</span> the next move.
           </h1>
           <p className="lede">
-            Tell us exactly what you&apos;ve finished — B.Com., B.Tech, 12th Arts, a diploma.
+            Tell us exactly what you&apos;ve finished - B.Com., B.Tech, 12th Arts, a diploma.
             We&apos;ll show the exams that fit, the low-cost degrees that don&apos;t need you to
             quit, and the free skills that start today.
           </p>
@@ -392,9 +392,23 @@ export function CareerPage() {
       )}
 
       <section className="career-setup" id="compass-plan" aria-labelledby="setup-h">
+        <div className="career-guide-bar" aria-label="How Career Compass works">
+          <div className="career-guide-step">
+            <span>1</span>
+            <strong>Pick your education</strong>
+          </div>
+          <div className="career-guide-step">
+            <span>2</span>
+            <strong>Choose your goal</strong>
+          </div>
+          <div className="career-guide-step">
+            <span>3</span>
+            <strong>Get your roadmap &amp; free AI plan</strong>
+          </div>
+        </div>
         <div className="career-setup-head">
           <div>
-            <div className="roll-no">Step 01 · calibrate the compass</div>
+            <div className="roll-no">Step 1 · Your current profile</div>
             <h2 id="setup-h">Where are you right now?</h2>
           </div>
           <button type="button" className="text-btn" onClick={() => app.openDialog("slip")}>
@@ -522,7 +536,7 @@ export function CareerPage() {
           <h2 id="best-h">
             {goal === "govt"
               ? examMatches[0]
-                ? `Sit ${examMatches[0].title} — your profile fits the window.`
+                ? `Sit ${examMatches[0].title} - your profile fits the window.`
                 : `Close one gap, then an exam opens.`
               : nextMove
                 ? nextMove.pathway.title
@@ -533,7 +547,7 @@ export function CareerPage() {
               ? `${examMatches[0].why} Your age fits the ${examMatches[0].window} window (${categoryChip(category)}). The next official cycle is the source of truth.`
               : nextMove
                 ? nextMove.pathway.why
-                : "Your current combination has no direct verified route — pick a free skill or an open-schooling step to unlock more."}
+                : "Your current combination has no direct verified route - pick a free skill or an open-schooling step to unlock more."}
           </p>
           <div className="career-best-tags">
             {goal === "govt" && examMatches[0] ? (
@@ -620,7 +634,7 @@ export function CareerPage() {
             className="btn-secondary btn-sm"
             onClick={() => {
               downloadText("jobdedo-career-plan.txt", planText, "text/plain");
-              app.showToast("Career plan downloaded — official links included");
+              app.showToast("Career plan downloaded - official links included");
             }}
           >
             <Icon name="download" size={14} /> Download plan
@@ -649,7 +663,7 @@ export function CareerPage() {
               ))}
               {skillRoutes[0] && (
                 <a href={skillRoutes[0].pathway.officialUrl} target="_blank" rel="noopener noreferrer">
-                  {skillRoutes[0].pathway.title.split(" — ")[0]} <span>free</span>
+                  {skillRoutes[0].pathway.title.split(" - ")[0]} <span>free</span>
                 </a>
               )}
               {!examMatches.length && !skillRoutes.length && <span className="plan-empty">Adjust budget or level.</span>}
@@ -662,7 +676,7 @@ export function CareerPage() {
           <article className="plan-step">
             <span className="plan-step-num">02</span>
             <div className="roll-no">3–12 months</div>
-            <h3>{degreeRoutes[0]?.pathway.title.split(" — ")[0] || "Build one verifiable skill"}</h3>
+            <h3>{degreeRoutes[0]?.pathway.title.split(" - ")[0] || "Build one verifiable skill"}</h3>
             <p>
               {degreeRoutes[0]?.pathway.eligibilityNote ||
                 "A short, free skill with an official certificate makes your next application stronger."}
@@ -717,7 +731,7 @@ export function CareerPage() {
             <strong>Money reality, no optimism tax.</strong>
             <p>
               NIOS study material, NPTEL and SWAYAM are free to learn. Open-university admission
-              fees are low but not zero — the official fee table is the only truth. Government
+              fees are low but not zero - the official fee table is the only truth. Government
               exams may charge a small application fee; many categories get a waiver. Never pay an
               agent for a government scheme, admission or exam form.
             </p>
@@ -732,7 +746,7 @@ export function CareerPage() {
             <h2 id="degrees-h">A degree without quitting your life.</h2>
             <p className="hint">
               These are the official open/distance routes for your level. Fees and eligibility
-              change by cycle — the last verification date is printed on every card. Confirm your
+              change by cycle - the last verification date is printed on every card. Confirm your
               specific programme is UGC-DEB recognised before paying.
             </p>
           </div>
@@ -787,7 +801,7 @@ export function CareerPage() {
             <h2 id="ladder-h">The exams your slip currently opens.</h2>
             <p className="hint">
               Windows shown are the commonly published age range for each exam plus the{" "}
-              {categoryChip(category)} relaxation. They are a planning guide, not a guarantee —
+              {categoryChip(category)} relaxation. They are a planning guide, not a guarantee -
               the current official notice controls age, attempts and qualifications.
             </p>
           </div>
@@ -846,7 +860,7 @@ export function CareerPage() {
             <div className="roll-no">Optional · free for you</div>
             <h2 id="ai-h">Ask the Career Compass AI.</h2>
             <p>
-              It reads only the verified options above — no paid token bill for JobDedo, and no
+              It reads only the verified options above - no paid token bill for JobDedo, and no
               invented dates or fees. Puter&apos;s free user-pays model may ask you to sign in on
               your first question.
             </p>
@@ -878,7 +892,7 @@ export function CareerPage() {
           <input
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Ask like you would ask a smart senior — “I'm 24, B.Com, no money. What now?”"
+            placeholder="Ask like you would ask a smart senior - “I'm 24, B.Com, no money. What now?”"
             aria-label="Ask the free AI career counselor"
             disabled={aiState === "loading"}
           />

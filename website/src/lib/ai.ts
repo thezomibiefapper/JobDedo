@@ -105,12 +105,12 @@ export async function askCareerAI(question: string, context: AIContext): Promise
     .slice(0, 10)
     .map(
       (p, i) =>
-        `${i + 1}. ${p.title} — ${p.provider}\n   Eligibility: ${p.eligibilityNote}\n   Cost: ${p.cost}\n   Official: ${p.officialUrl}`,
+        `${i + 1}. ${p.title} - ${p.provider}\n   Eligibility: ${p.eligibilityNote}\n   Cost: ${p.cost}\n   Official: ${p.officialUrl}`,
     )
     .join("\n");
   const exams = context.eligibleExams
     .slice(0, 8)
-    .map((e) => `- ${e.title} (${e.org}) — ${e.why} — ${e.officialUrl}`)
+    .map((e) => `- ${e.title} (${e.org}) - ${e.why} - ${e.officialUrl}`)
     .join("\n");
 
   const prompt = `You are JobDedo Career Compass, a practical Indian education and government-career guide for a Gen-Z learner. Be warm, direct and specific. Do NOT use corporate filler.
@@ -129,7 +129,7 @@ VERIFIED OPTIONS PROVIDED BY JOBDEDO (the only concrete programmes/exams you may
 ${pathways}
 
 VERIFIED EXAMS THAT CURRENTLY MATCH THE PROFILE:
-${exams || "None from the tracked board — suggest a qualification step first."}
+${exams || "None from the tracked board - suggest a qualification step first."}
 
 STRICT RULES:
 1. Only name concrete exams, universities, programmes, fees or dates that appear above. If something is not above, say "I don't have a verified source for that" instead of inventing it.
@@ -169,7 +169,7 @@ export function localCareerAnswer(question: string, context: AIContext): string 
   const lines: string[] = [];
   lines.push("WHERE YOU STAND");
   lines.push(
-    `${p.degreeLabel || "Your qualification"}${p.stream ? ` (${p.stream})` : ""}, age ${p.age ?? "—"}, ${p.category || "category not set"}, ${p.state || "All India"}.`,
+    `${p.degreeLabel || "Your qualification"}${p.stream ? ` (${p.stream})` : ""}, age ${p.age ?? "-"}, ${p.category || "category not set"}, ${p.state || "All India"}.`,
   );
   if (asksMoney) {
     lines.push(
@@ -181,7 +181,7 @@ export function localCareerAnswer(question: string, context: AIContext): string 
     lines.push("");
     lines.push("BEST OFFICIAL ROUTES TO CHECK");
     options.forEach((o) => {
-      lines.push(`• ${o.title} — ${o.provider}`);
+      lines.push(`• ${o.title} - ${o.provider}`);
       lines.push(`  ${o.eligibilityNote}`);
       lines.push(`  ${o.officialUrl}`);
     });
@@ -191,7 +191,7 @@ export function localCareerAnswer(question: string, context: AIContext): string 
     lines.push("");
     lines.push("EXAMS THAT FIT YOUR PROFILE NOW");
     exams.forEach((e) => {
-      lines.push(`• ${e.title} (${e.org}) — ${e.why}`);
+      lines.push(`• ${e.title} (${e.org}) - ${e.why}`);
       lines.push(`  ${e.officialUrl}`);
     });
   } else {
@@ -210,7 +210,7 @@ export function localCareerAnswer(question: string, context: AIContext): string 
 
   lines.push("");
   lines.push(
-    "This is a rule-based plan from JobDedo's verified list, not an AI guess. Official dates, fees and eligibility change by cycle — verify on the official portal before paying any fee.",
+    "This is a rule-based plan from JobDedo's verified list, not an AI guess. Official dates, fees and eligibility change by cycle - verify on the official portal before paying any fee.",
   );
   return lines.join("\n");
 }
