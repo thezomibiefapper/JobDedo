@@ -51,7 +51,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.CareerCounselorCatalog
-import com.example.data.model.PyqDirectory
 import com.example.data.model.CounselorTrack
 import com.example.data.model.DegreeSpecialisation
 import com.example.data.model.DeadlineRowUi
@@ -776,55 +775,6 @@ fun StudentToolsScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("Export Career Plan (.txt)", style = MaterialTheme.typography.labelLarge)
-                        }
-                    }
-                }
-            }
-        }
-
-        item(key = "pyq_archives") {
-            PaperCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .widthIn(max = 760.dp)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = "PYQ Archives (Official & Study Links)",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.ink
-                    )
-                    Text(
-                        text = PyqDirectory.LEGAL_NOTICE,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.inkSoft
-                    )
-                    PyqDirectory.archives.take(6).forEach { item ->
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(colors.paper)
-                                .border(1.dp, colors.rule, RoundedCornerShape(10.dp))
-                                .clickable {
-                                    tactile.tap()
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(item.url))
-                                    context.startActivity(intent)
-                                }
-                                .padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(3.dp)
-                        ) {
-                            Text(
-                                text = item.title,
-                                style = MaterialTheme.typography.labelLarge,
-                                color = colors.ink
-                            )
-                            Text(
-                                text = "${item.coverage} · Tap to open ↗",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = colors.omr
-                            )
                         }
                     }
                 }

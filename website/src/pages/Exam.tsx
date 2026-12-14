@@ -3,7 +3,7 @@ import { Icon } from "../components/Icon";
 import { AdmitHeader } from "../components/Admit";
 import { Emblem, FitBadge, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
-import { pyqRouteForFamily } from "../lib/pyqs";
+import { officialPyqUrlForFamily } from "../lib/pyqs";
 import {
   FAMILY_BY_ID,
   FAMILIES,
@@ -161,9 +161,11 @@ export function ExamPage({ id }: { id: string }) {
             <a
               className="mini-link"
               style={{ marginTop: "0.45rem" }}
-              href={pyqRouteForFamily(family.id, family.sector)}
+              href={officialPyqUrlForFamily(family.id, family.sector, officialUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              PYQs <Icon name="chevron" size={12} />
+              Official PYQs <Icon name="external" size={12} />
             </a>
           </div>
         </div>
