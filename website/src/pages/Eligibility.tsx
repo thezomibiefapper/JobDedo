@@ -322,6 +322,9 @@ export function EligibilityPage() {
                               <a className="mini-link" href={`#/exam/${family.id}`}>
                                 Hub <Icon name="chevron" size={12} />
                               </a>
+                              <a className="mini-link" href="#/pyqs">
+                                PYQs
+                              </a>
                             </div>
                           </>
                         ) : (
