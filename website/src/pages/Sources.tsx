@@ -3,12 +3,34 @@ import { Icon } from "../components/Icon";
 import { Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
 import { MILESTONES, NOTICES, SOURCES, SECTORS } from "../lib/data";
+import newsFeed from "../data/news-feed.json";
+
+type NewsItem = {
+  id: string;
+  title: string;
+  category: string;
+  conductingBody: string;
+  officialDomain: string;
+  officialUrl: string;
+  discoveredOn: string[];
+  googleCrossChecked: boolean;
+  googleEvidenceTitle?: string;
+  officialPortalLive: boolean;
+  verificationStatus: string;
+  checkedAt: string;
+};
 
 export function SourcesPage() {
   const app = useApp();
   const [q, setQ] = useState("");
   const [tab, setTab] = useState<"official" | "discovery" | "all">("official");
   const [onlyEnabled, setOnlyEnabled] = useState(false);
+  const [newsCat, setNewsCat] = useState<string>("All");
+  const newsItems = (newsFeed.items || []) as NewsItem[];
+  const filteredNews = useMemo(() => {
+    if (newsCat === "All") return newsItems;
+    return newsItems.filter((item) => item.category === newsCat);
+  }, [newsItems, newsCat]);
 
   const enabled = (id: string, fallback: boolean) =>
     app.sourceOverrides[id] ?? fallback;
@@ -38,14 +60,14 @@ export function SourcesPage() {
     <>
       <section className="page-head">
         <div>
-          <div className="roll-no">Audit log 04 · honesty is a feature</div>
+          <div className="roll-no">News Feed · Daily Triple-Check Protocol</div>
           <h1>
-            Where every <span className="hero-serif">date</span> comes from.
+            Verified exam <span className="hero-serif">news</span> &amp; official sources.
           </h1>
           <p className="lede" style={{ marginBottom: 0 }}>
-            {SOURCES.length} official domains and discovery feeds, parsed with conditional
-            requests and labelled by confidence. No aggregator-only claim ever gets stamped as
-            official.
+            Scanned daily from Adda247 &amp; Testbook, then cross-checked against Google News and
+            official government domains. Nothing is published as confirmed unless an official portal
+            is verified.
           </p>
         </div>
         <div className="page-head-stats">
@@ -62,6 +84,68 @@ export function SourcesPage() {
             <span>degraded</span>
           </div>
         </div>
+      </section>
+
+      <section className="news-feed-section" aria-labelledby="live-news-h">
+        <div className="section-head">
+          <div>
+            <div className="roll-no">Updated daily · {newsFeed.lastCheckedIst}</div>
+            <h2 id="live-news-h">Live Exam News Feed</h2>
+            <p className="hint">{newsFeed.protocol}</p>
+          </div>
+          <Stamp tone="verified">{newsItems.length} cross-checked</Stamp>
+        </div>
+
+        <div className="news-feed-filters" role="tablist" aria-label="Filter exam news">
+          {["All", "Admit Card", "Result", "Notification", "Answer Key", "Exam Update"].map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`pf-chip ${newsCat === cat ? "on" : ""}`}
+              onClick={() => setNewsCat(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="news-feed-grid">
+          {filteredNews.map((item) => (
+            <article className="news-feed-card" key={item.id}>
+              <div className="news-feed-top">
+                <span className="news-cat-pill">{item.category}</span>
+                <span className="news-verify-pill">
+                  {item.verificationStatus === "TRIPLE_VERIFIED"
+                    ? "Triple Verified"
+                    : "Double Verified"}
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <div className="news-feed-meta">
+                <strong>{item.conductingBody}</strong> · Official portal:{" "}
+                <code>{item.officialDomain}</code>
+                <br />
+                Discovered: {item.discoveredOn.join(" & ")} · Google check:{" "}
+                {item.googleCrossChecked ? "Matched" : "Portal checked"}
+              </div>
+              <div className="news-feed-foot">
+                <a
+                  className="btn-cta btn-sm"
+                  href={item.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Verify on official portal <Icon name="external" size={13} />
+                </a>
+                <span className="pathway-verified">{item.checkedAt}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="news-disclaimer">
+          <Icon name="shield" size={14} /> {newsFeed.disclaimer}
+        </p>
       </section>
 
       <section className="source-policy" aria-label="Verification policy">

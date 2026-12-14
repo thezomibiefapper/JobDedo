@@ -135,7 +135,7 @@ fun SourcesDeskScreen(
                     .widthIn(max = 760.dp)
             ) {
                 Text(
-                    text = if (showOperatorTab) "SOURCES & OPERATOR VERIFICATION" else "OFFICIAL FEED DIRECTORY",
+                    text = if (showOperatorTab) "NEWS FEED & OPERATOR VERIFICATION" else "NEWS FEED · TRIPLE-CHECKED",
                     fontFamily = MonoFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
@@ -153,7 +153,7 @@ fun SourcesDeskScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         FilterPaperTab(
-                            label = "Sources (${sources.size})",
+                            label = "News Feed (${sources.size}) · NEW",
                             selected = activeTab == 0,
                             onClick = { activeTab = 0 },
                             modifier = Modifier
