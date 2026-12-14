@@ -21,6 +21,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Any
+from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WEB_OUT = ROOT / "website" / "src" / "data" / "news-feed.json"
@@ -105,13 +106,12 @@ def match_official_body(title: str) -> tuple[str, str, str] | None:
 
 
 def extract_headlines(html_text: str, source_name: str) -> list[dict[str, str]]:
+    soup = BeautifulSoup(html_text, "html.parser")
     found: list[dict[str, str]] = []
     seen_titles: set[str] = set()
-    # Extract anchor text from <a> tags that look like exam news headlines
-    for m in re.finditer(r"<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", html_text, re.I | re.S):
-        href, inner = m.group(1), m.group(2)
-        text = re.sub(r"<[^>]+>", " ", inner)
-        text = html.unescape(re.sub(r"\s+", " ", text)).strip()
+    for tag in soup.find_all("a", href=True):
+        href = str(tag.get("href") or "").strip()
+        text = " ".join(tag.get_text(" ", strip=True).split())
         if len(text) < 22 or len(text) > 130:
             continue
         if not re.search(r"admit\s*card|hall\s*ticket|result|answer\s*key|notification|recruitment|exam\s*date|vacancy|merit\s*list|score\s*card|cut\s*-?\s*off", text, re.I):
