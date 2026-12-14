@@ -15,7 +15,6 @@ import { useEffect, useRef, useState } from "react";
 export function Mascot({ badge = "" }: { badge?: string }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [blinkKey, setBlinkKey] = useState(0);
   const motionRef = useRef(true);
 
   useEffect(() => {
@@ -25,21 +24,7 @@ export function Mascot({ badge = "" }: { badge?: string }) {
       motionRef.current = !media.matches;
     };
     media.addEventListener("change", onChange);
-
-    // Deliberate, human-ish blink rhythm: a normal blink, a double blink,
-    // then a long rest. Never on a strict metronome.
-    let timer: number;
-    const schedule = (delay: number) => {
-      timer = window.setTimeout(() => {
-        if (motionRef.current) setBlinkKey((k) => k + 1);
-        const pattern = Math.random();
-        schedule(pattern > 0.72 ? 190 : 2600 + Math.random() * 3200);
-      }, delay);
-    };
-    schedule(2400 + Math.random() * 1800);
-
     return () => {
-      window.clearTimeout(timer);
       media.removeEventListener("change", onChange);
     };
   }, []);
@@ -87,11 +72,6 @@ export function Mascot({ badge = "" }: { badge?: string }) {
                 fetchPriority="high"
                 draggable={false}
               />
-              {/* Motion 4: blink & eye glance on both eyes. */}
-              <span className="mascot-eye-glint glint-left" />
-              <span className="mascot-eye-glint glint-right" />
-              <span key={`l-${blinkKey}`} className="mascot-lid mascot-lid-left" />
-              <span key={`r-${blinkKey}`} className="mascot-lid mascot-lid-right" />
             </div>
           </div>
         </div>
