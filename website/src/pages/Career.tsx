@@ -250,7 +250,7 @@ export function CareerPage() {
     } catch {
       setAiAnswer(localCareerAnswer(prompt, aiContext));
       setAiError(
-        "The optional AI is unavailable right now - likely a network block or a one-tap Puter sign-in. Here is the same advice as a rule-based plan from our verified list.",
+        "The optional AI is unavailable right now. Here is the same advice built from our official list.",
       );
       setAiState("fallback");
     }
@@ -544,7 +544,7 @@ export function CareerPage() {
           </h2>
           <p>
             {goal === "govt" && examMatches[0]
-              ? `${examMatches[0].why} Your age fits the ${examMatches[0].window} window (${categoryChip(category)}). The next official cycle is the source of truth.`
+              ? `${examMatches[0].why} Your age fits the ${examMatches[0].window} window (${categoryChip(category)}). Always confirm dates on the official portal.`
               : nextMove
                 ? nextMove.pathway.why
                 : "Your current combination has no direct verified route - pick a free skill or an open-schooling step to unlock more."}

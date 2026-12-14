@@ -6,6 +6,50 @@
      Hero deadline pills, Notice-board log, Calendar strip, and Footer
    ============================================================================ */
 
+:root {
+  --paper:          #f8fafc;
+  --paper-2:        #ffffff;
+  --surface-subtle: #f1f5f9;
+  --ink:            #0f172a;
+  --ink-soft:       #334155;
+  --ink-muted:      #64748b;
+  --rule:           #e2e8f0;
+  --rule-strong:    #cbd5e1;
+  --omr:            #2563eb;
+  --omr-deep:       #1d4ed8;
+  --highlighter:    #facc15;
+  --highlighter-ink:#0f172a;
+  --verified:       #059669;
+  --stamp-red:      #e11d48;
+  --amber:          #d97706;
+  --cobalt:         #2563eb;
+  --iris:           #7c3aed;
+  --focus:          #2563eb;
+  --shadow:         0 2px 6px rgba(15, 23, 42, .05), 0 12px 28px rgba(15, 23, 42, .06);
+}
+
+[data-theme="night"] {
+  --paper:          #0b1120;
+  --paper-2:        #111827;
+  --surface-subtle: #1e293b;
+  --ink:            #f8fafc;
+  --ink-soft:       #cbd5e1;
+  --ink-muted:      #94a3b8;
+  --rule:           #1e293b;
+  --rule-strong:    #334155;
+  --omr:            #60a5fa;
+  --omr-deep:       #3b82f6;
+  --highlighter:    #facc15;
+  --highlighter-ink:#0f172a;
+  --verified:       #34d399;
+  --stamp-red:      #fb7185;
+  --amber:          #fbbf24;
+  --cobalt:         #60a5fa;
+  --iris:           #a78bfa;
+  --focus:          #60a5fa;
+  --shadow:         0 2px 8px rgba(0, 0, 0, .5), 0 14px 32px rgba(0, 0, 0, .55);
+}
+
 /* 1. Shining, Larger Top-Left Logo & Wordmark */
 .brand {
   gap: 0.72rem;
@@ -55,6 +99,13 @@
   width: 38px !important;
   height: 38px !important;
   object-fit: contain;
+  filter: none !important;
+  background: transparent !important;
+}
+
+[data-theme="night"] .brand-img {
+  filter: none !important;
+  background: transparent !important;
 }
 
 .brand-word {
@@ -73,7 +124,7 @@
 }
 
 .brand-dedo {
-  background: linear-gradient(110deg, #8f1426 0%, #c8233c 45%, #e5a93c 55%, #a31b2e 100%);
+  background: linear-gradient(110deg, #1d4ed8 0%, #2563eb 38%, #7c3aed 60%, #f59e0b 75%, #2563eb 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -130,7 +181,7 @@
   font-weight: 700 !important;
   letter-spacing: 0.02em !important;
   text-transform: none !important;
-  color: var(--crimson) !important;
+  color: var(--omr) !important;
 }
 
 .hint {
@@ -227,11 +278,11 @@
 }
 
 .hero-pill.is-hot .hero-pill-dot {
-  background: var(--crimson);
+  background: var(--omr);
 }
 
 .hero-pill.is-hot span:last-child {
-  color: var(--crimson);
+  color: var(--omr);
 }
 
 /* 4. 3-Step Start Strip */
@@ -349,7 +400,7 @@
   font-size: 0.96875rem !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
-  color: var(--crimson);
+  color: var(--omr);
   text-decoration: none;
   margin-bottom: 0.25rem;
 }
@@ -443,8 +494,8 @@ button.mini-link {
 
 a.mini-link:hover,
 button.mini-link:hover {
-  border-color: var(--crimson) !important;
-  color: var(--crimson) !important;
+  border-color: var(--omr) !important;
+  color: var(--omr) !important;
   background: #fff !important;
 }
 
@@ -487,7 +538,7 @@ button.mini-link:hover {
   height: 26px;
   border-radius: 999px;
   background: rgba(163, 27, 46, 0.1);
-  color: var(--crimson) !important;
+  color: var(--omr) !important;
   font-family: "Instrument Sans", system-ui, sans-serif !important;
   font-size: 0.8125rem !important;
   font-weight: 800 !important;
@@ -702,7 +753,7 @@ button.mini-link:hover {
 }
 
 .footer-cols a:hover {
-  color: var(--crimson) !important;
+  color: var(--omr) !important;
 }
 
 .footer-base {
@@ -715,7 +766,7 @@ button.mini-link:hover {
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--crimson);
+  color: var(--omr);
   padding: 0.45rem 0;
 }
 
@@ -759,7 +810,7 @@ button.mini-link:hover {
 }
 
 .signin-benefits.clean-benefits li svg {
-  color: var(--crimson);
+  color: var(--omr);
   flex-shrink: 0;
 }
 
@@ -810,13 +861,58 @@ button.mini-link:hover {
 }
 
 /* Dark theme ("night") adjustments */
+/* Clear, high-contrast links & buttons */
+.btn-cta {
+  background: var(--omr) !important;
+  border-color: var(--omr-deep) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 12px rgba(37, 99, 235, 0.25) !important;
+}
+
+.btn-cta:hover {
+  background: var(--omr-deep) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32) !important;
+}
+
+.btn-secondary,
+.text-btn {
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+
+.text-btn:hover {
+  color: var(--omr) !important;
+}
+
+/* Make inline prose links unmistakably clickable */
+.info-page a,
+.notice-card a:not(.btn-cta):not(.btn-secondary):not(.mini-link),
+.board-card a:not(.btn-cta):not(.btn-secondary):not(.mini-link),
+.source-card a:not(.mini-link) {
+  color: var(--omr);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.info-page a:hover,
+.notice-card a:not(.btn-cta):not(.btn-secondary):not(.mini-link):hover,
+.board-card a:not(.btn-cta):not(.btn-secondary):not(.mini-link):hover,
+.source-card a:not(.mini-link):hover {
+  color: var(--omr-deep);
+}
+
 [data-theme="night"] .brand-sticker {
-  background: linear-gradient(145deg, #27272a 0%, #18181b 100%) !important;
-  border-color: #f4f4f5 !important;
+  background: linear-gradient(145deg, #fffdf8 0%, #f1f5f9 100%) !important;
+  border-color: #60a5fa !important;
+  box-shadow: 0 4px 16px rgba(96, 165, 250, 0.28) !important;
 }
 
 [data-theme="night"] .brand-dedo {
-  background: linear-gradient(110deg, #f87171 0%, #fb7185 45%, #fde047 55%, #f87171 100%);
+  background: linear-gradient(110deg, #60a5fa 0%, #a78bfa 45%, #fde047 65%, #60a5fa 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
