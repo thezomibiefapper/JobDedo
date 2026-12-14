@@ -10,7 +10,6 @@ const navItems: { path: string; label: string; icon: IconName }[] = [
   { path: "/eligibility", label: "Eligibility", icon: "target" },
   { path: "/calendar", label: "Calendar", icon: "calendar" },
   { path: "/career", label: "Career Compass", icon: "compass" },
-  { path: "/pyqs", label: "PYQs", icon: "list" },
   { path: "/saved", label: "Saved", icon: "bookmark" },
   { path: "/sources", label: "News Feed", icon: "list" },
 ];
