@@ -132,14 +132,16 @@ fun InteractiveOmrBubbleStrip(
     val colors = LocalExamHallColors.current
     val haptic = LocalHapticFeedback.current
     val targetDate = remember(eventDateIso) { IstTime.parseIsoDate(eventDateIso) }
+    val canRemind = daysLeft > 1
     val bubbleCount = remember(daysLeft) { daysLeft.coerceIn(1, 30) + 1 }
 
     var dotsExpanded by remember(noticeId) { mutableStateOf(false) }
     var inspectedDays by remember(noticeId, pickedDaysBefore) { mutableStateOf<Int?>(null) }
     val activeDays = inspectedDays ?: pickedDaysBefore
 
-    val readoutText = remember(activeDays, inspectedDays, pickedDaysBefore, targetDate, eventDateHuman) {
+    val readoutText = remember(activeDays, inspectedDays, pickedDaysBefore, targetDate, eventDateHuman, canRemind) {
         when {
+            !canRemind -> if (daysLeft <= 0) "Closes today · apply directly" else "Closes tomorrow · apply directly"
             inspectedDays != null && targetDate != null -> {
                 val d = inspectedDays!!
                 val rem = targetDate.minusDays(d.toLong())
@@ -154,8 +156,8 @@ fun InteractiveOmrBubbleStrip(
         }
     }
 
-    val chosenLead = (inspectedDays?.takeIf { it > 0 })
-        ?: (pickedDaysBefore ?: 7.coerceAtMost(daysLeft.coerceAtLeast(1)))
+    val chosenLead = (inspectedDays?.takeIf { it > 1 })
+        ?: (pickedDaysBefore ?: 7.coerceAtMost(daysLeft.coerceAtLeast(2)))
     val isPreviewing = inspectedDays != null && inspectedDays!! > 0
     val isArmed = pickedDaysBefore != null && !isPreviewing
 
@@ -173,7 +175,7 @@ fun InteractiveOmrBubbleStrip(
                     .weight(1f)
                     .defaultMinSize(minHeight = 36.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable {
+                    .clickable(enabled = canRemind) {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         dotsExpanded = !dotsExpanded
                     }
@@ -255,35 +257,37 @@ fun InteractiveOmrBubbleStrip(
                     else -> colors.ink
                 }
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier
-                        .defaultMinSize(minHeight = 36.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(btnBg)
-                        .border(1.dp, btnBorder, RoundedCornerShape(10.dp))
-                        .clickable { onBubblePicked(chosenLead) }
-                        .testTag("omr_arm_alarm_$noticeId")
-                        .padding(horizontal = 11.dp, vertical = 6.dp)
-                ) {
-                    Icon(
-                        imageVector = if (isArmed || isPreviewing) Icons.Filled.Notifications else Icons.Outlined.Notifications,
-                        contentDescription = "Set mobile reminder",
-                        tint = btnInk,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Text(
-                        text = when {
-                            isPreviewing -> "Set ${inspectedDays}d"
-                            isArmed -> "${pickedDaysBefore}d on"
-                            else -> "Remind"
-                        },
-                        fontFamily = BodyFont,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 12.sp,
-                        color = btnInk
-                    )
+                if (canRemind) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 36.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(btnBg)
+                            .border(1.dp, btnBorder, RoundedCornerShape(10.dp))
+                            .clickable { onBubblePicked(chosenLead) }
+                            .testTag("omr_arm_alarm_$noticeId")
+                            .padding(horizontal = 11.dp, vertical = 6.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isArmed || isPreviewing) Icons.Filled.Notifications else Icons.Outlined.Notifications,
+                            contentDescription = "Set mobile reminder",
+                            tint = btnInk,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = when {
+                                isPreviewing -> "Set ${inspectedDays}d"
+                                isArmed -> "${pickedDaysBefore}d on"
+                                else -> "Remind"
+                            },
+                            fontFamily = BodyFont,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 12.sp,
+                            color = btnInk
+                        )
+                    }
                 }
 
                 if (onToggleBookmark != null && isBookmarked != null) {
@@ -331,7 +335,7 @@ fun InteractiveOmrBubbleStrip(
         }
 
         // Expandable Interactive Day-by-Day OMR Dots
-        AnimatedVisibility(visible = dotsExpanded) {
+        AnimatedVisibility(visible = canRemind && dotsExpanded) {
             Column(modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 Row(
                     modifier = Modifier

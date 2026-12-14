@@ -711,6 +711,14 @@ button.mini-link:hover {
   color: var(--ink-soft) !important;
 }
 
+.strip-closing-note {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--crimson);
+  padding: 0.45rem 0;
+}
+
 /* Dark theme ("night") adjustments */
 [data-theme="night"] .brand-sticker {
   background: linear-gradient(145deg, #27272a 0%, #18181b 100%) !important;

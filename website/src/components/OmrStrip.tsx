@@ -10,19 +10,21 @@ import {
 } from "../lib/data";
 import { useApp } from "../lib/store";
 
-const LEAD_OPTIONS = [30, 14, 7, 3, 1];
+const LEAD_OPTIONS = [30, 14, 7, 3];
 
 export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; dense?: boolean }) {
   const app = useApp();
+  const canRemind = milestone.daysLeft > 1;
   const leads = useMemo(() => {
     const days = milestone.daysLeft;
+    if (days <= 1) return [];
     const valid = LEAD_OPTIONS.filter((d) => d < days);
-    if (valid.length >= 3 || days < 2) return valid;
-    const scaled = [days - 1, Math.max(1, Math.ceil((days - 1) / 2)), 1];
-    return Array.from(new Set(scaled)).filter((d) => d > 0 && d < days).sort((a, b) => b - a);
+    if (valid.length >= 2) return valid;
+    const scaled = [days - 1, Math.max(2, Math.ceil((days - 1) / 2))];
+    return Array.from(new Set(scaled)).filter((d) => d >= 2 && d < days).sort((a, b) => b - a);
   }, [milestone.daysLeft]);
   const [picked, setPicked] = useState<number>(
-    leads[Math.floor((leads.length - 1) / 2)] || 1,
+    leads[Math.floor((leads.length - 1) / 2)] || leads[0] || 0,
   );
   const saved = app.isSaved(milestone.id);
   const reminder = app.reminders.find((r) => r.noticeId === milestone.id);
@@ -62,54 +64,56 @@ export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; d
         )}
       </div>
 
-      <div className="strip" role="group" aria-label={`Reminder lead time for ${milestone.displayTitle}`}>
-        <button type="button" className="today" title="Today" aria-label="Today" tabIndex={-1}>
-          T
-        </button>
-        {leads.length === 0 && (
-          <span className="strip-closing">Closes today · arm a same-day nudge</span>
-        )}
-        {leads.map((d) => (
-          <button
-            type="button"
-            key={d}
-            className={picked === d ? "pick" : ""}
-            aria-pressed={picked === d}
-            title={`${d} days before the deadline`}
-            onClick={() => setPicked(d)}
-          >
-            {d}d
-          </button>
-        ))}
-        <span className="strip-track" aria-hidden="true" />
-        <button
-          type="button"
-          className="deadline"
-          title={`Deadline · ${fmtDate(milestone.date)}`}
-          aria-label={`Deadline ${fmtDate(milestone.date)}`}
-        >
-          ●
-        </button>
-      </div>
-      <div className="strip-legend" aria-hidden="true">
-        <span>Today</span>
-        <span>Reminder bubbles</span>
-        <span>{fmtDate(milestone.date)}</span>
-      </div>
+      {canRemind ? (
+        <>
+          <div className="strip" role="group" aria-label={`Reminder lead time for ${milestone.displayTitle}`}>
+            <span className="today" title="Today" aria-hidden="true">
+              T
+            </span>
+            {leads.map((d) => (
+              <button
+                type="button"
+                key={d}
+                className={picked === d ? "pick" : ""}
+                aria-pressed={picked === d}
+                title={`${d} days before the deadline`}
+                onClick={() => setPicked(d)}
+              >
+                {d}d
+              </button>
+            ))}
+            <span className="strip-track" aria-hidden="true" />
+            <span
+              className="deadline"
+              title={`Deadline · ${fmtDate(milestone.date)}`}
+              aria-hidden="true"
+            >
+              ●
+            </span>
+          </div>
+          <div className="strip-legend" aria-hidden="true">
+            <span>Today</span>
+            <span>Reminder bubbles</span>
+            <span>{fmtDate(milestone.date)}</span>
+          </div>
+        </>
+      ) : (
+        <div className="strip-closing-note">
+          {milestone.daysLeft <= 0 ? "Closes today · apply directly" : "Closes tomorrow · apply directly"}
+        </div>
+      )}
 
       <div className="row-actions">
-        <button
-          type="button"
-          className="btn-cta btn-sm"
-          onClick={() => app.openReminder({ ...milestone, daysLeft: milestone.daysLeft })}
-        >
-          <Icon name="bell" size={15} />
-          {reminder
-            ? "Edit reminder"
-            : milestone.daysLeft <= 0
-              ? "Remind me"
-              : `Remind ${picked}d`}
-        </button>
+        {canRemind && (
+          <button
+            type="button"
+            className="btn-cta btn-sm"
+            onClick={() => app.openReminder({ ...milestone, daysLeft: milestone.daysLeft })}
+          >
+            <Icon name="bell" size={15} />
+            {reminder ? "Edit reminder" : `Remind ${picked}d`}
+          </button>
+        )}
         <button
           type="button"
           className={`btn-secondary btn-sm save-btn ${saved ? "is-saved" : ""}`}
