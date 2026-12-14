@@ -3,7 +3,6 @@ import { Icon } from "../components/Icon";
 import { Emblem, EmptyState, Stamp } from "../components/Bits";
 import { ProfileForm, normalizeProfile } from "../components/ProfileForm";
 import { useApp } from "../lib/store";
-import { officialPyqUrlForFamily } from "../lib/pyqs";
 import {
   FAMILIES,
   FAMILY_BY_ID,
@@ -323,14 +322,14 @@ export function EligibilityPage() {
                               <a className="mini-link" href={`#/exam/${family.id}`}>
                                 Hub <Icon name="chevron" size={12} />
                               </a>
-                              <a
-                                className="mini-link"
-                                href={officialPyqUrlForFamily(family.id, family.sector, milestone.officialUrl)}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                              <button
+                                type="button"
+                                className="mini-link is-construction"
+                                disabled
+                                title="PYQs are under construction"
                               >
-                                PYQs <Icon name="external" size={12} />
-                              </a>
+                                PYQs · Under construction
+                              </button>
                             </div>
                           </>
                         ) : (

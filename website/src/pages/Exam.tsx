@@ -3,7 +3,6 @@ import { Icon } from "../components/Icon";
 import { AdmitHeader } from "../components/Admit";
 import { Emblem, FitBadge, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
-import { officialPyqUrlForFamily } from "../lib/pyqs";
 import {
   FAMILY_BY_ID,
   FAMILIES,
@@ -158,15 +157,15 @@ export function ExamPage({ id }: { id: string }) {
               {app.profile ? <FitBadge family={family} profile={app.profile} /> : "Slip not filled"}
             </strong>
             <span className="counter-mono">Qualification &amp; age</span>
-            <a
-              className="mini-link"
+            <button
+              type="button"
+              className="mini-link is-construction"
               style={{ marginTop: "0.45rem" }}
-              href={officialPyqUrlForFamily(family.id, family.sector, officialUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
+              disabled
+              title="PYQs are under construction"
             >
-              Official PYQs <Icon name="external" size={12} />
-            </a>
+              PYQs · Under construction
+            </button>
           </div>
         </div>
       </AdmitHeader>

@@ -9,7 +9,6 @@ import {
   type Milestone,
 } from "../lib/data";
 import { useApp } from "../lib/store";
-import { officialPyqUrlForFamily } from "../lib/pyqs";
 
 const LEAD_OPTIONS = [30, 14, 7, 3];
 
@@ -138,14 +137,14 @@ export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; d
             Official <Icon name="external" size={13} />
           </a>
         )}
-        <a
-          className="mini-link"
-          href={officialPyqUrlForFamily(milestone.family, family?.sector, milestone.officialUrl)}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          className="mini-link is-construction"
+          disabled
+          title="PYQs are under construction"
         >
-          PYQs <Icon name="external" size={12} />
-        </a>
+          PYQs · Under construction
+        </button>
         {reminder && (
           <Stamp tone="saved" title="Reminder stored in this browser">
             Reminder set
