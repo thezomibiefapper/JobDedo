@@ -2,16 +2,33 @@ import { useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Emblem, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
+import { officialPyqUrlForFamily } from "../lib/pyqs";
 import {
   FAMILY_BY_ID,
   MILESTONES,
   SITE_TODAY,
   daysUntil,
   downloadText,
+  checkEligibility,
   fmtDate,
   icsForMilestones,
   stageLabel,
+  type Milestone,
 } from "../lib/data";
+
+function googleCalendarUrl(m: Milestone): string {
+  const ymd = m.date.replace(/-/g, "");
+  const d = new Date(`${m.date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  const nextYmd = d.toISOString().slice(0, 10).replace(/-/g, "");
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${m.displayTitle} (${m.kind === "exam" ? "Exam" : "Deadline"})`,
+    dates: `${ymd}/${nextYmd}`,
+    details: `${m.orgLine}\nOfficial portal: ${m.officialUrl || "https://jobdedo.pages.dev"}`,
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
 
 const MONTHS = [
   "January",
@@ -34,17 +51,41 @@ export function CalendarPage() {
   const [year, setYear] = useState(2026);
   const [month, setMonth] = useState(11); // December
   const [kind, setKind] = useState<"all" | "exam" | "job">("all");
+  const [view, setView] = useState<"grid" | "agenda">("grid");
+  const [urgency, setUrgency] = useState<"all" | "14d" | "clashes">("all");
+  const [q, setQ] = useState("");
+  const [eligibleOnly, setEligibleOnly] = useState(false);
   const [selected, setSelected] = useState("2026-12-14");
   const [savedOnly, setSavedOnly] = useState(app.route.query.get("saved") === "1");
 
+  const baseRows = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return MILESTONES.filter((m) => {
+      if (kind !== "all" && m.kind !== kind) return false;
+      if (savedOnly && !app.saved.includes(m.id)) return false;
+      if (urgency === "14d" && (m.daysLeft < 0 || m.daysLeft > 14)) return false;
+      if (eligibleOnly && app.profile) {
+        const fam = FAMILY_BY_ID.get(m.family);
+        if (fam && !checkEligibility(fam, app.profile).eligible) return false;
+      }
+      if (needle) {
+        const fam = FAMILY_BY_ID.get(m.family);
+        const hay = `${m.displayTitle} ${m.orgLine} ${fam?.org_abbr || ""} ${fam?.sector || ""}`.toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+      return true;
+    });
+  }, [kind, savedOnly, urgency, eligibleOnly, q, app.saved, app.profile]);
+
+  const clashDates = useMemo(() => {
+    const counts = new Map<string, number>();
+    baseRows.forEach((m) => counts.set(m.date, (counts.get(m.date) || 0) + 1));
+    return new Set(Array.from(counts.entries()).filter(([, c]) => c >= 2).map(([d]) => d));
+  }, [baseRows]);
+
   const rows = useMemo(
-    () =>
-      MILESTONES.filter(
-        (m) =>
-          (kind === "all" || m.kind === kind) &&
-          (!savedOnly || app.saved.includes(m.id)),
-      ),
-    [kind, savedOnly, app.saved],
+    () => (urgency === "clashes" ? baseRows.filter((m) => clashDates.has(m.date)) : baseRows),
+    [baseRows, urgency, clashDates],
   );
 
   const byDate = useMemo(() => {
@@ -119,7 +160,7 @@ export function CalendarPage() {
             <Icon name="chevron" size={16} className="flip-x" />
           </button>
           <div className="month-title">
-            <span className="counter-mono">Academic cycle</span>
+            <span className="counter-mono">Timeline</span>
             <strong>
               {MONTHS[month]} {year}
             </strong>
@@ -145,6 +186,22 @@ export function CalendarPage() {
           </button>
         </div>
         <div className="calendar-toolbar-right">
+          <div className="segmented" role="group" aria-label="Calendar view">
+            <button
+              type="button"
+              className={`tab sm ${view === "grid" ? "active" : ""}`}
+              onClick={() => setView("grid")}
+            >
+              Grid
+            </button>
+            <button
+              type="button"
+              className={`tab sm ${view === "agenda" ? "active" : ""}`}
+              onClick={() => setView("agenda")}
+            >
+              Agenda
+            </button>
+          </div>
           <div className="segmented">
             {(["all", "exam", "job"] as const).map((k) => (
               <button
@@ -172,6 +229,80 @@ export function CalendarPage() {
         </div>
       </div>
 
+      <div className="cal-filter-strip">
+        <label className="cal-search-box">
+          <Icon name="search" size={15} />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Filter calendar by exam, org, or sector…"
+            aria-label="Filter calendar"
+          />
+        </label>
+        <div className="cal-quick-chips">
+          <button
+            type="button"
+            className={`pf-chip ${urgency === "all" ? "on" : ""}`}
+            onClick={() => setUrgency("all")}
+          >
+            All dates
+          </button>
+          <button
+            type="button"
+            className={`pf-chip ${urgency === "14d" ? "on" : ""}`}
+            onClick={() => setUrgency("14d")}
+          >
+            Next 14 days
+          </button>
+          <button
+            type="button"
+            className={`pf-chip ${urgency === "clashes" ? "on" : ""}`}
+            onClick={() => setUrgency("clashes")}
+          >
+            Same-day clashes ({clashDates.size})
+          </button>
+          {app.profile && (
+            <button
+              type="button"
+              className={`pf-chip ${eligibleOnly ? "on" : ""}`}
+              onClick={() => setEligibleOnly((v) => !v)}
+            >
+              Eligible for my slip
+            </button>
+          )}
+        </div>
+      </div>
+
+      {clashDates.size > 0 && urgency !== "clashes" && (
+        <div className="cal-clash-banner">
+          <span>
+            <strong>Same-day clash alert:</strong> {clashDates.size} date
+            {clashDates.size === 1 ? "" : "s"} have multiple deadlines/exams on the same day.
+          </span>
+          <div className="cal-clash-jumps">
+            {Array.from(clashDates)
+              .sort()
+              .slice(0, 4)
+              .map((iso) => (
+                <button
+                  key={iso}
+                  type="button"
+                  className="mini-link"
+                  onClick={() => {
+                    const [yy, mm] = iso.split("-").map(Number);
+                    setYear(yy);
+                    setMonth(mm - 1);
+                    setSelected(iso);
+                  }}
+                >
+                  {fmtDate(iso)}
+                </button>
+              ))}
+          </div>
+        </div>
+      )}
+
       {savedOnly && (
         <div className="calendar-saved-note">
           <Icon name="bookmark" size={14} />
@@ -195,6 +326,100 @@ export function CalendarPage() {
       )}
 
       <div className="calendar-layout">
+        {view === "agenda" ? (
+          <div className="calendar-card agenda-list-card">
+            <div className="section-head" style={{ marginBottom: "1rem" }}>
+              <div>
+                <h2 style={{ margin: 0 }}>Upcoming Agenda</h2>
+                <p className="hint" style={{ margin: "0.2rem 0 0" }}>
+                  Chronological timeline with one-click Google Calendar &amp; clash indicators.
+                </p>
+              </div>
+              <span className="counter-mono">{rows.length} events</span>
+            </div>
+            <div className="agenda-items">
+              {rows
+                .slice()
+                .sort((a, b) => a.date.localeCompare(b.date))
+                .map((m) => {
+                  const fam = FAMILY_BY_ID.get(m.family);
+                  const isSaved = app.isSaved(m.id);
+                  const isClash = clashDates.has(m.date);
+                  return (
+                    <article key={`${m.id}-${m.date}-agenda`} className="agenda-row">
+                      <div className={`agenda-date-box ${m.daysLeft <= 7 ? "hot" : ""}`}>
+                        <strong>{fmtDate(m.date)}</strong>
+                        <span>
+                          {m.daysLeft <= 0
+                            ? "Today"
+                            : m.daysLeft === 1
+                              ? "Tomorrow"
+                              : `${m.daysLeft}d left`}
+                        </span>
+                      </div>
+                      <div className="agenda-main">
+                        <div className="agenda-title-line">
+                          <a href={`#/notice/${m.slug}`}>{m.displayTitle}</a>
+                          {isClash && <span className="cal-clash-pill">Same-day clash</span>}
+                        </div>
+                        <div className="agenda-sub">
+                          {fam?.org_abbr || m.orgLine.split(" · ")[0]} ·{" "}
+                          {m.orgLine.split(" · ")[1] || stageLabel(m.kind)}
+                        </div>
+                        <div className="agenda-actions">
+                          <a
+                            className="mini-link"
+                            href={googleCalendarUrl(m)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Google Cal <Icon name="external" size={11} />
+                          </a>
+                          <button
+                            type="button"
+                            className="mini-link"
+                            onClick={() => {
+                              downloadText(`jobdedo-${m.slug}.ics`, icsForMilestones([m]));
+                              app.showToast("Event added to .ics download");
+                            }}
+                          >
+                            .ics
+                          </button>
+                          <button
+                            type="button"
+                            className="mini-link"
+                            onClick={() => app.toggleSaved(m.id)}
+                          >
+                            {isSaved ? "Saved" : "Save"}
+                          </button>
+                          {m.daysLeft > 1 && (
+                            <button
+                              type="button"
+                              className="mini-link"
+                              onClick={() => app.openReminder(m)}
+                            >
+                              Remind
+                            </button>
+                          )}
+                          <a
+                            className="mini-link"
+                            href={officialPyqUrlForFamily(m.family, fam?.sector, m.officialUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            PYQs <Icon name="external" size={11} />
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              {rows.length === 0 && (
+                <p className="empty-state">No milestones match these filters.</p>
+              )}
+            </div>
+          </div>
+        ) : (
         <div className="calendar-card">
           <div className="calendar-grid" role="grid" aria-label={`${MONTHS[month]} ${year}`}>
             {DOW.map((d) => (
@@ -208,6 +433,7 @@ export function CalendarPage() {
               const events = byDate.get(iso) || [];
               const isToday = iso === SITE_TODAY;
               const isSelected = iso === selected;
+              const isClash = events.length >= 2;
               return (
                 <button
                   key={iso}
@@ -215,14 +441,17 @@ export function CalendarPage() {
                   role="gridcell"
                   className={`cal-cell ${isToday ? "today" : ""} ${isSelected ? "selected" : ""} ${
                     events.length ? "has-events" : ""
-                  }`}
+                  } ${isClash ? "is-clash" : ""}`}
                   onClick={() => setSelected(iso)}
-                  aria-label={`${day} ${MONTHS[month]} ${year}, ${events.length} events`}
+                  aria-label={`${day} ${MONTHS[month]} ${year}, ${events.length} ${
+                    events.length === 1 ? "event" : "events"
+                  }`}
                   aria-pressed={isSelected}
                 >
                   <span className="cal-date">
                     {day}
                     {isToday && <i className="cal-today-dot" />}
+                    {isClash && <em className="cal-clash-dot">{events.length}</em>}
                   </span>
                   <div className="cal-events">
                     {events.slice(0, 2).map((e) => (
@@ -252,6 +481,7 @@ export function CalendarPage() {
             <span className="counter-mono">All dates in IST</span>
           </div>
         </div>
+        )}
 
         <aside className="calendar-side">
           <div className="side-card sticky-card">
@@ -277,13 +507,23 @@ export function CalendarPage() {
                         {family?.org_abbr} · {m.orgLine.split(" · ")[1] || stageLabel("exam")}
                       </div>
                       <div className="selected-event-actions">
-                        <button
-                          type="button"
+                        {m.daysLeft > 1 && (
+                          <button
+                            type="button"
+                            className="text-btn"
+                            onClick={() => app.openReminder(m)}
+                          >
+                            <Icon name="bell" size={12} /> Remind
+                          </button>
+                        )}
+                        <a
                           className="text-btn"
-                          onClick={() => app.openReminder(m)}
+                          href={googleCalendarUrl(m)}
+                          target="_blank"
+                          rel="noopener noreferrer"
                         >
-                          <Icon name="bell" size={12} /> Remind
-                        </button>
+                          <Icon name="calendar" size={12} /> Google Cal
+                        </a>
                         <button
                           type="button"
                           className="text-btn"
@@ -293,6 +533,13 @@ export function CalendarPage() {
                           }}
                         >
                           <Icon name="download" size={12} /> .ics
+                        </button>
+                        <button
+                          type="button"
+                          className="text-btn"
+                          onClick={() => app.toggleSaved(m.id)}
+                        >
+                          <Icon name="bookmark" size={12} /> {app.isSaved(m.id) ? "Saved" : "Save"}
                         </button>
                       </div>
                     </div>
