@@ -2095,6 +2095,172 @@ button.mini-link:hover {
   gap: 0.65rem;
 }
 
+/* Clean, accessible Eligibility Form (no yellow clutter, no tiny monospace, friendly DOB pickers) */
+.slip-card,
+.elig-slip-card {
+  border-radius: 18px !important;
+  border: 1.5px solid var(--rule-strong) !important;
+  background: var(--paper-2) !important;
+  box-shadow: var(--shadow) !important;
+  overflow: hidden;
+}
+
+.slip-card-head,
+.elig-slip-head {
+  background: var(--surface-subtle) !important;
+  border-bottom: 1.5px solid var(--rule) !important;
+  padding: 1.1rem 1.35rem !important;
+}
+
+.profile-form {
+  gap: 1.35rem !important;
+}
+
+.pf-field > span {
+  font-family: var(--body) !important;
+  font-size: 0.96875rem !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+
+.pf-field > span em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.pf-dob-selects {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.2fr;
+  gap: 0.55rem;
+}
+
+.pf-dob-selects select,
+.profile-form select {
+  padding: 0.65rem 0.85rem !important;
+  border-radius: 10px !important;
+  border: 1.5px solid var(--rule-strong) !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: var(--body) !important;
+  font-size: 0.96875rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.pf-age-card {
+  background: rgba(15, 118, 110, 0.08) !important;
+  border: 1.5px solid rgba(15, 118, 110, 0.25) !important;
+  border-radius: 12px !important;
+  padding: 0.95rem 1.2rem !important;
+  box-shadow: none !important;
+}
+
+.pf-mini-label {
+  font-family: var(--body) !important;
+  font-size: 0.84375rem !important;
+  font-weight: 700 !important;
+  color: var(--omr) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.pf-age-card strong {
+  font-family: var(--display) !important;
+  font-size: 1.2rem !important;
+  color: var(--ink) !important;
+}
+
+.pf-age-card strong small {
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  color: var(--ink-soft) !important;
+}
+
+.pf-fit {
+  font-family: var(--body) !important;
+  font-size: 0.90625rem !important;
+  font-weight: 700 !important;
+  padding: 0.38rem 0.85rem !important;
+  border-radius: 999px !important;
+  background: var(--paper-2) !important;
+  border: 1.5px solid var(--omr) !important;
+  color: var(--omr) !important;
+}
+
+.pf-chip {
+  font-family: var(--body) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  padding: 0.52rem 1rem !important;
+  border-radius: 999px !important;
+  border: 1.5px solid var(--rule-strong) !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+.pf-chip.on {
+  background: var(--omr) !important;
+  border-color: var(--omr) !important;
+  color: #ffffff !important;
+}
+
+.pf-help,
+.pf-selected {
+  font-family: var(--body) !important;
+  font-size: 0.90625rem !important;
+  color: var(--ink-soft) !important;
+  line-height: 1.45 !important;
+}
+
+.pf-degrees {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.55rem !important;
+}
+
+.pf-degree {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  padding: 0.58rem 0.95rem !important;
+  border-radius: 12px !important;
+  border: 1.5px solid var(--rule-strong) !important;
+  background: var(--paper) !important;
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 0.45rem !important;
+  text-align: left !important;
+  transition: border-color 0.14s ease, background-color 0.14s ease !important;
+}
+
+.pf-degree strong {
+  font-family: var(--body) !important;
+  font-size: 0.96875rem !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  white-space: nowrap;
+}
+
+.pf-degree span {
+  font-family: var(--body) !important;
+  font-size: 0.875rem !important;
+  color: var(--ink-soft) !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+}
+
+.pf-degree.on {
+  background: rgba(15, 118, 110, 0.1) !important;
+  border-color: var(--omr) !important;
+  box-shadow: none !important;
+}
+
+.pf-degree.on strong {
+  color: var(--omr) !important;
+}
+
 /* Dark theme ("night") adjustments */
 /* Clear, high-contrast links & buttons */
 .btn-cta {

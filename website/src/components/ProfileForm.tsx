@@ -104,41 +104,90 @@ export function ProfileForm({
     });
   };
 
+  const [dobY, dobM, dobD] = (profile.dob || PROFILE_DOB_DEFAULT).split("-").map(Number);
+  const updateDob = (y: number, m: number, d: number) => {
+    const maxDay = new Date(y, m, 0).getDate();
+    const clampedD = Math.min(d, maxDay);
+    const dob = `${y}-${String(m).padStart(2, "0")}-${String(clampedD).padStart(2, "0")}`;
+    onChange({
+      ...profile,
+      dob,
+      age: ageOnDate(dob, profile.ageCutoff || PROFILE_CUTOFF_DEFAULT).years,
+    });
+  };
+
+  const CUTOFF_PRESETS = [
+    { iso: "2027-08-01", label: "1 Aug 2027 (UPSC/SSC)" },
+    { iso: "2027-01-01", label: "1 Jan 2027" },
+    { iso: "2027-07-01", label: "1 Jul 2027" },
+  ];
+
+  const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const YEARS = Array.from({ length: 48 }, (_, i) => 2012 - i);
+  const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
+
   return (
     <div className="profile-form">
       <div className="pf-row pf-dates">
-        <label className="pf-field">
+        <div className="pf-field">
           <span>Date of birth</span>
-          <input
-            type="date"
-            value={profile.dob}
-            max={profile.ageCutoff}
-            onChange={(e) => {
-              const dob = e.target.value;
-              onChange({
-                ...profile,
-                dob,
-                age: ageOnDate(dob, profile.ageCutoff || PROFILE_CUTOFF_DEFAULT).years,
-              });
-            }}
-          />
-        </label>
-        <label className="pf-field">
+          <div className="pf-dob-selects">
+            <select
+              aria-label="Birth day"
+              value={dobD || 15}
+              onChange={(e) => updateDob(dobY || 2002, dobM || 7, Number(e.target.value))}
+            >
+              {DAYS.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Birth month"
+              value={dobM || 7}
+              onChange={(e) => updateDob(dobY || 2002, Number(e.target.value), dobD || 15)}
+            >
+              {MONTHS_SHORT.map((name, idx) => (
+                <option key={name} value={idx + 1}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Birth year"
+              value={dobY || 2002}
+              onChange={(e) => updateDob(Number(e.target.value), dobM || 7, dobD || 15)}
+            >
+              {YEARS.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div className="pf-field">
           <span>Age cut-off date</span>
-          <input
-            type="date"
-            value={profile.ageCutoff}
-            min={profile.dob}
-            onChange={(e) => {
-              const ageCutoff = e.target.value;
-              onChange({
-                ...profile,
-                ageCutoff,
-                age: ageOnDate(profile.dob || PROFILE_DOB_DEFAULT, ageCutoff).years,
-              });
-            }}
-          />
-        </label>
+          <div className="pf-chips pf-cutoff-chips">
+            {CUTOFF_PRESETS.map((p) => (
+              <button
+                key={p.iso}
+                type="button"
+                className={`pf-chip ${profile.ageCutoff === p.iso ? "on" : ""}`}
+                onClick={() =>
+                  onChange({
+                    ...profile,
+                    ageCutoff: p.iso,
+                    age: ageOnDate(profile.dob || PROFILE_DOB_DEFAULT, p.iso).years,
+                  })
+                }
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="pf-age-card">
