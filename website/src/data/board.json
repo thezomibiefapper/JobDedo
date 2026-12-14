@@ -13,7 +13,7 @@
   "title": "UGC NET December 2026 Examination (NTA)",
   "slug": "ugc-net-december-2026-official",
   "orgLine": "NTA \u00b7 Exam \u00b7 14 Dec 2026",
-  "emblem": "static/img/emblem-academia.jpg",
+  "emblem": "/static/img/emblem-academia.jpg",
   "daysNum": "NOW",
   "daysSub": "TODAY",
   "tags": [
@@ -229,7 +229,7 @@
   "title": "UPSC Civil Services (CSE / IAS) 2027",
   "slug": "upsc-cse-2027-official-calendar",
   "orgLine": "UPSC \u00b7 Notification \u00b7 12 Jan 2027",
-  "emblem": "static/img/emblem-officer.jpg",
+  "emblem": "/static/img/emblem-officer.jpg",
   "daysNum": "29",
   "daysSub": "DAYS LEFT",
   "tags": [
@@ -364,7 +364,7 @@
   "title": "UPSC Civil Services (CSE / IAS) 2027",
   "slug": "upsc-cse-2027-official-calendar",
   "orgLine": "UPSC \u00b7 Application closes \u00b7 2 Feb 2027",
-  "emblem": "static/img/emblem-officer.jpg",
+  "emblem": "/static/img/emblem-officer.jpg",
   "daysNum": "50",
   "daysSub": "DAYS LEFT",
   "tags": [
@@ -418,7 +418,7 @@
   "title": "GATE 2027 Examination & Result Schedule (IIT Madras)",
   "slug": "gate-2027-schedule",
   "orgLine": "IIT Madras \u00b7 Exam \u00b7 6 Feb 2027",
-  "emblem": "static/img/emblem-engineering.jpg",
+  "emblem": "/static/img/emblem-engineering.jpg",
   "daysNum": "54",
   "daysSub": "DAYS LEFT",
   "tags": [
@@ -499,7 +499,7 @@
   "title": "GATE 2027 Examination & Result Schedule (IIT Madras)",
   "slug": "gate-2027-schedule",
   "orgLine": "IIT Madras \u00b7 Result \u00b7 19 Mar 2027",
-  "emblem": "static/img/emblem-engineering.jpg",
+  "emblem": "/static/img/emblem-engineering.jpg",
   "daysNum": "95",
   "daysSub": "DAYS LEFT",
   "tags": [
@@ -661,7 +661,7 @@
   "title": "UPSC Civil Services (CSE / IAS) 2027",
   "slug": "upsc-cse-2027-official-calendar",
   "orgLine": "UPSC \u00b7 Exam \u00b7 23 May 2027",
-  "emblem": "static/img/emblem-officer.jpg",
+  "emblem": "/static/img/emblem-officer.jpg",
   "daysNum": "160",
   "daysSub": "DAYS LEFT",
   "tags": [
@@ -796,7 +796,7 @@
   "title": "UPSC Civil Services (CSE / IAS) 2027",
   "slug": "upsc-cse-2027-official-calendar",
   "orgLine": "UPSC \u00b7 Exam \u00b7 20 Aug 2027",
-  "emblem": "static/img/emblem-officer.jpg",
+  "emblem": "/static/img/emblem-officer.jpg",
   "daysNum": "249",
   "daysSub": "DAYS LEFT",
   "tags": [

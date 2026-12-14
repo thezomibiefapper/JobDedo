@@ -711,39 +711,42 @@ button.mini-link:hover {
   color: var(--ink-soft) !important;
 }
 
-/* Dark theme adjustments */
-html[data-theme="dark"] .brand-sticker {
+/* Dark theme ("night") adjustments */
+[data-theme="night"] .brand-sticker {
   background: linear-gradient(145deg, #27272a 0%, #18181b 100%) !important;
   border-color: #f4f4f5 !important;
 }
 
-html[data-theme="dark"] .brand-dedo {
+[data-theme="night"] .brand-dedo {
   background: linear-gradient(110deg, #f87171 0%, #fb7185 45%, #fde047 55%, #f87171 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
 }
 
-html[data-theme="dark"] .hero-pill {
+[data-theme="night"] .hero-pill {
   background: var(--paper-2);
   border-color: var(--rule-strong);
+  color: var(--ink);
 }
 
-html[data-theme="dark"] .hero-pill:hover,
-html[data-theme="dark"] a.mini-link:hover,
-html[data-theme="dark"] button.mini-link:hover,
-html[data-theme="dark"] .footer-account-cta:hover {
+[data-theme="night"] .hero-pill:hover,
+[data-theme="night"] a.mini-link:hover,
+[data-theme="night"] button.mini-link:hover,
+[data-theme="night"] .footer-account-cta:hover {
   background: var(--paper) !important;
 }
 
-html[data-theme="dark"] .hero-pill.is-today {
-  background: rgba(217, 155, 24, 0.16);
+[data-theme="night"] .hero-pill.is-today {
+  background: rgba(217, 155, 24, 0.22);
+  color: var(--ink);
 }
 
-html[data-theme="dark"] .hero-pill.is-hot {
-  background: rgba(163, 27, 46, 0.2);
+[data-theme="night"] .hero-pill.is-hot {
+  background: rgba(163, 27, 46, 0.26);
+  color: var(--ink);
 }
 
-html[data-theme="dark"] .footer-pledge {
+[data-theme="night"] .footer-pledge {
   color: #86efac;
 }
