@@ -143,7 +143,8 @@ export function BoardPage() {
       <section className="hero" aria-labelledby="hero-h">
         <div className="hero-copy">
           <p className="hero-kicker">
-            <span className="live-dot" /> Exam Hall Notice Board · India
+            <span className="live-dot" />
+            <mark className="hero-kicker-highlight">unemployment no more please</mark>
           </p>
           <h1 id="hero-h">
             Know <span className="hero-serif">before</span>

@@ -167,7 +167,6 @@ export function Topbar() {
             <Icon name={item.icon} size={17} />
             <span>{item.label}</span>
             {item.path === "/sources" && <sup className="nav-new-blink">NEW</sup>}
-            {item.path === "/ask-ai" && <sup className="nav-beta-sup">BETA</sup>}
             {item.path === "/career" && <em className="nav-new">NEW</em>}
             {item.path === "/saved" && app.saved.length > 0 && (
               <em className="nav-count">{app.saved.length}</em>
