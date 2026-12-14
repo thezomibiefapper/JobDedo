@@ -694,7 +694,7 @@ fun ExamHubScreen(
                                 .padding(10.dp)
                         ) {
                             Text(
-                                text = "${rev.field}: ${rev.oldValue ?: "—"} → ${rev.newValue ?: "—"}",
+                                text = "${rev.field}: ${rev.oldValue ?: "-"} → ${rev.newValue ?: "-"}",
                                 fontFamily = MonoFont,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 12.sp,

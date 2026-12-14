@@ -764,7 +764,7 @@ fun CalendarScreen(
                     Spacer(Modifier.height(4.dp))
                     Text(
                         text = if (savedOnly && !isSignedIn && watches.isEmpty()) {
-                            "Sign in with Google to bookmark exams and jobs you care about — their Last Dates & Exam Dates will appear right here."
+                            "Sign in with Google to bookmark exams and jobs you care about - their Last Dates & Exam Dates will appear right here."
                         } else if (nextUpcomingDate != null && YearMonth.from(nextUpcomingDate) != visibleMonth) {
                             "Only real verified Last Dates and Exam Dates appear here. Jump directly to your next scheduled date."
                         } else if (hasAnyActiveFilter) {

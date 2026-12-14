@@ -148,7 +148,7 @@ export function ExamPage({ id }: { id: string }) {
           </div>
           <div>
             <span className="counter-mono">Days left</span>
-            <strong className="notice-count">{activeMilestone ? days : "—"}</strong>
+            <strong className="notice-count">{activeMilestone ? days : "-"}</strong>
             <span className="counter-mono">As on {fmtDate(SITE_TODAY)}</span>
           </div>
           <div>

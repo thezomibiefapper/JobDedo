@@ -34,7 +34,7 @@ export function SavedPage() {
           </h1>
           <p className="lede" style={{ marginBottom: 0 }}>
             Bookmarks, OMR reminders and watchlisted exams. Sign in to keep the desk together across
-            devices with a private sync code — no phone number, no spam.
+            devices with a private sync code - no phone number, no spam.
           </p>
         </div>
         <div className="page-head-stats">

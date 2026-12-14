@@ -44,7 +44,7 @@ export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; d
       `jobdedo-${milestone.slug}-${milestone.date}.ics`,
       icsForMilestones([milestone]),
     );
-    app.showToast("Calendar file downloaded — opens in Google / Apple Calendar");
+    app.showToast("Calendar file downloaded - opens in Google / Apple Calendar");
   };
 
   return (

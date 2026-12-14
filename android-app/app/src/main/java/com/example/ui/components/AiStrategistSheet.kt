@@ -403,7 +403,7 @@ fun AiStrategistSheet(
                     }
 
                     Text(
-                        text = "AI summary for quick guidance only — always verify final clauses on the official notification portal.",
+                        text = "AI summary for quick guidance only - always verify final clauses on the official notification portal.",
                         fontFamily = MonoFont,
                         fontSize = 10.sp,
                         color = colors.inkMuted

@@ -114,8 +114,8 @@ export function AboutPage() {
       <p>
         The JobDedo Android app is the same product in Compose: the same 32 verified deadlines,
         exam hubs, OMR reminders, eligibility engine, syllabus overlap radar, saved desk and free
-        career counselor. It now carries the same launcher icon as this site — the suited mascot
-        above the <strong>JobDedo</strong> wordmark with the BETA tag — plus the lively portrait and
+        career counselor. It now carries the same launcher icon as this site - the suited mascot
+        above the <strong>JobDedo</strong> wordmark with the BETA tag - plus the lively portrait and
         exact-degree profile.
       </p>
       <div className="android-parity">
@@ -153,14 +153,14 @@ export function AboutPage() {
         no paid server. Your own Puter account covers any AI usage, and the service may ask you to
         sign in once. The AI is given only the verified option list and is explicitly instructed not
         to invent fees, dates or eligibility. If it is unavailable, JobDedo falls back to a
-        deterministic plan built from the same verified list. AI is never the source of truth — the
+        deterministic plan built from the same verified list. AI is never the source of truth - the
         official portal is.
       </p>
 
       <h2>Why the OMR bubble strip?</h2>
       <p>
         Most deadline apps ask you to pick a &ldquo;notification preference&rdquo;. We wanted the
-        physical act of filling a bubble on an exam answer sheet — tactile, unmistakable, one tap
+        physical act of filling a bubble on an exam answer sheet - tactile, unmistakable, one tap
         before the deadline. Tap a bubble, arm a reminder, move on with your revision.
       </p>
 
@@ -237,7 +237,7 @@ export function PrivacyPage() {
       <p>
         In this preview build, everything is client-side: your candidate slip (qualification,
         exact degree, date of birth, cut-off date, category, state, target exam), bookmarks,
-        watches, source pauses, reminders and — if you choose to create one — your device account
+        watches, source pauses, reminders and - if you choose to create one - your device account
         name and optional email. These live under <code>jobalert_*_v1</code> keys in{" "}
         <code>localStorage</code>.
       </p>
@@ -247,7 +247,7 @@ export function PrivacyPage() {
         everything in this browser. The <strong>Google</strong> option activates when the site owner
         supplies a free Google OAuth client ID; it requests only your name, email and profile
         photo, and never your password. Cross-device restore works through a private sync code that
-        you copy yourself — it is encoded locally and is not uploaded to a JobDedo server. Anyone
+        you copy yourself - it is encoded locally and is not uploaded to a JobDedo server. Anyone
         with the code can read the contained slip and saved items, so treat it like a password.
       </p>
       <h2>What we never store</h2>
@@ -504,7 +504,7 @@ export function OptOutPage() {
       {submitted ? (
         <div className="optout-success">
           <Stamp tone="verified">Request logged</Stamp>
-          <h2>Thank you — your request is noted.</h2>
+          <h2>Thank you - your request is noted.</h2>
           <p>
             In this preview no request is sent to a server. In production it would enter the
             operator desk queue and the source would be paused immediately, with derived links

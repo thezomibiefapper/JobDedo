@@ -107,7 +107,7 @@ class ExamCycleForecastAiService(
             You are an Indian government & competitive exam calendar analyst inside the JobDedo app.
             Analyze the requested Indian exam or recruitment body's historical notification cycle.
             Write strictly in crisp, factual English with zero fluff, emojis, or hype.
-            Never fabricate an exact official notification as "released today" — clearly distinguish
+            Never fabricate an exact official notification as "released today" - clearly distinguish
             historical last-cycle release timing from the estimated next expected release window.
             Always ensure nextExpectedDateIso is a realistic YYYY-MM-DD date strictly AFTER today's date.
             """.trimIndent()

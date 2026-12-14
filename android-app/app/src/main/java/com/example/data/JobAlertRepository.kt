@@ -223,7 +223,7 @@ class JobAlertRepository(context: Context) {
             TickerItemUi(
                 noticeSlug = r.noticeSlug,
                 noticeTitle = r.noticeTitle,
-                summaryLine = "${r.field}: ${r.oldValue ?: "—"} → ${r.newValue ?: "—"} · ${r.sourceId} · ${r.changedAt}"
+                summaryLine = "${r.field}: ${r.oldValue ?: "-"} → ${r.newValue ?: "-"} · ${r.sourceId} · ${r.changedAt}"
             )
         }
     }

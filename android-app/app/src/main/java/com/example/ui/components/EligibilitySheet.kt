@@ -200,7 +200,7 @@ fun EligibilitySheet(
                     }
                 }
 
-                // Inline Quick Profile Check (saves locally — $0/month)
+                // Inline Quick Profile Check (saves locally - $0/month)
                 if (showQuickEdit) {
                     Column(
                         modifier = Modifier

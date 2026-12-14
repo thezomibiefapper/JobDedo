@@ -92,7 +92,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
         var totalSeen = 0
         var totalNew = 0
 
-        // Tier 0 ($0/month Static JSON Feed — e.g. free GitHub Actions + GitHub Pages catalog.json)
+        // Tier 0 ($0/month Static JSON Feed - e.g. free GitHub Actions + GitHub Pages catalog.json)
         if (remoteCatalogUrl.startsWith("https://")) {
             checked++
             onProgress("Fetching static JSON catalog…")

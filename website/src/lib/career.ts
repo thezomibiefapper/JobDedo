@@ -38,7 +38,7 @@ export const PATHWAYS: Pathway[] = [
   /* --------------------------- Open schooling --------------------------- */
   {
     id: "nios-secondary",
-    title: "NIOS Secondary — finish Class 10",
+    title: "NIOS Secondary - finish Class 10",
     provider: "National Institute of Open Schooling",
     providerShort: "NIOS",
     category: "open-school",
@@ -65,7 +65,7 @@ export const PATHWAYS: Pathway[] = [
   },
   {
     id: "nios-senior",
-    title: "NIOS Senior Secondary — finish Class 12",
+    title: "NIOS Senior Secondary - finish Class 12",
     provider: "National Institute of Open Schooling",
     providerShort: "NIOS",
     category: "open-school",
@@ -94,7 +94,7 @@ export const PATHWAYS: Pathway[] = [
   /* ------------------------------- IGNOU -------------------------------- */
   {
     id: "ignou-ug",
-    title: "IGNOU Bachelor's — B.A. / B.Com. / B.Sc. / BCA / BBA",
+    title: "IGNOU Bachelor's - B.A. / B.Com. / B.Sc. / BCA / BBA",
     provider: "Indira Gandhi National Open University",
     providerShort: "IGNOU",
     category: "degree",
@@ -121,7 +121,7 @@ export const PATHWAYS: Pathway[] = [
   },
   {
     id: "ignou-pg",
-    title: "IGNOU Master's — M.A. / M.Com. / M.Sc. / MCA",
+    title: "IGNOU Master's - M.A. / M.Com. / M.Sc. / MCA",
     provider: "Indira Gandhi National Open University",
     providerShort: "IGNOU",
     category: "degree",
@@ -132,7 +132,7 @@ export const PATHWAYS: Pathway[] = [
     duration: "2 years (programme-dependent)",
     cost: "Programme-wise official fee; check prospectus",
     costClass: "low",
-    why: "A recognised postgraduate degree for UGC NET, teaching, state PSC and promotion routes — without quitting your job.",
+    why: "A recognised postgraduate degree for UGC NET, teaching, state PSC and promotion routes - without quitting your job.",
     officialUrl: "https://www.ignou.ac.in/",
     admissionsUrl: "https://ignouadmission.samarth.edu.in/",
     sourceLabel: "IGNOU Common Prospectus Jan/July 2026",
@@ -147,7 +147,7 @@ export const PATHWAYS: Pathway[] = [
   },
   {
     id: "ignou-bed",
-    title: "IGNOU B.Ed. — teaching qualification",
+    title: "IGNOU B.Ed. - teaching qualification",
     provider: "Indira Gandhi National Open University",
     providerShort: "IGNOU",
     category: "degree",
@@ -167,13 +167,13 @@ export const PATHWAYS: Pathway[] = [
     steps: [
       "Check the B.Ed. entrance notification before applying.",
       "Confirm your UG marks and teaching-subject combination.",
-      "Watch the January cycle specifically — IGNOU B.Ed. is not offered in every session.",
+      "Watch the January cycle specifically - IGNOU B.Ed. is not offered in every session.",
     ],
     eligibilityNote: "IGNOU B.Ed. admission is through an entrance test and is offered in the January session only (per IGNOU regional admission guidance). Verify the current notification.",
   },
   {
     id: "ignou-phd",
-    title: "IGNOU Ph.D. — research route",
+    title: "IGNOU Ph.D. - research route",
     provider: "Indira Gandhi National Open University",
     providerShort: "IGNOU",
     category: "degree",
@@ -238,7 +238,7 @@ export const PATHWAYS: Pathway[] = [
     duration: "2 years (programme-dependent)",
     cost: "Official PG fee varies by programme; see SOL prospectus",
     costClass: "low",
-    why: "A Delhi University master's from home — useful for UGC NET, teaching, PSC and career progression.",
+    why: "A Delhi University master's from home - useful for UGC NET, teaching, PSC and career progression.",
     officialUrl: "https://sol.du.ac.in/",
     admissionsUrl: "https://sol.du.ac.in/",
     sourceLabel: "DUSOL official PG admissions page",
@@ -281,7 +281,7 @@ export const PATHWAYS: Pathway[] = [
   /* --------------------- State open universities ------------------------ */
   {
     id: "nsou",
-    title: "NSOU UG & PG — West Bengal open degree",
+    title: "NSOU UG & PG - West Bengal open degree",
     provider: "Netaji Subhas Open University",
     providerShort: "NSOU",
     category: "degree",
@@ -307,7 +307,7 @@ export const PATHWAYS: Pathway[] = [
   },
   {
     id: "baou",
-    title: "BAOU UG & PG — Gujarat open degree",
+    title: "BAOU UG & PG - Gujarat open degree",
     provider: "Dr. Babasaheb Ambedkar Open University",
     providerShort: "BAOU",
     category: "degree",
@@ -326,14 +326,14 @@ export const PATHWAYS: Pathway[] = [
     tags: ["Gujarat", "UGC-DEB", "State open university"],
     steps: [
       "Check whether your programme is ODL or online.",
-      "Keep your ABC ID and DEB ID ready — the portal asks for both.",
+      "Keep your ABC ID and DEB ID ready - the portal asks for both.",
       "Apply on the official BAOU admission portal only.",
     ],
     eligibilityNote: "Programme-specific; the university asks for ABC and DEB IDs. Verify the current programme page.",
   },
   {
     id: "braou",
-    title: "BRAOU UG & PG — Telangana open degree",
+    title: "BRAOU UG & PG - Telangana open degree",
     provider: "Dr. B.R. Ambedkar Open University",
     providerShort: "BRAOU",
     category: "degree",
@@ -359,7 +359,7 @@ export const PATHWAYS: Pathway[] = [
   },
   {
     id: "tnou",
-    title: "TNOU UG & PG — Tamil Nadu open degree",
+    title: "TNOU UG & PG - Tamil Nadu open degree",
     provider: "Tamil Nadu Open University",
     providerShort: "TNOU",
     category: "degree",
@@ -387,7 +387,7 @@ export const PATHWAYS: Pathway[] = [
   /* ----------------------------- Free skills --------------------------- */
   {
     id: "nptel",
-    title: "NPTEL free courses — engineering, science, management",
+    title: "NPTEL free courses - engineering, science, management",
     provider: "IITs & IISc via NPTEL",
     providerShort: "NPTEL",
     category: "skill",
@@ -412,7 +412,7 @@ export const PATHWAYS: Pathway[] = [
   },
   {
     id: "swayam",
-    title: "SWAYAM — free courses from Indian universities",
+    title: "SWAYAM - free courses from Indian universities",
     provider: "Ministry of Education, Government of India",
     providerShort: "SWAYAM",
     category: "skill",
@@ -437,7 +437,7 @@ export const PATHWAYS: Pathway[] = [
   },
   {
     id: "skill-india",
-    title: "Skill India Digital Hub — short vocational courses",
+    title: "Skill India Digital Hub - short vocational courses",
     provider: "Ministry of Skill Development & Entrepreneurship",
     providerShort: "Skill India",
     category: "skill",
@@ -462,7 +462,7 @@ export const PATHWAYS: Pathway[] = [
   },
   {
     id: "naps",
-    title: "NAPS apprenticeship — earn while you learn",
+    title: "NAPS apprenticeship - earn while you learn",
     provider: "Ministry of Skill Development & Entrepreneurship",
     providerShort: "NAPS",
     category: "apprenticeship",

@@ -1,5 +1,5 @@
 /* The JobDedo frog portrait.
-   The supplied PNG is rendered exactly once — never duplicated or masked —
+   The supplied PNG is rendered exactly once - never duplicated or masked -
    so the face can never ghost into a "third eye". Motion comes from six
    independent, very slow layers around the single portrait:
      1. idle bob + breath
@@ -76,7 +76,17 @@ export function Mascot({ badge = "" }: { badge?: string }) {
         <div className="mascot-bob">
           <div className="mascot-sway">
             <div className="mascot-art">
-              <img className="hero-mascot" src="/static/img/jobdedo-mascot.png" alt="" draggable={false} />
+              <img
+                className="hero-mascot"
+                src="/static/img/jobdedo-mascot.png"
+                alt=""
+                width={420}
+                height={434}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                draggable={false}
+              />
               {/* Motion 4: blink & eye glance on both eyes. */}
               <span className="mascot-eye-glint glint-left" />
               <span className="mascot-eye-glint glint-right" />
@@ -94,7 +104,7 @@ export function Mascot({ badge = "" }: { badge?: string }) {
       <span className="mascot-spark spark-a" />
       <span className="mascot-spark spark-b" />
 
-      {/* Motion 6: orbiting stationery — a deadline dot and a tiny stamp. */}
+      {/* Motion 6: orbiting stationery - a deadline dot and a tiny stamp. */}
       <span className="mascot-orbit">
         <span className="mascot-orbit-item orbit-dot" />
         <span className="mascot-orbit-item orbit-stamp">JD</span>

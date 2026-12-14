@@ -18,7 +18,16 @@ export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <a className="brand" href="#/" aria-label="JobDedo home">
       <span className="brand-sticker">
-        <img className="brand-img" src="/static/img/jobdedo-mark.svg" alt="" width={34} height={34} />
+        <img
+          className="brand-img"
+          src="/static/img/jobdedo-mark.svg"
+          alt=""
+          width={42}
+          height={42}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
+        />
       </span>
       <span className="brand-word">
         <span className="brand-job">Job</span>
