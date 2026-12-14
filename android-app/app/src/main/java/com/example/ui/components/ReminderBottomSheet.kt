@@ -87,7 +87,7 @@ fun ReminderBottomSheet(
 
     val hasTargetDate = !request.targetDateIso.isNullOrBlank()
     var daysBefore by remember(request) {
-        mutableIntStateOf(if (hasTargetDate) request.initialDaysBefore.coerceIn(1, 90) else 0)
+        mutableIntStateOf(if (hasTargetDate) request.initialDaysBefore.coerceIn(2, 90) else 0)
     }
     var notifyNew by remember(request) { mutableStateOf(true) }
     var savedScheduleLabel by remember(request) { mutableStateOf<String?>(null) }
@@ -203,7 +203,7 @@ fun ReminderBottomSheet(
                     Spacer(Modifier.height(10.dp))
 
                     // Quick OMR lead-time bubble presets
-                    val presets = listOf(1, 3, 7, 10, 14, 30)
+                    val presets = listOf(3, 7, 10, 14, 30)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -254,7 +254,7 @@ fun ReminderBottomSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(
-                            onClick = { if (daysBefore > 1) daysBefore-- },
+                            onClick = { if (daysBefore > 2) daysBefore-- },
                             modifier = Modifier.testTag("reminder_days_minus")
                         ) {
                             Icon(Icons.Filled.Remove, contentDescription = "Decrease days", tint = colors.ink)

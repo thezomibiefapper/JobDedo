@@ -310,13 +310,15 @@ export function EligibilityPage() {
                             <span className="counter-mono">Apply / exam date</span>
                             <strong>{fmtDate(milestone.date)}</strong>
                             <div className="elig-match-actions">
-                              <button
-                                type="button"
-                                className="mini-link"
-                                onClick={() => app.openReminder(milestone)}
-                              >
-                                <Icon name="bell" size={12} /> Remind
-                              </button>
+                              {milestone.daysLeft > 1 && (
+                                <button
+                                  type="button"
+                                  className="mini-link"
+                                  onClick={() => app.openReminder(milestone)}
+                                >
+                                  <Icon name="bell" size={12} /> Remind
+                                </button>
+                              )}
                               <a className="mini-link" href={`#/exam/${family.id}`}>
                                 Hub <Icon name="chevron" size={12} />
                               </a>
