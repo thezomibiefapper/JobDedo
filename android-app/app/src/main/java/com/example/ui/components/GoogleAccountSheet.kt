@@ -403,9 +403,9 @@ fun GoogleAccountBottomSheet(
 
                     Text(
                         text = if (!pendingBookmarkTitle.isNullOrBlank()) {
-                            "Sign in with Google to bookmark \"$pendingBookmarkTitle\" and track its dates in your Calendar & Saved tab."
+                            "Sign in with Google to bookmark \"$pendingBookmarkTitle\" and track its dates."
                         } else {
-                            "Bookmark exams and jobs you're interested in so they appear cleanly on your Calendar and Saved tab across devices."
+                            "Sync your saved exams, calendar, and reminders across devices."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
@@ -414,35 +414,35 @@ fun GoogleAccountBottomSheet(
                     )
                 }
 
-                // Clean benefit list with soft icon pills (zero heavy borders)
+                // Compact 3-line benefit list
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(14.dp),
                     color = colors.paper,
                     border = BorderStroke(1.dp, colors.rule)
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         CleanBenefitRow(
                             icon = Icons.Filled.BookmarkAdded,
                             tint = colors.omr,
-                            title = "Bookmark jobs & exams you care about",
-                            subtitle = "One tap saves them to your personal Saved desk."
+                            title = "Save exams & jobs to your desk",
+                            subtitle = ""
                         )
                         CleanBenefitRow(
                             icon = Icons.Filled.CalendarMonth,
                             tint = colors.cobalt,
-                            title = "See only your exams on the Calendar",
-                            subtitle = "Filter Last Dates & Exam Dates by your saved list."
+                            title = "Filter Calendar to only your exams",
+                            subtitle = ""
                         )
                         CleanBenefitRow(
                             icon = Icons.Filled.NotificationsActive,
                             tint = colors.verified,
                             title = "Keep reminders synced across phones",
-                            subtitle = "Your profile and OMR alerts restore automatically."
+                            subtitle = ""
                         )
                     }
                 }
@@ -931,7 +931,7 @@ private fun CleanBenefitRow(
 ) {
     val colors = LocalExamHallColors.current
     Row(
-        verticalAlignment = Alignment.Top,
+        verticalAlignment = if (subtitle.isNotBlank()) Alignment.Top else Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(
@@ -955,11 +955,13 @@ private fun CleanBenefitRow(
                 fontWeight = FontWeight.SemiBold,
                 color = colors.ink
             )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.inkSoft
-            )
+            if (subtitle.isNotBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSoft
+                )
+            }
         }
     }
 }
