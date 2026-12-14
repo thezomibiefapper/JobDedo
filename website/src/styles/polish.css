@@ -25,6 +25,9 @@
   --cobalt:         #2563eb;
   --iris:           #7c3aed;
   --focus:          #2563eb;
+  --display:        "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --body:           "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --serif:          "Playfair Display", Georgia, serif;
   --shadow:         0 2px 6px rgba(15, 23, 42, .05), 0 12px 28px rgba(15, 23, 42, .06);
 }
 
@@ -48,6 +51,61 @@
   --iris:           #a78bfa;
   --focus:          #60a5fa;
   --shadow:         0 2px 8px rgba(0, 0, 0, .5), 0 14px 32px rgba(0, 0, 0, .55);
+}
+
+/* 0. Frosted Header Strip & Pill Tabbar */
+.topbar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--rule) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="night"] .topbar {
+  background: rgba(17, 24, 39, 0.88) !important;
+  border-bottom: 1.5px solid var(--rule-strong) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.topbar-main {
+  padding-top: 0.72rem !important;
+  padding-bottom: 0.65rem !important;
+  gap: 1rem !important;
+}
+
+.tabbar {
+  gap: 0.45rem !important;
+  padding-top: 0.42rem !important;
+  padding-bottom: 0.52rem !important;
+  border-top: 1px dashed var(--rule) !important;
+}
+
+.tabbar-link {
+  border-radius: 999px !important;
+  padding: 0.45rem 0.95rem !important;
+  font-family: var(--body) !important;
+  font-size: 0.90625rem !important;
+  font-weight: 600 !important;
+  border-bottom: none !important;
+  color: var(--ink-soft) !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+.tabbar-link:hover {
+  background: var(--surface-subtle) !important;
+  color: var(--ink) !important;
+}
+
+.tabbar-link[aria-current="page"] {
+  background: rgba(37, 99, 235, 0.12) !important;
+  color: var(--omr) !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="night"] .tabbar-link[aria-current="page"] {
+  background: rgba(96, 165, 250, 0.16) !important;
+  color: var(--omr) !important;
 }
 
 /* 1. Shining, Larger Top-Left Logo & Wordmark */
@@ -133,7 +191,7 @@
 }
 
 .brand-beta {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.75rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.05em !important;
@@ -142,7 +200,7 @@
 }
 
 .brand-tag {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em !important;
@@ -173,7 +231,7 @@
 .source-chip,
 .stamp,
 .hint {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
 }
 
 .roll-no {
@@ -233,7 +291,7 @@
   border: 1.5px solid var(--rule-strong);
   background: var(--paper-2);
   color: var(--ink);
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.875rem;
   line-height: 1.25;
   text-decoration: none;
@@ -312,7 +370,7 @@
 }
 
 .start-step small {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   color: var(--ink-soft) !important;
   margin-top: 0.25rem;
@@ -352,7 +410,7 @@
 }
 
 .ticker-sources-link {
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink-soft);
@@ -396,7 +454,7 @@
 
 .ticker-item a {
   display: block;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.96875rem !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
@@ -410,7 +468,7 @@
 }
 
 .ticker-meta {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   line-height: 1.4 !important;
   color: var(--ink-soft) !important;
@@ -440,7 +498,7 @@
 
 .elig-match-meta,
 .elig-match-reason {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.90625rem !important;
   line-height: 1.48 !important;
   color: var(--ink-soft) !important;
@@ -456,7 +514,7 @@
 
 .elig-match-date .date-label,
 .elig-match-date span {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.84375rem !important;
   color: var(--ink-soft) !important;
 }
@@ -483,7 +541,7 @@ button.mini-link {
   border: 1.5px solid var(--rule-strong) !important;
   background: var(--paper) !important;
   color: var(--ink) !important;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
@@ -539,7 +597,7 @@ button.mini-link:hover {
   border-radius: 999px;
   background: rgba(163, 27, 46, 0.1);
   color: var(--omr) !important;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.8125rem !important;
   font-weight: 800 !important;
   margin-bottom: 0.5rem;
@@ -554,7 +612,7 @@ button.mini-link:hover {
 }
 
 .elig-how-grid p {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.9375rem !important;
   line-height: 1.55 !important;
   color: var(--ink-soft) !important;
@@ -583,7 +641,7 @@ button.mini-link:hover {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.9375rem;
   color: var(--ink);
 }
@@ -607,7 +665,7 @@ button.mini-link:hover {
 .plan-step p,
 .plan-step-list a,
 .career-goal span {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.9375rem !important;
   line-height: 1.5 !important;
 }
@@ -617,13 +675,13 @@ button.mini-link:hover {
 }
 
 .career-goal small {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   color: var(--ink-soft) !important;
 }
 
 .plan-step-num {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   font-weight: 800 !important;
 }
@@ -685,13 +743,13 @@ button.mini-link:hover {
 .pathway-title-wrap span {
   display: block;
   margin-top: 0.15rem;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   color: var(--ink-soft) !important;
 }
 
 .pathway-fit {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.8125rem !important;
   font-weight: 700 !important;
   padding: 0.25rem 0.65rem !important;
@@ -702,7 +760,7 @@ button.mini-link:hover {
 }
 
 .pathway-summary {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.96875rem !important;
   line-height: 1.55 !important;
   color: var(--ink) !important;
@@ -716,7 +774,7 @@ button.mini-link:hover {
 }
 
 .pathway-meta span {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.8125rem !important;
   font-weight: 600 !important;
   padding: 0.25rem 0.65rem !important;
@@ -750,7 +808,7 @@ button.mini-link:hover {
 }
 
 .pathway-specs dt {
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.8125rem;
   font-weight: 700;
   color: var(--ink-soft);
@@ -758,7 +816,7 @@ button.mini-link:hover {
 
 .pathway-specs dd {
   margin: 0;
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.90625rem;
   line-height: 1.45;
   color: var(--ink);
@@ -775,13 +833,13 @@ button.mini-link:hover {
 
 .pathway-verified {
   margin-left: auto;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.8125rem !important;
   color: var(--ink-muted) !important;
 }
 
 .counter-mono {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   font-weight: 600 !important;
 }
@@ -817,14 +875,14 @@ button.mini-link:hover {
 }
 
 .month-chip span {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.8125rem !important;
   color: var(--ink-soft);
 }
 
 .month-chip i {
   font-style: normal;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.84375rem !important;
   font-weight: 600;
   color: var(--ink-soft);
@@ -855,7 +913,7 @@ button.mini-link:hover {
 }
 
 .footer-brand-col p {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.90625rem !important;
   line-height: 1.55 !important;
   color: var(--ink-soft) !important;
@@ -872,7 +930,7 @@ button.mini-link:hover {
   border: 1.5px solid var(--rule-strong);
   background: var(--paper-2);
   color: var(--ink);
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   font-weight: 600;
   cursor: pointer;
@@ -888,14 +946,14 @@ button.mini-link:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   color: #166534;
   line-height: 1.4;
 }
 
 .footer-cols h3 {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.84375rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em !important;
@@ -904,7 +962,7 @@ button.mini-link:hover {
 }
 
 .footer-cols a {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.9375rem !important;
   line-height: 1.9 !important;
   color: var(--ink) !important;
@@ -915,13 +973,13 @@ button.mini-link:hover {
 }
 
 .footer-base {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.875rem !important;
   color: var(--ink-soft) !important;
 }
 
 .strip-closing-note {
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--omr);
@@ -940,7 +998,7 @@ button.mini-link:hover {
 }
 
 .signin-hero p {
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.9375rem !important;
   color: var(--ink-soft) !important;
   max-width: 38ch;
@@ -960,7 +1018,7 @@ button.mini-link:hover {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink);
@@ -980,7 +1038,7 @@ button.mini-link:hover {
   background: transparent;
   border: none;
   color: var(--ink-soft);
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.90625rem;
   font-weight: 600;
   text-align: center;
@@ -999,7 +1057,7 @@ button.mini-link:hover {
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-top: 1rem !important;
-  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-family: var(--body) !important;
   font-size: 0.84375rem !important;
   color: var(--ink-soft) !important;
 }
@@ -1025,7 +1083,7 @@ button.mini-link:hover {
   border-radius: 999px;
   background: var(--stamp-red);
   color: #ffffff;
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1095,7 +1153,7 @@ button.mini-link:hover {
 }
 
 .news-cat-pill {
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.78125rem;
   font-weight: 700;
   padding: 0.22rem 0.62rem;
@@ -1105,7 +1163,7 @@ button.mini-link:hover {
 }
 
 .news-verify-pill {
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.22rem 0.62rem;
@@ -1123,7 +1181,7 @@ button.mini-link:hover {
 }
 
 .news-feed-meta {
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.84375rem;
   color: var(--ink-soft);
   line-height: 1.45;
@@ -1144,7 +1202,7 @@ button.mini-link:hover {
   padding: 0.75rem 1rem;
   border-radius: 10px;
   background: var(--surface-subtle);
-  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 0.84375rem;
   line-height: 1.5;
   color: var(--ink-soft);
