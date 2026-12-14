@@ -5,6 +5,26 @@ import { useApp } from "../lib/store";
 import { MILESTONES, NOTICES, SOURCES, SECTORS } from "../lib/data";
 import newsFeed from "../data/news-feed.json";
 
+const ORG_PALETTE: Record<string, { bg: string; fg: string; code: string }> = {
+  "ssc.gov.in": { bg: "#9f1239", fg: "#ffffff", code: "SSC" },
+  "upsc.gov.in": { bg: "#1e293b", fg: "#fde047", code: "UPSC" },
+  "ibps.in": { bg: "#0f766e", fg: "#ffffff", code: "IBPS" },
+  "www.ibps.in": { bg: "#0f766e", fg: "#ffffff", code: "IBPS" },
+  "sbi.co.in": { bg: "#1d4ed8", fg: "#ffffff", code: "SBI" },
+  "sbi.bank.in": { bg: "#1d4ed8", fg: "#ffffff", code: "SBI" },
+  "rbi.org.in": { bg: "#1e3a8a", fg: "#facc15", code: "RBI" },
+  "www.rbi.org.in": { bg: "#1e3a8a", fg: "#facc15", code: "RBI" },
+  "nta.ac.in": { bg: "#4338ca", fg: "#ffffff", code: "NTA" },
+  "exams.nta.ac.in": { bg: "#4338ca", fg: "#ffffff", code: "NTA" },
+  "indianrailways.gov.in": { bg: "#047857", fg: "#ffffff", code: "RRB" },
+  "rrbapply.gov.in": { bg: "#047857", fg: "#ffffff", code: "RRB" },
+  "ctet.nic.in": { bg: "#0369a1", fg: "#ffffff", code: "CTET" },
+  "isro.gov.in": { bg: "#ea580c", fg: "#ffffff", code: "ISRO" },
+  "drdo.gov.in": { bg: "#334155", fg: "#38bdf8", code: "DRDO" },
+  "sebi.gov.in": { bg: "#1e40af", fg: "#ffffff", code: "SEBI" },
+  "www.sebi.gov.in": { bg: "#1e40af", fg: "#ffffff", code: "SEBI" },
+};
+
 function DomainLogo({
   domain,
   label,
@@ -14,24 +34,34 @@ function DomainLogo({
   label: string;
   size?: number;
 }) {
-  const [failed, setFailed] = useState(false);
-  const cleanHost = domain.replace(/^https?:\/\//, "").split("/")[0];
-  const initials = label
-    .replace(/[^A-Za-z0-9 ]/g, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() || "")
-    .join("") || cleanHost.slice(0, 2).toUpperCase();
+  const [useSeal, setUseSeal] = useState(false);
+  const cleanHost = domain.replace(/^https?:\/\//, "").split("/")[0].toLowerCase();
+  const preset = ORG_PALETTE[cleanHost];
+  const fallbackCode =
+    preset?.code ||
+    label
+      .replace(/[^A-Za-z0-9 ]/g, "")
+      .split(/\s+/)
+      .filter((w) => !["of", "and", "the", "for", "portal", "board"].includes(w.toLowerCase()))
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || "")
+      .join("") ||
+    cleanHost.slice(0, 3).toUpperCase();
 
-  if (failed || !cleanHost) {
+  if (useSeal || !cleanHost) {
     return (
       <span
         className="domain-logo-fallback"
-        style={{ width: size, height: size, fontSize: Math.max(12, Math.round(size * 0.34)) }}
+        style={{
+          width: size,
+          height: size,
+          fontSize: fallbackCode.length >= 4 ? Math.max(10, Math.round(size * 0.25)) : Math.max(11, Math.round(size * 0.3)),
+          background: preset?.bg || "linear-gradient(135deg, #0f766e 0%, #115e59 100%)",
+          color: preset?.fg || "#ffffff",
+        }}
         aria-hidden="true"
       >
-        {initials}
+        {fallbackCode}
       </span>
     );
   }
@@ -44,7 +74,10 @@ function DomainLogo({
       width={size}
       height={size}
       loading="lazy"
-      onError={() => setFailed(true)}
+      onLoad={(e) => {
+        if (e.currentTarget.naturalWidth <= 24) setUseSeal(true);
+      }}
+      onError={() => setUseSeal(true)}
     />
   );
 }
