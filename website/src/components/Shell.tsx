@@ -42,10 +42,15 @@ export function Topbar() {
   const app = useApp();
   const path = app.route.path;
   const [compact, setCompact] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
   const [searchExpanded, setSearchExpanded] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 70);
+    const onScroll = () => {
+      setCompact(window.scrollY > 70);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -168,6 +173,15 @@ export function Topbar() {
           </a>
         ))}
       </nav>
+      <div className="pepe-scroll-ribbon" aria-hidden="true">
+        <div className="pepe-ribbon-fill" style={{ width: `${scrollPct}%` }} />
+        <span
+          className="pepe-ribbon-runner"
+          style={{ left: `clamp(10px, ${scrollPct}%, calc(100% - 14px))` }}
+        >
+          <img src="/static/img/jobdedo-mark.svg" alt="" width={18} height={18} />
+        </span>
+      </div>
     </header>
   );
 }
