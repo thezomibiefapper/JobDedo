@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Emblem, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
-import { officialPyqUrlForFamily } from "../lib/pyqs";
 import {
   FAMILY_BY_ID,
   MILESTONES,
@@ -401,14 +400,14 @@ export function CalendarPage() {
                               Remind
                             </button>
                           )}
-                          <a
-                            className="mini-link"
-                            href={officialPyqUrlForFamily(m.family, fam?.sector, m.officialUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <button
+                            type="button"
+                            className="mini-link is-construction"
+                            disabled
+                            title="PYQs are under construction"
                           >
-                            PYQs <Icon name="external" size={11} />
-                          </a>
+                            PYQs · Under construction
+                          </button>
                         </div>
                       </div>
                     </article>
