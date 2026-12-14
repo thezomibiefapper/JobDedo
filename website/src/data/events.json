@@ -1,0 +1,322 @@
+[
+ {
+  "id": "01950001-0000-7000-8000-000000000001",
+  "exam": "UGC NET December 2026 Examination (NTA)",
+  "org": "NTA",
+  "kind": "exam",
+  "date": "2026-12-14",
+  "verified": true,
+  "source_id": "ugcnet",
+  "note": "Official NTA CBT dates: Dec 14\u201318 & Dec 21, 2026."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000002",
+  "exam": "IBPS RRB Officer Scale I, II & III 2026 Mains / Single Exam",
+  "org": "IBPS",
+  "kind": "job",
+  "date": "2026-12-20",
+  "verified": true,
+  "source_id": "ibps",
+  "note": "IBPS RRB Officer Scale I Mains & Scale II/III Single Exam."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000014",
+  "exam": "SBI Rajbhasha Adhikari (Specialist Cadre Officer JMGS-I) 2026",
+  "org": "SBI",
+  "kind": "job",
+  "date": "2026-12-20",
+  "verified": true,
+  "source_id": "sbi",
+  "note": "SBI Rajbhasha Adhikari (CRPD/SCO/2026-27/32) last date to apply."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000003",
+  "exam": "UPSC NDA & NA Examination (I) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2026-12-22",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "Last date to apply online (up to 6:00 PM IST)."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000004",
+  "exam": "UPSC Combined Defence Services (CDS I) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2026-12-22",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "Last date to apply online (up to 6:00 PM IST)."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000013",
+  "exam": "RBI Officers in Grade 'A' (DR) General \u2014 CSG Cadre 2026",
+  "org": "RBI",
+  "kind": "job",
+  "date": "2026-12-24",
+  "verified": true,
+  "source_id": "rbi",
+  "note": "RBI Grade 'A' (DR) General online application & fee closes (6:00 PM IST)."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000005",
+  "exam": "IBPS Customer Service Associate (Clerk) CRP CSA-XVI Mains",
+  "org": "IBPS",
+  "kind": "job",
+  "date": "2026-12-27",
+  "verified": true,
+  "source_id": "ibps",
+  "note": "IBPS CSA-XVI (Clerk) Mains Exam."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000015",
+  "exam": "SBI Specialist Cadre Officer (Circle Defence & CAPF Advisor) 2026",
+  "org": "SBI",
+  "kind": "job",
+  "date": "2026-12-31",
+  "verified": true,
+  "source_id": "sbi",
+  "note": "SBI CDBA & CAPF Advisor (CRPD/SCO/2026-27/33) last date to apply."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000009",
+  "exam": "UPSC Civil Services (CSE / IAS) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2027-01-12",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CSE 2027 official notification release."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000013",
+  "exam": "RBI Officers in Grade 'A' (DR) General \u2014 CSG Cadre 2026",
+  "org": "RBI",
+  "kind": "job",
+  "date": "2027-01-18",
+  "verified": true,
+  "source_id": "rbi",
+  "note": "RBI Grade 'A' (DR) General Online Exam (Paper I & II)."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000006",
+  "exam": "NTA JEE (Main) 2027 Session 1 & 2 Examination",
+  "org": "NTA",
+  "kind": "exam",
+  "date": "2027-01-20",
+  "verified": true,
+  "source_id": "nta-exams",
+  "note": "JEE Main 2027 Session 1 CBT: Jan 20, 21, 22, 23, 24 & 28, 2027."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000007",
+  "exam": "IBPS RRB Office Assistant (Clerk) Mains 2027",
+  "org": "IBPS",
+  "kind": "job",
+  "date": "2027-01-30",
+  "verified": true,
+  "source_id": "ibps",
+  "note": "IBPS RRB Office Assistant (Clerk) Mains Exam."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000008",
+  "exam": "UPSC Engineering Services (ESE / IES) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-01-31",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC ESE / IES 2027 Preliminary Examination."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000009",
+  "exam": "UPSC Civil Services (CSE / IAS) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2027-02-02",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CSE 2027 last date for online application."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000006",
+  "exam": "NTA JEE (Main) 2027 Session 1 & 2 Examination",
+  "org": "NTA",
+  "kind": "exam",
+  "date": "2027-02-03",
+  "verified": true,
+  "source_id": "nta-exams",
+  "note": "JEE Main 2027 Session 2 online registration closes."
+ },
+ {
+  "id": "01940001-0000-7000-8000-000000000001",
+  "exam": "GATE 2027 Examination & Result Schedule (IIT Madras)",
+  "org": "IIT Madras",
+  "kind": "exam",
+  "date": "2027-02-06",
+  "verified": true,
+  "source_id": "gate",
+  "note": "Six exam days: 6, 7, 13, 14, 20 and 21 Feb 2027."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000010",
+  "exam": "UPSC CAPF Assistant Commandant (AC) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-02-17",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CAPF (AC) 2027 official notification release."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000010",
+  "exam": "UPSC CAPF Assistant Commandant (AC) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-03-09",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CAPF (AC) 2027 last date to apply."
+ },
+ {
+  "id": "01940001-0000-7000-8000-000000000001",
+  "exam": "GATE 2027 Examination & Result Schedule (IIT Madras)",
+  "org": "IIT Madras",
+  "kind": "exam",
+  "date": "2027-03-19",
+  "verified": true,
+  "source_id": "gate",
+  "note": "Scorecards follow the result announcement."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000006",
+  "exam": "NTA JEE (Main) 2027 Session 1 & 2 Examination",
+  "org": "NTA",
+  "kind": "exam",
+  "date": "2027-04-02",
+  "verified": true,
+  "source_id": "nta-exams",
+  "note": "JEE Main 2027 Session 2 CBT window: Apr 2\u20137, 2027."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000003",
+  "exam": "UPSC NDA & NA Examination (I) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2027-04-11",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC NDA & NA (I) 2027 written examination."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000004",
+  "exam": "UPSC Combined Defence Services (CDS I) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-04-11",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CDS (I) 2027 written examination."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000011",
+  "exam": "UPSC NDA & NA Examination (II) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2027-05-12",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC NDA & NA (II) 2027 official notification release."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000012",
+  "exam": "UPSC Combined Defence Services (CDS II) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-05-12",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CDS (II) 2027 official notification release."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000009",
+  "exam": "UPSC Civil Services (CSE / IAS) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2027-05-23",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC Civil Services Prelims 2027."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000011",
+  "exam": "UPSC NDA & NA Examination (II) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2027-06-01",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC NDA & NA (II) 2027 last date to apply online."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000012",
+  "exam": "UPSC Combined Defence Services (CDS II) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-06-01",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CDS (II) 2027 last date to apply online."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000008",
+  "exam": "UPSC Engineering Services (ESE / IES) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-06-18",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC ESE / IES 2027 Main Examination."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000010",
+  "exam": "UPSC CAPF Assistant Commandant (AC) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-07-04",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CAPF (AC) 2027 written examination."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000009",
+  "exam": "UPSC Civil Services (CSE / IAS) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2027-08-20",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC Civil Services Mains 2027."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000011",
+  "exam": "UPSC NDA & NA Examination (II) 2027",
+  "org": "UPSC",
+  "kind": "exam",
+  "date": "2027-09-19",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC NDA & NA (II) 2027 written examination."
+ },
+ {
+  "id": "01950001-0000-7000-8000-000000000012",
+  "exam": "UPSC Combined Defence Services (CDS II) 2027",
+  "org": "UPSC",
+  "kind": "job",
+  "date": "2027-09-19",
+  "verified": true,
+  "source_id": "upsc",
+  "note": "UPSC CDS (II) 2027 written examination."
+ }
+]

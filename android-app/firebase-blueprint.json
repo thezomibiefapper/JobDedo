@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Signed-In Gmail User Profile",
+      "description": "Profile recorded automatically when a user signs into JobDedo with Google (Gmail), used for account backup and owner Google Sheet sync.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID." },
+        "email": { "type": "string", "description": "Verified Gmail address from Firebase Auth token." },
+        "displayName": { "type": "string", "description": "User full name from Google profile." },
+        "photoUrl": { "type": "string", "description": "Optional HTTPS Google avatar URL." },
+        "qualification": { "type": "string", "description": "Selected exam qualification level." },
+        "category": { "type": "string", "description": "Selected reservation category." },
+        "homeState": { "type": "string", "description": "Selected Indian State/UT code." },
+        "dobIso": { "type": "string", "description": "Optional ISO date of birth." },
+        "signInCount": { "type": "integer", "description": "Cumulative Google sign-in count." },
+        "firstSignInAt": { "type": "string", "format": "date-time" },
+        "lastSignInAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "qualification", "category", "homeState", "dobIso", "signInCount", "firstSignInAt", "lastSignInAt"]
+    },
+    "SheetSyncConfig": {
+      "title": "Google Sheet Apps Script Sync Config",
+      "description": "Owner-managed Google Apps Script Web App URL for forwarding Gmail sign-ins into the owner's Google Drive Sheet.",
+      "type": "object",
+      "properties": {
+        "webhookUrl": { "type": "string", "description": "Validated https://script.google.com/macros/s/.../exec URL." },
+        "enabled": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["webhookUrl", "enabled", "updatedBy", "updatedAt"]
+    },
+    "Watch": {
+      "title": "Exam Watch and OMR Reminder",
+      "description": "A user's watched Indian government exam family or specific notice deadline reminder synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the watch owner." },
+        "familyId": { "type": "string", "description": "Exam family slug/id such as gate, ugc-net, upsc-cse, ssc-cgl." },
+        "noticeId": { "type": "string", "description": "Optional specific notice ID tied to an OMR bubble pick." },
+        "noticeTitle": { "type": "string", "description": "Human-readable exam or notice title displayed in the watch list." },
+        "targetDateIso": { "type": "string", "description": "Optional target milestone ISO date YYYY-MM-DD." },
+        "stageLabel": { "type": "string", "description": "Optional milestone stage label such as Application deadline or Exam date." },
+        "notifyNew": { "type": "boolean", "description": "Whether to notify when new verified notices drop for this exam family." },
+        "daysBefore": { "type": "integer", "description": "OMR bubble lead time in days before targetDateIso (0 means no date reminder; 1..90 active)." },
+        "active": { "type": "boolean", "description": "Whether the watch and scheduled reminder are currently active." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "familyId", "noticeTitle", "notifyNew", "daysBefore", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user Gmail profile directory (self-read/write; owner admin list)."
+    },
+    "/app_config/sheets_sync": {
+      "schema": { "$ref": "#/entities/SheetSyncConfig" },
+      "description": "Owner-configured Google Apps Script webhook URL for automatic Google Sheet sync."
+    },
+    "/users/{userId}/watches/{watchId}": {
+      "schema": { "$ref": "#/entities/Watch" },
+      "description": "Per-user private exam watches and OMR bubble reminders synced when signed in with Google."
+    }
+  }
+}

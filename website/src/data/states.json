@@ -1,0 +1,146 @@
+[
+ {
+  "code": "AP",
+  "label": "Andhra Pradesh (APPSC / Police)"
+ },
+ {
+  "code": "AR",
+  "label": "Arunachal Pradesh (APPSC / APSSB)"
+ },
+ {
+  "code": "AS",
+  "label": "Assam (APSC / SLPRB)"
+ },
+ {
+  "code": "BR",
+  "label": "Bihar (BPSC / BSSC / CSBC)"
+ },
+ {
+  "code": "CG",
+  "label": "Chhattisgarh (CGPSC / Vyapam)"
+ },
+ {
+  "code": "GA",
+  "label": "Goa (Goa PSC / Staff Selection)"
+ },
+ {
+  "code": "GJ",
+  "label": "Gujarat (GPSC / GSSSB)"
+ },
+ {
+  "code": "HR",
+  "label": "Haryana (HPSC / HSSC / HKRNL)"
+ },
+ {
+  "code": "HP",
+  "label": "Himachal Pradesh (HPPSC / HPRCA)"
+ },
+ {
+  "code": "JH",
+  "label": "Jharkhand (JPSC / JSSC)"
+ },
+ {
+  "code": "KA",
+  "label": "Karnataka (KPSC / KEA / KSP)"
+ },
+ {
+  "code": "KL",
+  "label": "Kerala (Kerala PSC)"
+ },
+ {
+  "code": "MP",
+  "label": "Madhya Pradesh (MPPSC / MPESB)"
+ },
+ {
+  "code": "MH",
+  "label": "Maharashtra (MPSC / MahaBharti)"
+ },
+ {
+  "code": "MN",
+  "label": "Manipur (MPSC / SSC)"
+ },
+ {
+  "code": "ML",
+  "label": "Meghalaya (Meghalaya PSC)"
+ },
+ {
+  "code": "MZ",
+  "label": "Mizoram (Mizoram PSC)"
+ },
+ {
+  "code": "NL",
+  "label": "Nagaland (NPSC / NSSB)"
+ },
+ {
+  "code": "OD",
+  "label": "Odisha (OPSC / OSSSC / OSSC)"
+ },
+ {
+  "code": "PB",
+  "label": "Punjab (PPSC / PSSSB)"
+ },
+ {
+  "code": "RJ",
+  "label": "Rajasthan (RPSC / RSSB)"
+ },
+ {
+  "code": "SK",
+  "label": "Sikkim (SPSC)"
+ },
+ {
+  "code": "TN",
+  "label": "Tamil Nadu (TNPSC / TNUSRB / TRB)"
+ },
+ {
+  "code": "TS",
+  "label": "Telangana (TGPSC / TSLPRB)"
+ },
+ {
+  "code": "TR",
+  "label": "Tripura (TPSC / TRBT)"
+ },
+ {
+  "code": "UP",
+  "label": "Uttar Pradesh (UPPSC / UPSSSC)"
+ },
+ {
+  "code": "UK",
+  "label": "Uttarakhand (UKPSC / UKSSSC)"
+ },
+ {
+  "code": "WB",
+  "label": "West Bengal (WBPSC / WBSSC / WBPRB)"
+ },
+ {
+  "code": "AN",
+  "label": "Andaman & Nicobar (UT)"
+ },
+ {
+  "code": "CH",
+  "label": "Chandigarh (UT Admin / Police)"
+ },
+ {
+  "code": "DN",
+  "label": "Dadra & Nagar Haveli and Daman & Diu (UT)"
+ },
+ {
+  "code": "DL",
+  "label": "Delhi (DSSSB / Delhi Police)"
+ },
+ {
+  "code": "JK",
+  "label": "Jammu & Kashmir (JKPSC / JKSSB)"
+ },
+ {
+  "code": "LA",
+  "label": "Ladakh (LAHDC / SSRB)"
+ },
+ {
+  "code": "LD",
+  "label": "Lakshadweep (UT)"
+ },
+ {
+  "code": "PY",
+  "label": "Puducherry (Govt / JIPMER)"
+ }
+]

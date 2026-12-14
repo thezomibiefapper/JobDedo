@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">JobDedo</string>
+    <string name="nav_board">Board</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_watches">Watches</string>
+    <string name="nav_sources">Sources</string>
+    <string name="hero_kicker">Exam Hall Notice Board · India</string>
+    <string name="hero_title_pre">Know </string>
+    <string name="hero_title_accent">before</string>
+    <string name="hero_title_post"> the notice goes up.</string>
+    <string name="hero_lede">Government exam and job dates, checked against official portals. No ads, no noise. Fill a bubble on the strip; we remind you on time.</string>
+    <string name="action_set_reminder">Set reminder</string>
+    <string name="action_watch_exam">Watch exam</string>
+    <string name="action_open_official">Open official site</string>
+    <string name="action_share_card">Share admit card</string>
+    <string name="action_export_ics">Export .ics calendar</string>
+    <string name="action_scan_now">Scan feeds now</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="theme_night_lamp">Night lamp</string>
+    <string name="theme_day_paper">Day paper</string>
+    <string name="disclaimer_official">We link to the official notice. Always confirm on the conducting body\'s site.</string>
+    <string name="reminder_channel_name">Exam Deadline Reminders</string>
+    <string name="reminder_channel_desc">Quiet 09:00 IST alerts for your chosen OMR bubbles and watched exam notifications.</string>
+    <string name="cd_search">Open quick command search</string>
+    <string name="cd_theme_toggle">Toggle Night Before dark theme</string>
+    <string name="cd_scan_status">View source scan health</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_share_admit_card">Share admit card image</string>
+    <string name="cd_delete_watch">Delete exam watch</string>
+    <string name="cd_open_desk">Open Verification Desk</string>
+</resources>

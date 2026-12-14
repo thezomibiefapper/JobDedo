@@ -1,0 +1,38 @@
+[
+ {
+  "code": "10th",
+  "label": "10th Pass"
+ },
+ {
+  "code": "12th",
+  "label": "12th Pass / Inter"
+ },
+ {
+  "code": "iti_diploma",
+  "label": "ITI / Diploma"
+ },
+ {
+  "code": "graduate",
+  "label": "Any Graduate"
+ },
+ {
+  "code": "engineering",
+  "label": "B.E. / B.Tech"
+ },
+ {
+  "code": "postgrad",
+  "label": "Post Graduate / MBA / MCA / PhD"
+ },
+ {
+  "code": "medical",
+  "label": "MBBS / Nursing / Medical"
+ },
+ {
+  "code": "teaching",
+  "label": "B.Ed / D.El.Ed / TET"
+ },
+ {
+  "code": "law",
+  "label": "LLB / Law"
+ }
+]
