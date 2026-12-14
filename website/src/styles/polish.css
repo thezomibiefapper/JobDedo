@@ -168,9 +168,11 @@
 
 .brand-word {
   position: relative;
-  font-size: 1.65rem !important;
+  font-family: var(--display) !important;
+  font-style: normal !important;
+  font-size: 1.55rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.03em !important;
   line-height: 1 !important;
   display: inline-flex;
   align-items: baseline;
@@ -192,11 +194,12 @@
 
 .brand-beta {
   font-family: var(--body) !important;
-  font-size: 0.75rem !important;
+  font-size: 0.6rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.05em !important;
-  padding: 0.22rem 0.55rem !important;
-  border-radius: 999px !important;
+  letter-spacing: 0.06em !important;
+  padding: 0.1rem 0.36rem !important;
+  border-radius: 5px !important;
+  vertical-align: middle;
 }
 
 .brand-tag {

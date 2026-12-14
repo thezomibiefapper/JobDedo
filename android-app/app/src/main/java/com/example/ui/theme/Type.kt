@@ -10,7 +10,7 @@ import com.example.R
 
 val DisplayFont = FontFamily(Font(R.font.bricolage_grotesque, FontWeight.Normal))
 val EditorialSerifFont = FontFamily(Font(R.font.instrument_serif, FontWeight.Normal))
-val BrandLogoFont = FontFamily(Font(R.font.playfair_display, FontWeight.Normal))
+val BrandLogoFont = FontFamily(Font(R.font.bricolage_grotesque, FontWeight.ExtraBold))
 val BodyFont = FontFamily(Font(R.font.instrument_sans, FontWeight.Normal))
 val MonoFont = FontFamily(Font(R.font.ibm_plex_mono, FontWeight.Normal))
 
