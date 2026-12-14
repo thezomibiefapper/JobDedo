@@ -184,34 +184,6 @@ export function SourcesPage() {
             );
           })}
         </div>
-
-        <p className="news-disclaimer">
-          <Icon name="shield" size={14} /> {newsFeed.disclaimer}
-        </p>
-      </section>
-
-      <section className="source-policy" aria-label="Verification policy">
-        <div>
-          <Stamp tone="verified">Official date</Stamp>
-          <p>
-            Parsed from or verified against the conducting body&apos;s own domain. Only these become
-            a milestone on the board.
-          </p>
-        </div>
-        <div>
-          <Stamp tone="reported">Reported</Stamp>
-          <p>
-            Seen on a discovery feed and queued for cross-check. Never a headline, never an
-            automatic &quot;new notice&quot; alert.
-          </p>
-        </div>
-        <div>
-          <Stamp tone="muted">Sample</Stamp>
-          <p>
-            We do not publish sample dates. If a date isn&apos;t official, it doesn&apos;t go on
-            the paper.
-          </p>
-        </div>
       </section>
 
       <div className="source-toolbar">
