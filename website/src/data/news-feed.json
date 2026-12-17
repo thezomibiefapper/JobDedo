@@ -1,6 +1,6 @@
 {
-  "lastCheckedIst": "16 Dec 2026, 17:23 IST",
-  "contentHash": "52716c2af75ab808",
+  "lastCheckedIst": "17 Dec 2026, 11:55 IST",
+  "contentHash": "656eb7279666ee32",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -13,14 +13,14 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 20,
-    "heldUnverified": 10
+    "publishedCount": 16,
+    "heldUnverified": 14
   },
   "boardAudit": {
     "officialUrlsChecked": 7,
     "officialUrlsLive": 6,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 26,
+    "androidCatalogUrlsLive": 27,
     "tlsWarningCount": 1,
     "failedUrls": [
       {
@@ -37,28 +37,6 @@
   ],
   "items": [
     {
-      "id": "allahabad-high-court-puts-on-hold-single-bench-o",
-      "title": "Allahabad High Court puts on hold single-bench order for re-exam in UPPSC recruitment case",
-      "category": "Notification",
-      "kind": "job",
-      "conductingBody": "UPPSC",
-      "officialDomain": "uppsc.up.nic.in",
-      "officialUrl": "https://uppsc.up.nic.in",
-      "official_url": "https://uppsc.up.nic.in",
-      "published_at": "2026-12-16",
-      "discoveredOn": [
-        "India Today"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "UPPSC challenges Allahabad HC order cancelling APO, UPPCS 2025 exams; seeks stay - ANI News",
-      "officialPortalLive": true,
-      "officialNoticeMatched": true,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
-      "summary": "UPPSC · Notification (Triple Verified). Verify directly on uppsc.up.nic.in."
-    },
-    {
       "id": "allahabad-hc-puts-uppsc-pcs-prelims-exam-result",
       "title": "Allahabad HC puts UPPSC PCS Prelims exam result 2026 on hold",
       "category": "Result",
@@ -67,7 +45,7 @@
       "officialDomain": "uppsc.up.nic.in",
       "officialUrl": "https://uppsc.up.nic.in",
       "official_url": "https://uppsc.up.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "The Indian Express",
         "Telegraph India",
@@ -79,7 +57,7 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in."
     },
     {
@@ -91,65 +69,43 @@
       "officialDomain": "ugcnet.nta.nic.in",
       "officialUrl": "https://ugcnet.nta.nic.in",
       "official_url": "https://ugcnet.nta.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Shiksha.com",
+        "India Today",
         "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CSIR UGC NET December 2026 admit card released at csirnet.nta.nic.in: Direct link to download hall ticket - The Times of",
+      "googleEvidenceTitle": "CSIR UGC NET december 2026 admit card out at csirnet.nta.nic.in: Direct link to download hall ticket here - India Today",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "NTA UGC NET · Admit Card (Triple Verified). Verify directly on ugcnet.nta.nic.in."
     },
     {
-      "id": "ctet-admit-card-2026-released-for-december-12-13",
-      "title": "CTET admit card 2026 released for December 12, 13 exams at ctet.nic.in: Direct link to download hall tick",
+      "id": "ctet-admit-card-2026-out-download-december-12-an",
+      "title": "CTET Admit Card 2026 (OUT): Download December 12 and 13 Exam Hall Ticket PDF at ctet.nic.in",
       "category": "Admit Card",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
       "officialDomain": "ctet.nic.in",
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
-        "The Times of India",
-        "Jagran Josh"
+        "Jagran Josh",
+        "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET Admit Card 2026 (OUT): Download December 12 and 13 Exam Hall Ticket PDF at ctet.nic.in - Jagran Josh",
+      "googleEvidenceTitle": "CTET admit card 2026 released for December 12, 13 exams at ctet.nic.in: Direct link to download hall tick - The Times of",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in."
-    },
-    {
-      "id": "ssc-je-answer-key-2026-released-for-telecommunic",
-      "title": "SSC JE Answer Key 2026 Released for Telecommunication Paper; Vacancies Revised",
-      "category": "Answer Key",
-      "kind": "exam",
-      "conductingBody": "SSC",
-      "officialDomain": "ssc.gov.in",
-      "officialUrl": "https://ssc.gov.in",
-      "official_url": "https://ssc.gov.in",
-      "published_at": "2026-12-16",
-      "discoveredOn": [
-        "Telegraph India",
-        "Jagran Josh"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "SSC JE Answer Key 2026 OUT: Download Paper l (Telecom) Response Sheet PDF at ssc.gov.in - Jagran Josh",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
-      "summary": "SSC · Answer Key (Triple Verified). Verify directly on ssc.gov.in."
     },
     {
       "id": "upsc-epfo-apfc-admit-card-2026-released-at-upsco",
@@ -160,7 +116,7 @@
       "officialDomain": "upsc.gov.in",
       "officialUrl": "https://upsc.gov.in",
       "official_url": "https://upsc.gov.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Drishti IAS",
         "Career Power",
@@ -173,7 +129,7 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "UPSC · Admit Card (Triple Verified). Verify directly on upsc.gov.in."
     },
     {
@@ -185,7 +141,7 @@
       "officialDomain": "upsc.gov.in",
       "officialUrl": "https://www.upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf",
       "official_url": "https://www.upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "UPSC Official"
       ],
@@ -195,7 +151,7 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "UPSC · Exam Update (Double Verified). Verify directly on upsc.gov.in."
     },
     {
@@ -207,7 +163,7 @@
       "officialDomain": "upsc.gov.in",
       "officialUrl": "https://www.upsc.gov.in/uploads/2026/12/AdvtNo-15-2026-Engl-111226.pdf",
       "official_url": "https://www.upsc.gov.in/uploads/2026/12/AdvtNo-15-2026-Engl-111226.pdf",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "UPSC Official"
       ],
@@ -217,8 +173,30 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "UPSC · Exam Update (Double Verified). Verify directly on upsc.gov.in."
+    },
+    {
+      "id": "allahabad-high-court-stays-single-bench-orders-c",
+      "title": "Allahabad High Court stays single Bench orders cancelling three UPPSC recruitment results",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "UPPSC",
+      "officialDomain": "uppsc.up.nic.in",
+      "officialUrl": "https://uppsc.up.nic.in",
+      "official_url": "https://uppsc.up.nic.in",
+      "published_at": "2026-12-17",
+      "discoveredOn": [
+        "The Hindu"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "Allahabad HC stays single-bench order directing re-exam in UPPSC recruitment matter | Education - Hindustan Times",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
+      "summary": "UPPSC · Notification (Double Verified). Verify directly on uppsc.up.nic.in."
     },
     {
       "id": "csir-ugc-net-december-2026-admit-card-out-for-al",
@@ -229,17 +207,17 @@
       "officialDomain": "ugcnet.nta.nic.in",
       "officialUrl": "https://ugcnet.nta.nic.in",
       "official_url": "https://ugcnet.nta.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Telegraph India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CSIR UGC NET december 2026 admit card out at csirnet.nta.nic.in: Direct link to download hall ticket here - India Today",
+      "googleEvidenceTitle": "Joint CSIR UGC NET Admit Card 2026 OUT @csirnet.nta.nic.in; Get Link to Download December Hall Ticket - Shiksha.com",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "NTA UGC NET · Admit Card (Double Verified). Verify directly on ugcnet.nta.nic.in."
     },
     {
@@ -251,17 +229,17 @@
       "officialDomain": "ugcnet.nta.nic.in",
       "officialUrl": "https://ugcnet.nta.nic.in",
       "official_url": "https://ugcnet.nta.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Education Times"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CSIR UGC NET December 2026 Admit Card Out for All Exam Dates; Check Subject-Wise Schedule - Telegraph India",
+      "googleEvidenceTitle": "Joint CSIR UGC NET Admit Card 2026 OUT @csirnet.nta.nic.in; Get Link to Download December Hall Ticket - Shiksha.com",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "NTA UGC NET · Admit Card (Double Verified). Verify directly on ugcnet.nta.nic.in."
     },
     {
@@ -273,7 +251,7 @@
       "officialDomain": "ctet.nic.in",
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "India Today"
       ],
@@ -283,51 +261,7 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
-      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
-    },
-    {
-      "id": "ctet-admit-card-2026-out-at-ctet-nic-in-download",
-      "title": "CTET Admit Card 2026 Out at ctet.nic.in: Download Exam Hall Ticket PDF Link Active",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "CBSE CTET",
-      "officialDomain": "ctet.nic.in",
-      "officialUrl": "https://ctet.nic.in",
-      "official_url": "https://ctet.nic.in",
-      "published_at": "2026-12-16",
-      "discoveredOn": [
-        "Jagran Josh"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET Admit Card 2026 Released at ctet.nic.in, December Exam Hall Ticket Login Link Active - Career Power",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
-      "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
-    },
-    {
-      "id": "ctet-admit-card-2026-out-ctet-nic-in-download-de",
-      "title": "CTET Admit Card 2026 OUT @ctet.nic.in , Download December Hall Ticket PDF",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "CBSE CTET",
-      "officialDomain": "ctet.nic.in",
-      "officialUrl": "https://ctet.nic.in",
-      "official_url": "https://ctet.nic.in",
-      "published_at": "2026-12-16",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET Admit Card 2026 Released at ctet.nic.in, December Exam Hall Ticket Login Link Active - Career Power",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
@@ -339,17 +273,17 @@
       "officialDomain": "ctet.nic.in",
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Hindustan Times"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET Admit Card 2026 released at ctet.nic.in: How to download hall ticket - Business Standard",
+      "googleEvidenceTitle": "CTET Admit Card 2026 Released at ctet.nic.in, December Exam Hall Ticket Login Link Active - Career Power",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
@@ -361,7 +295,7 @@
       "officialDomain": "ctet.nic.in",
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Deccan Herald"
       ],
@@ -371,7 +305,7 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
@@ -383,7 +317,7 @@
       "officialDomain": "ctet.nic.in",
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "EdexLive"
       ],
@@ -393,7 +327,7 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "CBSE CTET · Result (Double Verified). Verify directly on ctet.nic.in."
     },
     {
@@ -405,7 +339,7 @@
       "officialDomain": "ctet.nic.in",
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Hindustan Times"
       ],
@@ -415,7 +349,7 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in."
     },
     {
@@ -427,7 +361,7 @@
       "officialDomain": "dsssb.delhi.gov.in",
       "officialUrl": "https://dsssb.delhi.gov.in",
       "official_url": "https://dsssb.delhi.gov.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Jagran Josh"
       ],
@@ -437,30 +371,8 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in."
-    },
-    {
-      "id": "esic-mo-recruitment-2026-apply-for-871-insurance",
-      "title": "ESIC MO recruitment 2026: Apply for 871 Insurance Medical Officer posts through UPSC CMSE at esic.gov.in",
-      "category": "Notification",
-      "kind": "job",
-      "conductingBody": "UPSC",
-      "officialDomain": "upsc.gov.in",
-      "officialUrl": "https://upsc.gov.in",
-      "official_url": "https://upsc.gov.in",
-      "published_at": "2026-12-16",
-      "discoveredOn": [
-        "India Today"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "ESIC MO Recruitment 2026 through UPSC CMSE: Apply for 871 Insurance Medical Officer posts at esic.gov.in, details here |",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
-      "summary": "UPSC · Notification (Double Verified). Verify directly on upsc.gov.in."
     },
     {
       "id": "goa-ssc-group-c-recruitment-2026-676-vacancies-a",
@@ -471,7 +383,7 @@
       "officialDomain": "ssc.gov.in",
       "officialUrl": "https://ssc.gov.in",
       "official_url": "https://ssc.gov.in",
-      "published_at": "2026-12-16",
+      "published_at": "2026-12-17",
       "discoveredOn": [
         "Adda247"
       ],
@@ -481,7 +393,7 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "16 Dec 2026, 17:23 IST",
+      "checkedAt": "17 Dec 2026, 11:55 IST",
       "summary": "SSC · Notification (Double Verified). Verify directly on ssc.gov.in."
     }
   ]
