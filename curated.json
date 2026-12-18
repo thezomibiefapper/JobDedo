@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T16:21:59Z",
-  "lastChangeAt": "2026-12-18T16:21:59Z",
-  "contentHash": "9d430236ef568dcc",
+  "generatedAt": "2026-12-18T16:27:31Z",
+  "lastChangeAt": "2026-12-18T16:27:31Z",
+  "contentHash": "98b45a286276be82",
   "stats": {
     "noticesCount": 144,
     "boardCount": 32,
     "eventsCount": 32,
     "recentCount": 24,
     "unclassifiedCount": 1,
-    "archivedCount": 1,
+    "archivedCount": 0,
     "officialCount": 128,
     "curatedCount": 16,
     "staleOverridesCount": 0
@@ -954,16 +954,9 @@
       "status": "verified",
       "official_url": "https://www.tnpsc.gov.in/english/notification.aspx",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:21:59Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
-      "dates": [
-        {
-          "stage": "admit_card",
-          "date": "2026-03-25",
-          "confidence": "official",
-          "note": "From the notice text: “...M_5B Download Hall Ticket 23/04/2024 22/05/2024 25/03/2026 GROUP I-C”"
-        }
-      ],
+      "dates": [],
       "sources": [
         {
           "notice_id": "e49c3372e3265c",
@@ -974,8 +967,8 @@
       ],
       "revisions": [],
       "history": [],
-      "provenance": "official_notice",
-      "docCheckedAt": "2026-12-18T16:21:59Z",
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "tnpsc",
       "sourceName": "TNPSC (Tamil Nadu)",
       "relaxedTls": false
@@ -1775,7 +1768,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1789,7 +1782,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "ugcnet",
       "sourceName": "UGC NET (NTA)",
       "relaxedTls": false
@@ -1849,7 +1842,7 @@
       "status": "verified",
       "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdd+9RnmGGZHK=",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1863,7 +1856,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "uppsc",
       "sourceName": "UPPSC (Uttar Pradesh)",
       "relaxedTls": false
@@ -1923,7 +1916,7 @@
       "status": "verified",
       "official_url": "https://www.tnpsc.gov.in/english/press_releases.aspx",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1937,7 +1930,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "tnpsc",
       "sourceName": "TNPSC (Tamil Nadu)",
       "relaxedTls": false
@@ -1997,7 +1990,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2011,7 +2004,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "ugcnet",
       "sourceName": "UGC NET (NTA)",
       "relaxedTls": false
@@ -2108,7 +2101,7 @@
       "status": "verified",
       "official_url": "https://ongcindia.com/web/eng/forex-bank-empanelment",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2122,7 +2115,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "ongc",
       "sourceName": "ONGC Careers",
       "relaxedTls": false
@@ -2219,7 +2212,7 @@
       "status": "verified",
       "official_url": "https://www.tnpsc.gov.in/English/scheme.html",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2233,7 +2226,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "tnpsc",
       "sourceName": "TNPSC (Tamil Nadu)",
       "relaxedTls": false
@@ -2293,7 +2286,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2307,7 +2300,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "ugcnet",
       "sourceName": "UGC NET (NTA)",
       "relaxedTls": false
@@ -2552,7 +2545,7 @@
       "status": "verified",
       "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjKKsih8bLTaq=",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2566,7 +2559,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "uppsc",
       "sourceName": "UPPSC (Uttar Pradesh)",
       "relaxedTls": false
@@ -2589,7 +2582,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2603,7 +2596,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "ugcnet",
       "sourceName": "UGC NET (NTA)",
       "relaxedTls": false
@@ -5401,7 +5394,7 @@
       "status": "verified",
       "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagkz0o52o77EYadVpmKbwEUn=",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T16:27:31Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5415,7 +5408,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "sourceId": "uppsc",
       "sourceName": "UPPSC (Uttar Pradesh)",
       "relaxedTls": false
@@ -5731,7 +5724,7 @@
     {
       "id": "01950001-0000-7000-8000-000000000009",
       "family": "upsc-cse",
-      "kind": "both",
+      "kind": "exam",
       "sector": "central",
       "state": "",
       "qualification": "Graduate",
@@ -6137,7 +6130,7 @@
     {
       "id": "01950001-0000-7000-8000-000000000012",
       "family": "upsc-cds",
-      "kind": "both",
+      "kind": "job",
       "sector": "police_defence",
       "state": "",
       "qualification": "Graduate",
@@ -6527,7 +6520,7 @@
       "slug": "upsc-cse-2027-official-calendar",
       "exam": "UPSC Civil Services (CSE / IAS) 2027",
       "org": "UPSC",
-      "kind": "both",
+      "kind": "exam",
       "date": "2027-01-12",
       "verified": true,
       "source_id": "upsc",
@@ -6695,7 +6688,7 @@
       "slug": "upsc-cds-2-2027-official",
       "exam": "UPSC Combined Defence Services (CDS II) 2027",
       "org": "UPSC",
-      "kind": "both",
+      "kind": "job",
       "date": "2027-05-12",
       "verified": true,
       "source_id": "upsc",
@@ -6851,8 +6844,8 @@
       "slug": "tnpsc-combined-technical-services-examination-non-in-fd91be",
       "title": "COMBINED TECHNICAL SERVICES EXAMINATION (NON - INTERVIEW POSTS - II) (Notification)",
       "sub": "TNPSC · TNPSC Group I / II / IIA / IV / CTS · State",
-      "provenance": "official_notice",
-      "docCheckedAt": "2026-12-18T16:21:59Z"
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-18T16:27:31Z"
     },
     {
       "slug": "ugc-net-advance-intimation-for-allotment-of-examinat-48b23c",
@@ -6992,39 +6985,10 @@
       "publishedOn": null,
       "firstSeenAt": "2026-12-18T16:12:57Z",
       "docDates": [],
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T16:27:31Z",
       "provenance": "official_notice"
     }
   ],
-  "archived": [
-    {
-      "id": "cur-4222758d6a691d93",
-      "family": "tnpsc",
-      "kind": "both",
-      "sector": "state",
-      "state": "TN",
-      "qualification": "10th Pass, Graduate",
-      "mode": "Online",
-      "ageHint": "Check official notice for age limits",
-      "daysLeft": 0,
-      "displayTitle": "TNPSC Group I / II / IIA / IV / CTS",
-      "title": "COMBINED TECHNICAL SERVICES EXAMINATION (NON - INTERVIEW POSTS - II) (Notification)",
-      "slug": "tnpsc-combined-technical-services-examination-non-in-fd91be",
-      "orgLine": "TNPSC · Admit card · 25 Mar 2026",
-      "emblem": "/static/img/emblem-officer.jpg",
-      "daysNum": "",
-      "daysSub": "",
-      "tags": [
-        "Official notice",
-        "10th Pass, Graduate"
-      ],
-      "officialUrl": "https://www.tnpsc.gov.in/english/notification.aspx",
-      "date": "2026-03-25",
-      "note": "From the notice text: “...M_5B Download Hall Ticket 23/04/2024 22/05/2024 25/03/2026 GROUP I-C”",
-      "readout": "Select a bubble before 25 Mar 2026",
-      "provenance": "official_notice",
-      "docCheckedAt": "2026-12-18T16:21:59Z"
-    }
-  ],
+  "archived": [],
   "staleOverrides": []
 }
