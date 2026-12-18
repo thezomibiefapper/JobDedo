@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Example Board</title>
+<entry><title>Result of Staff Selection Examination 2026 declared</title>
+<link rel="alternate" href="https://board.example.gov.in/results/2026"/><link rel="self" href="https://board.example.gov.in/feed"/>
+<updated>2026-12-13T08:15:00Z</updated><summary>Check your result online</summary></entry>
+</feed>

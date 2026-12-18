@@ -1,0 +1,38 @@
+/* Live-data additions (freshness chip, notice list, honest source status colours). */
+.source-status.warn { color: var(--amber); }
+.source-status.bad { color: var(--stamp-red); }
+.source-status.idle { color: var(--ink-muted); }
+
+.fresh-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.6rem;
+  font: 600 0.68rem/1.2 var(--mono); color: var(--ink-muted);
+  border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--surface-subtle);
+}
+.fresh-chip i { width: 7px; height: 7px; border-radius: 99px; background: currentColor; display: inline-block; }
+.fresh-chip.is-fresh { color: var(--verified); }
+.fresh-chip.is-delayed { color: var(--amber); }
+.fresh-chip.is-stale { color: var(--stamp-red); }
+
+.live-notices { margin-top: 1.5rem; }
+.live-notice-list { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.live-notice {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: start;
+  padding: 0.75rem 0.9rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper);
+}
+.live-notice-kind { font: 700 0.62rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.3rem 0.5rem; border-radius: 6px; background: var(--surface-subtle); color: var(--ink-soft); white-space: nowrap; }
+.live-notice-title { font-weight: 600; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.live-notice-title:hover, .live-notice-title:focus-visible { text-decoration: underline; }
+.live-notice-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; margin-top: 0.25rem; font: 500 0.7rem/1.3 var(--mono); color: var(--ink-muted); }
+.live-notice-new { color: var(--verified); font-weight: 700; }
+.live-notice-warn { color: var(--amber); }
+.live-notice-open { font: 600 0.7rem/1 var(--mono); color: var(--ink-soft); white-space: nowrap; }
+.live-more { margin-top: 0.75rem; }
+@media (max-width: 560px) {
+  .live-notice { grid-template-columns: 1fr; }
+  .live-notice-open { justify-self: start; }
+}
+
+.live-notice-dates { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.live-date { font: 500 0.7rem/1.2 var(--mono); padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--surface-subtle); color: var(--ink-soft); border: 1px solid var(--rule); }
+.live-date strong { color: var(--ink); }
+.live-date.expected { border-style: dashed; }

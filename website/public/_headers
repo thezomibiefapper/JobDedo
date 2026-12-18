@@ -1,0 +1,13 @@
+# Cloudflare static-asset headers.
+# The ENFORCED policy only contains directives that cannot break the app (framing, <base>, <object>, form targets).
+# The FULL policy runs in Report-Only mode first: it never blocks anything, so it cannot take the site down.
+# After a week without browser-console violations, move its directives into Content-Security-Policy.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Frame-Options: DENY
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://thezomibiefapper.github.io https://accounts.google.com https://www.googleapis.com; frame-src https://accounts.google.com; base-uri 'self'; object-src 'none'; form-action 'self'

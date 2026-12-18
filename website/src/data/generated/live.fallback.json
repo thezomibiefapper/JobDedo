@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": null,
+  "lastChangeAt": null,
+  "contentHash": "bootstrap",
+  "stats": {
+    "sourcesTotal": 46,
+    "sourcesOk": 0,
+    "sourcesFailing": 0,
+    "sourcesDegraded": 0,
+    "sourcesPending": 46,
+    "noticesTotal": 0,
+    "newLast24h": 0,
+    "newsItems": 0
+  },
+  "notices": [],
+  "sources": [
+    {
+      "id": "upsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ssc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ibps",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "nta-exams",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ugcnet",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "csirnet",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "gate",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "rrb",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "cuet",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "neet",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "nbe",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ctet",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "aiims",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "sbi",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "rbi",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "isro",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "drdo",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "indian-army",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "indian-navy",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "indian-airforce",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "coast-guard",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "uppsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "mppsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "rpsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "gpsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "tnpsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "appsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "keralapsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "hpsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "jpsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ukpsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "testbook",
+      "status": "discovery",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "freejobalert",
+      "status": "discovery",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "sarkariresult",
+      "status": "discovery",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "rojgarresult",
+      "status": "discovery",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "indgovtjobs",
+      "status": "discovery",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "vacancyjobalert",
+      "status": "discovery",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ncs",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "employment-news",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "adda247",
+      "status": "discovery",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "careers360",
+      "status": "discovery",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "bpsc",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ongc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "bhel",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "pgcil",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "hal",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "bel",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ntpc",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "iocl",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "sebi",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "lic",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "nabard",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "kvs",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "sci",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "esic",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "jipmer",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "opsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "mpsc-mh",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "cgpsc",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "apsc-assam",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "dsssb",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "wbpsc",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "kpsc-ka",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "tgpsc",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "ppsc",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "hppsc",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "jkssb",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "rssb",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "upsssc",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "apprenticeshipindia",
+      "status": "pending",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "tcs-nextstep",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    },
+    {
+      "id": "infosys-careers",
+      "status": "paused",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "itemsSeen": 0
+    }
+  ]
+}

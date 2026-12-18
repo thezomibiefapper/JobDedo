@@ -1,0 +1,133 @@
+"""Detail pass: read a notice's OWN page / PDF so dates can be justified from the document itself (plan 9.4/9.6).
+
+A date read from the body of a tier-1, official-domain, strict-TLS document is 'official'. Anything ambiguous is dropped
+(never guessed). PDF parsing runs in a resource-limited subprocess because PDFs are untrusted input.
+"""
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from datetime import date
+
+from bs4 import BeautifulSoup
+
+from .docdates import check_order, date_confidence, extract_dates, in_window, infer_stage
+from .fetcher import FetchResult
+
+MAX_TEXT = 200_000
+PDF_PAGES = 14
+PDF_TIMEOUT = 20
+TRUSTED_STAGES = {"application_start", "application_end", "exam", "admit_card", "result", "answer_key"}
+MULTI_OK = {"exam"}  # CBT exams legitimately span several days
+FEE_CUE = re.compile(r"\b(fee|fees|payment|challan|refund|demand draft|dd\b)", re.I)
+AS_ON_CUE = re.compile(r"\b(age|as on|as of|date of birth|dob|cut-?off date|relaxation)\b", re.I)
+
+_PDF_SCRIPT = r"""
+import sys, io, resource
+resource.setrlimit(resource.RLIMIT_AS, (768 * 1024 * 1024, 768 * 1024 * 1024))
+resource.setrlimit(resource.RLIMIT_CPU, (%(cpu)d, %(cpu)d))
+from pypdf import PdfReader
+data = sys.stdin.buffer.read()
+try:
+    r = PdfReader(io.BytesIO(data), strict=False)
+    if r.is_encrypted:
+        sys.exit(3)
+    out = []
+    for i, page in enumerate(r.pages):
+        if i >= %(pages)d:
+            break
+        out.append(page.extract_text() or "")
+    sys.stdout.write("\n".join(out)[:%(maxtext)d])
+except Exception:
+    sys.exit(4)
+""" % {"cpu": PDF_TIMEOUT, "pages": PDF_PAGES, "maxtext": MAX_TEXT}
+
+
+def pdf_text(data: bytes, timeout: int = PDF_TIMEOUT + 5) -> str:
+    try:
+        p = subprocess.run([sys.executable, "-I", "-c", _PDF_SCRIPT], input=data, capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return ""
+    return p.stdout.decode("utf-8", errors="replace") if p.returncode == 0 else ""
+
+
+def body_text(res: FetchResult) -> tuple[str, str]:
+    """-> (text, kind) where kind is 'pdf' | 'html' | 'none'."""
+    ctype = (res.headers.get("Content-Type") or res.headers.get("content-type") or "").lower()
+    if res.content[:5] == b"%PDF-" or "pdf" in ctype:
+        return pdf_text(res.content), "pdf"
+    if res.text:
+        soup = BeautifulSoup(res.text, "html.parser")
+        for t in soup(["script", "style", "noscript", "template", "nav", "header", "footer"]):
+            t.decompose()
+        return re.sub(r"[ \t\u00a0]+", " ", soup.get_text("\n"))[:MAX_TEXT], "html"
+    return "", "none"
+
+
+@dataclass
+class DetailDate:
+    stage: str
+    date: str
+    confidence: str
+    note: str
+
+
+@dataclass
+class DetailInfo:
+    ok: bool = False
+    kind: str = "none"
+    dates: list[DetailDate] = field(default_factory=list)
+    ambiguous: list[str] = field(default_factory=list)
+    vacancies: str | None = None
+    advt_no: str | None = None
+    change_cue: bool = False  # the document says it revises / extends / postpones something
+    error: str | None = None
+
+
+CHANGE_CUE = re.compile(r"\b(extended|extension of|postponed|rescheduled|revised|corrigendum|addendum|re-?opened)\b", re.I)
+VAC = re.compile(r"\b(\d{1,3}(?:,\d{3})+|\d{1,6})\s*(?:\(\w[\w\s-]*\)\s*)?(?:vacanc(?:y|ies)|posts?)\b", re.I)
+ADVT = re.compile(r"\b(?:advt|advertisement|notification|recruitment)\.?\s*(?:no\.?|number)\s*[:.\-]?\s*([A-Z0-9][A-Z0-9/\-.]{3,30})", re.I)
+
+
+def _single(rx: re.Pattern[str], text: str, fmt) -> str | None:
+    vals = {m.group(1).strip().rstrip(".") for m in rx.finditer(text[:20_000])}
+    return fmt(next(iter(vals))) if len(vals) == 1 else None
+
+
+def analyze(text: str, kind: str, *, tier: int, strict_tls: bool, official_domain: bool, today: date) -> DetailInfo:
+    info = DetailInfo(ok=bool(text.strip()), kind=kind)
+    if not info.ok:
+        info.error = "no extractable text (scanned image PDF or empty page)"
+        return info
+    info.change_cue = bool(CHANGE_CUE.search(text[:4000]))
+    info.vacancies = _single(VAC, text, lambda v: f"{v} Posts")
+    info.advt_no = _single(ADVT, text, lambda v: v)
+    ex = extract_dates(text)
+    by_stage: dict[str, dict[str, DetailDate]] = {}
+    for pd in ex.live:
+        if pd.precision != "day" or not in_window(pd.date, today):
+            continue
+        stage = infer_stage(text, pd.span)
+        if stage not in TRUSTED_STAGES:
+            continue
+        near = re.split(r"[.;\n]\s", text[max(0, pd.span[0] - 60): pd.span[0]])[-1]  # only the clause this date sits in
+        if FEE_CUE.search(near) and stage in ("application_end", "application_start"):
+            continue  # "last date for fee payment" is not the application deadline
+        if AS_ON_CUE.search(near) and stage in ("exam", "result"):
+            continue  # "age as on ..." / cut-off dates are not event dates
+        conf = date_confidence(tier=tier, strict_tls=strict_tls, official_domain=official_domain, found_in="body", tentative=pd.tentative)
+        note = re.sub(r"\s+", " ", text[max(0, pd.span[0] - 60): pd.span[1] + 10]).strip()[:200]
+        by_stage.setdefault(stage, {})[pd.date] = DetailDate(stage, pd.date, conf, f"From the notice text: \u201c...{note}\u201d")
+        if pd.end:  # a range is two dated facts: first and last day
+            by_stage[stage][pd.end] = DetailDate(stage, pd.end, conf, f"From the notice text: \u201c...{note}\u201d")
+    for stage, ds in by_stage.items():
+        if len(ds) > 1 and stage not in MULTI_OK:
+            info.ambiguous.append(f"{stage}: {sorted(ds)}")  # conflicting dates for a single-valued stage: publish none
+            continue
+        info.dates.extend(sorted(ds.values(), key=lambda d: d.date)[:8])
+    if info.dates and not check_order([(d.stage, d.date) for d in info.dates]):
+        info.ambiguous.append("stage order violated; all dates dropped")
+        info.dates = []
+    return info

@@ -29,9 +29,12 @@ import json
 import pathlib
 import re
 import ssl
+import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import concurrent.futures
 import xml.etree.ElementTree as ET
 import zlib
 from typing import Any
@@ -48,13 +51,9 @@ WEB_OUT = ROOT / "website" / "src" / "data" / "news-feed.json"
 BOARD_JSON = ROOT / "website" / "src" / "data" / "board.json"
 NOTICES_JSON = ROOT / "website" / "src" / "data" / "notices.json"
 
-UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/131.0.0.0 Safari/537.36"
-)
-STRICT_SSL_CTX = ssl.create_default_context()
-RELAXED_GOV_SSL_CTX = ssl._create_unverified_context()
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from pipeline.common import USER_AGENT as UA  # noqa: E402  (honest, identifiable bot UA)
+from pipeline.fetcher import Fetcher  # noqa: E402
 
 GOV_TLS_FALLBACK_SUFFIXES = (".gov.in", ".nic.in", ".ac.in", ".res.in", ".org.in", ".edu.in")
 
@@ -216,100 +215,62 @@ def is_gov_tls_fallback_allowed(url: str) -> bool:
     return any(host.endswith(suf) for suf in GOV_TLS_FALLBACK_SUFFIXES)
 
 
-def _decode_http_body(raw: bytes, content_encoding: str | None) -> str:
-    enc = (content_encoding or "").lower()
-    data = raw
-    try:
-        if "gzip" in enc or raw[:2] == b"\x1f\x8b":
-            data = gzip.decompress(raw)
-        elif "deflate" in enc:
-            data = zlib.decompress(raw, -zlib.MAX_WBITS)
-    except Exception:
-        data = raw
-    return data.decode("utf-8", errors="ignore")
+_PAGE_FETCHER: Fetcher | None = None
+_PROBE_FETCHER: Fetcher | None = None
+_DANGEROUS_XML_RE = re.compile(r"<!ENTITY", re.I)
 
 
-def fetch_text(url: str, timeout: int = 12, accept: str = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8") -> tuple[str, bool]:
-    """Fetch URL with gzip/deflate support. Returns (text, tls_warning)."""
-    headers = {
-        "User-Agent": UA,
-        "Accept": accept,
-        "Accept-Language": "en-IN,en-US;q=0.9,en;q=0.8",
-        "Accept-Encoding": "gzip, deflate",
-        "Cache-Control": "no-cache",
-    }
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout, context=STRICT_SSL_CTX) as resp:
-            raw = resp.read(MAX_RESPONSE_BYTES)
-            return _decode_http_body(raw, resp.headers.get("Content-Encoding")), False
-    except urllib.error.URLError as exc:
-        reason = getattr(exc, "reason", None)
-        if isinstance(reason, ssl.SSLCertVerificationError) and is_gov_tls_fallback_allowed(url):
-            with urllib.request.urlopen(req, timeout=timeout, context=RELAXED_GOV_SSL_CTX) as resp:
-                raw = resp.read(MAX_RESPONSE_BYTES)
-                return _decode_http_body(raw, resp.headers.get("Content-Encoding")), True
-        raise
+def _tls_fallback_ok(host: str) -> bool:
+    return any(host.endswith(suffix) for suffix in GOV_TLS_FALLBACK_SUFFIXES)
+
+
+def _indian_host(host: str) -> bool:
+    return host.endswith(".in") or host.endswith(".gov") or host.endswith(".org")
+
+
+def _fetchers() -> tuple[Fetcher, Fetcher]:
+    """Shared, size-capped, SSRF-aware fetchers (see pipeline/fetcher.py for the guarantees)."""
+    global _PAGE_FETCHER, _PROBE_FETCHER
+    if _PAGE_FETCHER is None or _PROBE_FETCHER is None:
+        _PAGE_FETCHER = Fetcher(timeout=12, max_bytes=MAX_RESPONSE_BYTES, per_host_gap=1.5, retries=1,
+                                respect_robots=False, tls_fallback=_tls_fallback_ok)
+        # Liveness probes follow official domain changes (e.g. sbi.co.in -> sbi.bank.in).
+        _PROBE_FETCHER = Fetcher(timeout=8, max_bytes=1_500_000, per_host_gap=0.5, retries=0,
+                                 respect_robots=False, tls_fallback=_tls_fallback_ok, cross_domain_ok=_indian_host)
+    return _PAGE_FETCHER, _PROBE_FETCHER
+
+
+def _safe_fromstring(text: str):
+    """XML parse that refuses entity declarations (billion-laughs style attacks)."""
+    if _DANGEROUS_XML_RE.search(text or ""):
+        raise ValueError("XML entity declarations are not allowed")
+    return ET.fromstring((text or "").lstrip("\ufeff \t\r\n"))
+
+
+def fetch_text(url: str, timeout: int = 12, accept: str = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+               respect_robots: bool = False) -> tuple[str, bool]:
+    """Fetch a URL (bounded, polite). Returns (text, tls_warning); raises RuntimeError on failure.
+
+    robots.txt is honoured for scraped HTML pages (respect_robots=True). Official feeds/APIs and
+    Google News RSS are machine endpoints intended for programmatic access, so they skip it.
+    """
+    page_fetcher, _ = _fetchers()
+    res = page_fetcher.fetch(url, accept=accept, timeout=timeout, check_robots=respect_robots)
+    if not res.ok:
+        raise RuntimeError(f"{res.failure_kind}: {res.error}")
+    return res.text, res.tls_relaxed
 
 
 def probe_url(url: str, timeout: int = 8) -> dict[str, Any]:
-    """Probe URL reachability cleanly; returns status metadata rather than swallowing errors."""
-    last_error = ""
-    last_status: int | None = None
-    tls_warning = False
-
-    for method in ("HEAD", "GET"):
-        headers = {
-            "User-Agent": UA,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Encoding": "gzip, deflate",
-        }
-        req = urllib.request.Request(url, method=method, headers=headers)
-        for use_relaxed in (False, True):
-            if use_relaxed and not is_gov_tls_fallback_allowed(url):
-                continue
-            ctx = RELAXED_GOV_SSL_CTX if use_relaxed else STRICT_SSL_CTX
-            try:
-                with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-                    status = int(resp.status)
-                    last_status = status
-                    if 200 <= status < 400:
-                        snippet = ""
-                        if method == "GET":
-                            raw = resp.read(250_000)
-                            snippet = _decode_http_body(raw, resp.headers.get("Content-Encoding"))
-                        return {
-                            "live": True,
-                            "status": status,
-                            "tlsWarning": use_relaxed,
-                            "error": "",
-                            "snippet": snippet,
-                        }
-            except urllib.error.HTTPError as exc:
-                last_status = exc.code
-                last_error = f"HTTP {exc.code}"
-                # Some .gov.in servers reject HEAD with 403/405 but allow GET
-                if method == "HEAD" and exc.code in (403, 405, 501):
-                    break
-                # 403 on GET may still indicate bot-shielded live portal vs dead host; record accurately
-                break
-            except urllib.error.URLError as exc:
-                reason = getattr(exc, "reason", exc)
-                if isinstance(reason, ssl.SSLCertVerificationError) and not use_relaxed and is_gov_tls_fallback_allowed(url):
-                    tls_warning = True
-                    continue
-                last_error = str(reason)[:140]
-                break
-            except Exception as exc:
-                last_error = str(exc)[:140]
-                break
-
+    """Liveness probe. Returns status metadata rather than raising."""
+    _, probe_fetcher = _fetchers()
+    res = probe_fetcher.fetch(url, timeout=timeout)
     return {
-        "live": False,
-        "status": last_status,
-        "tlsWarning": tls_warning,
-        "error": last_error or "Unreachable",
-        "snippet": "",
+        "live": bool(res.ok),
+        "status": res.status,
+        "tlsWarning": bool(res.tls_relaxed),
+        "error": "" if res.ok else (res.error or res.failure_kind or "Unreachable"),
+        "snippet": res.text[:250_000] if res.ok else "",
     }
 
 
@@ -537,7 +498,7 @@ def fetch_official_direct_discoveries(current_year: int) -> tuple[list[dict[str,
             timeout=10,
             accept="application/rss+xml,application/xml,text/xml,*/*",
         )
-        root = ET.fromstring(xml_text)
+        root = _safe_fromstring(xml_text)
         rss_items = root.findall(".//item")
         seen_upsc: set[str] = set()
         for el in rss_items[:30]:
@@ -591,7 +552,7 @@ def fetch_google_news_discovery(current_year: int) -> tuple[list[dict[str, str]]
         try:
             url = f"https://news.google.com/rss/search?q={urllib.parse.quote_plus(q)}&hl=en-IN&gl=IN&ceid=IN:en"
             xml_text, _ = fetch_text(url, timeout=10, accept="application/rss+xml,application/xml,text/xml")
-            root = ET.fromstring(xml_text)
+            root = _safe_fromstring(xml_text)
             rss_items = root.findall(".//item")
             if rss_items:
                 ok = True
@@ -667,7 +628,7 @@ def google_news_cross_check(
             q = urllib.parse.quote_plus(query)
             rss_url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
             xml_text, _ = fetch_text(rss_url, timeout=9, accept="application/rss+xml,application/xml,text/xml")
-            root = ET.fromstring(xml_text)
+            root = _safe_fromstring(xml_text)
             for item in root.findall(".//item")[:12]:
                 entries.append({
                     "title": (item.findtext("title") or "").strip(),
@@ -792,38 +753,112 @@ def collect_audit_urls() -> tuple[list[str], list[str]]:
     return web_urls, android_urls
 
 
-def load_previous_items() -> list[dict[str, Any]]:
-    for path in (ANDROID_OUT, WEB_OUT):
+ITEM_TTL_DAYS = 21          # a verified story stays visible this long after it was last re-verified
+MAX_FEED_ITEMS = 60
+IST_TZ = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def stable_item_id(body: str, category: str, ckey: str) -> str:
+    """Identity of an *event* (not of one publisher's headline) so it survives headline changes."""
+    return f"{_slug(body)[:24]}-{_slug(category)[:16]}-{hashlib.sha256(ckey.encode('utf-8')).hexdigest()[:8]}"
+
+
+def _item_key(item: dict[str, Any]) -> str:
+    return event_cluster_key(str(item.get("title") or ""), str(item.get("conductingBody") or ""), str(item.get("category") or "Exam Update"))
+
+
+def _parse_iso(value: Any) -> dt.datetime | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return (parsed if parsed.tzinfo else parsed.replace(tzinfo=dt.timezone.utc)).astimezone(dt.timezone.utc)
+
+
+def _parse_ist_label(value: Any) -> dt.datetime | None:
+    """Legacy ``lastCheckedIst`` strings such as '14 Dec 2026, 21:28 IST'."""
+    if not isinstance(value, str):
+        return None
+    try:
+        return dt.datetime.strptime(value.replace(" IST", "").strip(), "%d %b %Y, %H:%M").replace(tzinfo=IST_TZ).astimezone(dt.timezone.utc)
+    except ValueError:
+        return None
+
+
+def _iso_z(t: dt.datetime) -> str:
+    return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _usable_extra(item: dict[str, str], current_year: int) -> bool:
+    title = str(item.get("title") or "").strip()
+    if len(title) < 22 or len(title) > 135:
+        return False
+    if not POSITIVE_HEADLINE_RE.search(title) or REJECT_HEADLINE_RE.search(title) or NEGATIVE_EVIDENCE_RE.search(title):
+        return False
+    return not is_stale_year_headline(title, current_year)
+
+
+def load_previous_payload() -> dict[str, Any]:
+    for path in (WEB_OUT, ANDROID_OUT):
         if path.exists():
             try:
                 prev = json.loads(path.read_text(encoding="utf-8"))
-                items = prev.get("items")
-                if isinstance(items, list) and items:
-                    return items
+                if isinstance(prev, dict) and isinstance(prev.get("items"), list):
+                    return prev
             except Exception:
                 continue
-    return []
+    return {}
 
 
-def main() -> None:
-    now_ist = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+def build_payload(
+    previous: dict[str, Any] | None,
+    now_utc: dt.datetime | None = None,
+    *,
+    extra_discovery: list[dict[str, str]] | None = None,
+    extra_health: dict[str, bool] | None = None,
+    audit: bool = True,
+    budget_s: float = 600.0,
+    workers: int = 6,
+) -> dict[str, Any]:
+    """Run the 3-step verification and return the feed payload (no file I/O).
+
+    Hourly-safe behaviour (this is what makes running every hour correct):
+
+    * item identity = the *event* (conducting body + category + exam fingerprint), not a headline
+    * ``firstSeenAt`` / ``published_at`` never change once an item exists
+    * verified items that are not re-verified this run are carried forward for ITEM_TTL_DAYS
+      (a flaky Google/portal response can no longer shrink or wipe the feed)
+    * a wall-clock budget stops a slow upstream from hanging the job; deferred candidates are retried next hour
+    """
+    now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
+    now_ist = now_utc.astimezone(IST_TZ)
     ist_str = now_ist.strftime("%d %b %Y, %H:%M IST")
-    iso_date = now_ist.strftime("%Y-%m-%d")
     current_year = now_ist.year
+    deadline = time.monotonic() + budget_s
+    previous = previous if isinstance(previous, dict) else {}
+    prev_items = [i for i in (previous.get("items") or []) if isinstance(i, dict) and i.get("title")]
+    prev_generated = _parse_iso(previous.get("generatedAt")) or _parse_ist_label(previous.get("lastCheckedIst")) or (now_utc - dt.timedelta(days=1))
+    prev_by_key = {_item_key(i): i for i in prev_items}
 
     raw_items: list[dict[str, str]] = []
     warnings: list[str] = []
 
-    # 1. Direct Official Feeds first
+    # 1. Direct official feeds first
     official_items, source_health = fetch_official_direct_discoveries(current_year)
     raw_items.extend(official_items)
 
-    # 2. Resilient 14-day Google News India multi-publisher discovery
+    # 2. 14-day Google News India multi-publisher discovery
     gnews_items, gnews_ok = fetch_google_news_discovery(current_year)
     source_health["Google News India RSS"] = gnews_ok
     raw_items.extend(gnews_items)
 
-    # 3. Third-party discovery signals (Adda247 & Testbook — optional, non-fatal if blocked)
+    # 3. Third-party discovery signals (optional, non-fatal). robots.txt is honoured for these HTML pages.
     discovery_sources = [
         ("Adda247", "https://www.adda247.com/jobs/"),
         ("Adda247", "https://www.adda247.com/jobs/admit-card/"),
@@ -833,10 +868,12 @@ def main() -> None:
     ]
     source_health["Adda247"] = False
     source_health["Testbook"] = False
-
     for name, url in discovery_sources:
+        if time.monotonic() > deadline:
+            warnings.append("Time budget reached during discovery; remaining pages deferred to the next run.")
+            break
         try:
-            page, _ = fetch_text(url, timeout=10)
+            page, _ = fetch_text(url, timeout=10, respect_robots=True)
             extracted = extract_headlines(page, name, current_year)
             if extracted:
                 source_health[name] = True
@@ -846,7 +883,15 @@ def main() -> None:
             warnings.append(msg)
             print(f"[warn] {msg}")
 
-    # 4. Cluster by (conductingBody, category, exam-code fingerprint) so multi-publisher reports merge cleanly
+    # 3b. Extra aggregator feeds from the registry (discovery signals only; still need corroboration)
+    for extra in (extra_discovery or []):
+        if _usable_extra(extra, current_year):
+            raw_items.append({"title": str(extra["title"]).strip(), "source": str(extra.get("source") or "Aggregator"),
+                              "href": "", "officialDirect": ""})
+    for name, ok in (extra_health or {}).items():
+        source_health[name] = bool(ok)
+
+    # 4. Cluster by (conductingBody, category, exam-code fingerprint)
     merged: dict[str, dict[str, Any]] = {}
     for item in raw_items:
         body_info = match_official_body(item["title"])
@@ -857,11 +902,11 @@ def main() -> None:
         resolved_url = direct_url if direct_url.startswith("http") else official_url
         category = classify_category(item["title"])
         ckey = event_cluster_key(item["title"], body, category)
-        slug_key = re.sub(r"[^a-z0-9]+", "-", item["title"].lower()).strip("-")[:48].strip("-")
 
         if ckey not in merged:
             merged[ckey] = {
-                "id": slug_key,
+                "id": stable_item_id(body, category, ckey),
+                "_ckey": ckey,
                 "title": item["title"],
                 "category": category,
                 "kind": category_to_android_kind(category),
@@ -869,7 +914,6 @@ def main() -> None:
                 "officialDomain": domain,
                 "officialUrl": resolved_url,
                 "official_url": resolved_url,
-                "published_at": iso_date,
                 "discoveredOn": [item["source"]],
                 "_officialDirect": bool(direct_url),
                 "_corroboratingTitle": "",
@@ -886,29 +930,37 @@ def main() -> None:
                 entry["official_url"] = direct_url
                 entry["title"] = item["title"]
 
-    # 5. Prioritize official-direct and multi-publisher clusters before probing
+    # 5. Prioritise official-direct and multi-publisher clusters before probing
     ranked_candidates = sorted(
         merged.values(),
         key=lambda x: (0 if x.get("_officialDirect") else 1, -len(x["discoveredOn"]), x["id"]),
     )[:30]
 
+    # Probe every distinct official URL in parallel (one request per host at a time is enforced by the fetcher)
     portal_probe_cache: dict[str, dict[str, Any]] = {}
+    probe_urls = list(dict.fromkeys(c["officialUrl"] for c in ranked_candidates))
+    if probe_urls:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+            for url, result in zip(probe_urls, pool.map(lambda u: probe_url(u, timeout=8), probe_urls)):
+                portal_probe_cache[url] = result
+
     google_query_cache: dict[str, list[dict[str, str]]] = {}
     verified_items: list[dict[str, Any]] = []
     held_unverified = 0
+    deferred = 0
 
     for c in ranked_candidates:
+        if time.monotonic() > deadline:
+            deferred += 1
+            held_unverified += 1
+            continue
         url = c["officialUrl"]
-        if url not in portal_probe_cache:
-            portal_probe_cache[url] = probe_url(url, timeout=8)
-        probe = portal_probe_cache[url]
+        probe = portal_probe_cache.get(url) or probe_url(url, timeout=8)
         official_live = bool(probe["live"])
         official_direct = bool(c.pop("_officialDirect", False))
         clustered_evidence = str(c.pop("_corroboratingTitle", "") or "")
         official_notice_matched = official_direct or portal_snippet_matches_candidate(
-            str(probe.get("snippet") or ""),
-            c["title"],
-            c["conductingBody"],
+            str(probe.get("snippet") or ""), c["title"], c["conductingBody"],
         )
 
         independent_sources = len(set(c["discoveredOn"]))
@@ -916,17 +968,11 @@ def main() -> None:
             google_ok, google_match = True, clustered_evidence
         else:
             google_ok, google_match = google_news_cross_check(
-                title=c["title"],
-                body=c["conductingBody"],
-                category=c["category"],
-                discovered_on=c["discoveredOn"],
-                now_ist=now_ist,
-                query_cache=google_query_cache,
+                title=c["title"], body=c["conductingBody"], category=c["category"],
+                discovered_on=c["discoveredOn"], now_ist=now_ist, query_cache=google_query_cache,
             )
 
-        if (official_notice_matched and google_ok) or (
-            official_live and independent_sources >= 2 and google_ok
-        ):
+        if (official_notice_matched and google_ok) or (official_live and independent_sources >= 2 and google_ok):
             tier = "TRIPLE_VERIFIED"
         elif (
             (official_direct and official_live)
@@ -955,66 +1001,109 @@ def main() -> None:
         )
         verified_items.append(c)
 
-    # Sort deterministically: TRIPLE_VERIFIED -> officialNoticeMatched -> id
+    if deferred:
+        warnings.append(f"Time budget reached: {deferred} candidate(s) deferred to the next run.")
+
+    # 6. Merge with the previous feed so identity/dates are stable and outages never shrink it
+    stamp = _iso_z(now_utc)
+    final: list[dict[str, Any]] = []
+    new_keys: set[str] = set()
+    for c in verified_items:
+        key = c.pop("_ckey")
+        new_keys.add(key)
+        prev = prev_by_key.get(key)
+        if prev and prev.get("id"):
+            c["id"] = prev["id"]
+        first = _parse_iso(prev.get("firstSeenAt")) if prev else None
+        if first is None and prev:
+            first = _parse_iso(str(prev.get("published_at") or "") + "T00:00:00+05:30")
+        first = first or now_utc
+        c["firstSeenAt"] = _iso_z(first)
+        c["published_at"] = first.astimezone(IST_TZ).strftime("%Y-%m-%d")
+        c["lastVerifiedAt"] = stamp
+        c["carried"] = False
+        final.append(c)
+
+    carried = 0
+    ttl = dt.timedelta(days=ITEM_TTL_DAYS)
+    for key, prev in prev_by_key.items():
+        if key in new_keys or prev.get("verificationStatus") == "UNVERIFIED_HELD":
+            continue
+        last_verified = _parse_iso(prev.get("lastVerifiedAt")) or prev_generated
+        if now_utc - last_verified > ttl:
+            continue
+        kept = dict(prev)
+        kept["carried"] = True
+        kept["lastVerifiedAt"] = _iso_z(last_verified)
+        first = _parse_iso(prev.get("firstSeenAt")) or _parse_iso(str(prev.get("published_at") or "") + "T00:00:00+05:30") or last_verified
+        kept["firstSeenAt"] = _iso_z(first)
+        kept.setdefault("published_at", first.astimezone(IST_TZ).strftime("%Y-%m-%d"))
+        final.append(kept)
+        carried += 1
+
     tier_rank = {"TRIPLE_VERIFIED": 0, "DOUBLE_VERIFIED": 1}
-    verified_items.sort(
-        key=lambda x: (
-            tier_rank.get(x["verificationStatus"], 9),
-            0 if x.get("officialNoticeMatched") else 1,
-            x["id"],
-        )
-    )
+    final.sort(key=lambda x: (
+        -(_parse_iso(x.get("firstSeenAt")) or now_utc).timestamp() // 86400,  # newest day first
+        tier_rank.get(x.get("verificationStatus"), 9),
+        0 if x.get("officialNoticeMatched") else 1,
+        str(x.get("id")),
+    ))
+    final = final[:MAX_FEED_ITEMS]
+    preserved_previous = bool(carried) and not verified_items
+    if preserved_previous:
+        warnings.append("No story passed strict verification this run; showing previously verified stories.")
 
-    # Non-destructive fallback: never wipe live feed on upstream outage
-    preserved_previous = False
-    if not verified_items:
-        prev_items = load_previous_items()
-        if prev_items:
-            verified_items = prev_items
-            preserved_previous = True
-            warnings.append("Zero new verified items passed strict verification; preserved previous verified feed.")
-            print("[warn] Zero verified items this run; preserving previous verified feed.")
-
-    # 5. Audit official URLs from Website (board.json + notices.json) and Android (catalog_v2.json)
-    web_audit_urls, android_audit_urls = collect_audit_urls()
-    board_domains_checked = 0
-    board_domains_live = 0
-    android_domains_checked = 0
-    android_domains_live = 0
-    failed_urls: list[dict[str, Any]] = []
-    tls_warnings: list[str] = []
-
-    for u in web_audit_urls:
-        board_domains_checked += 1
-        if u not in portal_probe_cache:
-            portal_probe_cache[u] = probe_url(u, timeout=6)
-        res = portal_probe_cache[u]
-        if res["live"]:
-            board_domains_live += 1
-            if res.get("tlsWarning"):
-                tls_warnings.append(u)
-        else:
-            failed_urls.append({"url": u, "status": res.get("status"), "error": res.get("error", "")})
-
-    # Sample/audit Android catalog URLs (reuse cache so shared URLs aren't hit twice)
-    for u in android_audit_urls[:40]:
-        android_domains_checked += 1
-        if u not in portal_probe_cache:
-            portal_probe_cache[u] = probe_url(u, timeout=5)
-        res = portal_probe_cache[u]
-        if res["live"]:
-            android_domains_live += 1
-            if res.get("tlsWarning") and u not in tls_warnings:
-                tls_warnings.append(u)
+    # 7. Audit official URLs (reused for up to 6 h between full audits: ~50 extra probes per run is wasteful)
+    prev_audit = previous.get("boardAudit") if isinstance(previous.get("boardAudit"), dict) else None
+    audit_at = _parse_iso(prev_audit.get("auditedAt")) if prev_audit else None
+    need_audit = audit or prev_audit is None or audit_at is None or (now_utc - audit_at) >= dt.timedelta(hours=6)
+    if need_audit and time.monotonic() < deadline:
+        web_audit_urls, android_audit_urls = collect_audit_urls()
+        android_audit_urls = android_audit_urls[:40]
+        todo = [u for u in dict.fromkeys(web_audit_urls + android_audit_urls) if u not in portal_probe_cache]
+        if todo:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+                for u, result in zip(todo, pool.map(lambda x: probe_url(x, timeout=6), todo)):
+                    portal_probe_cache[u] = result
+        failed_urls: list[dict[str, Any]] = []
+        tls_warnings: list[str] = []
+        board_live = 0
+        for u in web_audit_urls:
+            res = portal_probe_cache[u]
+            if res["live"]:
+                board_live += 1
+                if res.get("tlsWarning"):
+                    tls_warnings.append(u)
+            else:
+                failed_urls.append({"url": u, "status": res.get("status"), "error": res.get("error", "")})
+        android_live = 0
+        for u in android_audit_urls:
+            res = portal_probe_cache[u]
+            if res["live"]:
+                android_live += 1
+                if res.get("tlsWarning") and u not in tls_warnings:
+                    tls_warnings.append(u)
+        board_audit = {
+            "auditedAt": stamp,
+            "officialUrlsChecked": len(web_audit_urls),
+            "officialUrlsLive": board_live,
+            "androidCatalogUrlsChecked": len(android_audit_urls),
+            "androidCatalogUrlsLive": android_live,
+            "tlsWarningCount": len(tls_warnings),
+            "failedUrls": failed_urls[:15],
+        }
+    else:
+        board_audit = prev_audit or {"auditedAt": None, "officialUrlsChecked": 0, "officialUrlsLive": 0,
+                                     "androidCatalogUrlsChecked": 0, "androidCatalogUrlsLive": 0,
+                                     "tlsWarningCount": 0, "failedUrls": []}
 
     content_hash = hashlib.sha256(
-        json.dumps(
-            [(i.get("id"), i.get("verificationStatus"), i.get("officialUrl")) for i in verified_items],
-            sort_keys=True,
-        ).encode("utf-8")
+        json.dumps([(i.get("id"), i.get("verificationStatus"), i.get("officialUrl")) for i in final], sort_keys=True).encode("utf-8")
     ).hexdigest()[:16]
 
-    payload = {
+    return {
+        "schemaVersion": 2,
+        "generatedAt": stamp,
         "lastCheckedIst": ist_str,
         "contentHash": content_hash,
         "preservedPreviousFeed": preserved_previous,
@@ -1031,34 +1120,30 @@ def main() -> None:
         "discoveryHealth": source_health,
         "verificationStats": {
             "candidatesEvaluated": len(ranked_candidates),
-            "publishedCount": len(verified_items),
+            "publishedCount": len(final),
+            "newlyVerified": len(verified_items),
+            "carriedForward": carried,
             "heldUnverified": held_unverified,
         },
-        "boardAudit": {
-            "officialUrlsChecked": board_domains_checked,
-            "officialUrlsLive": board_domains_live,
-            "androidCatalogUrlsChecked": android_domains_checked,
-            "androidCatalogUrlsLive": android_domains_live,
-            "tlsWarningCount": len(tls_warnings),
-            "failedUrls": failed_urls[:15],
-        },
+        "boardAudit": board_audit,
         "warnings": warnings[:10],
-        "items": verified_items,
+        "items": final,
     }
 
+
+def main() -> None:
+    """Standalone entry point (kept for local use). CI uses scripts/refresh_data.py instead."""
+    previous = load_previous_payload()
+    payload = build_payload(previous)
     ANDROID_OUT.parent.mkdir(parents=True, exist_ok=True)
     WEB_OUT.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     ANDROID_OUT.write_text(text, encoding="utf-8")
     WEB_OUT.write_text(text, encoding="utf-8")
-    print(
-        f"Wrote {len(verified_items)} verified items (held {held_unverified} unverified, "
-        f"preserved_prev={preserved_previous}) to Android assets & {WEB_OUT.name} ({ist_str})."
-    )
-    print(
-        f"Discovery health: {source_health} | Web board URLs live: {board_domains_live}/{board_domains_checked} | "
-        f"Android catalog URLs live: {android_domains_live}/{android_domains_checked}"
-    )
+    stats = payload["verificationStats"]
+    print(f"Wrote {stats['publishedCount']} items ({stats['newlyVerified']} new/re-verified, {stats['carriedForward']} carried, "
+          f"{stats['heldUnverified']} held) -> {WEB_OUT.name} ({payload['lastCheckedIst']}).")
+    print(f"Discovery health: {payload['discoveryHealth']}")
 
 
 if __name__ == "__main__":

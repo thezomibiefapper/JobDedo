@@ -3,7 +3,11 @@ import { Icon } from "../components/Icon";
 import { Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
 import { MILESTONES, NOTICES, SOURCES, SECTORS } from "../lib/data";
-import newsFeed from "../data/news-feed.json";
+import { FreshnessChip } from "../components/Fresh";
+import {
+  DOC_STAGE_LABEL, NOTICE_KIND_LABEL, formatDay, formatIst, relativeTime, sourceBadge, useLiveData,
+  type NoticeKind,
+} from "../lib/live";
 
 const ORG_PALETTE: Record<string, { bg: string; fg: string; code: string }> = {
   "ssc.gov.in": { bg: "#9f1239", fg: "#ffffff", code: "SSC" },
@@ -82,28 +86,16 @@ function DomainLogo({
   );
 }
 
-type NewsItem = {
-  id: string;
-  title: string;
-  category: string;
-  conductingBody: string;
-  officialDomain: string;
-  officialUrl: string;
-  discoveredOn: string[];
-  googleCrossChecked: boolean;
-  googleEvidenceTitle?: string;
-  officialPortalLive: boolean;
-  verificationStatus: string;
-  checkedAt: string;
-};
-
 export function SourcesPage() {
   const app = useApp();
   const [q, setQ] = useState("");
   const [tab, setTab] = useState<"official" | "discovery" | "all">("official");
   const [onlyEnabled, setOnlyEnabled] = useState(false);
   const [newsCat, setNewsCat] = useState<string>("All");
-  const newsItems = (newsFeed.items || []) as NewsItem[];
+  const live = useLiveData();
+  const newsItems = live.data.news.items;
+  const [noticeKind, setNoticeKind] = useState<"all" | NoticeKind>("all");
+  const [noticeLimit, setNoticeLimit] = useState(12);
   const filteredNews = useMemo(() => {
     if (newsCat === "All") return newsItems;
     return newsItems.filter((item) => item.category === newsCat);
@@ -131,19 +123,34 @@ export function SourcesPage() {
   const enabledCount = SOURCES.filter((s) => enabled(s.id, s.enabled)).length;
   const officialCount = SOURCES.filter((s) => s.tier === 1).length;
   const discoveryCount = SOURCES.filter((s) => s.tier !== 1).length;
-  const degraded = SOURCES.filter((s) => s.degraded).length;
+  const needAttention = SOURCES.filter((s) => {
+    const st = live.data.sources[s.id]?.status;
+    return s.tier === 1 && enabled(s.id, s.enabled) && (st === "failing" || st === "degraded");
+  }).length;
+  const defaultOn = useMemo(() => new Map(SOURCES.map((s) => [s.id, s.enabled])), []);
+  const visibleNotices = useMemo(
+    () => live.data.notices.filter((n) => enabled(n.sourceId, defaultOn.get(n.sourceId) ?? true)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [live.data.notices, app.sourceOverrides, defaultOn],
+  );
+  const filteredNotices = useMemo(
+    () => (noticeKind === "all" ? visibleNotices : visibleNotices.filter((n) => n.kind === noticeKind)),
+    [visibleNotices, noticeKind],
+  );
+  const shownNotices = filteredNotices.slice(0, noticeLimit);
+  const sampleNotices = Object.values(NOTICES).filter((n) => (n as unknown as { is_sample?: boolean }).is_sample === true).length;
 
   return (
     <>
       <section className="page-head">
         <div>
-          <div className="roll-no">News Feed · Updated daily</div>
+          <div className="roll-no">Live updates · checked every hour</div>
           <h1>
             Latest exam <span className="hero-serif">updates</span> &amp; official sources.
           </h1>
           <p className="lede" style={{ marginBottom: 0 }}>
-            Daily headlines for admit cards, results, answer keys, and new notifications, linked
-            directly to the conducting body&apos;s official portal.
+            Admit cards, results, answer keys and new notifications, re-checked every hour and linked
+            directly to the conducting body&apos;s official portal. <FreshnessChip />
           </p>
         </div>
         <div className="page-head-stats">
@@ -156,8 +163,8 @@ export function SourcesPage() {
             <span>tier-1 official</span>
           </div>
           <div>
-            <strong>{degraded}</strong>
-            <span>degraded</span>
+            <strong>{needAttention}</strong>
+            <span>need attention</span>
           </div>
         </div>
       </section>
@@ -165,7 +172,7 @@ export function SourcesPage() {
       <section className="news-feed-section" aria-labelledby="live-news-h">
         <div className="section-head">
           <div>
-            <div className="roll-no">Top stories · {newsFeed.lastCheckedIst}</div>
+            <div className="roll-no">Top stories · {live.data.news.lastCheckedIst || "waiting for the first update"}</div>
             <h2 id="live-news-h">Exam News Feed</h2>
           </div>
           <span className="counter-mono">{filteredNews.length} stories</span>
@@ -219,6 +226,84 @@ export function SourcesPage() {
         </div>
       </section>
 
+      <section className="live-notices" aria-labelledby="live-notices-h">
+        <div className="section-head">
+          <div>
+            <div className="roll-no">
+              Straight from official sites · checked {relativeTime(live.data.generatedAt, live.nowMs)}
+            </div>
+            <h2 id="live-notices-h">Latest official notices</h2>
+          </div>
+          <span className="counter-mono">
+            {shownNotices.length} of {filteredNotices.length}
+          </span>
+        </div>
+        <div className="news-feed-filters" role="tablist" aria-label="Filter notices by type">
+          {(["all", "notification", "admit_card", "result", "answer_key", "corrigendum"] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              className={`pf-chip ${noticeKind === k ? "on" : ""}`}
+              onClick={() => {
+                setNoticeKind(k);
+                setNoticeLimit(12);
+              }}
+            >
+              {k === "all" ? "All" : NOTICE_KIND_LABEL[k]}
+            </button>
+          ))}
+        </div>
+        {shownNotices.length === 0 ? (
+          <p className="empty-state">
+            {live.data.generatedAt
+              ? "No notices of this type right now. We check every hour."
+              : "The first automatic scan hasn't finished yet. Official notices will appear here as soon as it has."}
+          </p>
+        ) : (
+          <ul className="live-notice-list">
+            {shownNotices.map((n) => {
+              const isNew = !n.backfill && live.nowMs - Date.parse(n.firstSeenAt) < 24 * 3_600_000;
+              return (
+                <li key={n.id} className="live-notice">
+                  <span className="live-notice-kind">{NOTICE_KIND_LABEL[n.kind]}</span>
+                  <div>
+                    <a className="live-notice-title" href={n.url} target="_blank" rel="noopener noreferrer">
+                      {n.title}
+                    </a>
+                    {n.docDates.length > 0 && (
+                      <div className="live-notice-dates" title="Read from the official notice document. Always confirm on the official site.">
+                        {n.docDates.slice(0, 4).map((d) => (
+                          <span key={`${d.stage}-${d.date}`} className={`live-date ${d.confidence}`}>
+                            {DOC_STAGE_LABEL[d.stage]}: <strong>{formatDay(d.date)}</strong>
+                            {d.confidence === "expected" ? " (expected)" : ""}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <div className="live-notice-meta">
+                      <span>{n.sourceName}</span>
+                      {n.vacancies && <span>{n.vacancies}</span>}
+                      {n.revision && <span className="live-notice-warn">revises an earlier notice</span>}
+                      <span>{n.publishedOn ? `listed ${n.publishedOn}` : `seen ${relativeTime(n.firstSeenAt, live.nowMs)}`}</span>
+                      {isNew && <span className="live-notice-new">NEW</span>}
+                      {n.relaxedTls && <span className="live-notice-warn">site certificate could not be verified</span>}
+                    </div>
+                  </div>
+                  <a className="live-notice-open" href={n.url} target="_blank" rel="noopener noreferrer">
+                    Official <Icon name="external" size={12} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {filteredNotices.length > noticeLimit && (
+          <button type="button" className="btn-secondary live-more" onClick={() => setNoticeLimit((l) => l + 12)}>
+            Show more
+          </button>
+        )}
+      </section>
+
       <div className="source-toolbar">
         <div className="segmented">
           {(
@@ -265,13 +350,15 @@ export function SourcesPage() {
           {results.length} source{results.length === 1 ? "" : "s"} on the scan sheet
         </span>
         <span className="counter-mono">
-          <Icon name="stamp" size={13} /> last scan 14 Dec 2026, 06:00 IST
+          <Icon name="stamp" size={13} /> last scan {formatIst(live.data.generatedAt)}
         </span>
       </div>
 
       <ul className="source-list">
         {results.map((s) => {
           const on = enabled(s.id, s.enabled);
+          const ls = live.data.sources[s.id];
+          const badge = sourceBadge(ls?.status, s.tier, on);
           let host = s.url;
           try {
             host = new URL(s.url).hostname;
@@ -289,14 +376,20 @@ export function SourcesPage() {
                   <Stamp tone={s.tier === 1 ? "verified" : "reported"}>
                     {s.tier === 1 ? "Tier 1 · Official" : `Tier ${s.tier} · Discovery`}
                   </Stamp>
-                  {s.degraded && <Stamp tone="cancelled">Degraded</Stamp>}
+                  {on && ls?.status === "degraded" && <Stamp tone="cancelled">Degraded</Stamp>}
                   {!on && <Stamp tone="muted">Paused</Stamp>}
                 </div>
                 <div className="source-meta counter-mono">
                   <span>{host}</span>
                   <span>{s.parser}</span>
-                  <span>every {s.cadence}</span>
-                  <span>ETag / 304 aware</span>
+                  <span>{s.tier === 1 ? `checks about every ${s.cadence}` : "cross-check signal"}</span>
+                  <span>
+                    {ls?.lastAttemptAt
+                      ? `last checked ${relativeTime(ls.lastAttemptAt, live.nowMs)}`
+                      : s.tier === 1
+                        ? "not scanned yet"
+                        : "used to confirm news"}
+                  </span>
                 </div>
                 <div className="source-cats">
                   {(s.category || []).map((cat) => (
@@ -310,8 +403,8 @@ export function SourcesPage() {
                 </div>
               </div>
               <div className="source-side">
-                <span className={`source-status ${on ? "ok" : "off"}`}>
-                  <i /> {on ? "Healthy" : "Paused"}
+                <span className={`source-status ${badge.tone}`}>
+                  <i /> {badge.text}
                 </span>
                 <a
                   className="mini-link"
@@ -345,7 +438,13 @@ export function SourcesPage() {
         <section className="section-block" style={{ marginTop: "1.5rem" }} aria-labelledby="integrity-h">
           <div className="section-head">
             <h2 id="integrity-h">Integrity checks</h2>
-            <Stamp tone="verified">All green</Stamp>
+            {needAttention > 0 ? (
+              <Stamp tone="cancelled">{needAttention} need attention</Stamp>
+            ) : live.data.stats.sourcesOk > 0 ? (
+              <Stamp tone="verified">All scanned sources healthy</Stamp>
+            ) : (
+              <Stamp tone="reported">Waiting for the first scan</Stamp>
+            )}
           </div>
           <div className="integrity-grid">
             <div>
@@ -357,12 +456,12 @@ export function SourcesPage() {
               <span>dated milestones</span>
             </div>
             <div>
-              <strong>0</strong>
+              <strong>{sampleNotices}</strong>
               <span>sample notices live</span>
             </div>
             <div>
-              <strong>0</strong>
-              <span>fabricated dates</span>
+              <strong>{live.data.stats.noticesTotal}</strong>
+              <span>official notices tracked live</span>
             </div>
           </div>
           <p className="inline-note">
