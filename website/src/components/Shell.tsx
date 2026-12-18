@@ -4,6 +4,7 @@ import { SearchBar } from "./SearchBar";
 import { useApp } from "../lib/store";
 import { playClick, playPaperFlip } from "../lib/sound";
 import { MILESTONES, NOTICES, SOURCES } from "../lib/data";
+import { FreshnessChip } from "./Fresh";
 
 const navItems: { path: string; label: string; icon: IconName }[] = [
   { path: "/", label: "Board", icon: "home" },
@@ -300,6 +301,7 @@ export function Footer() {
         <span className="mono">
           {Object.keys(NOTICES).length} official notices · 36 States/UTs · ₹0 server bill
         </span>
+        <FreshnessChip />
       </div>
     </footer>
   );

@@ -493,69 +493,67 @@ export function StatusPage() {
   );
 }
 
+const ISSUES_URL = "https://github.com/thezomibiefapper/JobDedo/issues/new";
+
 export function OptOutPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [domain, setDomain] = useState("");
+  const [scope, setScope] = useState("Stop all scanning of my site");
+  const cleaned = domain.trim().replace(/^https?:\/\//i, "").replace(/[/?#].*$/, "").toLowerCase();
+  const valid = /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/.test(cleaned);
+  const requestUrl = valid
+    ? `${ISSUES_URL}?template=opt-out.yml&title=${encodeURIComponent(`Opt-out: ${cleaned}`)}&domain=${encodeURIComponent(cleaned)}&scope=${encodeURIComponent(scope)}`
+    : null;
+
   return (
-    <InfoShell
-      kicker="Publisher relations"
-      title="Opt out of indexing."
-      lede="If you run an official or news source and would prefer JobDedo not to read it, tell us. We will mark it disabled and purge derived links."
-    >
-      {submitted ? (
-        <div className="optout-success">
-          <Stamp tone="verified">Request logged</Stamp>
-          <h2>Thank you - your request is noted.</h2>
-          <p>
-            In this preview no request is sent to a server. In production it would enter the
-            operator desk queue and the source would be paused immediately, with derived links
-            removed from public pages.
-          </p>
-          <button type="button" className="btn-secondary" onClick={() => setSubmitted(false)}>
-            Submit another domain
-          </button>
+    <article className="info-page">
+      <header className="info-hero">
+        <div className="roll-no">For website owners</div>
+        <h1>Opt out of JobDedo</h1>
+        <p>
+          JobDedo reads public notice pages of official recruitment bodies once in a while (never more than one request
+          at a time per site) and links back to you. If you would rather we did not, you can stop us. No account, no email, no form to wait on.
+        </p>
+      </header>
+
+      <section className="info-section">
+        <h2>The fastest way: robots.txt (automatic)</h2>
+        <p>
+          Our scanner identifies itself as <code>JobDedoBot</code> and obeys <code>robots.txt</code>. Add this to your site and the next
+          hourly run stops reading it, with nobody involved:
+        </p>
+        <pre className="code-block"><code>{`User-agent: JobDedoBot\nDisallow: /`}</code></pre>
+        <p>To block only part of your site, replace <code>/</code> with that path. A <code>Crawl-delay</code> line is honoured too (up to 10 seconds).</p>
+      </section>
+
+      <section className="info-section">
+        <h2>Or ask us to remove a source</h2>
+        <p>
+          This opens a pre-filled request on GitHub. <strong>Nothing is sent from this page</strong>, and GitHub requests are public, so
+          don&apos;t put personal details in it.
+        </p>
+        <div className="form-row">
+          <label htmlFor="optout-domain">Your website</label>
+          <input id="optout-domain" inputMode="url" autoComplete="off" placeholder="example.gov.in" value={domain} onChange={(e) => setDomain(e.target.value)} />
         </div>
-      ) : (
-        <form
-          className="prose-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSubmitted(true);
-          }}
-        >
-          <label className="field">
-            <span>Publisher domain</span>
-            <input type="text" placeholder="recruitment.example.gov.in" required />
-          </label>
-          <label className="field">
-            <span>Contact email</span>
-            <input type="email" placeholder="press@example.gov.in" required />
-          </label>
-          <label className="field">
-            <span>Scope</span>
-            <select defaultValue="all">
-              <option value="all">Stop all parsing and remove derived notices</option>
-              <option value="alerts">Stop alert distribution only</option>
-              <option value="mirror">Remove mirrored excerpts, keep outbound links</option>
-            </select>
-          </label>
-          <label className="check-row">
-            <input type="checkbox" required />
-            <span>
-              I am authorised to make this request on behalf of the publisher and understand this
-              preview stores nothing server-side.
-            </span>
-          </label>
-          <div className="actions" style={{ paddingLeft: 0 }}>
-            <button type="submit" className="btn-cta">
-              Submit opt-out request
-            </button>
-            <a className="btn-secondary" href="#/sources">
-              View current sources
-            </a>
-          </div>
-        </form>
-      )}
-    </InfoShell>
+        <div className="form-row">
+          <label htmlFor="optout-scope">What should we do?</label>
+          <select id="optout-scope" value={scope} onChange={(e) => setScope(e.target.value)}>
+            <option>Stop all scanning of my site</option>
+            <option>Stop linking to specific pages</option>
+            <option>Something is wrong or outdated</option>
+          </select>
+        </div>
+        {requestUrl ? (
+          <a className="btn-primary" href={requestUrl} target="_blank" rel="noopener noreferrer">
+            Open the pre-filled request on GitHub
+          </a>
+        ) : (
+          <button className="btn-primary" type="button" disabled>
+            Enter your website to continue
+          </button>
+        )}
+      </section>
+    </article>
   );
 }
 

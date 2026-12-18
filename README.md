@@ -57,3 +57,9 @@ cd android-app
 ./gradlew assembleDebug testDebugUnitTest
 ```
 *(Optional: place `google-services.json` in `android-app/app/` if enabling Google Sign-In / Firestore watch sync.)*
+
+## Data pipeline
+
+Every hour a GitHub Action scans the official recruitment sites, verifies headlines, reads dates from notice documents and publishes the
+result to the `data` branch (GitHub Pages). The website and the Android feed read it. Free forever, no secrets. Setup: [docs/SETUP.md](docs/SETUP.md).
+Tests: `python -m pytest scripts/tests` and `cd website && npm test`.

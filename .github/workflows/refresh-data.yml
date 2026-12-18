@@ -1,0 +1,140 @@
+name: Refresh data
+
+# Runs every hour: scans the official sources, verifies news, publishes the result to the `data` branch
+# (served by GitHub Pages, so no Cloudflare build is used), and keeps the Android feed on `main` current.
+#
+# Switches (Settings -> Secrets and variables -> Actions -> Variables):
+#   REFRESH_ENABLED=false   pause everything          SNAPSHOT_ENABLED=false   stop committing to main
+#   JOBDEDO_PAGES_URL       override the public data URL (default: the project's GitHub Pages address)
+
+on:
+  schedule:
+    - cron: "17 * * * *"          # hourly, away from the congested :00 mark
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "live publishes; dry-run only reports"
+        type: choice
+        options: [live, dry-run]
+        default: live
+      only:
+        description: "Comma-separated source ids to scan now (blank = whatever is due)"
+        type: string
+        default: ""
+      force:
+        description: "Rescan the selected sources even if they are not due yet"
+        type: boolean
+        default: false
+      snapshot_force:
+        description: "Copy data to main now, ignoring the minimum interval"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: vars.REFRESH_ENABLED != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: "1"
+      JOBDEDO_PAGES_URL: ${{ vars.JOBDEDO_PAGES_URL }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r scripts/requirements.txt
+
+      - name: Prepare the data branch
+        run: bash scripts/ci/data_branch.sh prepare _data
+
+      - name: Refresh data
+        id: refresh
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_ONLY: ${{ inputs.only }}
+          IN_FORCE: ${{ inputs.force }}
+        run: |
+          set +e
+          mode="live"; only=""; force="false"
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            mode="${IN_MODE:-live}"; only="${IN_ONLY:-}"; force="${IN_FORCE:-false}"
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if ! [[ "$only" =~ ^[a-z0-9,-]*$ ]]; then
+            echo "invalid 'only' value: use lowercase source ids separated by commas"
+            echo "code=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          args=(run --repo-root . --data-dir _data --report-dir _report --mode "$mode")
+          [ -n "$only" ] && args+=(--only "$only")
+          [ "$force" = "true" ] && args+=(--force)
+          python scripts/refresh_data.py "${args[@]}"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Publish the data branch
+        if: steps.refresh.outputs.mode == 'live' && (steps.refresh.outputs.code == '0' || steps.refresh.outputs.code == '3')
+        run: bash scripts/ci/data_branch.sh commit _data
+
+      - name: Keep main in sync (Android feed + website fallback)
+        if: steps.refresh.outputs.mode == 'live' && (steps.refresh.outputs.code == '0' || steps.refresh.outputs.code == '3')
+        continue-on-error: true      # the next hourly run simply retries
+        env:
+          SNAPSHOT_ENABLED: ${{ vars.SNAPSHOT_ENABLED }}
+          IN_SNAPSHOT_FORCE: ${{ inputs.snapshot_force }}
+        run: |
+          set -euo pipefail
+          if [ "${SNAPSHOT_ENABLED:-true}" = "false" ]; then echo "snapshot disabled"; exit 0; fi
+          flags=()
+          [ "${IN_SNAPSHOT_FORCE:-}" = "true" ] && flags+=(--force)
+          out="$(python scripts/refresh_data.py snapshot --repo-root . --data-dir _data "${flags[@]}")"
+          echo "$out"
+          mapfile -t android < <(python scripts/ci/json_paths.py android <<<"$out")
+          mapfile -t web < <(python scripts/ci/json_paths.py web <<<"$out")
+          if [ "${#android[@]}" -gt 0 ]; then
+            bash scripts/ci/commit_main.sh "chore(data): refresh Android news feed [skip ci]" "${android[@]}"
+          fi
+          if [ "${#web[@]}" -gt 0 ]; then
+            bash scripts/ci/commit_main.sh "chore(data): refresh bundled website fallback" "${web[@]}"
+          fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: refresh-report
+          path: _report
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Mirror health into a GitHub issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.refresh.outputs.code }}
+        run: bash scripts/ci/notify_issue.sh
+
+      - name: Fail the run when data was held or the pipeline crashed
+        if: steps.refresh.outputs.code == '1' || steps.refresh.outputs.code == '2' || steps.refresh.outputs.code == ''
+        run: |
+          echo "Refresh did not complete (exit code '${{ steps.refresh.outputs.code }}'). Previous data stays live."
+          exit 1

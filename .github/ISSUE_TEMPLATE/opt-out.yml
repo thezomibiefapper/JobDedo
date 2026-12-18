@@ -1,0 +1,30 @@
+name: Website owner opt-out / correction
+description: Ask JobDedo to stop reading a website or fix wrong information. (Faster: add a robots.txt rule, see /opt-out on the site.)
+title: "Opt-out: "
+labels: ["opt-out"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Please do not include personal details.
+  - type: input
+    id: domain
+    attributes:
+      label: Website
+      placeholder: example.gov.in
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: What should we do?
+      options:
+        - Stop all scanning of my site
+        - Stop linking to specific pages
+        - Something is wrong or outdated
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details (optional)
