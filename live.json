@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T18:59:51Z",
-  "lastChangeAt": "2026-12-18T18:59:51Z",
-  "contentHash": "e7b7bfde61e59e7e",
+  "generatedAt": "2026-12-18T22:52:29Z",
+  "lastChangeAt": "2026-12-18T22:52:29Z",
+  "contentHash": "ed7199a81245a6e5",
   "stats": {
     "sourcesTotal": 46,
-    "sourcesOk": 20,
-    "sourcesFailing": 26,
-    "sourcesDegraded": 0,
+    "sourcesOk": 18,
+    "sourcesFailing": 24,
+    "sourcesDegraded": 4,
     "sourcesPending": 0,
-    "noticesTotal": 140,
-    "newLast24h": 0,
-    "newsItems": 16
+    "noticesTotal": 141,
+    "newLast24h": 1,
+    "newsItems": 18
   },
   "news": {
     "schemaVersion": 2,
-    "generatedAt": "2026-12-18T18:59:51Z",
-    "lastCheckedIst": "19 Dec 2026, 00:29 IST",
-    "contentHash": "f4f9d879a567d1c6",
+    "generatedAt": "2026-12-18T22:52:29Z",
+    "lastCheckedIst": "19 Dec 2026, 04:22 IST",
+    "contentHash": "a9f46c19d2d6ef14",
     "preservedPreviousFeed": false,
     "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
     "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -32,21 +32,21 @@
       "SarkariResult RSS": false,
       "RojgarResult RSS": false,
       "IndGovtJobs RSS": true,
-      "VacancyJobAlert (Jobs & Offline Forms) RSS": true
+      "VacancyJobAlert (Jobs & Offline Forms) RSS": false
     },
     "verificationStats": {
       "candidatesEvaluated": 30,
-      "publishedCount": 16,
-      "newlyVerified": 13,
-      "carriedForward": 3,
-      "heldUnverified": 17
+      "publishedCount": 18,
+      "newlyVerified": 17,
+      "carriedForward": 1,
+      "heldUnverified": 13
     },
     "boardAudit": {
-      "auditedAt": "2026-12-18T16:06:19Z",
+      "auditedAt": "2026-12-18T22:52:29Z",
       "officialUrlsChecked": 7,
-      "officialUrlsLive": 3,
+      "officialUrlsLive": 2,
       "androidCatalogUrlsChecked": 40,
-      "androidCatalogUrlsLive": 24,
+      "androidCatalogUrlsLive": 23,
       "tlsWarningCount": 1,
       "failedUrls": [
         {
@@ -61,6 +61,11 @@
         },
         {
           "url": "https://upsc.gov.in/",
+          "status": null,
+          "error": "timed out"
+        },
+        {
+          "url": "https://www.rbi.org.in/",
           "status": 403,
           "error": "HTTP 403"
         },
@@ -96,11 +101,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -146,11 +151,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -171,11 +176,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -196,11 +201,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -221,11 +226,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -246,11 +251,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -271,11 +276,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -296,11 +301,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -321,11 +326,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Result (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -346,11 +351,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -373,12 +378,62 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
-        "carried": true
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "carried": false
+      },
+      {
+        "id": "ibps-result-befa0465",
+        "title": "IBPS SO Mains Score Card 2026 Out at ibps.in: Download CRP SPL-XVI Marks Link Active",
+        "category": "Result",
+        "kind": "exam",
+        "conductingBody": "IBPS",
+        "officialDomain": "ibps.in",
+        "officialUrl": "https://www.ibps.in",
+        "official_url": "https://www.ibps.in",
+        "discoveredOn": [
+          "Jagran Josh"
+        ],
+        "googleCrossChecked": true,
+        "googleEvidenceTitle": "IBPS SO Mains Score Card 2026 OUT: Download Specialist Officer Marks @ibps.in - PW",
+        "officialPortalLive": true,
+        "officialNoticeMatched": true,
+        "officialTlsWarning": false,
+        "verificationStatus": "TRIPLE_VERIFIED",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
+        "firstSeenAt": "2026-12-18T22:52:29Z",
+        "published_at": "2026-12-19",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "carried": false
+      },
+      {
+        "id": "ibps-result-fa0a106c",
+        "title": "IBPS CSA Result 2026 Out: Download (CRP CSA-XV) Provisional Allotment PDF, Link at ibps.in",
+        "category": "Result",
+        "kind": "exam",
+        "conductingBody": "IBPS",
+        "officialDomain": "ibps.in",
+        "officialUrl": "https://www.ibps.in",
+        "official_url": "https://www.ibps.in",
+        "discoveredOn": [
+          "Jagran Josh"
+        ],
+        "googleCrossChecked": true,
+        "googleEvidenceTitle": "IBPS CSA Result 2026 OUT: CRP CSA-XV Reserve List Allotment - PW",
+        "officialPortalLive": true,
+        "officialNoticeMatched": true,
+        "officialTlsWarning": false,
+        "verificationStatus": "TRIPLE_VERIFIED",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
+        "firstSeenAt": "2026-12-18T22:52:29Z",
+        "published_at": "2026-12-19",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "carried": false
       },
       {
         "id": "ibps-result-fc278e4e",
@@ -400,12 +455,12 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
-        "carried": true
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "carried": false
       },
       {
         "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -427,11 +482,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -454,11 +509,11 @@
         "officialNoticeMatched": false,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       },
       {
@@ -479,16 +534,69 @@
         "officialNoticeMatched": false,
         "officialTlsWarning": false,
         "verificationStatus": "DOUBLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 00:29 IST",
+        "checkedAt": "19 Dec 2026, 04:22 IST",
         "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "lastVerifiedAt": "2026-12-18T22:52:29Z",
         "carried": false
       }
     ]
   },
   "notices": [
+    {
+      "id": "99327ba4573da1",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, CHIKITSA ADHIKARI (AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/2026...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdT0mxBhStGXU=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": "2026-12-20",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "91934a0fbd7dbc",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO. D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR GENERAL SURGERY, S-08/11...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rv13cFQp166b=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": "2026-12-20",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "11bb8960fdf710",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, CHIKITSA ADHIKARI (AYURVED) S-09/05",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjKKsih8bLTaq=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": "2026-12-20",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
     {
       "id": "3bfaad9354684e",
       "sourceId": "uppsc",
@@ -501,7 +609,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -516,7 +624,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -539,8 +647,36 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
+    },
+    {
+      "id": "0a781ae973a470",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "31 Dec 2026 UPPSC Exam Calendar 2026",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagmIqec6cDg6Bagq4jCvO4Zt=",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T22:52:29Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
     },
     {
       "id": "d913dbf4c0e748",
@@ -591,8 +727,14 @@
       "firstSeenAt": "2026-12-18T18:59:51Z",
       "lastSeenAt": "2026-12-18T18:59:51Z",
       "backfill": true,
-      "docAttempts": 1,
-      "docError": "robots_unreachable"
+      "docAttempts": 2,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
     },
     {
       "id": "9f447515467790",
@@ -935,7 +1077,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -970,7 +1112,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -988,7 +1130,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -1017,7 +1159,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1048,7 +1190,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1125,7 +1267,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1148,7 +1290,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -1177,7 +1319,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1207,7 +1349,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1222,7 +1364,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1237,7 +1379,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -1255,22 +1397,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
-      "backfill": true
-    },
-    {
-      "id": "99327ba4573da1",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, CHIKITSA ADHIKARI (AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/2026...",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdT0mxBhStGXU=",
-      "linkKind": "notice",
-      "kind": "admit_card",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1293,7 +1420,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1316,27 +1443,12 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
       "docVersion": 2,
       "docDates": []
-    },
-    {
-      "id": "91934a0fbd7dbc",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "RESULT OF ADVT. NO. D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR GENERAL SURGERY, S-08/11...",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rv13cFQp166b=",
-      "linkKind": "notice",
-      "kind": "result",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
-      "backfill": true
     },
     {
       "id": "901a2777618a81",
@@ -1350,7 +1462,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1373,7 +1485,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1392,7 +1504,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1411,7 +1523,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1430,7 +1542,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1445,7 +1557,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1476,7 +1588,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1522,7 +1634,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1537,7 +1649,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1556,7 +1668,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1579,7 +1691,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1617,7 +1729,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1644,7 +1756,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1667,7 +1779,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1709,7 +1821,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1724,7 +1836,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1743,7 +1855,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1758,7 +1870,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1803,7 +1915,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1837,7 +1949,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1864,29 +1976,6 @@
       "backfill": true
     },
     {
-      "id": "11bb8960fdf710",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, CHIKITSA ADHIKARI (AYURVED) S-09/05",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjKKsih8bLTaq=",
-      "linkKind": "notice",
-      "kind": "notification",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:27:31Z",
-      "docVersion": 3,
-      "docDates": [],
-      "docInfo": {
-        "revision": true
-      },
-      "docAmbiguous": 1
-    },
-    {
       "id": "0fa5638492df8f",
       "sourceId": "ugcnet",
       "sourceName": "UGC NET (NTA)",
@@ -1898,7 +1987,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1963,7 +2052,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -1986,7 +2075,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -2024,8 +2113,13 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
-      "backfill": true
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
     },
     {
       "id": "febf1768c620c4",
@@ -2039,9 +2133,13 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
-      "docAttempts": 0
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
     },
     {
       "id": "f955b81d210703",
@@ -2055,7 +2153,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:06:19Z",
@@ -2073,7 +2171,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2088,9 +2186,15 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
-      "docAttempts": 0
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      }
     },
     {
       "id": "f874afddb0ff35",
@@ -2104,9 +2208,19 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
-      "docAttempts": 0
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2026-09-14",
+          "confidence": "official",
+          "note": "From the notice text: “...ക്രമം 2026 നവംബർ മാസം 3, 4, 5, 6 തീയതികളിൽ നടത്തുന്നതാണ്. 14.09.2026 തീയതിയിൽ”"
+        }
+      ]
     },
     {
       "id": "f76e871528c452",
@@ -2128,7 +2242,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:06:19Z",
@@ -2146,7 +2260,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:06:19Z",
@@ -2164,7 +2278,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2187,7 +2301,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:06:19Z",
@@ -2205,9 +2319,15 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
-      "docAttempts": 0
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      }
     },
     {
       "id": "c589e61afd6867",
@@ -2229,7 +2349,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:06:19Z",
@@ -2247,9 +2367,16 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
-      "docAttempts": 0
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
     },
     {
       "id": "bf1dcf8d71be84",
@@ -2263,9 +2390,15 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
-      "docAttempts": 0
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      }
     },
     {
       "id": "b8e9acf3a7cc88",
@@ -2279,7 +2412,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:06:19Z",
@@ -2297,8 +2430,12 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
-      "backfill": true
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docError": "no readable text"
     },
     {
       "id": "9b776c3ec4aaa2",
@@ -2312,7 +2449,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2327,8 +2464,12 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
-      "backfill": true
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": []
     },
     {
       "id": "9883f2a7e2d354",
@@ -2342,8 +2483,12 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
-      "backfill": true
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": []
     },
     {
       "id": "97c7b50dd435b0",
@@ -2357,7 +2502,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2372,7 +2517,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2387,7 +2532,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2402,7 +2547,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2417,7 +2562,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2440,7 +2585,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2455,7 +2600,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2470,7 +2615,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2485,7 +2630,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2500,7 +2645,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2523,7 +2668,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2538,7 +2683,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2553,7 +2698,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2568,7 +2713,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2583,7 +2728,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2598,7 +2743,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2613,7 +2758,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2628,7 +2773,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2643,7 +2788,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2658,7 +2803,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2673,7 +2818,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2688,7 +2833,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2703,7 +2848,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2718,7 +2863,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2733,7 +2878,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2748,7 +2893,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2763,7 +2908,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2778,7 +2923,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2793,7 +2938,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2823,7 +2968,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2838,7 +2983,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2853,7 +2998,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2876,7 +3021,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2891,7 +3036,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2906,7 +3051,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2921,7 +3066,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2944,7 +3089,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2967,7 +3112,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2982,7 +3127,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -2997,7 +3142,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3012,7 +3157,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3027,7 +3172,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3042,7 +3187,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3057,7 +3202,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3072,7 +3217,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3087,7 +3232,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3102,7 +3247,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3117,7 +3262,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3132,7 +3277,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3147,7 +3292,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3162,7 +3307,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3177,7 +3322,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3192,7 +3337,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     },
     {
@@ -3207,7 +3352,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
-      "lastSeenAt": "2026-12-18T16:06:19Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
       "backfill": true
     }
   ],
@@ -3219,10 +3364,10 @@
       "parser": "rss",
       "cadence": "30m",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 403",
       "itemsSeen": 0,
@@ -3284,8 +3429,8 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
-      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -3307,8 +3452,8 @@
       "parser": "html-list",
       "cadence": "1h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
-      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -3330,8 +3475,8 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:06:19Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -3353,19 +3498,20 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
-      "lastChangeAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
+      "lastChangeAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 0,
       "itemsHistory": [
+        0,
         0
       ],
       "etag": null,
       "lastModified": null,
-      "contentHash": "ddbf946068c1ba03b2995386bf3a85341a3e1b8e3083e42b28abbc748457f1c0",
+      "contentHash": "a2b7c9687f1b23996f4f42615fb8879332f70d739e0e2d3bd678bd8e16e71bb0",
       "tlsRelaxed": false,
       "status": "ok"
     },
@@ -3397,19 +3543,20 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
-      "lastChangeAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
+      "lastChangeAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 1,
       "itemsHistory": [
+        1,
         1
       ],
       "etag": null,
       "lastModified": null,
-      "contentHash": "b57434b4ade2b77cfa53be9e0a10a24fb5b1624e60d4a3d7c9ce120b8ed377e1",
+      "contentHash": "ade406d1a6d5c60d22e6993bcaf8c449ad4d431a3b3c30cd99fff97eaed19c35",
       "tlsRelaxed": false,
       "status": "ok"
     },
@@ -3441,8 +3588,8 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
-      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -3464,8 +3611,8 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:06:19Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -3487,8 +3634,8 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:06:19Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -3531,12 +3678,12 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": "2026-12-18T16:12:57Z",
       "lastChangeAt": "2026-12-18T16:12:57Z",
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "http_4xx",
+      "lastError": "HTTP 403",
       "itemsSeen": 1,
       "itemsHistory": [
         1
@@ -3545,7 +3692,7 @@
       "lastModified": null,
       "contentHash": "aa7529b6d9f18ecec4a4b8a5e5eef255ef58b289b6aab92f341fe1ed050b5ba0",
       "tlsRelaxed": false,
-      "status": "ok"
+      "status": "failing"
     },
     {
       "id": "isro",
@@ -3554,8 +3701,8 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:06:19Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -3682,19 +3829,20 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
-      "lastSuccessAt": "2026-12-18T16:12:57Z",
-      "lastChangeAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
+      "lastChangeAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
-      "itemsSeen": 30,
+      "itemsSeen": 26,
       "itemsHistory": [
-        30
+        30,
+        26
       ],
       "etag": null,
       "lastModified": null,
-      "contentHash": "e5452b0ae63248d637bf683363a222fe6a80c00a0f3325d6f2a2ffcccfcf3e75",
+      "contentHash": "ec9fc9bb55eeff915b629328f718ae8f7f862555bfcecc274df8892b5d96eba1",
       "tlsRelaxed": false,
       "status": "ok"
     },
@@ -3768,12 +3916,12 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": "2026-12-18T16:12:57Z",
       "lastChangeAt": "2026-12-18T16:12:57Z",
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 7,
       "itemsHistory": [
         7
@@ -3782,7 +3930,7 @@
       "lastModified": null,
       "contentHash": "8b1db029c3971646d5312ae59fdbb42a5e5eaba9a035476c4c5ae17c7917a513",
       "tlsRelaxed": false,
-      "status": "ok"
+      "status": "failing"
     },
     {
       "id": "appsc",
@@ -3791,10 +3939,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3803,7 +3951,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "keralapsc",
@@ -3812,19 +3960,20 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
-      "lastChangeAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
+      "lastChangeAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 2,
       "itemsHistory": [
+        2,
         2
       ],
       "etag": null,
       "lastModified": null,
-      "contentHash": "c87a86d1cb90f11ed50f8ddc4bf49f73126957feff2fae2c344602be6ea518fb",
+      "contentHash": "9436168d4fbe0c11090d7433bc8200bde0582bb34d15708053f7e2eef85824c0",
       "tlsRelaxed": false,
       "status": "ok"
     },
@@ -3856,8 +4005,8 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:06:19Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -3879,10 +4028,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4131,19 +4280,20 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
-      "lastSuccessAt": "2026-12-18T16:12:57Z",
-      "lastChangeAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
+      "lastChangeAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 2,
       "itemsHistory": [
+        2,
         2
       ],
       "etag": null,
       "lastModified": null,
-      "contentHash": "a9cb9fcf42553946504697ac116012114f39824e978f4cf9f71deed0c1aeab87",
+      "contentHash": "ea64c917438ec4e57558b561801f307861b1dd5ceecf790fcc5572c45d074249",
       "tlsRelaxed": false,
       "status": "ok"
     },
@@ -4154,19 +4304,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
-      "lastFailureKind": "network",
-      "lastError": "Remote end closed connection without response",
+      "consecutiveFailures": 3,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "pgcil",
@@ -4175,19 +4325,20 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
-      "lastSuccessAt": "2026-12-18T16:12:57Z",
-      "lastChangeAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
+      "lastChangeAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 1,
       "itemsHistory": [
+        1,
         1
       ],
       "etag": null,
       "lastModified": null,
-      "contentHash": "d6bf6ab3ba7a0409de5bd2ccd3d7f8638bb4701d8bd4954db6e4f1648675cadd",
+      "contentHash": "57af599e6c5e10dc13e13a3568f05022fdc60446834b3162958326bbdf2413f0",
       "tlsRelaxed": false,
       "status": "ok"
     },
@@ -4282,19 +4433,20 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
-      "lastSuccessAt": "2026-12-18T16:12:57Z",
-      "lastChangeAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
+      "lastChangeAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 0,
       "itemsHistory": [
+        0,
         0
       ],
       "etag": null,
       "lastModified": null,
-      "contentHash": "3be3245f1768693eda13eefaac58fd9c24c39021bafb5a9ba216f32a72e186dc",
+      "contentHash": "a3e96efab556139cb6b84a176a08dfc065e30e69869bcf699769fe4398f671be",
       "tlsRelaxed": false,
       "status": "ok"
     },
@@ -4305,8 +4457,8 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
-      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
@@ -4496,10 +4648,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4508,7 +4660,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "dsssb",
@@ -4517,19 +4669,20 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": "2026-12-18T16:06:19Z",
-      "lastChangeAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
+      "lastChangeAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 30,
       "itemsHistory": [
+        30,
         30
       ],
-      "etag": "\"1797610083-gzip\"",
-      "lastModified": "Fri, 18 Dec 2026 16:08:03 GMT",
-      "contentHash": "c166c59bf10eb2fa6ed089f8ca66c83228293be23ad6e32288ca8ce0a4ad5fe5",
+      "etag": "\"1797634488-gzip\"",
+      "lastModified": "Fri, 18 Dec 2026 22:54:48 GMT",
+      "contentHash": "b098a0c0503def45e79a0b3964caa67368a6183845b83fd839d7da596deacb7d",
       "tlsRelaxed": false,
       "status": "ok"
     },
@@ -4708,10 +4861,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 403",
       "itemsSeen": 0,
@@ -4720,7 +4873,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "tcs-nextstep",
