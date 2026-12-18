@@ -63,9 +63,16 @@ def enrich_notices(notices: list[dict[str, Any]], sources: dict[str, Source], fe
             if notice["docAttempts"] >= MAX_ATTEMPTS:
                 notice["docChecked"] = iso_z(now)  # give up for good
             continue
-        text, kind = body_text(res)
-        info = analyze(text, kind, tier=src.tier, strict_tls=not res.tls_relaxed,
-                       official_domain=same_site(res.url, src.domains), today=today)
+        try:
+            text, kind = body_text(res)
+            info = analyze(text, kind, tier=src.tier, strict_tls=not res.tls_relaxed,
+                           official_domain=same_site(res.url, src.domains), today=today)
+        except Exception as exc:  # one hostile or odd document must never stall the rest of the batch
+            stats["failed"] += 1
+            notice["docError"] = f"unreadable: {type(exc).__name__}"[:40]
+            if notice["docAttempts"] >= MAX_ATTEMPTS:
+                notice["docChecked"] = iso_z(now)
+            continue
         notice["docChecked"] = iso_z(now)
         notice.pop("docError", None)
         stats["read"] += 1

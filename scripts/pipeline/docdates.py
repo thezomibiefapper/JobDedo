@@ -156,7 +156,12 @@ def extract_dates(text: str) -> Extraction:
         sp = m.span()
         if not free(sp):
             continue
-        add(sp, date(int(m["y"]), _month(m["m"]), 1), None, "month")
+        first = _mk(int(m["y"]), _month(m["m"]), 1)  # "Jan 0000" must not raise: year 0 is not a valid date
+        if first is None:
+            rejected.append(m.group(0))
+            consumed.append(sp)
+            continue
+        add(sp, first, None, "month")
 
     found.sort(key=lambda p: p.span[0])
     tba = bool(TBA.search(text))

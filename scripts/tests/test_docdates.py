@@ -118,3 +118,18 @@ def test_stage_inference(text, stage):
 ])
 def test_confidence(kw, expected):
     assert date_confidence(**kw) == expected
+
+
+# ---- regression: found by fuzzing (year 0000 raised ValueError out of the month-year pattern) ----
+
+
+
+@pytest.mark.parametrize("text", ["Exam in December 0000 tentatively", "Notice dated Jan 0000", "1 :Dec 0000 \u0967\u096aLast date", "Dec 0000 and Feb 2027"])
+def test_year_zero_never_raises(text):
+    ex = extract_dates(text)  # must not raise
+    assert all(d.date.startswith("0000") is False for d in ex.dates)
+
+
+def test_year_zero_is_reported_as_rejected_and_real_dates_survive():
+    ex = extract_dates("Dec 0000 and Feb 2027")
+    assert "Dec 0000" in ex.rejected and [d.date for d in ex.dates] == ["2027-02-01"]

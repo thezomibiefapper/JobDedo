@@ -89,7 +89,7 @@ def validate_live(live: Any) -> list[str]:
                 problems.append(f"{where}.kind invalid")
             if isinstance(n.get("url"), str) and not n["url"].startswith(("https://", "http://")):
                 problems.append(f"{where}.url must be http(s)")
-            if n.get("publishedOn") is not None and not (isinstance(n["publishedOn"], str) and _DATE_RE.match(n["publishedOn"])):
+            if n.get("publishedOn") is not None and not (isinstance(n["publishedOn"], str) and _DATE_RE.match(n["publishedOn"]) and _valid_day(n["publishedOn"])):
                 problems.append(f"{where}.publishedOn invalid")
             if not isinstance(n.get("dates", []), list):
                 problems.append(f"{where}.dates must be a list")
@@ -99,7 +99,7 @@ def validate_live(live: Any) -> list[str]:
             else:
                 for d in doc_dates:
                     if not (isinstance(d, dict) and d.get("stage") in DOC_STAGES and d.get("confidence") in DOC_CONFIDENCE
-                            and isinstance(d.get("date"), str) and _DATE_RE.match(d["date"])):
+                            and isinstance(d.get("date"), str) and _DATE_RE.match(d["date"]) and _valid_day(d["date"])):
                         problems.append(f"{where}.docDates has an invalid entry")
                         break
             if n.get("id") in seen_ids:
@@ -119,6 +119,15 @@ def validate_live(live: Any) -> list[str]:
     if not isinstance(live.get("stats"), dict):
         problems.append("stats missing")
     return problems[:40]
+
+
+def _valid_day(value: Any) -> bool:
+    """A real calendar day (the regex alone accepts 2026-02-30)."""
+    try:
+        dt.date.fromisoformat(value)
+        return True
+    except (TypeError, ValueError):
+        return False
 
 
 def check_gates(new: dict, previous: dict | None, registry_domains: dict[str, set[str]], today: dt.date, *, cold_start: bool, size_bytes: int) -> list[str]:
@@ -141,7 +150,7 @@ def check_gates(new: dict, previous: dict | None, registry_domains: dict[str, se
         if not same_site(n["url"], domains):
             failures.append(f"url: {n['url']} is not on {sorted(domains)}")
         published = n.get("publishedOn")
-        if published and dt.date.fromisoformat(published) > today + dt.timedelta(days=1):
+        if published and _valid_day(published) and dt.date.fromisoformat(published) > today + dt.timedelta(days=1):
             failures.append(f"date: {n['id']} is published in the future ({published})")
     prev_notices = len((previous or {}).get("notices", []))
     if prev_notices >= 20 and not cold_start:
