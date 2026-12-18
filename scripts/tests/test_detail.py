@@ -86,3 +86,11 @@ def test_listing_or_calendar_page_dates_are_all_dropped():
     info = analyze("\n".join(lines), "html", **KW)
     assert info.dates == []
     assert any("listing or calendar" in a for a in info.ambiguous)
+
+
+def test_old_listing_page_dates_are_dropped_even_with_one_future_date():
+    lines = [f"Download Hall Ticket {d:02d}.03.2024" for d in range(1, 14)]
+    lines.append("Download Hall Ticket 25.03.2027 GROUP I-C")
+    info = analyze("\n".join(lines), "html", **KW)
+    assert info.dates == []
+    assert any("listing or calendar" in a for a in info.ambiguous)

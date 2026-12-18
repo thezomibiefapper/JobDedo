@@ -150,6 +150,32 @@ def test_corrigendum_supersedes_older_dates_and_keeps_history():
     assert board_rows[0]["revised"] is True
 
 
+def test_admit_card_or_result_dates_do_not_become_board_milestones():
+    live = {
+        "notices": [
+            {
+                "id": "n-nda-admit",
+                "sourceId": "upsc",
+                "sourceName": "UPSC",
+                "title": "UPSC NDA & NA Examination (I) 2027 Admit Card",
+                "url": "https://upsc.gov.in/sites/default/files/nda-1-2027-admit-card.pdf",
+                "kind": "notification",
+                "firstSeenAt": "2026-12-10T06:00:00Z",
+                "lastSeenAt": "2026-12-18T05:00:00Z",
+                "docChecked": "2026-12-18T05:00:00Z",
+                "docDates": [
+                    {"stage": "admit_card", "date": "2027-01-05", "confidence": "official"},
+                    {"stage": "exam", "date": "2027-02-07", "confidence": "official"},
+                ],
+            }
+        ]
+    }
+    curated = curate_live(live, FAMILIES, _now())
+    assert [b["date"] for b in curated["board"]] == ["2027-02-07"]
+    slug = next(iter(curated["notices"]))
+    assert {d["stage"] for d in curated["notices"][slug]["dates"]} == {"admit_card", "exam"}
+
+
 def test_notice_without_doc_dates_does_not_invent_dates():
     live = {
         "notices": [

@@ -178,13 +178,16 @@ def analyze(text: str, kind: str, *, tier: int, strict_tls: bool, official_domai
     info.vacancies = _single(VAC, text, lambda v: f"{v} Posts")
     info.advt_no = _single(ADVT, text, lambda v: v)
     ex = extract_dates(text)
-    day_dates = [pd for pd in ex.live if pd.precision == "day" and in_window(pd.date, today)]
-    if len(day_dates) > MAX_DOCUMENT_DATES:
-        # Index/listing/calendar pages mix many notices or exams; any date taken from them would be misattributed.
-        info.ambiguous.append(f"listing or calendar page ({len(day_dates)} dates); all dates dropped")
+    all_day_dates = [pd for pd in ex.live if pd.precision == "day"]
+    if len(all_day_dates) > MAX_DOCUMENT_DATES:
+        # Index/listing/calendar pages mix many notices or exams (including old years); any date taken from them
+        # would be misattributed to one notice.
+        info.ambiguous.append(f"listing or calendar page ({len(all_day_dates)} dates); all dates dropped")
         return info
     by_stage: dict[str, dict[str, DetailDate]] = {}
-    for pd in day_dates:
+    for pd in all_day_dates:
+        if not in_window(pd.date, today):
+            continue
         stage = infer_stage(text, pd.span)
         if stage not in TRUSTED_STAGES:
             continue

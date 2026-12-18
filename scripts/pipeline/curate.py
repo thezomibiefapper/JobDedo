@@ -14,6 +14,8 @@ from .common import canonical_json, iso_z, parse_iso, sha256_hex, short_hash, to
 
 CURATED_SCHEMA_VERSION = 1
 EXPIRY_DAYS = 30
+# Only actionable deadlines/exam dates become Board milestones; admit-card/result/answer-key dates stay notice-only.
+BOARD_STAGES = {"application_start", "application_end", "exam"}
 
 # Map sourceId -> org_id(s) or direct family id(s) when names differ from families.json
 SOURCE_ORG_ALIASES: dict[str, tuple[str, ...]] = {
@@ -650,7 +652,7 @@ def curate_live(
             continue
         fam = fam_by_id.get(n.get("family", ""))
         for d in n.get("dates") or []:
-            if not isinstance(d, dict) or not d.get("date"):
+            if not isinstance(d, dict) or not d.get("date") or d.get("stage") not in BOARD_STAGES:
                 continue
             existing = base_board_by_slug_date.get((slug, d["date"]))
             row = _build_board_row(n, fam, d, existing)

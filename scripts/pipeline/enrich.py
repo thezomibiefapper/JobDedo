@@ -21,7 +21,7 @@ from .notices import same_site
 from .scanner import Source
 
 MAX_ATTEMPTS = 3
-DOC_VERSION = 2  # bump when extraction rules change; legacy dated notices are re-read under the new rules
+DOC_VERSION = 3  # bump when extraction rules change; legacy dated notices are re-read under the new rules
 DOC_KINDS = {"notification", "corrigendum", "other"}
 DOC_MAX_BYTES = 8_000_000
 DOC_TIMEOUT = 25.0
