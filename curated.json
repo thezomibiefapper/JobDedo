@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T16:27:31Z",
-  "lastChangeAt": "2026-12-18T16:27:31Z",
-  "contentHash": "98b45a286276be82",
+  "generatedAt": "2026-12-18T18:59:51Z",
+  "lastChangeAt": "2026-12-18T18:59:51Z",
+  "contentHash": "63ae5d4e3ed511e4",
   "stats": {
-    "noticesCount": 144,
+    "noticesCount": 145,
     "boardCount": 32,
     "eventsCount": 32,
     "recentCount": 24,
-    "unclassifiedCount": 1,
+    "unclassifiedCount": 11,
     "archivedCount": 0,
-    "officialCount": 128,
+    "officialCount": 129,
     "curatedCount": 16,
     "staleOverridesCount": 0
   },
@@ -4451,6 +4451,43 @@
       "sourceName": "CUET UG (NTA)",
       "relaxedTls": false
     },
+    "ibps-clerk-result-status-of-online-preliminary-exami-b74e44": {
+      "slug": "ibps-clerk-result-status-of-online-preliminary-exami-b74e44",
+      "title": "Result Status of Online Preliminary Examination for CRP-CSA-XVI",
+      "family": "ibps-clerk",
+      "org": "IBPS",
+      "sector": "banking",
+      "state_code": null,
+      "vacancies": null,
+      "qualification": "Graduate",
+      "advt_no": null,
+      "location": "All India",
+      "application_mode": "Online",
+      "salary_hint": null,
+      "age_limit_hint": null,
+      "kind": "result",
+      "status": "verified",
+      "official_url": "http://ibpsreg.ibps.in/csaxvijul26/opresta_decr26/login.php?appid=de18468dfe13a1be466a9b57ee91ea3d",
+      "pdf_url": null,
+      "last_verified_at": "2026-12-18T18:59:51Z",
+      "is_sample": false,
+      "dates": [],
+      "sources": [
+        {
+          "notice_id": "d5f9a28f6c5ab3",
+          "source_id": "ibps",
+          "url": "http://ibpsreg.ibps.in/csaxvijul26/opresta_decr26/login.php?appid=de18468dfe13a1be466a9b57ee91ea3d",
+          "seen_at": "2026-12-18T18:59:51Z"
+        }
+      ],
+      "revisions": [],
+      "history": [],
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": null,
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "relaxedTls": false
+    },
     "dsssb-rejection-notice-no-215-post-name-translator-h-858931": {
       "slug": "dsssb-rejection-notice-no-215-post-name-translator-h-858931",
       "title": "REJECTION NOTICE NO: 215 POST NAME - TRANSLATOR (HINDI) POST CODE-07/24 DEPARTMENT: LEGISLATIVE ASSEMBLY SECRETARIAT",
@@ -5431,7 +5468,7 @@
       "status": "verified",
       "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagkz0o52o77EYd5icBBuNfGC=",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T18:59:51Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5445,7 +5482,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-18T18:59:51Z",
       "sourceId": "uppsc",
       "sourceName": "UPPSC (Uttar Pradesh)",
       "relaxedTls": false
@@ -5459,7 +5496,7 @@
       "state_code": null,
       "vacancies": null,
       "qualification": "ITI, Diploma, B.E./B.Tech",
-      "advt_no": null,
+      "advt_no": "ONGC/APPR/1/2026",
       "location": "All India",
       "application_mode": "Online",
       "salary_hint": null,
@@ -5468,9 +5505,16 @@
       "status": "verified",
       "official_url": "https://ongcindia.com/documents/77751/2659209/corrigendum-3.pdf/764f9be6-1759-5e0e-4114-d86d8952003e",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T16:12:57Z",
+      "last_verified_at": "2026-12-18T18:59:51Z",
       "is_sample": false,
-      "dates": [],
+      "dates": [
+        {
+          "stage": "result",
+          "date": "2026-12-24",
+          "confidence": "official",
+          "note": "From the notice text: “...ult/Selection of NAPS & NATS (BOAT) has been extended upto 24.12.2026 due to te”"
+        }
+      ],
       "sources": [
         {
           "notice_id": "011045ff717a96",
@@ -5481,8 +5525,8 @@
       ],
       "revisions": [],
       "history": [],
-      "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "provenance": "official_notice",
+      "docCheckedAt": "2026-12-18T18:59:51Z",
       "sourceId": "ongc",
       "sourceName": "ONGC Careers",
       "relaxedTls": false
@@ -6975,6 +7019,223 @@
     }
   ],
   "unclassified": [
+    {
+      "id": "d913dbf4c0e748",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "DPA Recruitment of AEE and ATM Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/dpaaaesep26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 C”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "bcd1a6336b0a21",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Scores of Online Preliminary Examination for CRP-RRBs-XV - Officers Scale I",
+      "url": "https://www.ibps.in/index.php/rural-bank-xv",
+      "kind": "other",
+      "publishedOn": "2026-12-18",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [],
+      "docCheckedAt": null,
+      "provenance": "official_notice"
+    },
+    {
+      "id": "9f447515467790",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I)) Registration From 30-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/sbirajmoct26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-30",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 30/11/2026 C”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "867e8d87c38960",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "MANIT Recruitment of various Group ‘B’ & ‘C’ Non-Teaching Positions Registration From 13-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/manitboct26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-13",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 13/11/2026 C”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "626cb7b0975f46",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "NSEL Direct Recruitment of Various Posts Registration From 09-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/nseclnove26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-09",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 09/12/2026 C”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "424554c0738dbf",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "RCF Recruitment of Various Posts Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/rcfvpjul26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 05:00 PM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-05",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 05/01/2027 05:00 PM”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "1f18357c00d765",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "RBI Recruitment for the Post of Officers Registration From 04-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/rbiocsgaug26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-04",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 04/12/2026 (12:00 AM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-10",
+          "confidence": "official",
+          "note": "From the notice text: “...06:00 PM) Last date for printing your application 10/01/2027 O”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "1e169501e33e5b",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "IPPB Recruitment of Cyber Security Experts Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/ippbcsenov26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 at 10:00”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-09",
+          "confidence": "official",
+          "note": "From the notice text: “...11:59 PM Last date for printing your application 09/01/2027 O”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "1be7bf64b98439",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "CRNSSBL Recruitment of Junior Officers (Clerical Grade) Registration From 12-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/crnssbloct26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-12",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 12/12/2026 C”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-15",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 15/01/2027 O”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "19a39aeb900288",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "IEB Direct Recruitment Drive for Management Trainees and Managers Registration From 27-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/iebmtmnov26",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-27",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 27/11/2026 C”"
+        }
+      ],
+      "docCheckedAt": "2026-12-18T18:59:51Z",
+      "provenance": "official_notice"
+    },
     {
       "id": "15127798f2ef0a",
       "sourceId": "rbi",

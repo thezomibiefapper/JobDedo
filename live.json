@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T16:27:31Z",
-  "lastChangeAt": "2026-12-18T16:12:57Z",
-  "contentHash": "a473fb1b0f7388ab",
+  "generatedAt": "2026-12-18T18:59:51Z",
+  "lastChangeAt": "2026-12-18T18:59:51Z",
+  "contentHash": "e7b7bfde61e59e7e",
   "stats": {
     "sourcesTotal": 46,
-    "sourcesOk": 19,
-    "sourcesFailing": 27,
+    "sourcesOk": 20,
+    "sourcesFailing": 26,
     "sourcesDegraded": 0,
     "sourcesPending": 0,
-    "noticesTotal": 129,
+    "noticesTotal": 140,
     "newLast24h": 0,
     "newsItems": 16
   },
   "news": {
     "schemaVersion": 2,
-    "generatedAt": "2026-12-18T16:27:31Z",
-    "lastCheckedIst": "18 Dec 2026, 21:57 IST",
+    "generatedAt": "2026-12-18T18:59:51Z",
+    "lastCheckedIst": "19 Dec 2026, 00:29 IST",
     "contentHash": "f4f9d879a567d1c6",
     "preservedPreviousFeed": false,
     "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -37,9 +37,9 @@
     "verificationStats": {
       "candidatesEvaluated": 30,
       "publishedCount": 16,
-      "newlyVerified": 15,
-      "carriedForward": 1,
-      "heldUnverified": 15
+      "newlyVerified": 13,
+      "carriedForward": 3,
+      "heldUnverified": 17
     },
     "boardAudit": {
       "auditedAt": "2026-12-18T16:06:19Z",
@@ -96,11 +96,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -126,7 +126,7 @@
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
         "lastVerifiedAt": "2026-12-18T16:27:31Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "cbse-ctet-admit-card-410b16d4",
@@ -146,11 +146,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -171,11 +171,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -196,11 +196,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -221,11 +221,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -246,11 +246,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -271,11 +271,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -296,11 +296,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -321,11 +321,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Result (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -346,11 +346,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -378,7 +378,7 @@
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
         "lastVerifiedAt": "2026-12-18T16:27:31Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "ibps-result-fc278e4e",
@@ -405,7 +405,7 @@
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
         "lastVerifiedAt": "2026-12-18T16:27:31Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -427,11 +427,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -454,11 +454,11 @@
         "officialNoticeMatched": false,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:57 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:27:31Z",
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
         "carried": false
       },
       {
@@ -479,12 +479,12 @@
         "officialNoticeMatched": false,
         "officialTlsWarning": false,
         "verificationStatus": "DOUBLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:51 IST",
+        "checkedAt": "19 Dec 2026, 00:29 IST",
         "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:21:59Z",
-        "carried": true
+        "lastVerifiedAt": "2026-12-18T18:59:51Z",
+        "carried": false
       }
     ]
   },
@@ -541,6 +541,367 @@
       "firstSeenAt": "2026-12-18T16:12:57Z",
       "lastSeenAt": "2026-12-18T16:12:57Z",
       "backfill": true
+    },
+    {
+      "id": "d913dbf4c0e748",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "DPA Recruitment of AEE and ATM Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/dpaaaesep26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-05",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 C”"
+        }
+      ],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "bcd1a6336b0a21",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Scores of Online Preliminary Examination for CRP-RRBs-XV - Officers Scale I",
+      "url": "https://www.ibps.in/index.php/rural-bank-xv",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": "2026-12-18",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docError": "robots_unreachable"
+    },
+    {
+      "id": "9f447515467790",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I)) Registration From 30-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/sbirajmoct26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-11-30",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-30",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 30/11/2026 C”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "CRPD/SCO/2026-27/32"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "867e8d87c38960",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "MANIT Recruitment of various Group ‘B’ & ‘C’ Non-Teaching Positions Registration From 13-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/manitboct26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-11-13",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-13",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 13/11/2026 C”"
+        }
+      ],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "626cb7b0975f46",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "NSEL Direct Recruitment of Various Posts Registration From 09-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/nseclnove26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-09",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-09",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 09/12/2026 C”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "RECTT/2/NSC/2026"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "424554c0738dbf",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "RCF Recruitment of Various Posts Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/rcfvpjul26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-05",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 05:00 PM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-05",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 05/01/2027 05:00 PM”"
+        }
+      ]
+    },
+    {
+      "id": "1f18357c00d765",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "RBI Recruitment for the Post of Officers Registration From 04-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/rbiocsgaug26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-04",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-04",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 04/12/2026 (12:00 AM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-10",
+          "confidence": "official",
+          "note": "From the notice text: “...06:00 PM) Last date for printing your application 10/01/2027 O”"
+        }
+      ]
+    },
+    {
+      "id": "1e169501e33e5b",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "IPPB Recruitment of Cyber Security Experts Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/ippbcsenov26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-05",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 at 10:00”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-09",
+          "confidence": "official",
+          "note": "From the notice text: “...11:59 PM Last date for printing your application 09/01/2027 O”"
+        }
+      ]
+    },
+    {
+      "id": "1be7bf64b98439",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "CRNSSBL Recruitment of Junior Officers (Clerical Grade) Registration From 12-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/crnssbloct26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-12",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-12",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 12/12/2026 C”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-15",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 15/01/2027 O”"
+        }
+      ]
+    },
+    {
+      "id": "19a39aeb900288",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "IEB Direct Recruitment Drive for Management Trainees and Managers Registration From 27-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/iebmtmnov26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-11-27",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-27",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 27/11/2026 C”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "HRM/"
+      },
+      "docAmbiguous": 1
     },
     {
       "id": "f0e2dec9e00148",
@@ -1583,7 +1944,12 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
       "lastSeenAt": "2026-12-18T16:12:57Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
     },
     {
       "id": "0313779b8abbe2",
@@ -1621,7 +1987,22 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
       "lastSeenAt": "2026-12-18T16:12:57Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "result",
+          "date": "2026-12-24",
+          "confidence": "official",
+          "note": "From the notice text: “...ult/Selection of NAPS & NATS (BOAT) has been extended upto 24.12.2026 due to te”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "ONGC/APPR/1/2026",
+        "revision": true
+      }
     },
     {
       "id": "004952fbd97616",
@@ -2416,6 +2797,21 @@
       "backfill": true
     },
     {
+      "id": "d5f9a28f6c5ab3",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Result Status of Online Preliminary Examination for CRP-CSA-XVI",
+      "url": "http://ibpsreg.ibps.in/csaxvijul26/opresta_decr26/login.php?appid=de18468dfe13a1be466a9b57ee91ea3d",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": "2026-12-17",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true
+    },
+    {
       "id": "ef6c954048a2fb",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
@@ -2844,10 +3240,10 @@
       "parser": "ssc-api",
       "cadence": "1h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -2865,19 +3261,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
-      "consecutiveFailures": 1,
-      "lastFailureKind": "robots_unreachable",
-      "lastError": "robots.txt unreachable; skipping this run",
-      "itemsSeen": 0,
-      "itemsHistory": [],
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastSuccessAt": "2026-12-18T18:59:51Z",
+      "lastChangeAt": "2026-12-18T18:59:51Z",
+      "consecutiveFailures": 0,
+      "lastFailureKind": null,
+      "lastError": null,
+      "itemsSeen": 11,
+      "itemsHistory": [
+        11
+      ],
       "etag": null,
       "lastModified": null,
-      "contentHash": null,
+      "contentHash": "64524dbe3b0112ab7ba2b3cfbb7f4acde67923286f6713ec1db34fe9ad154a05",
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "ok"
     },
     {
       "id": "nta-exams",
@@ -2978,10 +3376,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3022,10 +3420,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 403",
       "itemsSeen": 0,
@@ -3112,10 +3510,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 404",
       "itemsSeen": 0,
@@ -3179,10 +3577,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3200,10 +3598,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3221,10 +3619,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3242,10 +3640,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3263,10 +3661,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3307,10 +3705,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3328,10 +3726,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3349,10 +3747,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3393,10 +3791,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3437,10 +3835,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3756,12 +4154,12 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
-      "lastFailureKind": "robots_unreachable",
-      "lastError": "robots.txt unreachable; skipping this run",
+      "consecutiveFailures": 2,
+      "lastFailureKind": "network",
+      "lastError": "Remote end closed connection without response",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
@@ -3800,10 +4198,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "parse_error",
       "lastError": "page had no links/entries we could read",
       "itemsSeen": 0,
@@ -3951,10 +4349,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "redirect_blocked",
       "lastError": "redirect left the allowed domain: kvs.gov.in",
       "itemsSeen": 0,
@@ -3972,10 +4370,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 403",
       "itemsSeen": 0,
@@ -3993,10 +4391,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4035,10 +4433,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4056,10 +4454,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "parse_error",
       "lastError": "page had no links/entries we could read",
       "itemsSeen": 0,
@@ -4077,10 +4475,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4098,10 +4496,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4310,10 +4708,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T16:06:19Z",
+      "lastAttemptAt": "2026-12-18T18:59:51Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 403",
       "itemsSeen": 0,
