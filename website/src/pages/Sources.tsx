@@ -146,15 +146,24 @@ export function SourcesPage() {
     if (refreshingPipeline) return;
     setRefreshingPipeline(true);
     try {
-      const res = await fetch("/api/refresh", { method: "POST" });
-      if (!res.ok) {
-        app.showToast(`Pipeline refresh returned ${res.status}`);
-      } else {
-        await Promise.all([live.refresh(), curated.refresh()]);
+      // Optional backend hook. The production site is static: scans run hourly on GitHub Actions,
+      // so a manual click simply reloads the latest published scan.
+      const refreshApi = (import.meta as { env?: Record<string, string | undefined> }).env
+        ?.VITE_REFRESH_API_URL;
+      if (refreshApi) {
+        const res = await fetch(refreshApi, { method: "POST" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      }
+      await Promise.all([live.refresh(), curated.refresh()]);
+      if (live.error) {
+        app.showToast("Could not load the latest scan. Check your connection and try again.");
+      } else if (refreshApi) {
         app.showToast("Official sources re-scanned and board updated");
+      } else {
+        app.showToast("Reloaded the latest published scan (scans run every hour)");
       }
     } catch {
-      app.showToast("Background refresh unavailable offline");
+      app.showToast("Could not load the latest scan. Check your connection and try again.");
     } finally {
       setRefreshingPipeline(false);
     }
@@ -504,7 +513,7 @@ export function SourcesPage() {
               disabled={refreshingPipeline}
             >
               <Icon name="refresh" size={13} />{" "}
-              {refreshingPipeline ? "Scanning official sources…" : "Scan official sources now"}
+              {refreshingPipeline ? "Checking for the latest scan…" : "Reload latest scan"}
             </button>
           </div>
           <p className="inline-note">

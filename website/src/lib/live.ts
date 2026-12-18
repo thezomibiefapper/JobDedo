@@ -463,11 +463,11 @@ function getStore() {
     } catch {
       storage = null; // blocked by privacy settings
     }
-    const useSameOriginApi =
-      !envUrl && typeof window !== "undefined" && window.location.protocol.startsWith("http");
+    // The site is hosted statically (Cloudflare Pages), where /api/* is only the SPA fallback HTML.
+    // Load the published feed directly; set VITE_LIVE_DATA_URL to point at another or a same-origin endpoint.
     singleton = createLiveStore({
-      url: envUrl || (useSameOriginApi ? "/api/live" : DEFAULT_LIVE_URL),
-      fallbackUrl: useSameOriginApi ? DEFAULT_LIVE_URL : null,
+      url: envUrl || DEFAULT_LIVE_URL,
+      fallbackUrl: envUrl ? DEFAULT_LIVE_URL : null,
       fetchImpl: (...args) => fetch(...args),
       storage, now: () => Date.now(), bundled: bundledSeed(),
     });
