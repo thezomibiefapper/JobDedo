@@ -3,12 +3,12 @@ import { Icon } from "../components/Icon";
 import { Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
 import {
-  FAMILIES,
-  MILESTONES,
-  NOTICES,
   SOURCES,
   STATES,
+  fmtDate,
+  useCuratedData,
 } from "../lib/data";
+import { formatIst, useLiveData } from "../lib/live";
 
 function InfoShell({
   kicker,
@@ -46,6 +46,7 @@ function InfoShell({
 }
 
 export function AboutPage() {
+  const curated = useCuratedData();
   return (
     <InfoShell
       kicker="No-ads pledge · built for aspirants"
@@ -64,7 +65,7 @@ export function AboutPage() {
           <dl className="micro-facts">
             <div>
               <dt>Boards tracked</dt>
-              <dd>{FAMILIES.length}</dd>
+              <dd>{curated.families.length}</dd>
             </div>
             <div>
               <dt>States &amp; UTs</dt>
@@ -72,7 +73,7 @@ export function AboutPage() {
             </div>
             <div>
               <dt>Verified notices</dt>
-              <dd>{Object.keys(NOTICES).length}</dd>
+              <dd>{Object.keys(curated.notices).length}</dd>
             </div>
             <div>
               <dt>Sources watched</dt>
@@ -119,18 +120,15 @@ export function AboutPage() {
         exact-degree profile.
       </p>
       <div className="android-parity">
-        <img src="/static/img/app-icon.png" alt="JobDedo app icon: the suited mascot above the JobDedo BETA wordmark" width={92} height={92} />
+        <img src="/static/img/app-icon-1024.png" alt="JobDedo app icon: the suited mascot above the JobDedo BETA wordmark" width={92} height={92} />
         <div>
           <strong>Same logo, same paper, same compass.</strong>
           <span className="counter-mono">
             Launcher + themed icon · six-motion mascot · 27 exact degrees · no paid server
           </span>
           <div className="android-parity-links">
-            <a className="btn-secondary btn-sm" href="/downloads/jobdedo-android-update.zip" download>
-              <Icon name="download" size={13} /> Android update (.zip)
-            </a>
             <a className="btn-secondary btn-sm" href="/downloads/jobdedo-android-update.patch" download>
-              Patch (.diff)
+              <Icon name="download" size={13} /> Patch (.diff)
             </a>
             <a className="btn-secondary btn-sm" href="/downloads/apply-android-update.sh" download>
               Apply script
@@ -327,9 +325,15 @@ export function TermsPage() {
 }
 
 export function StatusPage() {
+  const curated = useCuratedData();
+  const live = useLiveData();
   const enabled = SOURCES.filter((s) => s.enabled).length;
   const [soundOn, setSoundOn] = useState(false);
   const app = useApp();
+  const cycleStamp = live.data.generatedAt || curated.data.generatedAt;
+  const cycleDay = cycleStamp ? formatIst(cycleStamp) : fmtDate(curated.todayIso);
+  const liveHealthy = live.data.stats.sourcesOk;
+  const liveDegraded = live.data.stats.sourcesDegraded;
   return (
     <InfoShell
       kicker="Public telemetry · honesty is a feature"
@@ -338,12 +342,12 @@ export function StatusPage() {
           Status &amp; <span className="hero-serif">integrity</span>
         </>
       }
-      lede="No green-washing. This page shows the data we actually hold, how old it is, and what is merely a preview."
+      lede="No green-washing. This page shows the data we actually hold, how old it is, and which surfaces run locally in your browser."
       aside={
         <div className="side-card">
           <div className="side-card-head">
             <span className="roll-no">Release</span>
-            <Stamp tone="verified">Preview</Stamp>
+            <Stamp tone="verified">Live pipeline</Stamp>
           </div>
           <dl className="micro-facts">
             <div>
@@ -352,11 +356,11 @@ export function StatusPage() {
             </div>
             <div>
               <dt>Data cycle</dt>
-              <dd>14 Dec 2026</dd>
+              <dd>{cycleDay}</dd>
             </div>
             <div>
               <dt>Runtime</dt>
-              <dd>Static + client-side</dd>
+              <dd>Hourly backend + curated feed</dd>
             </div>
             <div>
               <dt>Server bill</dt>
@@ -370,7 +374,7 @@ export function StatusPage() {
         <span className="status-pill ok">
           <i /> All public surfaces operational
         </span>
-        <span className="counter-mono">Checked 14 Dec 2026 · 06:00 IST</span>
+        <span className="counter-mono">Checked {cycleDay}</span>
       </div>
       <div className="status-grid">
         <div className="status-tile">
@@ -379,15 +383,15 @@ export function StatusPage() {
           <span className="status-pill ok">
             <i /> Operational
           </span>
-          <p>{MILESTONES.length} milestones · {Object.keys(NOTICES).length} official notices</p>
+          <p>{curated.milestones.length} milestones · {Object.keys(curated.notices).length} official notices</p>
         </div>
         <div className="status-tile">
           <Icon name="list" size={19} />
           <strong>Source ingest</strong>
           <span className="status-pill ok">
-            <i /> Healthy
+            <i /> {liveHealthy > 0 ? "Hourly live" : "Ready"}
           </span>
-          <p>{enabled} of {SOURCES.length} sources enabled · 0 degraded</p>
+          <p>{enabled} of {SOURCES.length} enabled · {liveHealthy} healthy · {liveDegraded} degraded</p>
         </div>
         <div className="status-tile">
           <Icon name="target" size={19} />
@@ -409,9 +413,9 @@ export function StatusPage() {
           <Icon name="bell" size={19} />
           <strong>Reminder delivery</strong>
           <span className="status-pill preview">
-            <i /> Preview
+            <i /> Browser local
           </span>
-          <p>Stored locally in this build; no email sent</p>
+          <p>Stored locally in your browser; no email sent</p>
         </div>
         <div className="status-tile">
           <Icon name="compass" size={19} />
@@ -449,12 +453,11 @@ export function StatusPage() {
           <p>0 sample notices · 0 undated links stamped with today</p>
         </div>
       </div>
-      <h2>What &ldquo;preview&rdquo; means</h2>
+      <h2>How live updates work</h2>
       <p>
-        This build bundles the official cycle data from the JobDedo project so the interface can be
-        reviewed without a Rust server. The scanner itself is not running here, so source freshness
-        and notification delivery are simulated by local state. The eligibility engine, overlap
-        radar, filters, saved sheet, calendar export and candidate slip are all fully functional.
+        The backend scans tier-1 official portals and RSS news feeds every hour and merges
+        verified notice dates into the live curated board automatically. Personal bookmarks,
+        candidate slips, and OMR reminders stay private in your browser&apos;s localStorage.
       </p>
       <h2>Incident history</h2>
       <div className="table-wrap">
@@ -558,6 +561,7 @@ export function OptOutPage() {
 }
 
 export function NotFoundPage() {
+  const curated = useCuratedData();
   return (
     <section className="admit-card not-found">
       <div className="not-found-num">404</div>
@@ -572,7 +576,7 @@ export function NotFoundPage() {
             Back to the verified board
           </a>
           <a className="btn-secondary" href="#/search">
-            Search 126 boards
+            Search {curated.families.length} boards
           </a>
           <a className="btn-secondary" href="#/calendar">
             Open the calendar

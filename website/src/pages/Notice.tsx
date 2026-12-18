@@ -3,60 +3,53 @@ import { AdmitHeader } from "../components/Admit";
 import { Emblem, FitBadge, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
 import {
-  FAMILY_BY_ID,
-  MILESTONES,
-  NOTICES,
   SOURCES,
-  SITE_TODAY,
   daysUntil,
   downloadText,
   emblemForFamily,
   fmtDate,
   icsForMilestones,
   papersForFamily,
+  provenanceLabel,
   samePrepUnlocks,
   specForFamily,
   stageLabel,
-  type Notice,
+  useCuratedData,
   type NoticeDate,
 } from "../lib/data";
 
-type NoticeWithLinks = Notice & {
-  sources?: { notice_id: string; source_id: string; url: string; seen_at: string }[];
-  revisions?: { field: string; old_val: string; new_val: string; changed_at: string }[];
-};
-
 export function NoticePage({ slug }: { slug: string }) {
   const app = useApp();
-  const notice = NOTICES[slug] as NoticeWithLinks | undefined;
+  const curated = useCuratedData();
+  const notice = curated.notices[slug];
   if (!notice) {
     return (
       <section className="admit-card" style={{ marginTop: "1.5rem" }}>
         <div className="roll-no">404 · Notice not on the board</div>
         <h1 className="admit-title">This notice has moved or was never published.</h1>
         <p className="hint">
-          We never fabricate a notice to fill a gap. Browse the verified board or search the 126
-          tracked boards.
+          We never fabricate a notice to fill a gap. Browse the verified board or search the{" "}
+          {curated.families.length} tracked boards.
         </p>
         <div className="actions" style={{ justifyContent: "flex-start" }}>
           <a className="btn-cta" href="#/">
             Back to the board
           </a>
           <a className="btn-secondary" href="#/search">
-            Search 126 boards
+            Search {curated.families.length} boards
           </a>
         </div>
       </section>
     );
   }
 
-  const family = FAMILY_BY_ID.get(notice.family);
+  const family = curated.familyById.get(notice.family);
   const spec = specForFamily(notice.family, notice.sector);
   const emblem = emblemForFamily(notice.family, notice.sector);
-  const milestone = MILESTONES.find((m) => m.slug === notice.slug);
+  const milestone = curated.milestones.find((m) => m.slug === notice.slug);
   const sortedDates = [...notice.dates].sort((a, b) => a.date.localeCompare(b.date));
-  const next = sortedDates.find((d) => daysUntil(d.date) >= 0) || sortedDates[0];
-  const days = next ? Math.max(0, daysUntil(next.date)) : 0;
+  const next = sortedDates.find((d) => daysUntil(d.date, curated.todayIso) >= 0) || sortedDates[0];
+  const days = next ? Math.max(0, daysUntil(next.date, curated.todayIso)) : 0;
   const saved = milestone ? app.isSaved(milestone.id) : false;
   const reminder = milestone
     ? app.reminders.find((r) => r.noticeId === milestone.id)
@@ -64,6 +57,8 @@ export function NoticePage({ slug }: { slug: string }) {
   const unlocks = samePrepUnlocks(notice.family);
   const papers = family ? papersForFamily(family) : [];
   const sourceLinks = notice.sources || [];
+  const revisions = notice.revisions || [];
+  const provenanceText = provenanceLabel(notice.provenance, notice.docCheckedAt);
   const officialHost = (() => {
     try {
       return new URL(notice.official_url).hostname;
@@ -148,7 +143,7 @@ export function NoticePage({ slug }: { slug: string }) {
           notice.vacancies || "",
           notice.qualification ? `Qualification: ${notice.qualification}` : "",
         ].filter(Boolean)}
-        stamp={notice.status === "verified" ? "Verified official" : "Reported"}
+        stamp={revisions.length ? "Revised · Official" : notice.status === "verified" ? "Verified official" : "Reported"}
         actions={
           <>
             <button type="button" className="btn-cta" onClick={openReminder}>
@@ -189,7 +184,7 @@ export function NoticePage({ slug }: { slug: string }) {
           <div>
             <span className="counter-mono">Time left</span>
             <strong className="notice-count">{days === 0 ? "TODAY" : `${days} days`}</strong>
-            <span className="counter-mono">As on {fmtDate(SITE_TODAY)}</span>
+            <span className="counter-mono">As on {fmtDate(curated.todayIso)}</span>
           </div>
           <div>
             <span className="counter-mono">Source of truth</span>
@@ -224,7 +219,7 @@ export function NoticePage({ slug }: { slug: string }) {
             ) : (
               <ul className="timeline notice-timeline">
                 {sortedDates.map((d) => (
-                  <TimelineItem key={`${d.stage}-${d.date}`} date={d} />
+                  <TimelineItem key={`${d.stage}-${d.date}`} date={d} todayIso={curated.todayIso} />
                 ))}
               </ul>
             )}
@@ -233,13 +228,14 @@ export function NoticePage({ slug }: { slug: string }) {
           <section className="section-block" aria-labelledby="snapshot-h">
             <div className="section-head">
               <h2 id="snapshot-h">Notice snapshot</h2>
-              <Stamp tone="verified">No sample data</Stamp>
+              <Stamp tone="verified">{provenanceText}</Stamp>
             </div>
             <div className="table-wrap">
               <table className="data-table">
                 <tbody>
                   <Row label="Conducting body" value={notice.org} />
                   <Row label="Exam family" value={family?.name || notice.family} />
+                  <Row label="Source provenance" value={provenanceText} />
                   <Row label="Advertisement no." value={notice.advt_no || "Not published"} />
                   <Row label="Vacancies / posts" value={notice.vacancies || "See official notice"} />
                   <Row label="Qualification" value={notice.qualification || "See official notice"} />
@@ -372,6 +368,30 @@ export function NoticePage({ slug }: { slug: string }) {
               <Icon name="stamp" size={13} /> If an official date changes, we show the revision
               rather than silently editing history.
             </p>
+            {revisions.length > 0 && (
+              <div className="table-wrap" style={{ marginTop: "0.75rem" }}>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Changed field</th>
+                      <th>Previous</th>
+                      <th>Revised</th>
+                      <th>Logged</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {revisions.map((r, i) => (
+                      <tr key={`${r.field}-${i}`}>
+                        <td>{r.field}</td>
+                        <td>{r.old_val || "-"}</td>
+                        <td>{r.new_val}</td>
+                        <td>{r.changed_at ? fmtDate(r.changed_at.slice(0, 10)) : "-"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
         </div>
 
@@ -489,8 +509,8 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
-function TimelineItem({ date }: { date: NoticeDate }) {
-  const past = daysUntil(date.date) < 0;
+function TimelineItem({ date, todayIso }: { date: NoticeDate; todayIso: string }) {
+  const past = daysUntil(date.date, todayIso) < 0;
   return (
     <li className={`${date.confidence === "official" ? "official" : ""} ${past ? "past" : ""}`}>
       <div className="timeline-date">

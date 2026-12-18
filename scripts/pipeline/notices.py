@@ -73,6 +73,8 @@ def is_stale_year(title: str, today: dt.date) -> bool:
 def is_candidate_title(title: str, today: dt.date) -> bool:
     if not title or len(title) < 14 or len(title) > 220:
         return False
+    if "{{" in title or "}}" in title or "{%" in title or "%}" in title:
+        return False
     if len(title.split()) < 3:
         return False
     if _REJECT_RE.search(title):

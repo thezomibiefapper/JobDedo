@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { useApp } from "../lib/store";
 import {
-  FAMILIES,
-  NOTICES,
+  SOURCES,
   emblemForFamily,
   fmtDate,
+  useCuratedData,
+  type Family,
+  type Notice,
 } from "../lib/data";
 import { PATHWAYS } from "../lib/career";
 
@@ -19,21 +21,30 @@ type Hit = {
   badge?: string;
 };
 
-const PAGES: { title: string; meta: string; path: string; group: string }[] = [
-  { title: "Verified deadline board", meta: "32 official milestones", path: "/", group: "Pages" },
-  { title: "Career Compass - what next?", meta: "Degrees, open schooling & free skills", path: "/career", group: "Pages" },
-  { title: "Eligibility & overlap radar", meta: "Candidate slip, DOB & category", path: "/eligibility", group: "Pages" },
-  { title: "Calendar & .ics export", meta: "Month grid + saved filter", path: "/calendar", group: "Pages" },
-  { title: "Saved desk", meta: "Your bookmarks & reminders", path: "/saved", group: "Pages" },
-  { title: "Ask AI (Beta)", meta: "Instant career & exam advisor", path: "/ask-ai", group: "Pages" },
-  { title: "News Feed & sources", meta: "Daily updates & 72 portals", path: "/sources", group: "Pages" },
-];
+function getPages(milestoneCount: number, sourceCount: number) {
+  return [
+    { title: "Verified deadline board", meta: `${milestoneCount} official milestones`, path: "/", group: "Pages" },
+    { title: "Career Compass - what next?", meta: "Degrees, open schooling & free skills", path: "/career", group: "Pages" },
+    { title: "Eligibility & overlap radar", meta: "Candidate slip, DOB & category", path: "/eligibility", group: "Pages" },
+    { title: "Calendar & .ics export", meta: "Month grid + saved filter", path: "/calendar", group: "Pages" },
+    { title: "Saved desk", meta: "Your bookmarks & reminders", path: "/saved", group: "Pages" },
+    { title: "Ask AI (Beta)", meta: "Instant career & exam advisor", path: "/ask-ai", group: "Pages" },
+    { title: "News Feed & sources", meta: `Daily updates & ${sourceCount} portals`, path: "/sources", group: "Pages" },
+  ];
+}
 
-function buildHits(query: string): Hit[] {
+function buildHits(
+  query: string,
+  allFamilies: Family[],
+  allNotices: Record<string, Notice>,
+  milestoneCount: number,
+  sourceCount: number,
+): Hit[] {
+  const pagesList = getPages(milestoneCount, sourceCount);
   const q = query.trim().toLowerCase();
   if (!q) {
     return [
-      ...PAGES.slice(0, 4).map((p) => ({
+      ...pagesList.slice(0, 4).map((p) => ({
         id: p.path,
         title: p.title,
         meta: p.meta,
@@ -53,7 +64,7 @@ function buildHits(query: string): Hit[] {
     ];
   }
 
-  const families = FAMILIES.filter(
+  const families = allFamilies.filter(
     (f) =>
       f.name.toLowerCase().includes(q) ||
       f.org_abbr.toLowerCase().includes(q) ||
@@ -74,7 +85,7 @@ function buildHits(query: string): Hit[] {
       badge: f.notice_count ? "official" : undefined,
     }));
 
-  const notices = Object.values(NOTICES)
+  const notices = Object.values(allNotices)
     .filter(
       (n) =>
         n.title.toLowerCase().includes(q) ||
@@ -111,7 +122,7 @@ function buildHits(query: string): Hit[] {
       badge: p.costClass === "free" ? "FREE" : "official",
     }));
 
-  const pages = PAGES.filter(
+  const pages = pagesList.filter(
     (p) =>
       p.title.toLowerCase().includes(q) ||
       p.meta.toLowerCase().includes(q) ||
@@ -145,12 +156,23 @@ function buildHits(query: string): Hit[] {
 
 export function SearchBar({ onNavigate }: { onNavigate?: () => void }) {
   const app = useApp();
+  const curated = useCuratedData();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const hits = useMemo(() => buildHits(query), [query]);
+  const hits = useMemo(
+    () =>
+      buildHits(
+        query,
+        curated.families,
+        curated.notices,
+        curated.milestones.length,
+        SOURCES.length,
+      ),
+    [query, curated.families, curated.notices, curated.milestones.length],
+  );
   const grouped = useMemo(() => {
     const map = new Map<string, Hit[]>();
     hits.forEach((h) => {
@@ -194,7 +216,7 @@ export function SearchBar({ onNavigate }: { onNavigate?: () => void }) {
           id="global-search"
           type="search"
           value={query}
-          placeholder="Search 126 boards, notices, IGNOU / DUSOL routes…"
+          placeholder={`Search ${curated.families.length} boards, notices, IGNOU / DUSOL routes…`}
           aria-label="Search exams, notices, career routes and pages"
           aria-expanded={open}
           aria-controls="global-search-results"

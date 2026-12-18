@@ -8,10 +8,14 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+import html as _html_mod
 from dataclasses import dataclass, field
 from datetime import date
 
-from bs4 import BeautifulSoup
+try:
+    from bs4 import BeautifulSoup  # type: ignore
+except ImportError:  # pragma: no cover
+    BeautifulSoup = None  # type: ignore
 
 from .docdates import check_order, date_confidence, extract_dates, in_window, infer_stage
 from .fetcher import FetchResult
@@ -25,23 +29,80 @@ FEE_CUE = re.compile(r"\b(fee|fees|payment|challan|refund|demand draft|dd\b)", r
 AS_ON_CUE = re.compile(r"\b(age|as on|as of|date of birth|dob|cut-?off date|relaxation)\b", re.I)
 
 _PDF_SCRIPT = r"""
-import sys, io, resource
+import sys, io, re, zlib, resource
 resource.setrlimit(resource.RLIMIT_AS, (768 * 1024 * 1024, 768 * 1024 * 1024))
 resource.setrlimit(resource.RLIMIT_CPU, (%(cpu)d, %(cpu)d))
-from pypdf import PdfReader
 data = sys.stdin.buffer.read()
-try:
-    r = PdfReader(io.BytesIO(data), strict=False)
-    if r.is_encrypted:
-        sys.exit(3)
+
+def _fallback_extract(raw_bytes: bytes, max_pages: int, max_chars: int) -> str:
+    def _decode_pdf_str(b: bytes) -> str:
+        b = (b.replace(b"\\(", b"(").replace(b"\\)", b")")
+              .replace(b"\\\\", b"\\").replace(b"\\n", b"\n")
+              .replace(b"\\r", b" ").replace(b"\\t", b" "))
+        if b.startswith(b"\xfe\xff"):
+            return b[2:].decode("utf-16-be", errors="ignore")
+        return b.decode("latin-1", errors="ignore")
+
     out = []
-    for i, page in enumerate(r.pages):
-        if i >= %(pages)d:
+    total = 0
+    streams = 0
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\n?endstream", raw_bytes, re.S):
+        streams += 1
+        if streams > max_pages * 12:
             break
-        out.append(page.extract_text() or "")
-    sys.stdout.write("\n".join(out)[:%(maxtext)d])
-except Exception:
-    sys.exit(4)
+        chunk = m.group(1)
+        try:
+            dec = zlib.decompress(chunk)
+        except Exception:
+            dec = chunk
+        if b"BT" not in dec and b"Tj" not in dec and b"TJ" not in dec:
+            continue
+        lines = []
+        for blk in re.finditer(rb"BT\b(.*?)\bET", dec, re.S):
+            body = blk.group(1)
+            # Tokenize TJ arrays [...]TJ and literal strings (...)Tj
+            buf = []
+            for tok in re.finditer(rb"\[(.*?)\]\s*TJ|\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj|Td|TD|T\*", body, re.S):
+                arr, lit = tok.group(1), tok.group(2)
+                if arr is not None:
+                    piece = []
+                    for sub in re.finditer(rb"\(([^()\\]*(?:\\.[^()\\]*)*)\)|(-?\d+(?:\.\d+)?)", arr, re.S):
+                        if sub.group(1) is not None:
+                            piece.append(_decode_pdf_str(sub.group(1)))
+                        elif float(sub.group(2)) <= -140:
+                            piece.append(" ")
+                    buf.append("".join(piece))
+                elif lit is not None:
+                    buf.append(_decode_pdf_str(lit))
+                else:
+                    buf.append(" ")
+            line = re.sub(r"[ \t]+", " ", "".join(buf)).strip()
+            if line:
+                lines.append(line)
+        if lines:
+            joined = "\n".join(lines)
+            out.append(joined)
+            total += len(joined)
+            if total >= max_chars:
+                break
+    return "\n".join(out)[:max_chars]
+
+try:
+    from pypdf import PdfReader
+    try:
+        r = PdfReader(io.BytesIO(data), strict=False)
+        if r.is_encrypted:
+            sys.exit(3)
+        out = []
+        for i, page in enumerate(r.pages):
+            if i >= %(pages)d:
+                break
+            out.append(page.extract_text() or "")
+        sys.stdout.write("\n".join(out)[:%(maxtext)d])
+    except Exception:
+        sys.exit(4)
+except ImportError:
+    sys.stdout.write(_fallback_extract(data, %(pages)d, %(maxtext)d))
 """ % {"cpu": PDF_TIMEOUT, "pages": PDF_PAGES, "maxtext": MAX_TEXT}
 
 
@@ -59,10 +120,14 @@ def body_text(res: FetchResult) -> tuple[str, str]:
     if res.content[:5] == b"%PDF-" or "pdf" in ctype:
         return pdf_text(res.content), "pdf"
     if res.text:
-        soup = BeautifulSoup(res.text, "html.parser")
-        for t in soup(["script", "style", "noscript", "template", "nav", "header", "footer"]):
-            t.decompose()
-        return re.sub(r"[ \t\u00a0]+", " ", soup.get_text("\n"))[:MAX_TEXT], "html"
+        if BeautifulSoup is not None:
+            soup = BeautifulSoup(res.text, "html.parser")
+            for t in soup(["script", "style", "noscript", "template", "nav", "header", "footer"]):
+                t.decompose()
+            return re.sub(r"[ \t\u00a0]+", " ", soup.get_text("\n"))[:MAX_TEXT], "html"
+        cleaned = re.sub(r"<(script|style|noscript|template|nav|header|footer)\b[^>]*>[\s\S]*?</\1>", " ", res.text, flags=re.I)
+        cleaned = re.sub(r"<[^>]+>", "\n", cleaned)
+        return re.sub(r"[ \t\u00a0]+", " ", _html_mod.unescape(cleaned))[:MAX_TEXT], "html"
     return "", "none"
 
 

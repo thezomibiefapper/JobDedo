@@ -29,12 +29,12 @@ import {
   type QualLevel,
 } from "../lib/degrees";
 import {
-  FAMILY_BY_ID,
-  MILESTONES,
+  defaultCutoffIso,
   downloadText,
   emblemForFamily,
   fmtDate,
   profileAge,
+  useCuratedData,
 } from "../lib/data";
 import { normalizeProfile } from "../components/ProfileForm";
 
@@ -53,6 +53,7 @@ const BUDGETS: { code: Budget; label: string }[] = [
 
 export function CareerPage() {
   const app = useApp();
+  const curated = useCuratedData();
   const query = app.route.query;
   const normalized = normalizeProfile(app.profile);
   const hasProfile = Boolean(app.profile);
@@ -62,9 +63,9 @@ export function CareerPage() {
     normalized.degree || defaultDegreeForLevel(degreeLevel(normalized.degree)),
   );
   const [age, setAge] = useState<number>(() => {
-    if (hasProfile) return profileAge(app.profile) || 18;
+    if (hasProfile) return profileAge(app.profile, curated.todayIso) || 18;
     const dob = normalized.dob || "2002-07-15";
-    const cutoff = normalized.ageCutoff || "2027-08-01";
+    const cutoff = normalized.ageCutoff || defaultCutoffIso(curated.todayIso);
     return ageOnDate(dob, cutoff).years || 18;
   });
   const [goal, setGoal] = useState<CareerGoal>(
@@ -98,10 +99,14 @@ export function CareerPage() {
     const p = normalizeProfile(app.profile);
     setLevel(degreeLevel(p.degree));
     setDegree(p.degree || defaultDegreeForLevel(degreeLevel(p.degree)));
-    setAge(profileAge(app.profile) || ageOnDate(p.dob || "2002-07-15", p.ageCutoff || "2027-08-01").years || 18);
+    setAge(
+      profileAge(app.profile, curated.todayIso) ||
+        ageOnDate(p.dob || "2002-07-15", p.ageCutoff || defaultCutoffIso(curated.todayIso)).years ||
+        18,
+    );
     setCategory(p.category);
     setState(p.state || "");
-  }, [app.profile]);
+  }, [app.profile, curated.todayIso]);
 
   const input: CareerInput = {
     level,
@@ -131,10 +136,10 @@ export function CareerPage() {
       return age >= e.ageMin && age <= max;
     })
       .map((e) => {
-        const family = FAMILY_BY_ID.get(e.familyId);
+        const family = curated.familyById.get(e.familyId);
         const [min, max] = examAgeWindow(e, relax);
-        const milestone = MILESTONES.filter((m) => m.family === e.familyId)
-          .filter((m) => m.date >= "2026-12-14")
+        const milestone = curated.milestones
+          .filter((m) => m.family === e.familyId && m.daysLeft >= 0)
           .sort((a, b) => a.date.localeCompare(b.date))[0];
         const entryRank = Math.min(...e.levels.map((l) => levelRank(l)));
         return {
@@ -153,7 +158,7 @@ export function CareerPage() {
         if (Math.abs(aMargin - bMargin) > 3) return bMargin - aMargin;
         return Number(Boolean(b.milestone)) - Number(Boolean(a.milestone));
       });
-  }, [level, degree, age, category]);
+  }, [level, degree, age, category, curated.familyById, curated.milestones]);
 
   const top = scored[0];
   const nextMove = degreeRoutes[0] || skillRoutes[0] || top;
@@ -164,7 +169,7 @@ export function CareerPage() {
   const planText = useMemo(() => {
     const lines = [
       "JOBDEDO · CAREER COMPASS",
-      `Built ${new Date().toLocaleDateString("en-IN")} · verified pathway data ${CAREER_VERIFIED_ON}`,
+      `Built ${fmtDate(curated.todayIso)} · verified pathway data ${CAREER_VERIFIED_ON}`,
       "",
       `STARTING POINT: ${degreeLabel(degree)} · ${age} years · ${categoryChip(category)} · ${state || "All India"}`,
       `GOAL: ${GOALS.find((g) => g.code === goal)?.label || goal} · BUDGET: ${BUDGETS.find((b) => b.code === budget)?.label}`,
@@ -197,7 +202,7 @@ export function CareerPage() {
       "Official dates, fees and eligibility change by cycle. Always confirm on the conducting body's own site. JobDedo does not guarantee admission, selection or funding.",
     ];
     return lines.join("\n");
-  }, [degree, age, category, state, goal, budget, examMatches, degreeRoutes, skillRoutes]);
+  }, [degree, age, category, state, goal, budget, examMatches, degreeRoutes, skillRoutes, curated.todayIso]);
 
   const setLevelAndDegree = (next: QualLevel) => {
     setLevel(next);
@@ -396,7 +401,9 @@ export function CareerPage() {
           </label>
 
           <label className="career-control-block">
-            <span className="control-label">Age on 1 Aug 2027</span>
+            <span className="control-label">
+              Age on {fmtDate(normalized.ageCutoff || defaultCutoffIso(curated.todayIso))}
+            </span>
             <input
               type="number"
               min={14}

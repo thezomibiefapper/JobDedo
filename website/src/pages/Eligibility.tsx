@@ -4,17 +4,16 @@ import { Emblem, EmptyState, Stamp } from "../components/Bits";
 import { ProfileForm, normalizeProfile } from "../components/ProfileForm";
 import { useApp } from "../lib/store";
 import {
-  FAMILIES,
-  FAMILY_BY_ID,
   INTEL,
-  MILESTONES,
   checkEligibility,
+  defaultCutoffIso,
   emblemForFamily,
   fmtDate,
   requiredQualification,
   samePrepUnlocks,
   specForFamily,
   syllabusFit,
+  useCuratedData,
   vectorFor,
   type CandidateProfile,
 } from "../lib/data";
@@ -29,13 +28,9 @@ import {
   profileLevel,
 } from "../lib/degrees";
 
-const liveFamilyIds = Array.from(new Set(MILESTONES.map((m) => m.family)));
-const liveFamilies = liveFamilyIds
-  .map((id) => FAMILY_BY_ID.get(id))
-  .filter((f): f is NonNullable<typeof f> => Boolean(f));
-
 export function EligibilityPage() {
   const app = useApp();
+  const curated = useCuratedData();
   const [tab, setTab] = useState<"eligibility" | "overlap">(
     app.route.query.get("tab") === "overlap" ? "overlap" : "eligibility",
   );
@@ -49,23 +44,33 @@ export function EligibilityPage() {
   }, [app.profile]);
 
   const active = normalizeProfile(draft);
-  const age = ageOnDate(active.dob || "2002-07-15", active.ageCutoff || "2027-08-01");
+  const age = ageOnDate(
+    active.dob || "2002-07-15",
+    active.ageCutoff || defaultCutoffIso(curated.todayIso),
+  );
+
+  const liveFamilies = useMemo(() => {
+    const ids = Array.from(new Set(curated.milestones.map((m) => m.family)));
+    return ids
+      .map((id) => curated.familyById.get(id))
+      .filter((f): f is NonNullable<typeof f> => Boolean(f));
+  }, [curated.milestones, curated.familyById]);
 
   const matches = useMemo(
     () =>
       liveFamilies
         .map((family) => {
           const result = checkEligibility(family, active);
-          const milestone = MILESTONES.filter((m) => m.family === family.id).sort((a, b) =>
-            a.date.localeCompare(b.date),
-          ).filter((m) => m.date >= "2026-12-14")[0];
+          const milestone = curated.milestones
+            .filter((m) => m.family === family.id && m.daysLeft >= 0)
+            .sort((a, b) => a.date.localeCompare(b.date))[0];
           return { family, result, milestone };
         })
         .sort(
           (a, b) =>
             Number(b.result.eligible) - Number(a.result.eligible) || b.result.fit - a.result.fit,
         ),
-    [active],
+    [active, liveFamilies, curated.milestones],
   );
 
   const eligibleCount = matches.filter((m) => m.result.eligible).length;
@@ -416,11 +421,12 @@ export function EligibilityPage() {
 }
 
 function OverlapRadar({ profile, onEdit }: { profile: CandidateProfile; onEdit: () => void }) {
+  const curated = useCuratedData();
   const [targetId, setTargetId] = useState(profile.targetExam || "upsc-cse");
   const [compareId, setCompareId] = useState("gate");
-  const targetVector = vectorFor(targetId, FAMILY_BY_ID.get(targetId)?.sector);
+  const targetVector = vectorFor(targetId, curated.familyById.get(targetId)?.sector);
   const maxTarget = Math.max(...Object.values(targetVector), 1);
-  const compareVector = vectorFor(compareId, FAMILY_BY_ID.get(compareId)?.sector);
+  const compareVector = vectorFor(compareId, curated.familyById.get(compareId)?.sector);
   const compareFit = syllabusFit(compareId, targetId);
   const unlocks = samePrepUnlocks(targetId);
 
@@ -442,7 +448,7 @@ function OverlapRadar({ profile, onEdit }: { profile: CandidateProfile; onEdit: 
             value={targetId}
             onChange={(e) => setTargetId(e.target.value)}
           >
-            {FAMILIES.filter((f) => f.next_date).map((f) => (
+            {curated.families.filter((f) => f.next_date).map((f) => (
               <option key={f.id} value={f.id}>
                 {f.name} ({f.org_abbr})
               </option>
@@ -471,7 +477,7 @@ function OverlapRadar({ profile, onEdit }: { profile: CandidateProfile; onEdit: 
             <Icon name="spark" size={15} />
             <p>
               Domain weights are editorial planning estimates for{" "}
-              <strong>{FAMILY_BY_ID.get(targetId)?.name}</strong>, not an official marking scheme.
+              <strong>{curated.familyById.get(targetId)?.name}</strong>, not an official marking scheme.
               Verify the syllabus PDF on the conducting body&apos;s site.
             </p>
           </div>
@@ -514,19 +520,19 @@ function OverlapRadar({ profile, onEdit }: { profile: CandidateProfile; onEdit: 
               value={compareId}
               onChange={(e) => setCompareId(e.target.value)}
             >
-              {FAMILIES.filter((f) => f.next_date).map((f) => (
+              {curated.families.filter((f) => f.next_date).map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.name}
                 </option>
               ))}
             </select>
-            <span className="counter-mono">vs {FAMILY_BY_ID.get(targetId)?.org_abbr}</span>
+            <span className="counter-mono">vs {curated.familyById.get(targetId)?.org_abbr}</span>
           </div>
         </div>
         <div className="compare-headline">
           <strong>{compareFit}% overlap</strong>
           <span>
-            between {FAMILY_BY_ID.get(compareId)?.name} and {FAMILY_BY_ID.get(targetId)?.name}
+            between {curated.familyById.get(compareId)?.name} and {curated.familyById.get(targetId)?.name}
           </span>
           <div className="fit-meter big">
             <span style={{ width: `${compareFit}%` }} />
@@ -537,8 +543,8 @@ function OverlapRadar({ profile, onEdit }: { profile: CandidateProfile; onEdit: 
             <thead>
               <tr>
                 <th>Domain</th>
-                <th>{FAMILY_BY_ID.get(targetId)?.org_abbr} weight</th>
-                <th>{FAMILY_BY_ID.get(compareId)?.org_abbr} weight</th>
+                <th>{curated.familyById.get(targetId)?.org_abbr} weight</th>
+                <th>{curated.familyById.get(compareId)?.org_abbr} weight</th>
                 <th>Carry-over</th>
               </tr>
             </thead>
@@ -579,7 +585,7 @@ function OverlapRadar({ profile, onEdit }: { profile: CandidateProfile; onEdit: 
             <Icon name="target" size={15} /> Refine my slip
           </button>
           <a className="btn-secondary" href={`#/exam/${targetId}`}>
-            Open {FAMILY_BY_ID.get(targetId)?.org_abbr} hub
+            Open {curated.familyById.get(targetId)?.org_abbr} hub
           </a>
         </div>
       </div>

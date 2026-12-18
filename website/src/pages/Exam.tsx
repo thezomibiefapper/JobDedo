@@ -4,29 +4,27 @@ import { AdmitHeader } from "../components/Admit";
 import { Emblem, FitBadge, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
 import {
-  FAMILY_BY_ID,
-  FAMILIES,
   INTEL,
-  SITE_TODAY,
   SOURCES,
   daysUntil,
   downloadText,
   emblemForFamily,
   fmtDate,
   icsForMilestones,
-  milestonesForFamily,
-  noticesForFamily,
   papersForFamily,
+  provenanceLabel,
   samePrepUnlocks,
   specForFamily,
   stageLabel,
+  useCuratedData,
   vectorFor,
   type Notice,
 } from "../lib/data";
 
 export function ExamPage({ id }: { id: string }) {
   const app = useApp();
-  const family = FAMILY_BY_ID.get(id);
+  const curated = useCuratedData();
+  const family = curated.familyById.get(id);
   const [paper, setPaper] = useState(app.route.query.get("paper") || "");
   const [tab, setTab] = useState<"syllabus" | "pattern" | "about">("syllabus");
 
@@ -36,11 +34,11 @@ export function ExamPage({ id }: { id: string }) {
         <div className="roll-no">404 · Family ID not tracked</div>
         <h1 className="admit-title">That exam hub isn&apos;t on file.</h1>
         <p className="hint">
-          We track 126 boards and drives. Search by acronym, organisation or state to find yours.
+          We track {curated.families.length} boards and drives. Search by acronym, organisation or state to find yours.
         </p>
         <div className="actions" style={{ justifyContent: "flex-start" }}>
           <a className="btn-cta" href="#/search">
-            Search 126 boards
+            Search {curated.families.length} boards
           </a>
           <a className="btn-secondary" href="#/">
             Back to the board
@@ -52,26 +50,30 @@ export function ExamPage({ id }: { id: string }) {
 
   const spec = specForFamily(family.id, family.sector);
   const emblem = emblemForFamily(family.id, family.sector);
-  const notices = noticesForFamily(family.id);
-  const milestones = milestonesForFamily(family.id).sort((a, b) =>
-    a.date.localeCompare(b.date),
-  );
+  const notices = Object.values(curated.notices).filter((n) => n.family === family.id);
+  const milestones = curated.milestones
+    .filter((m) => m.family === family.id)
+    .sort((a, b) => a.date.localeCompare(b.date));
   const papers = papersForFamily(family);
   const unlocks = samePrepUnlocks(family.id);
   const vector = vectorFor(family.id, family.sector);
   const maxDomain = Math.max(...Object.values(vector), 1);
   const source = SOURCES.find((s) => s.id === family.org_id);
   const officialUrl = notices[0]?.official_url || source?.homepage || "";
-  const activeMilestone = milestones.find((m) => daysUntil(m.date) >= 0) || milestones[0];
-  const days = activeMilestone ? Math.max(0, daysUntil(activeMilestone.date)) : 0;
+  const activeMilestone =
+    milestones.find((m) => daysUntil(m.date, curated.todayIso) >= 0) || milestones[0];
+  const days = activeMilestone ? Math.max(0, daysUntil(activeMilestone.date, curated.todayIso)) : 0;
   const activePaper = papers.find((p) => p.code === paper);
   const watched = app.watched.includes(family.id);
   const upcoming = notices
     .flatMap((n) => n.dates.map((d) => ({ n, d })))
-    .filter((x) => daysUntil(x.d.date) >= 0)
+    .filter((x) => daysUntil(x.d.date, curated.todayIso) >= 0)
     .sort((a, b) => a.d.date.localeCompare(b.d.date));
   const archived = notices.filter(
-    (n) => n.dates.length > 0 && n.dates.every((d) => daysUntil(d.date) < 0),
+    (n) => n.dates.length > 0 && n.dates.every((d) => daysUntil(d.date, curated.todayIso) < 0),
+  );
+  const revisions = notices.flatMap((n) =>
+    (n.revisions || []).map((r) => ({ notice: n, ...r })),
   );
 
   const onCalendar = () => {
@@ -129,7 +131,9 @@ export function ExamPage({ id }: { id: string }) {
             <a className="mini-link" href="#/sources">
               See all sources <Icon name="arrow" size={13} />
             </a>
-            <span className="counter-mono">Checked 14 Dec 2026</span>
+            <span className="counter-mono">
+              Checked {curated.data.generatedAt ? fmtDate(curated.data.generatedAt.slice(0, 10)) : fmtDate(curated.todayIso)}
+            </span>
           </>
         }
       >
@@ -149,7 +153,7 @@ export function ExamPage({ id }: { id: string }) {
           <div>
             <span className="counter-mono">Days left</span>
             <strong className="notice-count">{activeMilestone ? days : "-"}</strong>
-            <span className="counter-mono">As on {fmtDate(SITE_TODAY)}</span>
+            <span className="counter-mono">As on {fmtDate(curated.todayIso)}</span>
           </div>
           <div>
             <span className="counter-mono">Your fit</span>
@@ -263,7 +267,7 @@ export function ExamPage({ id }: { id: string }) {
                   </h3>
                   <div className="counter-mono">
                     {n.org} · {n.qualification || "See notice"} ·{" "}
-                    <span className="status-official">official</span>
+                    <span className="status-official">{provenanceLabel(n.provenance, n.docCheckedAt)}</span>
                   </div>
                   <ul className="timeline">
                     {[...n.dates]
@@ -272,7 +276,7 @@ export function ExamPage({ id }: { id: string }) {
                         <li
                           key={`${d.stage}-${d.date}`}
                           className={`${d.confidence === "official" ? "official" : ""} ${
-                            daysUntil(d.date) < 0 ? "past" : ""
+                            daysUntil(d.date, curated.todayIso) < 0 ? "past" : ""
                           }`}
                         >
                           <div className="timeline-date">
@@ -454,12 +458,41 @@ export function ExamPage({ id }: { id: string }) {
           <section className="section-block" aria-labelledby="changes-h">
             <div className="section-head">
               <h2 id="changes-h">Change history</h2>
-              <span className="counter-mono">0 revisions</span>
+              <span className="counter-mono">
+                {revisions.length} revision{revisions.length === 1 ? "" : "s"}
+              </span>
             </div>
-            <p className="empty-state">
-              No date or status changes recorded for this exam cycle. When an official date moves,
-              the revision is logged here.
-            </p>
+            {revisions.length === 0 ? (
+              <p className="empty-state">
+                No date or status changes recorded for this exam cycle. When an official date moves,
+                the revision is logged here.
+              </p>
+            ) : (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Notice</th>
+                      <th>Change</th>
+                      <th>Previous</th>
+                      <th>Updated</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {revisions.map((r, idx) => (
+                      <tr key={`${r.notice.slug}-${r.field}-${idx}`}>
+                        <td>
+                          <a href={`#/notice/${r.notice.slug}`}>{r.notice.title}</a>
+                        </td>
+                        <td>{r.field}</td>
+                        <td>{r.old_val || "-"}</td>
+                        <td>{r.new_val}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
             {archived.length > 0 && (
               <div className="table-wrap">
                 <table className="data-table">
@@ -626,7 +659,7 @@ export function ExamPage({ id }: { id: string }) {
             {watched ? "Watching this exam" : "Watch this exam"}
           </button>
           <a className="btn-secondary" href="#/search">
-            Explore {FAMILIES.length} tracked boards
+            Explore {curated.families.length} tracked boards
           </a>
           <span className="counter-mono">Zero login · no OTP · no ads</span>
         </div>

@@ -191,6 +191,9 @@ def scan_source(src: Source, fetcher: Fetcher, prev: dict | None, now: dt.dateti
     )
     report.update(httpStatus=res.status, elapsedMs=res.elapsed_ms, bytes=res.bytes_read, tlsRelaxed=res.tls_relaxed)
     if not res.ok:
+        if res.failure_kind == "deadline":
+            report.update(result="deferred", failureKind="deadline", error=(res.error or "run time budget exhausted")[:160])
+            return ScanOutcome(src, prev, None, report)
         return _fail(src, prev, now, res.failure_kind or "network", res.error, report)
 
     status = dict(prev)

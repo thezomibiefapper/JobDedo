@@ -14,18 +14,19 @@ import { OmrStrip } from "../components/OmrStrip";
 import { Mascot } from "../components/Mascot";
 import { useApp } from "../lib/store";
 import {
-  FAMILIES,
-  FAMILY_BY_ID,
-  MILESTONES,
-  RECENT,
   SECTORS,
+  SOURCES,
   STATES,
   checkEligibility,
   fmtDate,
   profileAge,
   profileDegreeLabel,
+  provenanceLabel,
+  shortDate,
+  useCuratedData,
   type Milestone,
 } from "../lib/data";
+import { formatIst, useLiveData } from "../lib/live";
 
 const QUAL_MATCH: Record<string, string[]> = {
   "10th": ["10th", "Matric"],
@@ -39,10 +40,21 @@ const QUAL_MATCH: Record<string, string[]> = {
   law: ["Law", "LLB"],
 };
 
-const heroStops = MILESTONES.filter((m) => m.daysLeft > 0).slice(0, 13);
-
 export function BoardPage() {
   const app = useApp();
+  const curated = useCuratedData();
+  const live = useLiveData();
+  const MILESTONES = curated.milestones;
+  const FAMILIES = curated.families;
+  const FAMILY_BY_ID = curated.familyById;
+  const RECENT = curated.recent;
+  const heroStops = useMemo(() => MILESTONES.filter((m) => m.daysLeft > 0).slice(0, 13), [MILESTONES]);
+  const lastScanStamp = live.data.generatedAt || curated.data.generatedAt;
+  const tickerItems = useMemo(() => {
+    const upcoming = MILESTONES.filter((m) => m.daysLeft >= 0);
+    return (upcoming.length > 5 ? upcoming.slice(2, 6) : upcoming.slice(0, 4));
+  }, [MILESTONES]);
+
   const q = app.route.query;
   const [kind, setKind] = useState<"all" | "exam" | "job">(
     (q.get("category") as "all" | "exam" | "job") || "all",
@@ -67,7 +79,7 @@ export function BoardPage() {
         return family ? checkEligibility(family, app.profile).eligible : false;
       }).map((m) => m.family),
     );
-  }, [app.profile]);
+  }, [app.profile, MILESTONES, FAMILY_BY_ID]);
 
   const rows = useMemo(() => {
     return MILESTONES.filter((m) => {
@@ -84,7 +96,7 @@ export function BoardPage() {
       if (savedOnly && !app.isSaved(m.id)) return false;
       return true;
     });
-  }, [kind, stateFilter, sector, mode, qualification, eligibleOnly, savedOnly, eligibleIds, app]);
+  }, [MILESTONES, kind, stateFilter, sector, mode, qualification, eligibleOnly, savedOnly, eligibleIds, app]);
 
   const activeFilters = [
     stateFilter && {
@@ -176,7 +188,7 @@ export function BoardPage() {
               <dd>open milestones</dd>
             </div>
             <div>
-              <dt>126</dt>
+              <dt>{FAMILIES.length}</dt>
               <dd>boards &amp; drives</dd>
             </div>
             <div>
@@ -193,7 +205,7 @@ export function BoardPage() {
               <span className="hero-pill is-today">
                 <span className="hero-pill-dot" />
                 <strong>Today</strong>
-                <span>14 Dec</span>
+                <span>{shortDate(curated.todayIso)}</span>
               </span>
               {heroStops.slice(0, 3).map((m) => (
                 <a
@@ -261,17 +273,17 @@ export function BoardPage() {
           </h2>
           <div className="ticker-head-meta">
             <a href="#/sources" className="ticker-sources-link">
-              72 official sources · Last scan 14 Dec, 06:00 IST
+              {SOURCES.length} official sources · Last scan {lastScanStamp ? formatIst(lastScanStamp) : "waiting"}
             </a>
-            <span className="stamp verified">Checked daily</span>
+            <span className="stamp verified">Checked hourly</span>
           </div>
         </div>
         <ul className="ticker-list ticker-inline">
-          {MILESTONES.slice(2, 6).map((m) => (
+          {tickerItems.map((m) => (
             <li key={`${m.slug}-ticker`} className={`ticker-item ${m.daysLeft <= 10 ? "is-hot" : ""}`}>
               <a href={`#/notice/${m.slug}`}>{m.displayTitle}</a>
               <div className="ticker-meta">
-                {m.daysLeft <= 10 ? `Closing in ${m.daysLeft || "0"}d` : m.orgLine.split(" · ")[1]} ·{" "}
+                {m.daysLeft <= 10 ? `Closing in ${Math.max(0, m.daysLeft)}d` : m.orgLine.split(" · ")[1]} ·{" "}
                 {fmtDate(m.date)}
               </div>
             </li>
@@ -313,7 +325,9 @@ export function BoardPage() {
       <section id="sheet" className="sheet" aria-labelledby="sheet-h">
         <div className="sheet-head">
           <div>
-            <div className="roll-no">Board 01 · all cycles · updated 06:00 IST</div>
+            <div className="roll-no">
+              Board 01 · all cycles · {lastScanStamp ? `updated ${formatIst(lastScanStamp)}` : "bundled cycle"}
+            </div>
             <h2 id="sheet-h">Verified Jobs &amp; Exams Board</h2>
             <p className="hint">
               100% official schedules across India - tap any OMR day bubble to set your reminder.
@@ -413,7 +427,7 @@ export function BoardPage() {
           >
             No upcoming jobs or exams match this filter yet.{" "}
             {stateFilter
-              ? "The 32 live milestones are central & all-India cycles; browse the 126 state boards in Search."
+              ? `The ${MILESTONES.length} live milestones are central & all-India cycles; browse the ${FAMILIES.length} state boards in Search.`
               : "Try a wider qualification or sector, or reset the paper."}
           </EmptyState>
         ) : (
@@ -484,7 +498,7 @@ export function BoardPage() {
           title="New notifications"
           right={
             <span className="counter-mono">
-              12 recent ·{" "}
+              {RECENT.length} recent ·{" "}
               <a href="#/search" className="inline-a">
                 Browse all
               </a>
@@ -492,18 +506,22 @@ export function BoardPage() {
           }
         />
         <ul className="notice-list">
-          {RECENT.slice(0, showAllRecent ? 12 : 6).map((r) => {
-            const n = Object.values(milestoneNotices()).find((x) => x.slug === r.slug);
+          {RECENT.slice(0, showAllRecent ? RECENT.length : 6).map((r) => {
+            const n = Object.values(milestoneNotices(MILESTONES)).find((x) => x.slug === r.slug);
             return (
               <li className="notice-row" key={r.slug}>
                 <div className="notice-row-main">
                   <a className="notice-row-title" href={`#/notice/${r.slug}`}>
                     {r.title}
                   </a>
-                  <div className="notice-row-sub">{r.sub}</div>
+                  <div className="notice-row-sub">
+                    {r.sub} · <span>{provenanceLabel(r.provenance, r.docCheckedAt)}</span>
+                  </div>
                 </div>
                 <div className="notice-row-actions">
-                  <Stamp tone="verified">verified</Stamp>
+                  <Stamp tone={r.provenance?.startsWith("official_notice") ? "verified" : "reported"}>
+                    {r.provenance?.startsWith("official_notice") ? "official notice" : "curated"}
+                  </Stamp>
                   {n && (
                     <a className="btn-secondary btn-sm" href={`#/exam/${n.family}`}>
                       Hub
@@ -522,13 +540,45 @@ export function BoardPage() {
           {showAllRecent ? "Show fewer" : `Show all ${RECENT.length} notifications`}
           <Icon name={showAllRecent ? "arrow" : "arrow"} size={13} />
         </button>
+
+        {curated.unclassified.length > 0 && (
+          <div style={{ marginTop: "1.25rem" }}>
+            <SectionHead
+              title="New, unclassified official notices"
+              hint="Newly detected on official portals; awaiting family assignment instead of guessing."
+              right={<span className="counter-mono">{curated.unclassified.length} items</span>}
+            />
+            <ul className="notice-list">
+              {curated.unclassified.slice(0, 6).map((u) => (
+                <li className="notice-row" key={u.id}>
+                  <div className="notice-row-main">
+                    <a
+                      className="notice-row-title"
+                      href={u.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {u.title}
+                    </a>
+                    <div className="notice-row-sub">
+                      {u.sourceName} · {provenanceLabel(u.provenance, u.docCheckedAt)}
+                    </div>
+                  </div>
+                  <div className="notice-row-actions">
+                    <Stamp tone="reported">unclassified</Stamp>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <section className="section-block" aria-labelledby="dir-h">
         <SectionHead
           id="dir-h"
           title="Browse by sector, qualification & all 36 States / UTs"
-          right={<span className="counter-mono">126 tracked boards &amp; drives</span>}
+          right={<span className="counter-mono">{FAMILIES.length} tracked boards &amp; drives</span>}
         />
         <div className="dir-grid">
           {SECTORS.map((s) => (
@@ -732,9 +782,9 @@ export function BoardPage() {
   );
 }
 
-function milestoneNotices() {
+function milestoneNotices(milestones: Milestone[]) {
   const out: Record<string, { slug: string; family: string }> = {};
-  MILESTONES.forEach((m) => {
+  milestones.forEach((m) => {
     if (!out[m.slug]) out[m.slug] = { slug: m.slug, family: m.family };
   });
   return out;
@@ -742,9 +792,11 @@ function milestoneNotices() {
 
 function MilestoneRow({ milestone: m }: { milestone: Milestone }) {
   const app = useApp();
-  const family = FAMILY_BY_ID.get(m.family);
+  const { familyById } = useCuratedData();
+  const family = familyById.get(m.family);
   const sectorLabel = m.sector.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const urgent = m.daysLeft <= 10;
+  const prov = provenanceLabel(m.provenance, m.docCheckedAt);
 
   return (
     <li className={`row ${urgent ? "is-urgent" : ""}`} data-board-card>
@@ -769,14 +821,15 @@ function MilestoneRow({ milestone: m }: { milestone: Milestone }) {
             </div>
           </div>
           <div className={`days-count ${urgent ? "urgent" : ""}`}>
-            <span className="days-num">{m.daysLeft === 0 ? "NOW" : m.daysLeft}</span>
-            <span className="days-sub">
-              {m.daysLeft === 0 ? "TODAY" : m.daysLeft === 1 ? "DAY LEFT" : "DAYS LEFT"}
-            </span>
+            <span className="days-num">{m.daysNum}</span>
+            <span className="days-sub">{m.daysSub}</span>
           </div>
         </div>
         <div className="row-tags">
-          <Stamp tone="verified">Official date</Stamp>
+          <Stamp tone={m.provenance?.startsWith("official_notice") ? "verified" : "reported"} title={prov}>
+            {prov}
+          </Stamp>
+          {m.revised && <Stamp tone="saved">Revised</Stamp>}
           {m.qualification && <span className="source-chip">{m.qualification}</span>}
           <span className="source-chip">{sectorLabel}</span>
           {m.mode && <span className="source-chip muted">{m.mode}</span>}

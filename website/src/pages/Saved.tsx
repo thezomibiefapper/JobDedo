@@ -4,21 +4,21 @@ import { Emblem, EmptyState, Stamp } from "../components/Bits";
 import { OmrStrip } from "../components/OmrStrip";
 import { useApp } from "../lib/store";
 import {
-  FAMILY_BY_ID,
-  MILESTONES,
   emblemForFamily,
   fmtDate,
+  useCuratedData,
   type Milestone,
 } from "../lib/data";
 
 export function SavedPage() {
   const app = useApp();
+  const curated = useCuratedData();
   const savedMilestones = useMemo(
-    () => MILESTONES.filter((m) => app.saved.includes(m.id)),
-    [app.saved],
+    () => curated.milestones.filter((m) => app.saved.includes(m.id)),
+    [app.saved, curated.milestones],
   );
   const watched = app.watched
-    .map((id) => FAMILY_BY_ID.get(id))
+    .map((id) => curated.familyById.get(id))
     .filter((f): f is NonNullable<typeof f> => Boolean(f));
   const savedCount = new Set(savedMilestones.map((m) => m.id)).size;
   const reminderCount = app.reminders.length;
@@ -113,7 +113,7 @@ export function SavedPage() {
                   Browse the verified board
                 </a>
                 <a className="btn-secondary" href="#/search">
-                  Search 126 boards
+                  Search {curated.families.length} boards
                 </a>
               </div>
             }
@@ -243,7 +243,8 @@ export function SavedPage() {
 
 function SavedRow({ milestone }: { milestone: Milestone }) {
   const app = useApp();
-  const family = FAMILY_BY_ID.get(milestone.family);
+  const curated = useCuratedData();
+  const family = curated.familyById.get(milestone.family);
   return (
     <li className={`row ${milestone.daysLeft <= 10 ? "is-urgent" : ""}`}>
       <div className="row-meta">
