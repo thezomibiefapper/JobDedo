@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T16:06:19Z",
-  "lastChangeAt": "2026-12-18T16:06:19Z",
-  "contentHash": "94c31ef6d7cd1286",
+  "generatedAt": "2026-12-18T16:12:57Z",
+  "lastChangeAt": "2026-12-18T16:12:57Z",
+  "contentHash": "a473fb1b0f7388ab",
   "stats": {
     "sourcesTotal": 46,
-    "sourcesOk": 9,
-    "sourcesFailing": 16,
+    "sourcesOk": 19,
+    "sourcesFailing": 27,
     "sourcesDegraded": 0,
-    "sourcesPending": 21,
-    "noticesTotal": 72,
+    "sourcesPending": 0,
+    "noticesTotal": 129,
     "newLast24h": 0,
     "newsItems": 16
   },
   "news": {
     "schemaVersion": 2,
-    "generatedAt": "2026-12-18T16:06:19Z",
-    "lastCheckedIst": "18 Dec 2026, 21:36 IST",
+    "generatedAt": "2026-12-18T16:12:57Z",
+    "lastCheckedIst": "18 Dec 2026, 21:42 IST",
     "contentHash": "f4f9d879a567d1c6",
     "preservedPreviousFeed": false,
     "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -37,9 +37,9 @@
     "verificationStats": {
       "candidatesEvaluated": 30,
       "publishedCount": 16,
-      "newlyVerified": 16,
-      "carriedForward": 0,
-      "heldUnverified": 14
+      "newlyVerified": 14,
+      "carriedForward": 2,
+      "heldUnverified": 16
     },
     "boardAudit": {
       "auditedAt": "2026-12-18T16:06:19Z",
@@ -96,11 +96,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -121,11 +121,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -146,11 +146,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -171,11 +171,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -196,11 +196,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -221,11 +221,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -246,11 +246,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -271,11 +271,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -296,11 +296,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -321,11 +321,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Result (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -346,11 +346,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -378,7 +378,7 @@
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
         "lastVerifiedAt": "2026-12-18T16:06:19Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "ibps-result-fc278e4e",
@@ -405,7 +405,7 @@
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
         "lastVerifiedAt": "2026-12-18T16:06:19Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -427,11 +427,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -454,11 +454,11 @@
         "officialNoticeMatched": false,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       },
       {
@@ -479,16 +479,1286 @@
         "officialNoticeMatched": false,
         "officialTlsWarning": false,
         "verificationStatus": "DOUBLE_VERIFIED",
-        "checkedAt": "18 Dec 2026, 21:36 IST",
+        "checkedAt": "18 Dec 2026, 21:42 IST",
         "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T16:06:19Z",
+        "lastVerifiedAt": "2026-12-18T16:12:57Z",
         "carried": false
       }
     ]
   },
   "notices": [
+    {
+      "id": "3bfaad9354684e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ANSWER KEY FOR ADVT. NO. A-1/E-1/2026, COMBINED STATE / UPPER SUBORDINATE SERVICES (PRE.) EXAMINATION - 2026",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdZ7bJ9EmQn9n=",
+      "linkKind": "notice",
+      "kind": "answer_key",
+      "publishedOn": "2026-12-19",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "298bc57126365f",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) S-09/06",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjI+X70XaoE7Y=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": "2026-12-19",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2026-12-16",
+          "confidence": "official",
+          "note": "From the notice text: “...-6/E-1/2025, INSPECTOR OF DRUGS (SCREENING) EXAM-2025 DATED-16/12/2026, CHIKITS”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-18",
+          "confidence": "official",
+          "note": "From the notice text: “...(SCREENING) EXAM-2025 DATED-18/12/2026.... Visible upto : 18/12/2026 6. Liv”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-19",
+          "confidence": "official",
+          "note": "From the notice text: “...(AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/20..... 19 Dec 2026 NOTICE”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-20",
+          "confidence": "official",
+          "note": "From the notice text: “...CREENING) EXAM- 2025, DATED-20/12/2026.... Visible upto : 20/12/2026 4. Exa”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-28",
+          "confidence": "official",
+          "note": "From the notice text: “...CIVIL JUDGE (JUNIOR DIVISION) EXAM.-2026. Visible upto : 28/12/2026”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...18/12/2026 18. UPPSC Exam Calendar 2026 Visible upto : 31/12/2026”"
+        }
+      ],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "1426bf0db6cfd9",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) (SCREENING) EXAM- 2025, DATED:-19/12/2026...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdXTix3EUgE4v=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": "2026-12-19",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "f0e2dec9e00148",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "COMBINED TECHNICAL SERVICES EXAMINATION (DIPLOMA / ITI LEVEL) (Counselling)(NOTIFICATION NO. 10/2025)",
+      "url": "https://www.tnpsc.gov.in/english/Counselling.aspx",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2025-11-18",
+          "confidence": "official",
+          "note": "From the notice text: “...ICES EXAMINATION-IV IN GROUP-IV SERVICES 09/06/2024 FN IX 18.11.2025 (PCV) 25.”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-01-08",
+          "confidence": "official",
+          "note": "From the notice text: “...IIA SERVICES Main Examination Group II A : 08/02/2025 F.N 08/01/2026 PH_I_PCV_”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-04-22",
+          "confidence": "official",
+          "note": "From the notice text: “...IN EXAMINATION 06/01/2024 FN & AN AND 07/01/2024 FN & AN 22/04/2026 II 29.11.”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-06-02",
+          "confidence": "official",
+          "note": "From the notice text: “...ain Examination Group II A : 08/02/2025 F.N 08/01/2026 VI 02.06.2026 (PCV & CO”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-07-27",
+          "confidence": "official",
+          "note": "From the notice text: “...VICES EXAMINATION-IV IN GROUP-IV SERVICES 09/06/2024 FN X 27.07.2026 (PCV) 03.”"
+        }
+      ]
+    },
+    {
+      "id": "ed751736cab759",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Declaration of results of UGC NET June 2025 -reg.",
+      "url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "e49c3372e3265c",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "COMBINED TECHNICAL SERVICES EXAMINATION (NON - INTERVIEW POSTS - II) (Notification)",
+      "url": "https://www.tnpsc.gov.in/english/notification.aspx",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [
+        {
+          "stage": "admit_card",
+          "date": "2026-03-25",
+          "confidence": "official",
+          "note": "From the notice text: “...M_5B Download Hall Ticket 23/04/2024 22/05/2024 25/03/2026 GROUP I-C”"
+        }
+      ]
+    },
+    {
+      "id": "e254bace758807",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC - NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202526and27-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docError": "no readable text"
+    },
+    {
+      "id": "d7135f2b307dde",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Extension of last date for submission of online application form for UGC – NET June 2025.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-extension-of-dates-for-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      }
+    },
+    {
+      "id": "d5fe45e03e1aec",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "20 Dec 2026 NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, CHIKITSA ADHIKARI (AYURVED) S-09/05",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagnQ0%2FTjMEfCjAwR0kJ5346+=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-20",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2026-12-16",
+          "confidence": "official",
+          "note": "From the notice text: “...-6/E-1/2025, INSPECTOR OF DRUGS (SCREENING) EXAM-2025 DATED-16/12/2026, CHIKITS”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-18",
+          "confidence": "official",
+          "note": "From the notice text: “...(SCREENING) EXAM-2025 DATED-18/12/2026.... Visible upto : 18/12/2026 6. Liv”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-19",
+          "confidence": "official",
+          "note": "From the notice text: “...(AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/20..... 19 Dec 2026 NOTICE”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-20",
+          "confidence": "official",
+          "note": "From the notice text: “...CREENING) EXAM- 2025, DATED-20/12/2026.... Visible upto : 20/12/2026 4. Exa”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-28",
+          "confidence": "official",
+          "note": "From the notice text: “...CIVIL JUDGE (JUNIOR DIVISION) EXAM.-2026. Visible upto : 28/12/2026”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...18/12/2026 18. UPPSC Exam Calendar 2026 Visible upto : 31/12/2026”"
+        }
+      ],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "d0eb06b5c5940a",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "31 Dec 2026 NOTICE REGARDING ADVT. NO. D-6/E-1/2025, MEDICAL HEALTH AND FAMILY WELFARE DEPARTMENT UTTAR PRADESH, DENTAL SURGEON S-8/02",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagkIY3nIrO0zxAYQ8Jqy3+nN=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2026-12-19",
+          "confidence": "official",
+          "note": "From the notice text: “...(AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/20..... 19 Dec 2026 NOTICE”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...18/12/2026 18. UPPSC Exam Calendar 2026 Visible upto : 31/12/2026”"
+        }
+      ],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "cac154958f699e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "18 Dec 2026 NOTICE REGARDING DISTRICT INFORMATION SLIP / ADMIT CARD FOR ADVT. NO:D-6/E-1/2025,CHIKITSA ADHIKARI (UNANI) (SCREENING) EXAM- 2025",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdU6CwtSiK9FV=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-18",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "bfedd82c5e614f",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "DEPARTMENTAL EXAMINATIONS - DECEMBER 2026 (Notification)",
+      "url": "https://www.tnpsc.gov.in/english/DNotification.aspx",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": null,
+          "end": null,
+          "month": "2026-12",
+          "precision": "month",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2026-11-25",
+          "confidence": "official",
+          "note": "From the notice text: “...ation Date of Examination From To 1 25/11/2026 DEPAR”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "tification"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "b866ac3245555e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "UPPSC Exam Calendar 2026",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagmIqec6cDg6BUi0bxHlS%2FBa=",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2026-12-16",
+          "confidence": "official",
+          "note": "From the notice text: “...-6/E-1/2025, INSPECTOR OF DRUGS (SCREENING) EXAM-2025 DATED-16/12/2026, CHIKITS”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-18",
+          "confidence": "official",
+          "note": "From the notice text: “...(SCREENING) EXAM-2025 DATED-18/12/2026.... Visible upto : 18/12/2026 6. Liv”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-19",
+          "confidence": "official",
+          "note": "From the notice text: “...(AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/20..... 19 Dec 2026 NOTICE”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-20",
+          "confidence": "official",
+          "note": "From the notice text: “...CREENING) EXAM- 2025, DATED-20/12/2026.... Visible upto : 20/12/2026 4. Exa”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-28",
+          "confidence": "official",
+          "note": "From the notice text: “...CIVIL JUDGE (JUNIOR DIVISION) EXAM.-2026. Visible upto : 28/12/2026”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...18/12/2026 18. UPPSC Exam Calendar 2026 Visible upto : 31/12/2026”"
+        }
+      ],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "ae2724e103fd57",
+      "sourceId": "lic",
+      "sourceName": "LIC of India Careers",
+      "title": "Recruitment of AAO Generalists Specialists Assistant Engineers 2025",
+      "url": "https://licindia.in/recruitment-of-aao-generalists/-specialists/-assistant-engineers-2025",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [],
+      "docInfo": {
+        "advtNo": "tification"
+      }
+    },
+    {
+      "id": "aa87acd2aa18cc",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "19 Dec 2026 NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) (SCREENING) .....",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdYJzrHu4vNjy=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-19",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "a3c8cc8e608405",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "LIST OF PROVISIONALLY SELECTED CANDIDATES IN ADVT. NO. A-5/E-1/2025, ASSISTANT TEACHER TRAINED GRADUATE (M./F.) EXAM 2025, SUBJECT-MUSIC",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq+iDwu2k57EW=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": "2026-12-18",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "a300051297ad16",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONARY MEDICINE (T.B. AND CHEST), S-08/117...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rj8AIVJYBxN7=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "9ec9887a6b4149",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-5/E-1/2025, PLANNING DEPARTMENT UTTAR PRADESH / JOINT DIRECTOR (EVALUATION), S-02/06...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+RivHh9oXvtP+=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "9e7307908b0dae",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Opening of the online portal for submission of Online Application Form for UGC-NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-opening-of-the-online-portal-for-submission-of-online-application-form-for-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docError": "no readable text"
+    },
+    {
+      "id": "9cff3441f69dec",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/31...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rls+BbDBzicW=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "99327ba4573da1",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, CHIKITSA ADHIKARI (AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/2026...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdT0mxBhStGXU=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "957b29e57c2e2e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "15 Jan 2027 NOTICE REGARDING EMAIL-ID OF UPPSC...",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdfIF8nH3Lczl=",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2027-01-15",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2026-12-16",
+          "confidence": "official",
+          "note": "From the notice text: “...-6/E-1/2025, INSPECTOR OF DRUGS (SCREENING) EXAM-2025 DATED-16/12/2026, CHIKITS”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-18",
+          "confidence": "official",
+          "note": "From the notice text: “...(SCREENING) EXAM-2025 DATED-18/12/2026.... Visible upto : 18/12/2026 6. Liv”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-19",
+          "confidence": "official",
+          "note": "From the notice text: “...(AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/20..... 19 Dec 2026 NOTICE”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-20",
+          "confidence": "official",
+          "note": "From the notice text: “...CREENING) EXAM- 2025, DATED-20/12/2026.... Visible upto : 20/12/2026 4. Exa”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-28",
+          "confidence": "official",
+          "note": "From the notice text: “...CIVIL JUDGE (JUNIOR DIVISION) EXAM.-2026. Visible upto : 28/12/2026”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...18/12/2026 18. UPPSC Exam Calendar 2026 Visible upto : 31/12/2026”"
+        }
+      ],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "9446c4cf30c220",
+      "sourceId": "pgcil",
+      "sourceName": "Power Grid Corporation (POWERGRID)",
+      "title": "Empanelment of Inquiry Officers",
+      "url": "https://www.powergrid.in/hi/job-opportunities/pauuchataacha-adhaikaaraiyaon-kaa-empanelment",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "91934a0fbd7dbc",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO. D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR GENERAL SURGERY, S-08/11...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rv13cFQp166b=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "901a2777618a81",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, MEDICAL HEALTH AND FAMILY WELFARE DEPARTMENT UTTAR PRADESH, DENTAL SURGEON S-8/02",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagkIY3nIrO0zxJUy3AgqZ4Ub=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "8f7f30ae73cac4",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC – NET June 2025 – reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202528-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "8bb8948830a6f4",
+      "sourceId": "lic",
+      "sourceName": "LIC of India Careers",
+      "title": "Engagement of Chief Financial Officer- on contract basis",
+      "url": "https://licindia.in/engagement-of-chief-financial-officer-on-contract-basis",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "89a30f819ec1bc",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC NET June 2025 - Reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "6e8bef20efd42b",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO. D-1/E-1/2026,MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY)/ASSISTANT PROFESSOR EMERGENCY MEDICINE, S-08/43",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq47NrLLiwkPi=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "6e3e5bff3f6c2c",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING EMAIL-ID OF UPPSC...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdd+9RnmGGZHK=",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "6847a792d22140",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "20 Dec 2026 NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, CHIKITSA ADHIKARI (AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/20.....",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdSKBHxcde6Zz=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-20",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "664042d432e3b3",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "THE CBT RESPONSE PORTIONS PERTAINS TO THE POSTS IN COMBINED TECHNICAL SERVICES EXAMINATION (DIPLOMA/ITI LEVEL) CONDUCTED BY THE COMMISSION, HAVE BEEN HOSTED ON THE COMMISSION’S WEBSITE ON 18.12.2026 FOR DOWNLOADING BY TH",
+      "url": "https://www.tnpsc.gov.in/english/press_releases.aspx",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-18",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "5c0a2977200772",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "UGC NET EXAM JUNE 2025 SUBJECT/CATEGORY WISE CUTOFF MARKS.",
+      "url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "5bdae378aa3d10",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Examination Schedule of UGC - NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "592619b2805189",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE/PULMONARY MEDICINE (TB AND CHEST), S-08/12...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+RunOQcqYfW9K=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "58074a0b451f8e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "26 Dec 2026 RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONAR.....",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+Rl+QyhCPiGTx=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-26",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "4f30af64639677",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "CORRIGENDUM NOTICE REGARDING ADVT.NO.D-6/E-1/2025, DIRECTORATE OF UNANI UTTAR PRADESH / CHIKITSA ADHIKARI (UNANI), S-11/30",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagkz0o52o77EYadVpmKbwEUn=",
+      "linkKind": "notice",
+      "kind": "corrigendum",
+      "publishedOn": "2026-12-18",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "3f09af2be2430d",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "Forex Bank Empanelment",
+      "url": "https://ongcindia.com/web/eng/forex-bank-empanelment",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "3c12fd4dae544e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "26 Dec 2026 RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/31...",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+RiaMqghqkqTy=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-26",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "3abb1631ecc2fc",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "26 Dec 2026 RESULT OF ADVT. NO:-D-5/E-1/2025, PLANNING DEPARTMENT UTTAR PRADESH / JOINT DIRECTOR (EVALUATION), S-02/06...",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+RtDGhuRgiyAL=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-26",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "35e26b46c8bc71",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "Scheme of Examination",
+      "url": "https://www.tnpsc.gov.in/English/scheme.html",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "3546d112b20a9f",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "27 Dec 2026 RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/05...",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+Rq4bXywJdNOO=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-27",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "2f5cfe705554f5",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "2dc18751aa99e0",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "UGC-NET June 2025 : Final Answer Key",
+      "url": "https://ugcnet.nta.ac.in/AnswerKey_june2025.html",
+      "linkKind": "notice",
+      "kind": "answer_key",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "2c200667d7f411",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/05...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Ruxenxa0FgCl=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "26d940d8db6ff2",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "MAINS-01.12.2025 AND 08.12.2025 TO 10.12.2025-COMBINED CIVIL SERVICES EXAMINATION - IA (GROUP IA SERVICE) (Results)",
+      "url": "https://www.tnpsc.gov.in/english/latest_results.aspx",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2025-12-08",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        },
+        {
+          "start": "2025-12-10",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "25f4af83ba6e73",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Release of Admit Card for UGC – NET June 2025 – reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "15127798f2ef0a",
+      "sourceId": "rbi",
+      "sourceName": "Reserve Bank of India Opportunities",
+      "title": "Recruitment related Announcements",
+      "url": "https://opportunities.rbi.org.in/Scripts/resultsnew.aspx",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "1290cbe859e5f4",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Release of Admit Card for UGC - NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "12085db3d43f46",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "DEPARTMENTAL EXAMINATIONS - MAY 2026 (Result)",
+      "url": "https://www.tnpsc.gov.in/english/DResultView.aspx",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": null,
+          "end": null,
+          "month": "2026-05",
+          "precision": "month",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "11bb8960fdf710",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, CHIKITSA ADHIKARI (AYURVED) S-09/05",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjKKsih8bLTaq=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "0fa5638492df8f",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Correction in particulars of the Online Application Form for UGC – NET June 2025.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "096f1cd238113d",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP / ADMIT CARD FOR ADVT. NO:D-6/E-1/2025,CHIKITSA ADHIKARI (UNANI) (SCREENING) EXAM- 2025",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdTeT9v1zN0K2=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": "2026-12-18",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "094af616dd815c",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "18 Dec 2026 CORRIGENDUM NOTICE REGARDING ADVT.NO.D-6/E-1/2025, DIRECTORATE OF UNANI UTTAR PRADESH / CHIKITSA ADHIKARI (UNANI), S-11/30",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagkz0o52o77EYd5icBBuNfGC=",
+      "linkKind": "notice",
+      "kind": "corrigendum",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-18",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "0313779b8abbe2",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Release of Admit Card for UGC – NET June 2025 – reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "011045ff717a96",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "15 December 2026: Corrigendum regarding Apprenticeship engagement under NAPS/NATS for FY 26-27",
+      "url": "https://ongcindia.com/documents/77751/2659209/corrigendum-3.pdf/764f9be6-1759-5e0e-4114-d86d8952003e",
+      "linkKind": "notice",
+      "kind": "corrigendum",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-15",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "004952fbd97616",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "19 Dec 2026 NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) S-09/06",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagnQ0%2FTjMEfCjLeu0vVyodfJ=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-19",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
     {
       "id": "febf1768c620c4",
       "sourceId": "jpsc",
@@ -1769,19 +3039,19 @@
       "parser": "rss",
       "cadence": "30m",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "http_4xx",
+      "lastError": "HTTP 403",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "ssc",
@@ -1790,19 +3060,19 @@
       "parser": "ssc-api",
       "cadence": "1h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "ibps",
@@ -1832,19 +3102,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 0,
-      "itemsHistory": [],
-      "etag": null,
-      "lastModified": null,
-      "contentHash": null,
+      "itemsHistory": [
+        0
+      ],
+      "etag": "W/\"0x8DEEEC8D693E704\"",
+      "lastModified": "Fri, 31 Jul 2026 05:59:09 GMT",
+      "contentHash": "c9e336b582c9c1d7de7a4d427a337b9fa89263ba5976abe87c4f173e2c79d0c7",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "ugcnet",
@@ -1853,19 +3125,21 @@
       "parser": "html-list",
       "cadence": "1h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
-      "itemsSeen": 0,
-      "itemsHistory": [],
-      "etag": null,
-      "lastModified": null,
-      "contentHash": null,
+      "itemsSeen": 14,
+      "itemsHistory": [
+        14
+      ],
+      "etag": "W/\"0x8DE5E528C6867E5\"",
+      "lastModified": "Wed, 28 Jan 2026 09:49:36 GMT",
+      "contentHash": "b1caa4833674f760d79fcfc6c80a874ab92727e76760af0caf80e6b770079250",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "csirnet",
@@ -1920,19 +3194,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "cuet",
@@ -1964,19 +3238,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "http_4xx",
+      "lastError": "HTTP 403",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "nbe",
@@ -1985,19 +3259,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 0,
-      "itemsHistory": [],
+      "itemsHistory": [
+        0
+      ],
       "etag": null,
-      "lastModified": null,
-      "contentHash": null,
+      "lastModified": "Tue, 08 Sep 2026 04:48:08 GMT",
+      "contentHash": "5f7a65142e4c1070ad23b501b30f4657c1fb6be7b4ed97ffa5129402f26788ea",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "ctet",
@@ -2052,19 +3328,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "http_4xx",
+      "lastError": "HTTP 404",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "rbi",
@@ -2073,19 +3349,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
-      "itemsSeen": 0,
-      "itemsHistory": [],
+      "itemsSeen": 1,
+      "itemsHistory": [
+        1
+      ],
       "etag": null,
       "lastModified": null,
-      "contentHash": null,
+      "contentHash": "aa7529b6d9f18ecec4a4b8a5e5eef255ef58b289b6aab92f341fe1ed050b5ba0",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "isro",
@@ -2222,19 +3500,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
-      "itemsSeen": 0,
-      "itemsHistory": [],
+      "itemsSeen": 30,
+      "itemsHistory": [
+        30
+      ],
       "etag": null,
       "lastModified": null,
-      "contentHash": null,
+      "contentHash": "e5452b0ae63248d637bf683363a222fe6a80c00a0f3325d6f2a2ffcccfcf3e75",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "mppsc",
@@ -2243,19 +3523,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "rpsc",
@@ -2264,19 +3544,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "gpsc",
@@ -2306,19 +3586,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
-      "itemsSeen": 0,
-      "itemsHistory": [],
+      "itemsSeen": 7,
+      "itemsHistory": [
+        7
+      ],
       "etag": null,
       "lastModified": null,
-      "contentHash": null,
+      "contentHash": "8b1db029c3971646d5312ae59fdbb42a5e5eaba9a035476c4c5ae17c7917a513",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "appsc",
@@ -2415,19 +3697,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "testbook",
@@ -2667,19 +3949,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
-      "itemsSeen": 0,
-      "itemsHistory": [],
+      "itemsSeen": 2,
+      "itemsHistory": [
+        2
+      ],
       "etag": null,
       "lastModified": null,
-      "contentHash": null,
+      "contentHash": "a9cb9fcf42553946504697ac116012114f39824e978f4cf9f71deed0c1aeab87",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "bhel",
@@ -2709,19 +3993,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
-      "itemsSeen": 0,
-      "itemsHistory": [],
+      "itemsSeen": 1,
+      "itemsHistory": [
+        1
+      ],
       "etag": null,
       "lastModified": null,
-      "contentHash": null,
+      "contentHash": "d6bf6ab3ba7a0409de5bd2ccd3d7f8638bb4701d8bd4954db6e4f1648675cadd",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "hal",
@@ -2814,19 +4100,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
       "itemsSeen": 0,
-      "itemsHistory": [],
+      "itemsHistory": [
+        0
+      ],
       "etag": null,
       "lastModified": null,
-      "contentHash": null,
+      "contentHash": "3be3245f1768693eda13eefaac58fd9c24c39021bafb5a9ba216f32a72e186dc",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "lic",
@@ -2835,19 +4123,21 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "lastChangeAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "lastChangeAt": "2026-12-18T16:12:57Z",
       "consecutiveFailures": 0,
       "lastFailureKind": null,
       "lastError": null,
-      "itemsSeen": 0,
-      "itemsHistory": [],
+      "itemsSeen": 2,
+      "itemsHistory": [
+        2
+      ],
       "etag": null,
       "lastModified": null,
-      "contentHash": null,
+      "contentHash": "a9fac6a8de1a60e21965db61e62017f9685842d77f2a8194b26e2c326750e8a0",
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "ok"
     },
     {
       "id": "nabard",
@@ -2898,19 +4188,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "http_4xx",
+      "lastError": "HTTP 403",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "esic",
@@ -2961,19 +4251,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "mpsc-mh",
@@ -2982,19 +4272,19 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-18T16:12:57Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "parse_error",
+      "lastError": "page had no links/entries we could read",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "pending"
+      "status": "failing"
     },
     {
       "id": "cgpsc",

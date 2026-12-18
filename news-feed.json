@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T16:06:19Z",
-  "lastCheckedIst": "18 Dec 2026, 21:36 IST",
+  "generatedAt": "2026-12-18T16:12:57Z",
+  "lastCheckedIst": "18 Dec 2026, 21:42 IST",
   "contentHash": "f4f9d879a567d1c6",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -22,9 +22,9 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 16,
-    "newlyVerified": 16,
-    "carriedForward": 0,
-    "heldUnverified": 14
+    "newlyVerified": 14,
+    "carriedForward": 2,
+    "heldUnverified": 16
   },
   "boardAudit": {
     "auditedAt": "2026-12-18T16:06:19Z",
@@ -81,11 +81,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -106,11 +106,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -131,11 +131,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -156,11 +156,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -181,11 +181,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -206,11 +206,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -231,11 +231,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -256,11 +256,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -281,11 +281,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -306,11 +306,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Result (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -331,11 +331,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -363,7 +363,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-18T16:06:19Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-fc278e4e",
@@ -390,7 +390,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-18T16:06:19Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -412,11 +412,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -439,11 +439,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     },
     {
@@ -464,11 +464,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "checkedAt": "18 Dec 2026, 21:42 IST",
       "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18T16:06:19Z",
+      "lastVerifiedAt": "2026-12-18T16:12:57Z",
       "carried": false
     }
   ]
