@@ -280,7 +280,8 @@ def test_select_due_spreads_a_cold_start_and_honours_only():
 
 # ------------------------------------------------------------------------ registry
 def test_the_real_registry_loads_cleanly():
-    rows = json.loads((REPO / "website/src/data/sources.json").read_text())
+    src_path = REPO / "website/src/data/sources.json" if (REPO / "website/src/data/sources.json").is_file() else REPO / "src/data/sources.json"
+    rows = json.loads(src_path.read_text())
     reg = sc.load_registry(rows)
     assert len(reg) == len(rows)
     assert sum(1 for s in reg if s.tier == 1 and s.enabled) >= 40

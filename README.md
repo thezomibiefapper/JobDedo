@@ -20,9 +20,9 @@ Ad-free Indian government exam deadlines, eligibility math, 12-domain syllabus o
 |---|---|---|
 | Sources page, "Fresh" strip, official notices with dates read from the notice | `live.json`, built hourly by GitHub Actions (`scripts/pipeline/`) | Yes |
 | Exam news feed (website and Android) | Verified feed, refreshed by the same hourly run | Yes |
-| Calendar, Exam pages, Board, Recent | `website/src/data/*.json` | **No, edited by hand** until the curated layer is built |
+| Calendar, Exam pages, Board, Recent | `curated.json` (same hourly run), built from official notices with manual fixes in `website/src/data/overrides.json`; `website/src/data/generated/curated.fallback.json` is the bundled offline copy | Yes |
 
-Setup steps are in [`docs/SETUP.md`](docs/SETUP.md). The plan for making the last row automatic is in [`docs/FIX_PLAN.md`](docs/FIX_PLAN.md).
+Setup steps are in [`docs/SETUP.md`](docs/SETUP.md). The curated-layer design is in [`docs/FIX_PLAN.md`](docs/FIX_PLAN.md).
 
 ---
 
@@ -72,6 +72,7 @@ cd android-app
 
 ## Data pipeline
 
-Every hour a GitHub Action scans the official recruitment sites, verifies headlines, reads dates from notice documents and publishes the
-result to the `data` branch (GitHub Pages). The website and the Android feed read it. Free forever, no secrets. Setup: [docs/SETUP.md](docs/SETUP.md).
+Every hour a GitHub Action scans the official recruitment sites, verifies headlines, reads dates from notice documents, curates them into
+the website's board/calendar/exam shapes and publishes the result (`live.json`, `curated.json`, `feed.xml`) to the `data` branch
+(GitHub Pages). The website and the Android feed read it. Free forever, no secrets. Setup: [docs/SETUP.md](docs/SETUP.md).
 Tests: `python -m pytest scripts/tests` and `cd website && npm test`.

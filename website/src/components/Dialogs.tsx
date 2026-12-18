@@ -4,15 +4,15 @@ import { Modal, NoLoginNote, Stamp } from "./Bits";
 import { ProfileForm, normalizeProfile } from "./ProfileForm";
 import { useApp } from "../lib/store";
 import {
-  FAMILY_BY_ID,
-  MILESTONES,
   checkEligibility,
   fmtDate,
+  useCuratedData,
   type CandidateProfile,
 } from "../lib/data";
 
 export function ReminderDialog() {
   const app = useApp();
+  const { todayIso } = useCuratedData();
   const target = app.reminderTarget;
   const [days, setDays] = useState(10);
   const [channel, setChannel] = useState<"email" | "telegram" | "push">("email");
@@ -166,7 +166,7 @@ export function ReminderDialog() {
         <div className="reminder-readout">
           <Icon name="clock" size={15} />
           <span>
-            {target.date <= "2026-12-14" ? (
+            {target.date <= todayIso ? (
               <>This deadline is today. It will stay stamped in your reminder sheet - confirm the closing time officially.</>
             ) : (
               <>
@@ -228,6 +228,7 @@ export function ReminderDialog() {
 
 export function CandidateSlipDialog() {
   const app = useApp();
+  const curated = useCuratedData();
   const [form, setForm] = useState<CandidateProfile>(() => {
     const p = normalizeProfile(app.profile);
     return p.name ? p : { ...p, name: app.account?.name || "" };
@@ -242,14 +243,14 @@ export function CandidateSlipDialog() {
   }, [app.dialog, app.profile, app.account]);
 
   const eligibleCount = useMemo(() => {
-    const ids = Array.from(new Set(MILESTONES.map((m) => m.family)));
+    const ids = Array.from(new Set(curated.milestones.map((m) => m.family)));
     return ids.filter((id) => {
-      const family = FAMILY_BY_ID.get(id);
+      const family = curated.familyById.get(id);
       return family ? checkEligibility(family, form).eligible : false;
     }).length;
-  }, [form]);
+  }, [form, curated.milestones, curated.familyById]);
 
-  const total = new Set(MILESTONES.map((m) => m.family)).size;
+  const total = new Set(curated.milestones.map((m) => m.family)).size;
 
   const save = (e: React.FormEvent) => {
     e.preventDefault();

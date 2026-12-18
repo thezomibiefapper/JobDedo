@@ -17,13 +17,18 @@ import xml.etree.ElementTree as ET
 from .common import UTC
 from .notices import canonical_url, clean_title, is_generic_anchor
 
+from html.parser import HTMLParser
+
 try:  # lxml is faster and more forgiving; html.parser is the dependency-free fallback
     import lxml  # type: ignore  # noqa: F401
     _HTML_PARSER = "lxml"
 except ImportError:  # pragma: no cover
     _HTML_PARSER = "html.parser"
 
-from bs4 import BeautifulSoup  # noqa: E402
+try:
+    from bs4 import BeautifulSoup  # type: ignore
+except ImportError:  # pragma: no cover
+    BeautifulSoup = None  # type: ignore
 
 MAX_ANCHORS = 4000
 MAX_ITEMS = 120
@@ -133,14 +138,109 @@ def _title_from_row(anchor) -> str:
     return txt if 14 <= len(txt) <= 220 and len(txt.split()) >= 3 else ""
 
 
+class _StdlibLinkParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.base_href: str | None = None
+        self.skip_depth = 0
+        self.in_a = False
+        self.a_href = ""
+        self.a_title = ""
+        self.a_text: list[str] = []
+        self.row_depth = 0
+        self.row_text: list[str] = []
+        self.anchors: list[tuple[str, str, str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        attr = {k.lower(): (v or "") for k, v in attrs}
+        if t == "base" and attr.get("href") and not self.base_href:
+            self.base_href = attr["href"]
+        if t in ("script", "style", "noscript", "nav", "footer", "svg", "iframe"):
+            self.skip_depth += 1
+            return
+        if self.skip_depth:
+            return
+        if t in ("tr", "li"):
+            self.row_depth += 1
+            if self.row_depth == 1:
+                self.row_text = []
+        if t == "a" and attr.get("href"):
+            if self.in_a and len(self.anchors) < MAX_ANCHORS:
+                self.anchors.append((
+                    self.a_href,
+                    self.a_title,
+                    "".join(self.a_text),
+                    "".join(self.row_text) if self.row_depth else "",
+                ))
+            self.in_a = True
+            self.a_href = attr["href"].strip()
+            self.a_title = attr.get("title", "")
+            self.a_text = []
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t in ("script", "style", "noscript", "nav", "footer", "svg", "iframe") and self.skip_depth:
+            self.skip_depth -= 1
+            return
+        if t == "a" and self.in_a:
+            self.in_a = False
+            if len(self.anchors) < MAX_ANCHORS:
+                self.anchors.append((
+                    self.a_href,
+                    self.a_title,
+                    "".join(self.a_text),
+                    "".join(self.row_text) if self.row_depth else "",
+                ))
+        if t in ("tr", "li") and self.row_depth:
+            self.row_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.skip_depth:
+            return
+        if self.in_a:
+            self.a_text.append(data)
+        if self.row_depth:
+            self.row_text.append(data + " ")
+
+
+def _parse_html_stdlib(text: str, base_url: str) -> list[RawItem]:
+    parser = _StdlibLinkParser()
+    try:
+        parser.feed(text)
+    except Exception:
+        return []
+    base = urllib.parse.urljoin(base_url, parser.base_href) if parser.base_href else base_url
+    best: dict[str, RawItem] = {}
+    for href, title_attr, anchor_txt, row_txt in parser.anchors:
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:", "data:")):
+            continue
+        url = canonical_url(href, base)
+        if not url:
+            continue
+        label = clean_title(title_attr or anchor_txt)
+        if is_generic_anchor(label) and row_txt:
+            cleaned_row = _DATE_NUM_RE.sub("", re.sub(r"\s+", " ", row_txt)).strip()
+            label = clean_title(cleaned_row) if 14 <= len(cleaned_row) <= 220 else ""
+        if not label:
+            continue
+        item = RawItem(title=label, url=url, context=re.sub(r"\s+", " ", row_txt)[:300])
+        previous = best.get(url)
+        if previous is None or len(item.title) > len(previous.title):
+            best[url] = item
+    return list(best.values())[:MAX_ITEMS]
+
+
 def parse_html_list(text: str, base_url: str) -> list[RawItem]:
     if not text or len(text) < 40:
         return []
+    if BeautifulSoup is None:
+        return _parse_html_stdlib(text, base_url)
     try:
         soup = BeautifulSoup(text, _HTML_PARSER)
     except Exception:  # noqa: BLE001 - bs4 can raise odd errors on hostile input
         return []
-    for tag in soup(["script", "style", "noscript", "nav", "footer", "form", "svg", "iframe"]):
+    for tag in soup(["script", "style", "noscript", "nav", "footer", "svg", "iframe"]):
         tag.decompose()
     base_tag = soup.find("base", href=True)
     base = urllib.parse.urljoin(base_url, base_tag["href"]) if base_tag else base_url

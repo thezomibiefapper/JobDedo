@@ -3,15 +3,14 @@ import { Icon } from "../components/Icon";
 import { Emblem, Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
 import {
-  FAMILY_BY_ID,
-  MILESTONES,
-  SITE_TODAY,
   daysUntil,
   downloadText,
   checkEligibility,
   fmtDate,
   icsForMilestones,
+  provenanceLabel,
   stageLabel,
+  useCuratedData,
   type Milestone,
 } from "../lib/data";
 
@@ -24,7 +23,7 @@ function googleCalendarUrl(m: Milestone): string {
     action: "TEMPLATE",
     text: `${m.displayTitle} (${m.kind === "exam" ? "Exam" : "Deadline"})`,
     dates: `${ymd}/${nextYmd}`,
-    details: `${m.orgLine}\nOfficial portal: ${m.officialUrl || "https://jobdedo.pages.dev"}`,
+    details: `${m.orgLine}\nOfficial portal: ${m.officialUrl || "https://thezomibiefapper.github.io/JobDedo/"}`,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
@@ -47,14 +46,15 @@ const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export function CalendarPage() {
   const app = useApp();
-  const [year, setYear] = useState(2026);
-  const [month, setMonth] = useState(11); // December
+  const { milestones: MILESTONES, familyById: FAMILY_BY_ID, todayIso } = useCuratedData();
+  const [year, setYear] = useState(() => Number(todayIso.slice(0, 4)) || 2026);
+  const [month, setMonth] = useState(() => (Number(todayIso.slice(5, 7)) || 12) - 1);
   const [kind, setKind] = useState<"all" | "exam" | "job">("all");
   const [view, setView] = useState<"grid" | "agenda">("grid");
   const [urgency, setUrgency] = useState<"all" | "14d" | "clashes">("all");
   const [q, setQ] = useState("");
   const [eligibleOnly, setEligibleOnly] = useState(false);
-  const [selected, setSelected] = useState("2026-12-14");
+  const [selected, setSelected] = useState(todayIso);
   const [savedOnly, setSavedOnly] = useState(app.route.query.get("saved") === "1");
 
   const baseRows = useMemo(() => {
@@ -74,7 +74,7 @@ export function CalendarPage() {
       }
       return true;
     });
-  }, [kind, savedOnly, urgency, eligibleOnly, q, app.saved, app.profile]);
+  }, [MILESTONES, FAMILY_BY_ID, kind, savedOnly, urgency, eligibleOnly, q, app.saved, app.profile]);
 
   const clashDates = useMemo(() => {
     const counts = new Map<string, number>();
@@ -176,9 +176,9 @@ export function CalendarPage() {
             type="button"
             className="btn-secondary btn-sm"
             onClick={() => {
-              setYear(2026);
-              setMonth(11);
-              setSelected(SITE_TODAY);
+              setYear(Number(todayIso.slice(0, 4)) || 2026);
+              setMonth((Number(todayIso.slice(5, 7)) || 1) - 1);
+              setSelected(todayIso);
             }}
           >
             Today
@@ -363,7 +363,8 @@ export function CalendarPage() {
                         </div>
                         <div className="agenda-sub">
                           {fam?.org_abbr || m.orgLine.split(" · ")[0]} ·{" "}
-                          {m.orgLine.split(" · ")[1] || stageLabel(m.kind)}
+                          {m.orgLine.split(" · ")[1] || stageLabel(m.kind)} ·{" "}
+                          {provenanceLabel(m.provenance, m.docCheckedAt)}
                         </div>
                         <div className="agenda-actions">
                           <a
@@ -430,7 +431,7 @@ export function CalendarPage() {
               if (!day) return <div key={`empty-${i}`} className="cal-cell empty" aria-hidden="true" />;
               const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
               const events = byDate.get(iso) || [];
-              const isToday = iso === SITE_TODAY;
+              const isToday = iso === todayIso;
               const isSelected = iso === selected;
               const isClash = events.length >= 2;
               return (
@@ -475,7 +476,7 @@ export function CalendarPage() {
               <i className="omr-dot job" /> Application / result
             </span>
             <span>
-              <i className="omr-dot today" /> Today · {fmtDate(SITE_TODAY)}
+              <i className="omr-dot today" /> Today · {fmtDate(todayIso)}
             </span>
             <span className="counter-mono">All dates in IST</span>
           </div>
@@ -503,7 +504,8 @@ export function CalendarPage() {
                     <div>
                       <a href={`#/notice/${m.slug}`}>{m.displayTitle}</a>
                       <div className="counter-mono">
-                        {family?.org_abbr} · {m.orgLine.split(" · ")[1] || stageLabel("exam")}
+                        {family?.org_abbr} · {m.orgLine.split(" · ")[1] || stageLabel("exam")} ·{" "}
+                        {provenanceLabel(m.provenance, m.docCheckedAt)}
                       </div>
                       <div className="selected-event-actions">
                         {m.daysLeft > 1 && (
@@ -570,7 +572,7 @@ export function CalendarPage() {
               {rows
                 .slice()
                 .sort((a, b) => a.date.localeCompare(b.date))
-                .filter((m) => daysUntil(m.date) >= 0)
+                .filter((m) => daysUntil(m.date, todayIso) >= 0)
                 .slice(0, 5)
                 .map((m) => (
                   <li key={`${m.id}-next`}>
@@ -592,18 +594,12 @@ export function CalendarPage() {
       </div>
 
       <section className="month-strip" aria-label="Cycle months">
-        {[
-          [2026, 11],
-          [2027, 0],
-          [2027, 1],
-          [2027, 2],
-          [2027, 3],
-          [2027, 4],
-          [2027, 5],
-          [2027, 6],
-          [2027, 7],
-          [2027, 8],
-        ].map(([y, mo]) => {
+        {Array.from({ length: 10 }, (_, idx) => {
+          const baseY = Number(todayIso.slice(0, 4)) || 2026;
+          const baseM = (Number(todayIso.slice(5, 7)) || 1) - 1;
+          const d = new Date(baseY, baseM + idx, 1);
+          return [d.getFullYear(), d.getMonth()] as const;
+        }).map(([y, mo]) => {
           const key = `${y}-${String(mo + 1).padStart(2, "0")}`;
           const count = rows.filter((m) => m.date.startsWith(key)).length;
           return (

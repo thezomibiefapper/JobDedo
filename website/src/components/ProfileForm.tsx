@@ -2,10 +2,10 @@ import { useMemo } from "react";
 import { Icon } from "./Icon";
 import { StatePicker } from "./Bits";
 import {
-  FAMILIES,
-  MILESTONES,
   checkEligibility,
-  FAMILY_BY_ID,
+  cutoffPresets,
+  defaultCutoffIso,
+  useCuratedData,
   type CandidateProfile,
 } from "../lib/data";
 import {
@@ -21,19 +21,20 @@ import {
   type QualLevel,
 } from "../lib/degrees";
 
-export const PROFILE_CUTOFF_DEFAULT = "2027-08-01";
+export const PROFILE_CUTOFF_DEFAULT = defaultCutoffIso();
 export const PROFILE_DOB_DEFAULT = "2002-07-15";
 
 export function emptyProfile(): CandidateProfile {
+  const cutoff = defaultCutoffIso();
   return {
     name: "",
     qualification: "graduate",
     degree: "ba",
     stream: "arts",
     dob: PROFILE_DOB_DEFAULT,
-    ageCutoff: PROFILE_CUTOFF_DEFAULT,
+    ageCutoff: cutoff,
     finalYear: false,
-    age: ageOnDate(PROFILE_DOB_DEFAULT, PROFILE_CUTOFF_DEFAULT).years,
+    age: ageOnDate(PROFILE_DOB_DEFAULT, cutoff).years,
     category: "general",
     state: "",
     targetExam: "upsc-cse",
@@ -45,7 +46,7 @@ export function normalizeProfile(p: CandidateProfile | null): CandidateProfile {
   const level = (p.qualification as QualLevel) || "graduate";
   const degree = p.degree || defaultDegreeForLevel(level);
   const dob = p.dob || PROFILE_DOB_DEFAULT;
-  const ageCutoff = p.ageCutoff || PROFILE_CUTOFF_DEFAULT;
+  const ageCutoff = p.ageCutoff || defaultCutoffIso();
   return {
     ...p,
     degree,
@@ -69,21 +70,23 @@ export function ProfileForm({
   showTarget?: boolean;
   showMatch?: boolean;
 }) {
+  const curated = useCuratedData();
+  const defaultCutoff = defaultCutoffIso(curated.todayIso);
   const profile = normalizeProfile(value);
-  const age = ageOnDate(profile.dob || PROFILE_DOB_DEFAULT, profile.ageCutoff || PROFILE_CUTOFF_DEFAULT);
+  const age = ageOnDate(profile.dob || PROFILE_DOB_DEFAULT, profile.ageCutoff || defaultCutoff);
   const level = profile.qualification as QualLevel;
   const degreeOptions = degreesForLevel(level);
-  const targetOptions = FAMILIES.filter((f) => f.next_date).concat(
-    FAMILIES.filter((f) => !f.next_date),
+  const targetOptions = curated.families.filter((f) => f.next_date).concat(
+    curated.families.filter((f) => !f.next_date),
   );
   const eligible = useMemo(() => {
-    const ids = new Set(MILESTONES.map((m) => m.family));
+    const ids = new Set(curated.milestones.map((m) => m.family));
     return Array.from(ids).filter((id) => {
-      const family = FAMILY_BY_ID.get(id);
+      const family = curated.familyById.get(id);
       return family ? checkEligibility(family, profile).eligible : false;
     }).length;
-  }, [profile]);
-  const totalFamilies = new Set(MILESTONES.map((m) => m.family)).size;
+  }, [profile, curated.milestones, curated.familyById]);
+  const totalFamilies = new Set(curated.milestones.map((m) => m.family)).size;
 
   const setLevel = (next: QualLevel) => {
     const degree = defaultDegreeForLevel(next);
@@ -116,14 +119,10 @@ export function ProfileForm({
     });
   };
 
-  const CUTOFF_PRESETS = [
-    { iso: "2027-08-01", label: "1 Aug 2027 (UPSC/SSC)" },
-    { iso: "2027-01-01", label: "1 Jan 2027" },
-    { iso: "2027-07-01", label: "1 Jul 2027" },
-  ];
-
+  const CUTOFF_PRESETS = cutoffPresets(curated.todayIso);
+  const maxBirthYear = (Number(curated.todayIso.slice(0, 4)) || 2026) - 14;
   const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const YEARS = Array.from({ length: 48 }, (_, i) => 2012 - i);
+  const YEARS = Array.from({ length: 48 }, (_, i) => maxBirthYear - i);
   const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
 
   return (
@@ -192,7 +191,7 @@ export function ProfileForm({
 
       <div className="pf-age-card">
         <div>
-          <span className="pf-mini-label">Age on {formatCutoff(profile.ageCutoff || PROFILE_CUTOFF_DEFAULT)}</span>
+          <span className="pf-mini-label">Age on {formatCutoff(profile.ageCutoff || defaultCutoff)}</span>
           <strong>
             {age.years} <small>years</small> · {age.months} <small>months</small> · {age.days}{" "}
             <small>days</small>

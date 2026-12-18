@@ -21,6 +21,7 @@ from .notices import KINDS
 
 SCHEMA_VERSION = 1
 MAX_LIVE_BYTES = 1_500_000
+MAX_CURATED_BYTES = 2_000_000
 SOURCE_STATES = {"ok", "failing", "degraded", "pending", "discovery", "paused"}
 NEWS_STATUSES = {"TRIPLE_VERIFIED", "DOUBLE_VERIFIED"}
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -164,6 +165,75 @@ def check_gates(new: dict, previous: dict | None, registry_domains: dict[str, se
     return failures
 
 
+def validate_curated(curated: Any) -> list[str]:
+    """Structural validation for curated.json. Empty list = valid."""
+    problems: list[str] = []
+    if not isinstance(curated, dict):
+        return ["curated is not an object"]
+    if curated.get("schemaVersion") != SCHEMA_VERSION:
+        problems.append(f"schemaVersion must be {SCHEMA_VERSION}")
+    for key in ("generatedAt", "lastChangeAt"):
+        if not isinstance(curated.get(key), str) or not _ISO_Z_RE.match(curated[key]):
+            problems.append(f"{key} must be an ISO UTC timestamp")
+    if not isinstance(curated.get("contentHash"), str) or not curated.get("contentHash"):
+        problems.append("contentHash missing")
+    notices = curated.get("notices")
+    if not isinstance(notices, dict):
+        problems.append("notices must be an object")
+    else:
+        for slug, n in notices.items():
+            if not isinstance(n, dict) or not isinstance(n.get("title"), str) or not n.get("title"):
+                problems.append(f"notices[{slug}] invalid")
+                break
+            url = n.get("official_url")
+            if isinstance(url, str) and url and not url.startswith(("https://", "http://")):
+                problems.append(f"notices[{slug}].official_url must be http(s)")
+                break
+            for d in n.get("dates") or []:
+                if not isinstance(d, dict) or not isinstance(d.get("date"), str) or not (_DATE_RE.match(d["date"]) and _valid_day(d["date"])):
+                    problems.append(f"notices[{slug}].dates has an invalid calendar date")
+                    break
+    board = curated.get("board")
+    if not isinstance(board, list):
+        problems.append("board must be a list")
+    else:
+        for idx, row in enumerate(board):
+            if not isinstance(row, dict) or not isinstance(row.get("slug"), str):
+                problems.append(f"board[{idx}] invalid")
+                break
+            d = row.get("date")
+            if not isinstance(d, str) or not (_DATE_RE.match(d) and _valid_day(d)):
+                problems.append(f"board[{idx}].date invalid")
+                break
+            if row.get("daysLeft", 0) != 0:
+                problems.append(f"board[{idx}].daysLeft must be 0 (computed in browser)")
+                break
+    for key in ("events", "recent", "unclassified", "archived"):
+        if not isinstance(curated.get(key), list):
+            problems.append(f"{key} must be a list")
+    return problems[:40]
+
+
+def check_curated_gates(new: dict, previous: dict | None, *, size_bytes: int, min_ratio: float = 0.7) -> list[str]:
+    """Publish gates for curated.json. Holds publish if item count drops below 70% of previous."""
+    failures: list[str] = []
+    failures += [f"schema: {p}" for p in validate_curated(new)]
+    if failures:
+        return failures
+    if size_bytes > MAX_CURATED_BYTES:
+        failures.append(f"size: curated.json is {size_bytes} bytes (limit {MAX_CURATED_BYTES})")
+    if isinstance(previous, dict) and not validate_curated(previous):
+        prev_board = len(previous.get("board") or [])
+        new_board = len(new.get("board") or [])
+        if prev_board >= 5 and new_board < min_ratio * prev_board:
+            failures.append(f"volume: curated board fell from {prev_board} to {new_board} (<{int(min_ratio*100)}%)")
+        prev_notices = len(previous.get("notices") or {})
+        new_notices = len(new.get("notices") or {})
+        if prev_notices >= 5 and new_notices < min_ratio * prev_notices:
+            failures.append(f"volume: curated notices fell from {prev_notices} to {new_notices} (<{int(min_ratio*100)}%)")
+    return failures
+
+
 # ----------------------------------------------------------------------------- rendering
 def _e(text: Any) -> str:
     return xml_escape.escape(str(text), {'"': "&quot;"})
@@ -221,7 +291,8 @@ def render_index_html(live: dict[str, Any], base_url: str = PAGES_URL_DEFAULT) -
         f"<p>{html.escape(str(stats.get('noticesTotal', 0)))} official notices, "
         f"{html.escape(str(stats.get('newsItems', 0)))} verified news items, "
         f"{html.escape(str(stats.get('sourcesOk', 0)))} of {html.escape(str(stats.get('sourcesTotal', 0)))} official sources healthy.</p>"
-        "<ul><li><a href=\"live.json\"><code>live.json</code></a> everything the website uses</li>"
+        "<ul><li><a href=\"live.json\"><code>live.json</code></a> everything the sources &amp; news feed use</li>"
+        "<li><a href=\"curated.json\"><code>curated.json</code></a> curated Calendar, Exam, Board &amp; Recent layer</li>"
         "<li><a href=\"news-feed.json\"><code>news-feed.json</code></a> verified news</li>"
         "<li><a href=\"feed.xml\"><code>feed.xml</code></a> Atom feed for any feed reader</li>"
         "<li><a href=\"status.json\"><code>status.json</code></a> health summary</li></ul>"

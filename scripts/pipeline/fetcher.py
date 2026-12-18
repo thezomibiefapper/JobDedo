@@ -279,9 +279,9 @@ class Fetcher:
             current = nxt
         return FetchResult(ok=False, url=current, failure_kind="redirect_blocked", error="too many redirects")
 
-    def _request_with_retries(self, url, host, etag, last_modified, accept, timeout, limit=None, keep_bytes=False):
+    def _request_with_retries(self, url, host, etag, last_modified, accept, timeout, limit=None, keep_bytes=False, retries: int | None = None):
         """Returns a FetchResult (final) or a tuple (status, headers, location, relaxed) for a redirect."""
-        attempts = self.retries + 1
+        attempts = (self.retries if retries is None else retries) + 1
         last: FetchResult | None = None
         for attempt in range(attempts):
             if self._out_of_time():
@@ -320,7 +320,7 @@ class Fetcher:
                         status = int(resp.status)
                         body = self._read_body(resp, limit)
                         ctype = resp.headers.get("Content-Type", "")
-                        is_pdf = body[:5] == b"%PDF-"
+                        is_pdf = body[:64].lstrip().startswith(b"%PDF-")
                         return FetchResult(
                             ok=200 <= status < 300,
                             url=url,
@@ -439,7 +439,7 @@ class Fetcher:
         return rp.can_fetch(BOT_TOKEN, urllib.parse.urlunparse((parsed.scheme, parsed.netloc, path, "", "", ""))), "robots"
 
     def _load_robots(self, origin: str, host: str, timeout: float):
-        result = self._request_with_retries(origin + "/robots.txt", host, None, None, "text/plain,*/*;q=0.5", timeout)
+        result = self._request_with_retries(origin + "/robots.txt", host, None, None, "text/plain,*/*;q=0.5", min(timeout, 4.0), retries=0)
         if isinstance(result, tuple):
             return None, None  # a redirect on robots.txt: treat as "no robots rules" rather than follow it
         if result.ok and result.status == 200:
@@ -449,6 +449,8 @@ class Fetcher:
             if delay:
                 self._crawl_delay[host] = min(float(delay), 10.0)
             return rp, None
-        if result.status in (404, 410, 401, 403):
-            return None, None  # RFC 9309: 4xx means "no restrictions"
-        return None, "robots_unreachable"  # 5xx / network: stay away for this run
+        if result.failure_kind == "deadline":
+            return None, "deadline"
+        if result.status is not None and 400 <= result.status < 500 and result.status != 429:
+            return None, None  # RFC 9309: non-429 4xx (including 403/404/418) means "no restrictions"
+        return None, "robots_unreachable"  # 5xx / 429 / network: stay away for this run

@@ -347,26 +347,41 @@ export function bundledSeed(nowMs: number = Date.now()): LiveData {
   return { ...seed, news: news?.news ?? seed.news, stats: { ...seed.stats, newsItems: (news?.news.items.length ?? 0) } };
 }
 
-export async function fetchLiveJson(url: string, fetchImpl: typeof fetch, timeoutMs: number): Promise<unknown> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+export async function fetchLiveJson(
+  url: string,
+  fetchImpl: typeof fetch,
+  timeoutMs: number,
+  fallbackUrl?: string | null,
+): Promise<unknown> {
+  const attempt = async (target: string) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetchImpl(target, {
+        signal: controller.signal, cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer",
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const declared = Number(res.headers?.get?.("content-length") ?? 0);
+      if (declared > MAX_BYTES) throw new Error("response too large");
+      const text = await res.text();
+      if (text.length > MAX_BYTES) throw new Error("response too large");
+      return JSON.parse(text);
+    } finally {
+      clearTimeout(timer);
+    }
+  };
   try {
-    const res = await fetchImpl(url, {
-      signal: controller.signal, cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer",
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const declared = Number(res.headers?.get?.("content-length") ?? 0);
-    if (declared > MAX_BYTES) throw new Error("response too large");
-    const text = await res.text();
-    if (text.length > MAX_BYTES) throw new Error("response too large");
-    return JSON.parse(text);
-  } finally {
-    clearTimeout(timer);
+    return await attempt(url);
+  } catch (err) {
+    if (fallbackUrl && fallbackUrl !== url) {
+      return await attempt(fallbackUrl);
+    }
+    throw err;
   }
 }
 
-export function createLiveStore(deps: StoreDeps) {
+export function createLiveStore(deps: StoreDeps & { fallbackUrl?: string | null }) {
   let state: LiveState = { data: deps.bundled, origin: "bundled", status: "idle", lastFetchMs: null, error: null };
   const listeners = new Set<() => void>();
   let inflight: Promise<void> | null = null;
@@ -401,7 +416,12 @@ export function createLiveStore(deps: StoreDeps) {
     emit({ status: "loading" });
     inflight = (async () => {
       try {
-        const raw = await fetchLiveJson(deps.url, deps.fetchImpl, deps.timeoutMs ?? FETCH_TIMEOUT_MS);
+        const raw = await fetchLiveJson(
+          deps.url,
+          deps.fetchImpl,
+          deps.timeoutMs ?? FETCH_TIMEOUT_MS,
+          deps.fallbackUrl ?? null,
+        );
         const parsed = parseLive(raw, { nowMs: deps.now() });
         if (!parsed) throw new Error("response failed validation");
         if (stamp(parsed) >= stamp(state.data)) {
@@ -443,8 +463,11 @@ function getStore() {
     } catch {
       storage = null; // blocked by privacy settings
     }
+    const useSameOriginApi =
+      !envUrl && typeof window !== "undefined" && window.location.protocol.startsWith("http");
     singleton = createLiveStore({
-      url: envUrl || DEFAULT_LIVE_URL,
+      url: envUrl || (useSameOriginApi ? "/api/live" : DEFAULT_LIVE_URL),
+      fallbackUrl: useSameOriginApi ? DEFAULT_LIVE_URL : null,
       fetchImpl: (...args) => fetch(...args),
       storage, now: () => Date.now(), bundled: bundledSeed(),
     });

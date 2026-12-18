@@ -3,10 +3,11 @@ import { Icon } from "../components/Icon";
 import { Emblem, EmptyState, FitBadge, QualSelect, Stamp, StatePicker } from "../components/Bits";
 import { useApp } from "../lib/store";
 import {
-  FAMILIES,
   SECTORS,
+  SOURCES,
   STATES,
   fmtDate,
+  useCuratedData,
   type Family,
 } from "../lib/data";
 
@@ -24,6 +25,7 @@ const QUAL_TERMS: Record<string, string[]> = {
 
 export function SearchPage() {
   const app = useApp();
+  const curated = useCuratedData();
   const [q, setQ] = useState(app.route.query.get("q") || "");
   const [sector, setSector] = useState(app.route.query.get("sector") || "");
   const [qualification, setQualification] = useState(
@@ -37,7 +39,7 @@ export function SearchPage() {
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const terms = QUAL_TERMS[qualification] || [];
-    const rows = FAMILIES.filter((f) => {
+    const rows = curated.families.filter((f) => {
       if (sector && f.sector !== sector) return false;
       if (category !== "all" && f.category !== category) return false;
       if (stateFilter && f.state_code !== stateFilter) return false;
@@ -64,10 +66,10 @@ export function SearchPage() {
       if (b.next_date) return 1;
       return a.name.localeCompare(b.name);
     });
-  }, [q, sector, qualification, stateFilter, category, sort]);
+  }, [q, sector, qualification, stateFilter, category, sort, curated.families]);
 
-  const activeCount = FAMILIES.filter((f) => f.notice_count > 0).length;
-  const withDates = FAMILIES.filter((f) => f.next_date).length;
+  const activeCount = curated.families.filter((f) => f.notice_count > 0).length;
+  const withDates = curated.families.filter((f) => f.next_date).length;
   const watchedCount = app.watched.length;
 
   return (
@@ -76,7 +78,7 @@ export function SearchPage() {
         <div>
           <div className="roll-no">Directory 03 · every page, every board</div>
           <h1>
-            All <span className="hero-serif">126</span> tracked boards &amp; drives
+            All <span className="hero-serif">{curated.families.length}</span> tracked boards &amp; drives
           </h1>
           <p className="lede" style={{ marginBottom: 0 }}>
             Central commissions, all 36 State &amp; UT boards, PSUs, banks, railways, defence,
@@ -107,7 +109,7 @@ export function SearchPage() {
             autoFocus
             type="search"
             value={q}
-            placeholder="Search 126 boards - try “SSC”, “Banking”, “Bihar”, “B.Tech”…"
+            placeholder={`Search ${curated.families.length} boards - try “SSC”, “Banking”, “Bihar”, “B.Tech”…`}
             onChange={(e) => {
               setQ(e.target.value);
               setLimit(30);
@@ -223,7 +225,7 @@ export function SearchPage() {
       ) : (
         <ul className="search-results">
           {results.slice(0, limit).map((f) => (
-            <SearchRow key={f.id} family={f} query={q} />
+            <SearchRow key={f.id} family={f} query={q} todayIso={curated.todayIso} />
           ))}
         </ul>
       )}
@@ -286,13 +288,13 @@ export function SearchPage() {
             <span>
               <Icon name="calendar" size={15} /> Calendar (.ics)
             </span>
-            <span className="counter-mono">32 events</span>
+            <span className="counter-mono">{curated.milestones.length} events</span>
           </a>
           <a className="dir-link" href="#/sources">
             <span>
               <Icon name="list" size={15} /> Source audit log
             </span>
-            <span className="counter-mono">72 sources</span>
+            <span className="counter-mono">{SOURCES.length} sources</span>
           </a>
           <button type="button" className="dir-link" onClick={() => app.openDialog("slip")}>
             <span>
@@ -306,7 +308,15 @@ export function SearchPage() {
   );
 }
 
-function SearchRow({ family: f, query }: { family: Family; query: string }) {
+function SearchRow({
+  family: f,
+  query,
+  todayIso,
+}: {
+  family: Family;
+  query: string;
+  todayIso: string;
+}) {
   const app = useApp();
   const watched = app.watched.includes(f.id);
   const highlight = (text: string) => {
@@ -323,10 +333,10 @@ function SearchRow({ family: f, query }: { family: Family; query: string }) {
     );
   };
   const days =
-    f.next_date && f.next_date >= "2026-12-14"
+    f.next_date && f.next_date >= todayIso
       ? Math.round(
           (new Date(`${f.next_date}T00:00:00+05:30`).getTime() -
-            new Date("2026-12-14T00:00:00+05:30").getTime()) /
+            new Date(`${todayIso}T00:00:00+05:30`).getTime()) /
             86_400_000,
         )
       : null;

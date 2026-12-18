@@ -17,7 +17,8 @@ NOW = dt.datetime(2026, 12, 15, 4, 0, tzinfo=dt.timezone.utc)
 HOUR = dt.timedelta(hours=1)
 
 
-REGISTRY_ROWS = json.loads((REPO / "website/src/data/sources.json").read_text())
+SRC_DATA = REPO / "website/src/data" if (REPO / "website/src/data").is_dir() else REPO / "src/data"
+REGISTRY_ROWS = json.loads((SRC_DATA / "sources.json").read_text())
 PARSER_BY_URL = {row["url"]: row["parser"] for row in REGISTRY_ROWS}
 TIER2_URLS = {row["url"] for row in REGISTRY_ROWS if row["tier"] != 1}
 
@@ -62,7 +63,7 @@ def fake_news(previous, now, **kw):
 def env(tmp_path):
     repo = tmp_path / "repo"
     (repo / "website/src/data").mkdir(parents=True)
-    shutil.copy(REPO / "website/src/data/sources.json", repo / "website/src/data/sources.json")
+    shutil.copy(SRC_DATA / "sources.json", repo / "website/src/data/sources.json")
     return repo, tmp_path / "data"
 
 
@@ -101,7 +102,7 @@ def test_hourly_rerun_does_not_rescan_sources_that_are_not_due(env):
     f = SiteFetcher()
     r = run(env, NOW + 3 * HOUR, fetcher=f)
     scanned = [u for u in f.calls if "robots" not in u]
-    tier1_fast = [s for s in load_registry(json.loads((REPO / "website/src/data/sources.json").read_text())) if s.tier == 1 and s.enabled and s.cadence in ("30m", "1h")]
+    tier1_fast = [s for s in load_registry(json.loads((SRC_DATA / "sources.json").read_text())) if s.tier == 1 and s.enabled and s.cadence in ("30m", "1h")]
     assert len(scanned) <= len(tier1_fast) + 8  # only the 30m/1h sources (plus tier-2 feed fetches) are touched
     assert r.exit_code == 0
 
@@ -240,6 +241,7 @@ def test_snapshot_writes_targets_once_and_respects_rate_limits(env):
     never = lambda root, rel: None  # noqa: E731 - "never committed before"
     first = rn.run_snapshot(repo, data, NOW, commit_time=never)
     assert rn.ANDROID_REL in first["android"] and rn.WEB_FALLBACK_REL in first["web"]
+    assert "website/src/data/generated/curated.fallback.json" in first["web"]
     android = json.loads((repo / rn.ANDROID_REL).read_text())
     assert android["items"][0]["id"] == "upsc-notification-abc"
     fb = json.loads((repo / rn.WEB_FALLBACK_REL).read_text())
@@ -251,7 +253,7 @@ def test_snapshot_writes_targets_once_and_respects_rate_limits(env):
         news=lambda p, n, **k: dict(fake_news(p, n), contentHash="news-hash-2"))
     recent = lambda root, rel: NOW + HOUR  # noqa: E731 - file was committed 1 hour ago
     limited = rn.run_snapshot(repo, data, NOW + 2 * HOUR, commit_time=recent)
-    assert limited["android"] == [] and limited["web"] == [] and len(limited["skipped"]) == 2
+    assert limited["android"] == [] and limited["web"] == [] and len(limited["skipped"]) == 3
     forced = rn.run_snapshot(repo, data, NOW + 2 * HOUR, commit_time=recent, force=True)
     assert forced["android"] and forced["web"]
     later = rn.run_snapshot(repo, data, NOW + 20 * HOUR, commit_time=lambda root, rel: NOW)

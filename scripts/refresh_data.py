@@ -18,8 +18,9 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from pipeline.common import parse_iso, pretty_json, read_json, utcnow, write_text_atomic  # noqa: E402
-from pipeline.outputs import validate_live  # noqa: E402
-from pipeline.runner import RunOptions, render_report_md, run_refresh, run_snapshot  # noqa: E402
+from pipeline.curate import curate_live  # noqa: E402
+from pipeline.outputs import check_curated_gates, validate_curated, validate_live  # noqa: E402
+from pipeline.runner import RunOptions, _web_data_dir, render_report_md, run_refresh, run_snapshot  # noqa: E402
 
 
 def _now(value: str | None):
@@ -54,14 +55,49 @@ def main(argv: list[str] | None = None) -> int:
     snap.add_argument("--web-min-hours", type=float, default=12.0)
     snap.add_argument("--force", action="store_true")
     snap.add_argument("--now", default="")
+    cur_cmd = sub.add_parser("curate")
+    cur_cmd.add_argument("--repo-root", default=".")
+    cur_cmd.add_argument("--data-dir", required=True)
+    cur_cmd.add_argument("--now", default="")
     val = sub.add_parser("validate")
     val.add_argument("--data-dir", required=True)
     args = parser.parse_args(argv)
 
     if args.cmd == "validate":
-        problems = validate_live(read_json(pathlib.Path(args.data_dir) / "live.json"))
+        d = pathlib.Path(args.data_dir)
+        problems = validate_live(read_json(d / "live.json"))
+        cur_path = d / "curated.json"
+        if cur_path.exists():
+            problems += [f"curated: {p}" for p in validate_curated(read_json(cur_path))]
         print("OK" if not problems else "\n".join(problems))
         return 0 if not problems else 2
+
+    if args.cmd == "curate":
+        d = pathlib.Path(args.data_dir)
+        repo_root = pathlib.Path(args.repo_root)
+        web_data = _web_data_dir(repo_root)
+        live = read_json(d / "live.json") or read_json(web_data / "generated" / "live.fallback.json") or {"notices": []}
+        prev_cur = read_json(d / "curated.json")
+        cur = curate_live(
+            live,
+            read_json(web_data / "families.json") or [],
+            _now(args.now),
+            base_notices=read_json(web_data / "notices.json") or {},
+            base_board=read_json(web_data / "board.json") or [],
+            base_events=read_json(web_data / "events.json") or [],
+            base_recent=read_json(web_data / "recent.json") or [],
+            overrides=read_json(web_data / "overrides.json") or {},
+            previous_curated=prev_cur if isinstance(prev_cur, dict) else None,
+        )
+        cur_text = pretty_json(cur)
+        failures = check_curated_gates(cur, prev_cur if isinstance(prev_cur, dict) else None, size_bytes=len(cur_text.encode("utf-8")))
+        if failures:
+            print(json.dumps({"ok": False, "gateFailures": failures, "staleOverrides": cur.get("staleOverrides", [])}))
+            return 2
+        d.mkdir(parents=True, exist_ok=True)
+        write_text_atomic(d / "curated.json", cur_text)
+        print(json.dumps({"ok": True, "stats": cur["stats"], "staleOverrides": cur.get("staleOverrides", [])}))
+        return 0
 
     if args.cmd == "snapshot":
         result = run_snapshot(pathlib.Path(args.repo_root), pathlib.Path(args.data_dir), _now(args.now),

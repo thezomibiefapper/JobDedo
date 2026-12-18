@@ -1,12 +1,30 @@
-import boardJson from "../data/board.json";
-import noticesJson from "../data/notices.json";
-import familiesJson from "../data/families.json";
+import { useEffect, useSyncExternalStore } from "react";
 import sourcesJson from "../data/sources.json";
 import statesJson from "../data/states.json";
 import qualsJson from "../data/qualifications.json";
 import sectorsJson from "../data/sectors.json";
-import recentJson from "../data/recent.json";
 import intelJson from "../data/exam-intel.json";
+import {
+  BUNDLED_FAMILIES,
+  CURATED_POLL_MS,
+  DEFAULT_CURATED_URL,
+  bundledCuratedSeed,
+  createCuratedStore,
+  currentIstDateIso,
+  cutoffPresets,
+  cycleYearForIst,
+  defaultCutoffIso,
+  provenanceLabel,
+  type CuratedHistoryEntry,
+  type CuratedProvenance,
+  type CuratedState,
+  type Family,
+  type Milestone,
+  type Notice,
+  type NoticeDate,
+  type RecentItem,
+  type UnclassifiedNotice,
+} from "./curated";
 import {
   ageInYears,
   categoryRelaxation,
@@ -17,75 +35,21 @@ import {
   type QualLevel,
 } from "./degrees";
 
-export type NoticeDate = {
-  stage: string;
-  date: string;
-  confidence: string;
-  note: string;
-};
-
-export type Notice = {
-  slug: string;
-  title: string;
-  family: string;
-  org: string;
-  sector: string;
-  state_code: string | null;
-  vacancies: string | null;
-  qualification: string | null;
-  advt_no: string | null;
-  location: string | null;
-  application_mode: string | null;
-  salary_hint: string | null;
-  age_limit_hint: string | null;
-  kind: string;
-  status: string;
-  official_url: string;
-  last_verified_at: string;
-  is_sample: boolean;
-  dates: NoticeDate[];
-};
-
-export type Family = {
-  id: string;
-  slug: string;
-  name: string;
-  org_id: string;
-  org_abbr: string;
-  org_kind: string;
-  sector: string;
-  state_code: string | null;
-  qualification_level: string | null;
-  category: string;
-  description: string | null;
-  papers_json: string | null;
-  next_date: string | null;
-  next_stage: string | null;
-  notice_count: number;
-};
-
-export type Milestone = {
-  id: string;
-  family: string;
-  kind: string;
-  sector: string;
-  state: string;
-  qualification: string;
-  mode: string;
-  ageHint: string;
-  daysLeft: number;
-  displayTitle: string;
-  title: string;
-  slug: string;
-  orgLine: string;
-  emblem: string;
-  daysNum: string;
-  daysSub: string;
-  tags: string[];
-  officialUrl: string;
-  date: string;
-  note: string;
-  readout: string;
+export {
+  currentIstDateIso,
+  cutoffPresets,
+  cycleYearForIst,
+  defaultCutoffIso,
+  provenanceLabel,
+  type CuratedHistoryEntry,
+  type CuratedProvenance,
+  type CuratedState,
+  type Family,
+  type Milestone,
+  type Notice,
+  type NoticeDate,
+  type RecentItem,
+  type UnclassifiedNotice,
 };
 
 export type Source = {
@@ -104,34 +68,9 @@ export type Source = {
   degraded: boolean;
 };
 
-function currentIstDateIso(): string {
-  try {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).formatToParts(new Date());
-    const y = parts.find((p) => p.type === "year")?.value;
-    const m = parts.find((p) => p.type === "month")?.value;
-    const d = parts.find((p) => p.type === "day")?.value;
-    if (y && m && d) return `${y}-${m}-${d}`;
-  } catch {
-    // Fallback if Intl timeZone is unavailable
-  }
-  const ist = new Date(Date.now() + 5.5 * 3600_000);
-  return ist.toISOString().slice(0, 10);
-}
-
 function addDaysIso(iso: string, days: number): string {
   const ms = new Date(`${iso}T00:00:00+05:30`).getTime() + days * 86_400_000;
   return new Date(ms + 5.5 * 3600_000).toISOString().slice(0, 10);
-}
-
-function computeDaysLeft(iso: string, fromIso: string): number {
-  const a = new Date(`${iso}T00:00:00+05:30`).getTime();
-  const b = new Date(`${fromIso}T00:00:00+05:30`).getTime();
-  return Math.round((a - b) / 86_400_000);
 }
 
 export const SITE_TODAY = currentIstDateIso();
@@ -142,61 +81,114 @@ export const MAX_TICKER_DATE =
 export const STATES = statesJson as { code: string; label: string }[];
 export const QUALIFICATIONS = qualsJson as { code: string; label: string }[];
 export const SECTORS = sectorsJson as { code: string; label: string }[];
-export const RECENT = recentJson as { slug: string; title: string; sub: string }[];
-export const NOTICES = noticesJson as Record<string, Notice>;
-export const FAMILIES = familiesJson as Family[];
 export const SOURCES = sourcesJson as Source[];
 
-const titleFixes: Record<string, string> = {
-  "ugc-net": "UGC NET 2026",
-  "ibps-rrb": "IBPS RRB 2026",
-  "sbi-so": "SBI Specialist Officer 2026",
-  "upsc-nda": "UPSC NDA & NA 2027",
-  "upsc-cds": "UPSC CDS 2027",
-  "rbi-grade-b": "RBI Grade B 2026",
-  "ibps-clerk": "IBPS Clerk 2026",
-  "upsc-cse": "UPSC CSE 2027",
-  "jee-main": "JEE Main 2027",
-  "upsc-ese": "UPSC ESE 2027",
-  gate: "GATE 2027",
-  "upsc-capf": "UPSC CAPF 2027",
-};
+function activeBoardFor(board: Milestone[]): Milestone[] {
+  const active = board.filter((m) => m.daysLeft >= 0);
+  return active.length > 0 ? active : board;
+}
 
-const hydratedMilestones: Milestone[] = (boardJson as Milestone[])
-  .map((m) => {
-    const daysLeft = m.date ? computeDaysLeft(m.date, SITE_TODAY) : m.daysLeft;
-    const daysNum =
-      daysLeft === 0 ? "NOW" : daysLeft < 0 ? `${Math.abs(daysLeft)}` : String(daysLeft);
-    const daysSub =
-      daysLeft === 0
-        ? "TODAY"
-        : daysLeft === 1
-          ? "DAY LEFT"
-          : daysLeft < 0
-            ? "DAYS AGO"
-            : "DAYS LEFT";
-    return {
-      ...m,
-      daysLeft,
-      daysNum,
-      daysSub,
-      displayTitle: titleFixes[m.family] || m.displayTitle,
-    };
-  })
-  .sort((a, b) => a.daysLeft - b.daysLeft);
+export let RECENT: RecentItem[] = [];
+export let NOTICES: Record<string, Notice> = {};
+export let FAMILIES: Family[] = [];
+export let MILESTONES: Milestone[] = [];
+export let UNIQUE_NOTICES: Milestone[] = [];
+export let FAMILY_BY_ID = new Map<string, Family>();
+export let NOTICE_BY_SLUG: Record<string, Notice> = NOTICES;
 
-const activeMilestones = hydratedMilestones.filter((m) => m.daysLeft >= 0);
+function syncModuleExports(state: CuratedState) {
+  RECENT = state.data.recent;
+  NOTICES = state.data.notices;
+  NOTICE_BY_SLUG = state.data.notices;
+  FAMILIES = state.families;
+  MILESTONES = activeBoardFor(state.data.board);
+  UNIQUE_NOTICES = Array.from(new Map(MILESTONES.map((m) => [m.slug, m])).values());
+  FAMILY_BY_ID = new Map(FAMILIES.map((f) => [f.id, f]));
+}
 
-export const MILESTONES: Milestone[] =
-  activeMilestones.length > 0 ? activeMilestones : hydratedMilestones;
+let curatedStore: ReturnType<typeof createCuratedStore> | null = null;
+let curatedTimerStarted = false;
 
-/** One row per distinct notice, for directory-style lists. */
-export const UNIQUE_NOTICES = Array.from(
-  new Map(MILESTONES.map((m) => [m.slug, m])).values(),
-);
+function getCuratedStore() {
+  if (!curatedStore) {
+    const envUrl = (import.meta as { env?: Record<string, string | undefined> }).env
+      ?.VITE_CURATED_DATA_URL;
+    let storage: Storage | null = null;
+    try {
+      storage = typeof localStorage !== "undefined" ? localStorage : null;
+    } catch {
+      storage = null;
+    }
+    const useSameOriginApi =
+      !envUrl && typeof window !== "undefined" && window.location.protocol.startsWith("http");
+    curatedStore = createCuratedStore({
+      url: envUrl || (useSameOriginApi ? "/api/curated" : DEFAULT_CURATED_URL),
+      fallbackUrl: useSameOriginApi ? DEFAULT_CURATED_URL : null,
+      fetchImpl: (...args) => fetch(...args),
+      storage,
+      now: () => Date.now(),
+      bundled: bundledCuratedSeed(),
+      baseFamilies: BUNDLED_FAMILIES,
+      onUpdate: syncModuleExports,
+    });
+    curatedStore.init();
+    syncModuleExports(curatedStore.getSnapshot());
+  }
+  return curatedStore;
+}
 
-export const FAMILY_BY_ID = new Map(FAMILIES.map((f) => [f.id, f]));
-export const NOTICE_BY_SLUG = NOTICES;
+// Hydrate module-level exports immediately from bundled snapshot + cache
+syncModuleExports(getCuratedStore().getSnapshot());
+
+function startCuratedPolling(store: ReturnType<typeof createCuratedStore>) {
+  if (curatedTimerStarted || typeof window === "undefined") return;
+  curatedTimerStarted = true;
+  store.syncDay();
+  void store.refresh();
+  window.setInterval(() => {
+    store.syncDay();
+  }, 60_000);
+  window.setInterval(() => {
+    store.syncDay();
+    if (typeof document === "undefined" || document.visibilityState === "visible") {
+      void store.refresh();
+    }
+  }, CURATED_POLL_MS);
+  document.addEventListener("visibilitychange", () => {
+    store.syncDay();
+    const s = store.getSnapshot();
+    if (
+      document.visibilityState === "visible" &&
+      (!s.lastFetchMs || Date.now() - s.lastFetchMs > 5 * 60_000)
+    ) {
+      void store.refresh();
+    }
+  });
+}
+
+export function useCuratedData() {
+  const store = getCuratedStore();
+  const state = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
+  useEffect(() => startCuratedPolling(store), [store]);
+  const milestones = activeBoardFor(state.data.board);
+  const uniqueMilestones = Array.from(new Map(milestones.map((m) => [m.slug, m])).values());
+  const familyById = new Map(state.families.map((f) => [f.id, f]));
+  return {
+    ...state,
+    notices: state.data.notices,
+    milestones,
+    allMilestones: state.data.board,
+    uniqueMilestones,
+    recent: state.data.recent,
+    events: state.data.events,
+    unclassified: state.data.unclassified,
+    archived: state.data.archived,
+    staleOverrides: state.data.staleOverrides,
+    stats: state.data.stats,
+    familyById,
+    refresh: store.refresh,
+  };
+}
 
 export const SECTOR_LABEL: Record<string, string> = {
   central: "Central Govt",
@@ -214,12 +206,14 @@ export const SECTOR_LABEL: Record<string, string> = {
 
 export const STAGE_LABEL: Record<string, string> = {
   application_begin: "Application opens",
+  application_start: "Application opens",
   application_end: "Application closes",
   notification: "Notification",
   exam: "Exam",
   result: "Result",
   admit_card: "Admit card",
   interview: "Interview",
+  answer_key: "Answer key",
 };
 
 export function stateName(code: string): string {
@@ -237,7 +231,7 @@ export function fmtDate(iso: string): string {
   });
 }
 
-export function daysUntil(iso: string, from = SITE_TODAY): number {
+export function daysUntil(iso: string, from = currentIstDateIso()): number {
   const a = new Date(`${iso}T00:00:00+05:30`).getTime();
   const b = new Date(`${from}T00:00:00+05:30`).getTime();
   return Math.round((a - b) / 86_400_000);
@@ -294,20 +288,20 @@ export function emblemForFamily(familyId: string, sector?: string): string {
   return "/static/img/emblem-officer.jpg";
 }
 
-export function noticeStageAndDate(notice: Notice): {
+export function noticeStageAndDate(notice: Notice, todayIso = currentIstDateIso()): {
   stage: string;
   date: string;
   days: number;
 } | null {
   const upcoming = [...notice.dates]
-    .filter((d) => daysUntil(d.date) >= 0)
+    .filter((d) => daysUntil(d.date, todayIso) >= 0)
     .sort((a, b) => a.date.localeCompare(b.date));
   const picked = upcoming[0] || notice.dates[notice.dates.length - 1];
   if (!picked) return null;
   return {
     stage: picked.stage,
     date: picked.date,
-    days: Math.max(0, daysUntil(picked.date)),
+    days: Math.max(0, daysUntil(picked.date, todayIso)),
   };
 }
 
@@ -420,9 +414,9 @@ export function specForFamily(familyId: string, sector?: string): IntelSpec {
   return INTEL.fallbackSpecs[arch] || INTEL.fallbackSpecs.OFFICER;
 }
 
-export function profileAge(profile: CandidateProfile | null): number {
+export function profileAge(profile: CandidateProfile | null, todayIso = currentIstDateIso()): number {
   if (!profile) return 0;
-  if (profile.dob) return ageInYears(profile.dob, profile.ageCutoff || "2027-08-01");
+  if (profile.dob) return ageInYears(profile.dob, profile.ageCutoff || defaultCutoffIso(todayIso));
   return profile.age || 0;
 }
 
@@ -478,6 +472,7 @@ function minimumRankForNotice(qualification: string | null | undefined): number 
 export function checkEligibility(
   family: Family,
   profile: CandidateProfile | null,
+  todayIso = currentIstDateIso(),
 ): EligibilityResult {
   if (!profile) return { eligible: false, reason: "Add your slip", fit: 0 };
   const spec = specForFamily(family.id, family.sector);
@@ -492,7 +487,7 @@ export function checkEligibility(
   const ageMax = (req.maxAgeGeneral ?? 32) + categoryRelaxation(profile.category);
   const ageNotRequired = /12th|10th/i.test(official?.qualification || "");
   const age = profile.dob
-    ? ageInYears(profile.dob, profile.ageCutoff || "2027-08-01")
+    ? ageInYears(profile.dob, profile.ageCutoff || defaultCutoffIso(todayIso))
     : profile.age;
   const qualOk = have >= need;
   const ageOk = ageNotRequired || !age || (age >= ageMin && age <= ageMax);

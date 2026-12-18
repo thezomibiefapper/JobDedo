@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { Modal, Stamp } from "./Bits";
 import { useApp, type Account } from "../lib/store";
-import { MILESTONES, fmtDate } from "../lib/data";
+import { fmtDate, useCuratedData } from "../lib/data";
 import { CAREER_VERIFIED_ON } from "../lib/career";
 import { normalizeProfile } from "./ProfileForm";
 
@@ -56,6 +56,7 @@ export function GoogleGlyph({ size = 18 }: { size?: number }) {
 
 export function AccountSheet() {
   const app = useApp();
+  const curated = useCuratedData();
   const [mode, setMode] = useState<"signin" | "device">("signin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -544,7 +545,7 @@ export function AccountSheet() {
             <div className="account-mini-reminders">
               <div className="roll-no">Next reminders on your desk</div>
               {app.reminders.slice(0, 3).map((r) => {
-                const m = MILESTONES.find((x) => x.id === r.noticeId && x.date === r.date);
+                const m = curated.milestones.find((x) => x.id === r.noticeId && x.date === r.date);
                 return (
                   <div key={`${r.noticeId}-${r.date}`}>
                     <span>{m?.displayTitle || r.title}</span>

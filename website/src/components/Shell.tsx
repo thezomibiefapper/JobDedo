@@ -3,7 +3,7 @@ import { Icon, type IconName } from "./Icon";
 import { SearchBar } from "./SearchBar";
 import { useApp } from "../lib/store";
 import { playClick, playPaperFlip } from "../lib/sound";
-import { MILESTONES, NOTICES, SOURCES } from "../lib/data";
+import { SOURCES, useCuratedData } from "../lib/data";
 import { FreshnessChip } from "./Fresh";
 
 const navItems: { path: string; label: string; icon: IconName }[] = [
@@ -246,6 +246,7 @@ export function BottomNav() {
 
 export function Footer() {
   const app = useApp();
+  const curated = useCuratedData();
   const enabled = SOURCES.filter((s) => s.enabled).length;
   return (
     <footer className="site-footer">
@@ -253,7 +254,7 @@ export function Footer() {
         <div className="footer-brand-col">
           <Brand compact />
           <p>
-            Checked daily · {enabled || 72} sources · {MILESTONES.length} upcoming dates · no ads
+            Checked daily · {enabled || SOURCES.length} sources · {curated.milestones.length} upcoming dates · no ads
             <br />
             <small>
               We link to official notices. Always confirm dates on the conducting body&apos;s
@@ -272,7 +273,7 @@ export function Footer() {
           <div>
             <h4>The board</h4>
             <a href="#/">All deadlines</a>
-            <a href="#/search">Search 126 boards</a>
+            <a href="#/search">Search {curated.families.length} boards</a>
             <a href="#/calendar">Calendar (.ics)</a>
             <a href="#/sources">Sources</a>
             <a href="#/status">Status</a>
@@ -297,9 +298,9 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-baseline">
-        <span>© 2026 JobDedo · Not affiliated with any recruiting body or university.</span>
+        <span>© {curated.todayIso.slice(0, 4)} JobDedo · Not affiliated with any recruiting body or university.</span>
         <span className="mono">
-          {Object.keys(NOTICES).length} official notices · 36 States/UTs · ₹0 server bill
+          {Object.keys(curated.notices).length} official notices · 36 States/UTs · ₹0 server bill
         </span>
         <FreshnessChip />
       </div>

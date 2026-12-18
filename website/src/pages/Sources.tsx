@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
-import { MILESTONES, NOTICES, SOURCES, SECTORS } from "../lib/data";
+import { SOURCES, SECTORS, useCuratedData } from "../lib/data";
 import { FreshnessChip } from "../components/Fresh";
 import {
   DOC_STAGE_LABEL, NOTICE_KIND_LABEL, formatDay, formatIst, relativeTime, sourceBadge, useLiveData,
@@ -92,7 +92,9 @@ export function SourcesPage() {
   const [tab, setTab] = useState<"official" | "discovery" | "all">("official");
   const [onlyEnabled, setOnlyEnabled] = useState(false);
   const [newsCat, setNewsCat] = useState<string>("All");
+  const [refreshingPipeline, setRefreshingPipeline] = useState(false);
   const live = useLiveData();
+  const curated = useCuratedData();
   const newsItems = live.data.news.items;
   const [noticeKind, setNoticeKind] = useState<"all" | NoticeKind>("all");
   const [noticeLimit, setNoticeLimit] = useState(12);
@@ -138,7 +140,25 @@ export function SourcesPage() {
     [visibleNotices, noticeKind],
   );
   const shownNotices = filteredNotices.slice(0, noticeLimit);
-  const sampleNotices = Object.values(NOTICES).filter((n) => (n as unknown as { is_sample?: boolean }).is_sample === true).length;
+  const sampleNotices = Object.values(curated.notices).filter((n) => n.is_sample === true).length;
+
+  const triggerRefresh = async () => {
+    if (refreshingPipeline) return;
+    setRefreshingPipeline(true);
+    try {
+      const res = await fetch("/api/refresh", { method: "POST" });
+      if (!res.ok) {
+        app.showToast(`Pipeline refresh returned ${res.status}`);
+      } else {
+        await Promise.all([live.refresh(), curated.refresh()]);
+        app.showToast("Official sources re-scanned and board updated");
+      }
+    } catch {
+      app.showToast("Background refresh unavailable offline");
+    } finally {
+      setRefreshingPipeline(false);
+    }
+  };
 
   return (
     <>
@@ -448,11 +468,11 @@ export function SourcesPage() {
           </div>
           <div className="integrity-grid">
             <div>
-              <strong>{Object.keys(NOTICES).length}</strong>
+              <strong>{Object.keys(curated.notices).length}</strong>
               <span>verified notices</span>
             </div>
             <div>
-              <strong>{MILESTONES.length}</strong>
+              <strong>{curated.milestones.length}</strong>
               <span>dated milestones</span>
             </div>
             <div>
@@ -463,6 +483,29 @@ export function SourcesPage() {
               <strong>{live.data.stats.noticesTotal}</strong>
               <span>official notices tracked live</span>
             </div>
+            {curated.unclassified.length > 0 && (
+              <div>
+                <strong>{curated.unclassified.length}</strong>
+                <span>awaiting family match</span>
+              </div>
+            )}
+            {curated.staleOverrides.length > 0 && (
+              <div>
+                <strong>{curated.staleOverrides.length}</strong>
+                <span>stale editor overrides</span>
+              </div>
+            )}
+          </div>
+          <div className="side-actions" style={{ marginTop: "0.75rem" }}>
+            <button
+              type="button"
+              className="btn-secondary btn-sm"
+              onClick={triggerRefresh}
+              disabled={refreshingPipeline}
+            >
+              <Icon name="refresh" size={13} />{" "}
+              {refreshingPipeline ? "Scanning official sources…" : "Scan official sources now"}
+            </button>
           </div>
           <p className="inline-note">
             <Icon name="lock" size={13} /> Source pauses are stored in this browser only. Publishing

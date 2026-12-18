@@ -45,11 +45,12 @@ except ImportError:
     BeautifulSoup = None
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+WEB_DATA_DIR = (ROOT / "website" / "src" / "data") if (ROOT / "website" / "src" / "data").is_dir() else (ROOT / "src" / "data")
 ANDROID_OUT = ROOT / "android-app" / "app" / "src" / "main" / "assets" / "news_feed.json"
 ANDROID_CATALOG = ROOT / "android-app" / "app" / "src" / "main" / "assets" / "catalog_v2.json"
-WEB_OUT = ROOT / "website" / "src" / "data" / "news-feed.json"
-BOARD_JSON = ROOT / "website" / "src" / "data" / "board.json"
-NOTICES_JSON = ROOT / "website" / "src" / "data" / "notices.json"
+WEB_OUT = WEB_DATA_DIR / "news-feed.json"
+BOARD_JSON = WEB_DATA_DIR / "board.json"
+NOTICES_JSON = WEB_DATA_DIR / "notices.json"
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pipeline.common import USER_AGENT as UA  # noqa: E402  (honest, identifiable bot UA)

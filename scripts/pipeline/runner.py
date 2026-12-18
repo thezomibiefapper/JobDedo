@@ -17,9 +17,11 @@ import time
 from typing import Any, Callable
 
 from .common import iso_z, parse_iso, pretty_json, read_json, to_ist, write_text_atomic
+from .curate import curate_live
 from .fetcher import Fetcher
 from .outputs import (
-    SCHEMA_VERSION, build_status, check_gates, content_hash, render_atom, render_index_html, validate_live,
+    SCHEMA_VERSION, build_status, check_curated_gates, check_gates, content_hash,
+    render_atom, render_index_html, validate_curated, validate_live,
 )
 from .enrich import enrich_notices
 from .parsers import parse_feed
@@ -39,6 +41,13 @@ WEB_NEWS_REL = "website/src/data/news-feed.json"
 WEB_FALLBACK_REL = "website/src/data/generated/live.fallback.json"
 
 
+def _web_data_dir(repo_root: pathlib.Path) -> pathlib.Path:
+    nested = repo_root / "website" / "src" / "data"
+    if nested.is_dir():
+        return nested
+    return repo_root / "src" / "data"
+
+
 @dataclasses.dataclass
 class RunOptions:
     mode: str = "live"                 # "live" | "dry-run"
@@ -47,7 +56,7 @@ class RunOptions:
     max_sources: int = 25
     skip_news: bool = False
     skip_sources: bool = False
-    workers: int = 4
+    workers: int = 6
     budget_s: float = 720.0            # whole-run wall-clock budget
     doc_limit: int = 12                # notice documents (pdf/page) read per run; 0 disables the document pass
     pages_url: str = ""
@@ -100,8 +109,9 @@ def run_refresh(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetim
     problems: list[str] = report["problems"]
     repo_root, data_dir = pathlib.Path(repo_root), pathlib.Path(data_dir)
 
+    web_data_dir = _web_data_dir(repo_root)
     try:
-        registry = load_registry(read_json(repo_root / REGISTRY_REL))
+        registry = load_registry(read_json(web_data_dir / "sources.json"))
     except RegistryError as exc:
         report["fatal"] = f"registry invalid: {exc}"
         return RunResult(1, False, report)
@@ -112,18 +122,20 @@ def run_refresh(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetim
         problems.append("previous live.json failed validation; starting from a clean state")
         previous = None
     previous = previous or {}
-    fetcher = fetcher or _default_fetcher(options.budget_s)
+    injected_fetcher = fetcher is not None
+    news_budget = min(max(20.0, options.budget_s * 0.4), options.budget_s)
 
     # ---------------------------------------------------------------- news
     previous_news = previous.get("news") or _empty_news(now)
     news = previous_news
     if not options.skip_news:
         try:
-            extra_items, extra_health = _collect_aggregators(registry, fetcher)
+            news_fetcher = fetcher or _default_fetcher(news_budget)
+            extra_items, extra_health = _collect_aggregators(registry, news_fetcher)
             builder = news_builder or _default_news_builder()
             news = builder(previous_news if previous_news.get("items") is not None else {}, now,
                            extra_discovery=extra_items, extra_health=extra_health, audit=False,
-                           budget_s=max(60.0, options.budget_s / 2))
+                           budget_s=max(20.0, news_budget))
             stats = news.get("verificationStats", {})
             report["news"] = {"published": stats.get("publishedCount"), "new": stats.get("newlyVerified"),
                               "carried": stats.get("carriedForward"), "held": stats.get("heldUnverified"),
@@ -140,13 +152,18 @@ def run_refresh(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetim
         base.update({k: prev_status_rows.get(src.id, {}).get(k) for k in STATE_KEYS if k in prev_status_rows.get(src.id, {})})
         statuses[src.id] = base
 
+    elapsed_after_news = time.monotonic() - started
+    remaining_budget = max(25.0, options.budget_s - elapsed_after_news)
+    reserve_for_docs = min(25.0, max(12.0, options.budget_s * 0.22)) if (not options.skip_sources and options.doc_limit > 0 and remaining_budget > 40.0) else 0.0
+    scan_fetcher = fetcher if injected_fetcher else _default_fetcher(max(20.0, remaining_budget - reserve_for_docs))
+
     outcomes: list = []
     first_scan: set[str] = set()
     if not options.skip_sources:
         due = select_due(registry, statuses, now, force=options.force, only=options.only, limit=options.max_sources)
         first_scan = {s.id for s in due if not statuses[s.id].get("lastSuccessAt")}
-        outcomes = scan_many(due, fetcher, statuses, now, workers=options.workers)
-        infra = [o for o in outcomes if o.notices is None and o.status.get("lastFailureKind") in INFRA_FAILURES]
+        outcomes = scan_many(due, scan_fetcher, statuses, now, workers=options.workers)
+        infra = [o for o in outcomes if o.notices is None and (o.report.get("failureKind") or o.status.get("lastFailureKind")) in INFRA_FAILURES]
         if len(outcomes) >= 5 and len(infra) == len(outcomes):
             problems.append(f"all {len(outcomes)} scanned sources failed with network-level errors; treated as a runner/network incident, source statuses left untouched")
             outcomes = []
@@ -157,7 +174,9 @@ def run_refresh(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetim
     notices = merge_notices(previous.get("notices", []), outcomes, now, first_scan)
     if not options.skip_sources and options.doc_limit > 0:
         try:
-            report["documents"] = enrich_notices(notices, by_id, fetcher, now, limit=options.doc_limit)
+            enrich_budget = max(12.0, options.budget_s - (time.monotonic() - started))
+            enrich_fetcher = fetcher if injected_fetcher else _default_fetcher(enrich_budget)
+            report["documents"] = enrich_notices(notices, by_id, enrich_fetcher, now, limit=options.doc_limit)
         except Exception as exc:  # reading documents is a bonus; it must never stop publishing
             problems.append(f"document pass crashed: {type(exc).__name__}: {exc}")
 
@@ -202,9 +221,42 @@ def run_refresh(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetim
     if failures:
         report["durationSec"] = round(time.monotonic() - started, 1)
         return RunResult(2, False, report)
+
+    # ---------------------------------------------------------------- curate
+    prev_curated = read_json(data_dir / "curated.json")
+    families = read_json(web_data_dir / "families.json") or []
+    base_notices = read_json(web_data_dir / "notices.json") or {}
+    base_board = read_json(web_data_dir / "board.json") or []
+    base_events = read_json(web_data_dir / "events.json") or []
+    base_recent = read_json(web_data_dir / "recent.json") or []
+    overrides = read_json(web_data_dir / "overrides.json") or {}
+
+    curated = curate_live(
+        live, families, now,
+        base_notices=base_notices if isinstance(base_notices, dict) else {},
+        base_board=base_board if isinstance(base_board, list) else [],
+        base_events=base_events if isinstance(base_events, list) else [],
+        base_recent=base_recent if isinstance(base_recent, list) else [],
+        overrides=overrides if isinstance(overrides, dict) else {},
+        previous_curated=prev_curated if isinstance(prev_curated, dict) else None,
+    )
+    curated_text = pretty_json(curated)
+    curated_failures = check_curated_gates(
+        curated,
+        prev_curated if isinstance(prev_curated, dict) else None,
+        size_bytes=len(curated_text.encode("utf-8")),
+    )
+    report["curated"] = curated.get("stats") or {}
+    report["staleOverrides"] = curated.get("staleOverrides") or []
+    report["curatedGateFailures"] = curated_failures
+    if report["staleOverrides"]:
+        problems.append(f"stale overrides in overrides.json: {', '.join(report['staleOverrides'][:10])}")
+    if curated_failures:
+        problems.extend(f"curated gate held: {f}" for f in curated_failures)
+
     if options.mode == "dry-run":
         report["durationSec"] = round(time.monotonic() - started, 1)
-        return RunResult(3 if problems else 0, False, report)
+        return RunResult(2 if curated_failures else (3 if problems else 0), False, report)
 
     pages = options.pages_url or "https://thezomibiefapper.github.io/JobDedo/"
     data_dir.mkdir(parents=True, exist_ok=True)
@@ -213,9 +265,11 @@ def run_refresh(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetim
     write_text_atomic(data_dir / "index.html", render_index_html(live, pages))
     write_text_atomic(data_dir / "status.json", pretty_json(build_status(live, problems)))
     write_text_atomic(data_dir / ".nojekyll", "")
+    if not curated_failures:
+        write_text_atomic(data_dir / "curated.json", curated_text)
     write_text_atomic(data_dir / "live.json", text)  # last: clients treat live.json as "the release"
     report["durationSec"] = round(time.monotonic() - started, 1)
-    return RunResult(3 if problems else 0, True, report)
+    return RunResult(2 if curated_failures else (3 if problems else 0), True, report)
 
 
 # ---------------------------------------------------------------------------------- snapshot
@@ -271,15 +325,32 @@ def run_snapshot(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.dateti
         else:
             result["skipped"].append(f"{ANDROID_REL} (changed, waiting for min interval)")
 
-    fallback_path = repo_root / WEB_FALLBACK_REL
+    web_data_dir = _web_data_dir(repo_root)
+    rel_prefix = "website/src/data" if (repo_root / "website" / "src" / "data").is_dir() else "src/data"
+    fallback_rel = f"{rel_prefix}/generated/live.fallback.json"
+    news_rel = f"{rel_prefix}/news-feed.json"
+    curated_fb_rel = f"{rel_prefix}/generated/curated.fallback.json"
+
+    fallback_path = repo_root / fallback_rel
     existing_fb = read_json(fallback_path) or {}
     if existing_fb.get("contentHash") != live["contentHash"] or not fallback_path.exists():
-        if due(WEB_FALLBACK_REL, web_min_hours):
+        if due(fallback_rel, web_min_hours):
             write_text_atomic(fallback_path, pretty_json(make_fallback(live)))
-            write_text_atomic(repo_root / WEB_NEWS_REL, pretty_json(news))
-            result["web"] += [WEB_FALLBACK_REL, WEB_NEWS_REL]
+            write_text_atomic(repo_root / news_rel, pretty_json(news))
+            result["web"] += [fallback_rel, news_rel]
         else:
-            result["skipped"].append(f"{WEB_FALLBACK_REL} (changed, waiting for min interval)")
+            result["skipped"].append(f"{fallback_rel} (changed, waiting for min interval)")
+
+    curated = read_json(data_dir / "curated.json")
+    if isinstance(curated, dict) and not validate_curated(curated):
+        curated_fb_path = repo_root / curated_fb_rel
+        existing_cfb = read_json(curated_fb_path) or {}
+        if existing_cfb.get("contentHash") != curated.get("contentHash") or not curated_fb_path.exists():
+            if due(curated_fb_rel, web_min_hours):
+                write_text_atomic(curated_fb_path, pretty_json(curated))
+                result["web"].append(curated_fb_rel)
+            else:
+                result["skipped"].append(f"{curated_fb_rel} (changed, waiting for min interval)")
     return result
 
 
@@ -299,6 +370,16 @@ def render_report_md(report: dict[str, Any]) -> str:
     docs = report.get("documents")
     if docs:
         lines.append(f"- documents read: {docs.get('read')} (with dates {docs.get('dated')}, unreadable {docs.get('empty')}, failed {docs.get('failed')}, ambiguous {docs.get('ambiguous')})")
+    cur = report.get("curated")
+    if cur:
+        lines.append(
+            f"- curated layer: {cur.get('noticesCount', 0)} notices ({cur.get('officialCount', 0)} from official docs), "
+            f"{cur.get('boardCount', 0)} board milestones, {cur.get('unclassifiedCount', 0)} unclassified, {cur.get('archivedCount', 0)} archived"
+        )
+    if report.get("staleOverrides"):
+        lines += ["", "### Stale overrides (not matching any notice)", *[f"- `{k}`" for k in report["staleOverrides"][:20]]]
+    if report.get("curatedGateFailures"):
+        lines += ["", "### CURATED PUBLISH GATES FAILED - previous curated.json kept", *[f"- {f}" for f in report["curatedGateFailures"][:20]]]
     if report.get("gateFailures"):
         lines += ["", "### PUBLISH GATES FAILED - previous data kept", *[f"- {f}" for f in report["gateFailures"][:20]]]
     if report.get("problems"):

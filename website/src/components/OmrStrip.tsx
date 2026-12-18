@@ -2,10 +2,10 @@ import { useMemo, useState } from "react";
 import { Icon } from "./Icon";
 import { Stamp } from "./Bits";
 import {
-  FAMILY_BY_ID,
   downloadText,
   fmtDate,
   icsForMilestones,
+  useCuratedData,
   type Milestone,
 } from "../lib/data";
 import { useApp } from "../lib/store";
@@ -28,7 +28,8 @@ export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; d
   );
   const saved = app.isSaved(milestone.id);
   const reminder = app.reminders.find((r) => r.noticeId === milestone.id);
-  const family = FAMILY_BY_ID.get(milestone.family);
+  const curated = useCuratedData();
+  const family = curated.familyById.get(milestone.family);
 
   const leadDate = () => {
     const d = new Date(`${milestone.date}T00:00:00+05:30`);
@@ -99,7 +100,11 @@ export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; d
         </>
       ) : (
         <div className="strip-closing-note">
-          {milestone.daysLeft <= 0 ? "Closes today · apply directly" : "Closes tomorrow · apply directly"}
+          {milestone.daysLeft < 0
+            ? `Closed ${Math.abs(milestone.daysLeft)}d ago · check portal`
+            : milestone.daysLeft === 0
+              ? "Closes today · apply directly"
+              : "Closes tomorrow · apply directly"}
         </div>
       )}
 
