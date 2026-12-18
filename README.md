@@ -14,6 +14,18 @@ Ad-free Indian government exam deadlines, eligibility math, 12-domain syllabus o
 
 ---
 
+## How data updates
+
+| Part of the site | Source | Updates itself? |
+|---|---|---|
+| Sources page, "Fresh" strip, official notices with dates read from the notice | `live.json`, built hourly by GitHub Actions (`scripts/pipeline/`) | Yes |
+| Exam news feed (website and Android) | Verified feed, refreshed by the same hourly run | Yes |
+| Calendar, Exam pages, Board, Recent | `website/src/data/*.json` | **No, edited by hand** until the curated layer is built |
+
+Setup steps are in [`docs/SETUP.md`](docs/SETUP.md). The plan for making the last row automatic is in [`docs/FIX_PLAN.md`](docs/FIX_PLAN.md).
+
+---
+
 ## Languages Used
 
 Measured across tracked source, styling, and data files (excluding lockfiles, patches, and binary assets):
