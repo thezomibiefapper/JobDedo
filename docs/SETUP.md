@@ -42,8 +42,9 @@ Healthy / Retrying / Degraded / Not scanned yet. If the page shows "Automatic up
 
 ## 6. Recommended Cloudflare setting
 
-Cloudflare Pages -> your project -> Settings -> Builds -> **Build watch paths -> Include: `website/*`**. Then changes to the Android feed on `main`
-never trigger a website build (Pages free plan allows 500 builds a month).
+Cloudflare Pages -> your project -> Settings -> Builds -> **Build watch paths -> Include: `website/*`** and exclude
+`website/src/data/generated/*` if the dashboard allows it. Then changes to the Android feed on `main` never trigger a website build,
+and the 12-hour snapshot of the generated website fallback does not either (Pages free plan allows 500 builds a month).
 
 ## Operating it
 
@@ -69,7 +70,15 @@ never trigger a website build (Pages free plan allows 500 builds a month).
   *Retrying* or *Degraded* (the site blocks bots, or its page layout needs a selector). That is visible, not hidden. Run a `dry-run` first if you want to see it before publishing.
 * GitHub's hourly schedule is best-effort and can run a few minutes late or skip a run; the freshness indicator tells the truth either way
   (green under 3 hours, "delayed" under 12, "paused" beyond).
-* The curated Board / Calendar still come from `notices.json`. The live notice list is separate and shows dates read from official documents.
-  Auto-updating the curated board is the next step (see `docs/BACKEND-PATCH-REVIEW.md`).
+* The curated Board / Calendar are rebuilt by the same hourly run into `curated.json`. Curated rows come from
+  `website/src/data/notices.json` plus manual fixes in `website/src/data/overrides.json`. New official rows appear only when a
+  notice's own document states an actionable date (application start/end or exam) under the strict rules in
+  `scripts/pipeline/detail.py`; listing/calendar pages and reference dates ("dated ...", "visible upto ...") are rejected.
+  Document reading is capped per run (12 documents), so new official rows fill in over several runs.
+* The Cloudflare-hosted site is static: it reads `live.json` and `curated.json` directly from GitHub Pages and refreshes them
+  every 10 minutes. "Reload latest scan" on the Sources page re-fetches the latest published scan; scans themselves run hourly
+  on GitHub Actions (or on demand via **Actions -> Refresh data**).
+* Many government portals block datacenter IPs (HTTP 403) or have no reachable `robots.txt` from GitHub's runners; those sources
+  stay listed as *Retrying* on the Sources page and are retried on later runs.
 * The Android Kotlin code was not changed or built. The app keeps reading the feed from `main`, which this pipeline now keeps current.
 * No browser was available while building; pages were rendered and tested in a simulated browser (jsdom), not looked at by a human.
