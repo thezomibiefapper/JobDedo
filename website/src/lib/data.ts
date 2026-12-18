@@ -119,11 +119,11 @@ function getCuratedStore() {
     } catch {
       storage = null;
     }
-    const useSameOriginApi =
-      !envUrl && typeof window !== "undefined" && window.location.protocol.startsWith("http");
+    // The site is hosted statically (Cloudflare Pages), where /api/* is only the SPA fallback HTML.
+    // Load the published feed directly; set VITE_CURATED_DATA_URL to point at another or a same-origin endpoint.
     curatedStore = createCuratedStore({
-      url: envUrl || (useSameOriginApi ? "/api/curated" : DEFAULT_CURATED_URL),
-      fallbackUrl: useSameOriginApi ? DEFAULT_CURATED_URL : null,
+      url: envUrl || DEFAULT_CURATED_URL,
+      fallbackUrl: envUrl ? DEFAULT_CURATED_URL : null,
       fetchImpl: (...args) => fetch(...args),
       storage,
       now: () => Date.now(),
