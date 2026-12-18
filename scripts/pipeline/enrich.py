@@ -21,6 +21,7 @@ from .notices import same_site
 from .scanner import Source
 
 MAX_ATTEMPTS = 3
+DOC_VERSION = 2  # bump when extraction rules change; legacy dated notices are re-read under the new rules
 DOC_KINDS = {"notification", "corrigendum", "other"}
 DOC_MAX_BYTES = 8_000_000
 DOC_TIMEOUT = 25.0
@@ -48,6 +49,13 @@ def enrich_notices(notices: list[dict[str, Any]], sources: dict[str, Source], fe
     """Annotate up to ``limit`` notices in place. Returns counters for the run report."""
     stats = {"read": 0, "dated": 0, "failed": 0, "empty": 0, "ambiguous": 0}
     today = to_ist(now).date()
+    # Dates extracted before DOC_VERSION may come from old, looser rules (e.g. listing pages). Drop them now and
+    # let the pending pass re-read the document; until then the notice simply carries no dates (never wrong ones).
+    for notice in notices:
+        if notice.get("docDates") and notice.get("docVersion") != DOC_VERSION:
+            for key in ("docDates", "docAmbiguous", "docChecked", "docError", "docInfo"):
+                notice.pop(key, None)
+            notice["docAttempts"] = 0
     for notice in pending_documents(notices)[: max(0, limit)]:
         src = sources.get(notice.get("sourceId", ""))
         if src is None:
@@ -62,6 +70,7 @@ def enrich_notices(notices: list[dict[str, Any]], sources: dict[str, Source], fe
             notice["docError"] = (res.failure_kind or "network")[:40]
             if notice["docAttempts"] >= MAX_ATTEMPTS:
                 notice["docChecked"] = iso_z(now)  # give up for good
+                notice["docVersion"] = DOC_VERSION
             continue
         try:
             text, kind = body_text(res)
@@ -72,8 +81,10 @@ def enrich_notices(notices: list[dict[str, Any]], sources: dict[str, Source], fe
             notice["docError"] = f"unreadable: {type(exc).__name__}"[:40]
             if notice["docAttempts"] >= MAX_ATTEMPTS:
                 notice["docChecked"] = iso_z(now)
+                notice["docVersion"] = DOC_VERSION
             continue
         notice["docChecked"] = iso_z(now)
+        notice["docVersion"] = DOC_VERSION
         notice.pop("docError", None)
         stats["read"] += 1
         if not info.ok:

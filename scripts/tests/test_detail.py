@@ -67,3 +67,22 @@ def test_impossible_order_drops_everything():
 def test_dates_outside_window_ignored_and_empty_text_reported():
     assert analyze("Last date to apply: 20.01.2019", "pdf", **KW).dates == []
     assert not analyze("   ", "pdf", **KW).ok
+
+
+@pytest.mark.parametrize("text", [
+    "INSPECTOR OF DRUGS (SCREENING) EXAM-2025 DATED-16/12/2026",
+    "UPPSC Exam Calendar 2026 Visible upto : 31/12/2026",
+    "Memo No.590 dated 18-02-2026 Press Release",
+    "Combined Civil Services Main Examination Uploaded date:-09-07-2026",
+    "Press Release dtd.14-02-2026 regarding Examination",
+])
+def test_document_metadata_dates_are_not_event_dates(text):
+    info = analyze(text, "html", **KW)
+    assert info.dates == []
+
+
+def test_listing_or_calendar_page_dates_are_all_dropped():
+    lines = [f"Notice {i} Examination Date {d:02d}.06.2027" for i, d in enumerate(range(1, 16), start=1)]
+    info = analyze("\n".join(lines), "html", **KW)
+    assert info.dates == []
+    assert any("listing or calendar" in a for a in info.ambiguous)
