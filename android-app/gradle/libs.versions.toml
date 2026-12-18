@@ -16,7 +16,7 @@ serializationJson = "1.8.1"
 firebaseBom = "35.1.0"
 credentials = "1.5.0"
 googleid = "1.1.1"
-materialIconsExtended = "1.7.0"
+materialIconsExtended = "1.7.8"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
