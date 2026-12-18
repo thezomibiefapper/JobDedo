@@ -27,6 +27,14 @@ TRUSTED_STAGES = {"application_start", "application_end", "exam", "admit_card", 
 MULTI_OK = {"exam"}  # CBT exams legitimately span several days
 FEE_CUE = re.compile(r"\b(fee|fees|payment|challan|refund|demand draft|dd\b)", re.I)
 AS_ON_CUE = re.compile(r"\b(age|as on|as of|date of birth|dob|cut-?off date|relaxation)\b", re.I)
+# A document/reference date ("notice dated 16/12/2026", "Visible upto: 18/12/2026") is never an event date.
+REFERENCE_DATE_CUE = re.compile(
+    r"\b(?:dated|dtd|uploaded\s+(?:date|on)|visible\s+up\s*to|last\s+updated|updated\s+on|issued\s+on|"
+    r"w\.e\.f|with\s+effect\s+from|memo\s+no|letter\s+no|press\s+release|vide)\b",
+    re.I,
+)
+# A single notice has a handful of dates; a listing/calendar page has dozens and must not be attributed to one notice.
+MAX_DOCUMENT_DATES = 12
 
 _PDF_SCRIPT = r"""
 import sys, io, re, zlib, resource
@@ -170,14 +178,19 @@ def analyze(text: str, kind: str, *, tier: int, strict_tls: bool, official_domai
     info.vacancies = _single(VAC, text, lambda v: f"{v} Posts")
     info.advt_no = _single(ADVT, text, lambda v: v)
     ex = extract_dates(text)
+    day_dates = [pd for pd in ex.live if pd.precision == "day" and in_window(pd.date, today)]
+    if len(day_dates) > MAX_DOCUMENT_DATES:
+        # Index/listing/calendar pages mix many notices or exams; any date taken from them would be misattributed.
+        info.ambiguous.append(f"listing or calendar page ({len(day_dates)} dates); all dates dropped")
+        return info
     by_stage: dict[str, dict[str, DetailDate]] = {}
-    for pd in ex.live:
-        if pd.precision != "day" or not in_window(pd.date, today):
-            continue
+    for pd in day_dates:
         stage = infer_stage(text, pd.span)
         if stage not in TRUSTED_STAGES:
             continue
         near = re.split(r"[.;\n]\s", text[max(0, pd.span[0] - 60): pd.span[0]])[-1]  # only the clause this date sits in
+        if REFERENCE_DATE_CUE.search(near):
+            continue  # "dated 16/12/2026", "Visible upto: ..." = document metadata, not an event date
         if FEE_CUE.search(near) and stage in ("application_end", "application_start"):
             continue  # "last date for fee payment" is not the application deadline
         if AS_ON_CUE.search(near) and stage in ("exam", "result"):

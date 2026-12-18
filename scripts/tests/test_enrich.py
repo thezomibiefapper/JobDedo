@@ -4,7 +4,7 @@ import pytest
 
 from pdfmaker import make_pdf
 from pipeline.common import iso_z
-from pipeline.enrich import MAX_ATTEMPTS, enrich_notices, pending_documents
+from pipeline.enrich import DOC_VERSION, MAX_ATTEMPTS, enrich_notices, pending_documents
 from pipeline.fetcher import FetchResult
 from pipeline.scanner import load_registry
 
@@ -133,3 +133,18 @@ def test_identity_fields_are_never_modified():
     before = {k: n[k] for k in ("id", "title", "url", "sourceId", "kind")}
     enrich_notices([n], SOURCES, DocFetcher({n["url"]: pdf("Last date to apply online: 15.01.2027")}), NOW)
     assert {k: n[k] for k in before} == before
+
+
+def test_legacy_dates_without_doc_version_are_cleared_and_re_read():
+    n = notice(10, docChecked=iso_z(NOW), docDates=[{"stage": "exam", "date": "2026-12-16", "confidence": "official", "note": "old"}])
+    f = DocFetcher({n["url"]: pdf("Last date to apply online: 15.01.2027")})
+    enrich_notices([n], SOURCES, f, NOW)
+    assert len(f.calls) == 1 and n["docVersion"] == DOC_VERSION
+    assert {(d["stage"], d["date"]) for d in n["docDates"]} == {("application_end", "2027-01-15")}
+
+
+def test_bad_document_without_stage_is_checked_and_versioned():
+    n = notice(11)
+    f = DocFetcher({n["url"]: pdf("INSPECTOR OF DRUGS (SCREENING) EXAM-2025 DATED-16/12/2026")})
+    enrich_notices([n], SOURCES, f, NOW)
+    assert n["docDates"] == [] and n["docVersion"] == DOC_VERSION and n["docChecked"] == iso_z(NOW)
