@@ -4,7 +4,8 @@ name: Refresh data
 # publishes all four snapshots to the Cloudflare Worker (primary), commits fallback copies to the `data` branch
 # (GitHub Pages), and keeps the Android/web offline fallback assets on `main` current.
 #
-# The Worker cron at :07 UTC is the hourly primary trigger; the GitHub schedule below is a 3-hour backup.
+# The Worker cron at :07 UTC is the hourly primary trigger when deployed; the GitHub schedule runs hourly so
+# refreshes stay within 1-3h even with GitHub Actions cron delays before the Worker is configured.
 #
 # Switches (Settings -> Secrets and variables -> Actions -> Variables):
 #   REFRESH_ENABLED=false   pause everything          SNAPSHOT_ENABLED=false   stop committing to main
@@ -13,7 +14,7 @@ name: Refresh data
 
 on:
   schedule:
-    - cron: "41 */3 * * *"        # 3-hour fallback; Worker cron (:07) is the hourly primary trigger
+    - cron: "17 * * * *"          # hourly (absorbs GitHub cron delays while Worker is not yet configured)
   workflow_dispatch:
     inputs:
       mode:

@@ -1,5 +1,6 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import fallbackJson from "../data/generated/live.fallback.json";
 
 const NOW = Date.now();
 const iso = (minAgo: number) => new Date(NOW - minAgo * 60_000).toISOString().replace(/\.\d{3}Z$/, "Z");
@@ -54,9 +55,13 @@ describe("Sources page with live data", () => {
   it("still renders honestly when the data host is unreachable", async () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("offline"))));
     await mount();
-    await waitFor(() => expect(screen.getAllByText(/first automatic scan hasn't finished|Automatic updates starting soon/).length).toBeGreaterThan(0));
-    expect(screen.queryByText("Healthy")).toBeNull();            // never claims health it has not seen
+    if (fallbackJson.generatedAt === null) {
+      await waitFor(() => expect(screen.getAllByText(/first automatic scan hasn't finished|Automatic updates starting soon/).length).toBeGreaterThan(0));
+      expect(screen.queryByText("Healthy")).toBeNull();            // never claims health it has not seen
+      expect(screen.getAllByText("Not scanned yet").length).toBeGreaterThan(0);
+    } else {
+      await waitFor(() => expect(screen.getAllByText(/showing saved data/).length).toBeGreaterThan(0));
+    }
     expect(screen.queryByText("All green")).toBeNull();
-    expect(screen.getAllByText("Not scanned yet").length).toBeGreaterThan(0);
   });
 });

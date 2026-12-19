@@ -26,7 +26,7 @@ def test_workflows_parse_and_match_worker_cron_mapping():
     ci = _load_yaml("ci.yml")
 
     # YAML 1.1 turns bare `on` into boolean True
-    assert refresh[True]["schedule"] == [{"cron": "41 */3 * * *"}]
+    assert refresh[True]["schedule"] == [{"cron": "17 * * * *"}]
     assert fast[True]["schedule"] == [{"cron": "*/15 * * * *"}]
     assert enrich[True]["schedule"] == [{"cron": "23,53 * * * *"}]
     assert watchdog[True]["schedule"] == [{"cron": "*/30 * * * *"}]
