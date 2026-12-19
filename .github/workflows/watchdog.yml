@@ -1,0 +1,55 @@
+name: Delivery watchdog
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: jobdedo-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Check snapshots and token expiry
+        id: check
+        env:
+          JOBDEDO_WORKER_URL: ${{ vars.JOBDEDO_WORKER_URL }}
+          GITHUB_DISPATCH_TOKEN_EXPIRES_AT: ${{ vars.GITHUB_DISPATCH_TOKEN_EXPIRES_AT }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          mkdir -p _report
+          python scripts/ci/watchdog_check.py > _report/watchdog.md
+          rc=$?
+          echo "code=$rc" >> "$GITHUB_OUTPUT"
+          cat _report/watchdog.md
+
+      - name: Mirror watchdog health into its own issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.check.outputs.code }}
+          REPORT_FILE: _report/watchdog.md
+          ISSUE_LABEL: delivery-watchdog
+          ISSUE_TITLE: Delivery snapshots need attention
+          ISSUE_MESSAGE: The zero-cost delivery watchdog found a stale, unreachable, or soon-expiring snapshot/token condition.
+        run: bash scripts/ci/notify_issue.sh
+
+      - name: Fail the watchdog run when attention is needed
+        if: steps.check.outputs.code != '0'
+        run: exit 1

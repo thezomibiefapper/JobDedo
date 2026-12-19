@@ -139,3 +139,26 @@ def test_hour_arithmetic_handles_leading_zero_08_and_09(tmp_path, gh):
     for hour in ("08", "09"):
         res, _ = notify(tmp_path, gh, "2", existing="9", hour=hour)
         assert res.returncode == 0  # bash would treat 08/09 as invalid octal without the 10# prefix
+
+
+def test_notify_issue_supports_custom_label_title_and_watchdog_code_4(tmp_path, gh):
+    bindir, log = gh
+    rep = tmp_path / "watchdog.md"
+    rep.write_text("## watchdog report\n")
+    env = {
+        "PATH": f"{bindir}:{os.environ['PATH']}",
+        "GH_LOG": str(log),
+        "GH_EXISTING": "",
+        "CODE": "4",
+        "NOW_HOUR": "03",
+        "REPORT_FILE": str(rep),
+        "ISSUE_LABEL": "delivery-watchdog",
+        "ISSUE_TITLE": "Delivery snapshots need attention",
+        "ISSUE_MESSAGE": "Watchdog flagged stale snapshot.",
+        "GITHUB_REPOSITORY": "o/r",
+        "GITHUB_RUN_ID": "99",
+    }
+    res = run(["bash", str(CI / "notify_issue.sh")], tmp_path, env)
+    assert res.returncode == 0
+    calls = log.read_text().splitlines()
+    assert any("--label delivery-watchdog" in c and "Delivery snapshots need attention" in c for c in calls)

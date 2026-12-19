@@ -17,13 +17,23 @@ import eventsJson from "../data/events.json";
 import familiesJson from "../data/families.json";
 import noticesJson from "../data/notices.json";
 import recentJson from "../data/recent.json";
-import { safeUrl } from "./live";
+import {
+  fetchSnapshot,
+  readCacheEnvelope,
+  safeUrl,
+  writeCacheEnvelope,
+  type CacheEntry,
+  type SnapshotEndpoint,
+} from "./live";
 
 export const DEFAULT_CURATED_URL = "https://thezomibiefapper.github.io/JobDedo/curated.json";
-export const CURATED_CACHE_KEY = "jobdedo.curated.v1";
-export const MAX_CURATED_BYTES = 2_500_000;
+export const CURATED_CACHE_KEY = "jobdedo.curated.v2";
+export const LEGACY_CURATED_CACHE_KEY = "jobdedo.curated.v1";
+export const MAX_CURATED_BYTES = 1_800_000;
 export const CURATED_FETCH_TIMEOUT_MS = 8_000;
-const REFRESH_EVERY_MS = 10 * 60_000;
+export const CURATED_POLL_MS = 5 * 60_000;
+export const CURATED_HIDDEN_POLL_MS = 15 * 60_000;
+export const CURATED_VISIBILITY_DEBOUNCE_MS = 30_000;
 const FUTURE_TOLERANCE_MS = 60 * 60_000;
 
 const ISO_Z = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
@@ -583,48 +593,12 @@ export type CuratedState = {
   families: Family[];
   todayIso: string;
   origin: "bundled" | "cache" | "network";
+  endpoint: SnapshotEndpoint | null;
+  checkedAt: string | null;
   status: "idle" | "loading" | "ok" | "error";
   lastFetchMs: number | null;
   error: string | null;
 };
-
-async function fetchCuratedJson(
-  url: string,
-  fallbackUrl: string | null,
-  fetchImpl: typeof fetch,
-  timeoutMs: number,
-): Promise<unknown> {
-  const attempt = async (target: string) => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetchImpl(target, {
-        signal: controller.signal,
-        cache: "no-cache",
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const declared = Number(res.headers?.get?.("content-length") ?? 0);
-      if (declared > MAX_CURATED_BYTES) throw new Error("response too large");
-      const text = await res.text();
-      if (text.length > MAX_CURATED_BYTES) throw new Error("response too large");
-      return JSON.parse(text);
-    } finally {
-      clearTimeout(timer);
-    }
-  };
-
-  try {
-    return await attempt(url);
-  } catch (err) {
-    if (fallbackUrl && fallbackUrl !== url) {
-      return await attempt(fallbackUrl);
-    }
-    throw err;
-  }
-}
 
 export function createCuratedStore(deps: {
   url: string;
@@ -637,12 +611,16 @@ export function createCuratedStore(deps: {
   timeoutMs?: number;
   onUpdate?: (state: CuratedState) => void;
 }) {
+  const allowedUrls = [deps.url, ...(deps.fallbackUrl && deps.fallbackUrl !== deps.url ? [deps.fallbackUrl] : [])];
+  let cacheEntries: Record<string, CacheEntry> = {};
   let hydratedDay = currentIstDateIso(deps.now());
   let state: CuratedState = {
     data: deps.bundled,
     families: enrichFamiliesFromCurated(deps.baseFamilies, deps.bundled, hydratedDay),
     todayIso: hydratedDay,
     origin: "bundled",
+    endpoint: null,
+    checkedAt: deps.bundled.generatedAt,
     status: "idle",
     lastFetchMs: null,
     error: null,
@@ -681,33 +659,49 @@ export function createCuratedStore(deps: {
     return true;
   }
 
-  function readCache(): CuratedData | null {
-    try {
-      const raw = deps.storage?.getItem(CURATED_CACHE_KEY);
-      return raw ? parseCurated(JSON.parse(raw), { nowMs: deps.now() }) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function writeCache(raw: unknown) {
-    try {
-      deps.storage?.setItem(CURATED_CACHE_KEY, JSON.stringify(raw));
-    } catch {
-      /* ignore quota/privacy blocks */
-    }
+  function persistEntries(nowMs: number) {
+    writeCacheEnvelope(deps.storage, CURATED_CACHE_KEY, cacheEntries, allowedUrls, nowMs);
   }
 
   function init() {
-    const today = currentIstDateIso(deps.now());
+    const nowMs = deps.now();
+    const today = currentIstDateIso(nowMs);
     hydratedDay = today;
-    const cached = readCache();
-    if (cached && stamp(cached) > stamp(state.data)) {
+    cacheEntries = readCacheEnvelope(
+      deps.storage,
+      CURATED_CACHE_KEY,
+      LEGACY_CURATED_CACHE_KEY,
+      allowedUrls,
+      deps.url,
+    );
+
+    let bestData: CuratedData | null = null;
+    let bestCheckedAt: string | null = null;
+    let bestEndpoint: SnapshotEndpoint | null = null;
+
+    for (const target of allowedUrls) {
+      const entry = cacheEntries[target];
+      if (!entry) continue;
+      const parsed = parseCurated(entry.body, { nowMs });
+      if (!parsed) {
+        delete cacheEntries[target];
+        continue;
+      }
+      if (!bestData || stamp(parsed) > stamp(bestData)) {
+        bestData = parsed;
+        bestCheckedAt = entry.checkedAt ?? parsed.generatedAt;
+        bestEndpoint = target === deps.url ? "primary" : "fallback";
+      }
+    }
+
+    if (bestData && stamp(bestData) > stamp(state.data)) {
       emit({
-        data: cached,
-        families: enrichFamiliesFromCurated(deps.baseFamilies, cached, today),
+        data: bestData,
+        families: enrichFamiliesFromCurated(deps.baseFamilies, bestData, today),
         todayIso: today,
         origin: "cache",
+        endpoint: bestEndpoint,
+        checkedAt: bestCheckedAt,
       });
     } else if (state.todayIso !== today) {
       const nextData = rehydrateForDay(state.data, today);
@@ -719,48 +713,111 @@ export function createCuratedStore(deps: {
     }
   }
 
+  async function tryEndpoint(target: string, endpoint: SnapshotEndpoint): Promise<void> {
+    const nowMs = deps.now();
+    const today = currentIstDateIso(nowMs);
+    const cached = cacheEntries[target];
+    const cachedParsed = cached ? parseCurated(cached.body, { nowMs }) : null;
+    const ifNoneMatch = cachedParsed && cached?.etag ? cached.etag : null;
+
+    const reply = await fetchSnapshot(target, deps.fetchImpl, deps.timeoutMs ?? CURATED_FETCH_TIMEOUT_MS, {
+      maxBytes: MAX_CURATED_BYTES,
+      ifNoneMatch,
+      nowMs,
+    });
+
+    if (reply.kind === "not-modified") {
+      if (!cached || !cachedParsed || !ifNoneMatch) {
+        throw new Error("304 without cached curated snapshot");
+      }
+      const nextCheckedAt = reply.checkedAt ?? cached.checkedAt ?? cachedParsed.generatedAt;
+      const nextEtag = reply.etag ?? cached.etag;
+      cacheEntries[target] = { etag: nextEtag, checkedAt: nextCheckedAt, body: cached.body };
+      persistEntries(nowMs);
+
+      const dayChanged = today !== hydratedDay;
+      if (stamp(cachedParsed) >= stamp(state.data)) {
+        const useData = state.origin === "bundled" ? cachedParsed : state.data;
+        const nextData = dayChanged ? rehydrateForDay(useData, today) : useData;
+        hydratedDay = today;
+        emit({
+          data: nextData,
+          families: enrichFamiliesFromCurated(deps.baseFamilies, nextData, today),
+          todayIso: today,
+          origin: state.origin === "bundled" ? "cache" : state.origin,
+          endpoint,
+          checkedAt: nextCheckedAt,
+          status: "ok",
+          lastFetchMs: nowMs,
+          error: null,
+        });
+      } else if (dayChanged) {
+        hydratedDay = today;
+        const nextData = rehydrateForDay(state.data, today);
+        emit({
+          data: nextData,
+          families: enrichFamiliesFromCurated(deps.baseFamilies, nextData, today),
+          todayIso: today,
+          status: "ok",
+          lastFetchMs: nowMs,
+          error: null,
+        });
+      } else {
+        emit({ status: "ok", lastFetchMs: nowMs, error: null });
+      }
+      return;
+    }
+
+    const parsed = parseCurated(reply.raw, { nowMs });
+    if (!parsed) throw new Error("curated response failed validation");
+    const effectiveCheckedAt = reply.checkedAt ?? parsed.generatedAt;
+
+    if (stamp(parsed) >= stamp(state.data)) {
+      hydratedDay = today;
+      cacheEntries[target] = { etag: reply.etag, checkedAt: effectiveCheckedAt, body: reply.raw };
+      persistEntries(nowMs);
+      emit({
+        data: parsed,
+        families: enrichFamiliesFromCurated(deps.baseFamilies, parsed, today),
+        todayIso: today,
+        origin: "network",
+        endpoint,
+        checkedAt: effectiveCheckedAt,
+        status: "ok",
+        lastFetchMs: nowMs,
+        error: null,
+      });
+    } else {
+      const dayChanged = today !== hydratedDay;
+      if (dayChanged) {
+        hydratedDay = today;
+        const nextData = rehydrateForDay(state.data, today);
+        emit({
+          data: nextData,
+          families: enrichFamiliesFromCurated(deps.baseFamilies, nextData, today),
+          todayIso: today,
+          status: "ok",
+          lastFetchMs: nowMs,
+          error: null,
+        });
+      } else {
+        emit({ status: "ok", lastFetchMs: nowMs, error: null });
+      }
+    }
+  }
+
   async function refresh(): Promise<void> {
     if (inflight) return inflight;
     emit({ status: "loading" });
     inflight = (async () => {
       try {
-        const raw = await fetchCuratedJson(
-          deps.url,
-          deps.fallbackUrl ?? null,
-          deps.fetchImpl,
-          deps.timeoutMs ?? CURATED_FETCH_TIMEOUT_MS,
-        );
-        const nowMs = deps.now();
-        const today = currentIstDateIso(nowMs);
-        const parsed = parseCurated(raw, { nowMs });
-        if (!parsed) throw new Error("curated response failed validation");
-        if (stamp(parsed) >= stamp(state.data)) {
-          hydratedDay = today;
-          emit({
-            data: parsed,
-            families: enrichFamiliesFromCurated(deps.baseFamilies, parsed, today),
-            todayIso: today,
-            origin: "network",
-            status: "ok",
-            lastFetchMs: nowMs,
-            error: null,
-          });
-          writeCache(raw);
-        } else {
-          const dayChanged = today !== hydratedDay;
-          if (dayChanged) {
-            hydratedDay = today;
-            const nextData = rehydrateForDay(state.data, today);
-            emit({
-              data: nextData,
-              families: enrichFamiliesFromCurated(deps.baseFamilies, nextData, today),
-              todayIso: today,
-              status: "ok",
-              lastFetchMs: nowMs,
-              error: null,
-            });
+        try {
+          await tryEndpoint(deps.url, "primary");
+        } catch (primaryErr) {
+          if (deps.fallbackUrl && deps.fallbackUrl !== deps.url) {
+            await tryEndpoint(deps.fallbackUrl, "fallback");
           } else {
-            emit({ status: "ok", lastFetchMs: nowMs, error: null });
+            throw primaryErr;
           }
         }
       } catch (e) {
@@ -785,5 +842,4 @@ export function createCuratedStore(deps: {
   };
 }
 
-export const CURATED_POLL_MS = REFRESH_EVERY_MS;
 export const BUNDLED_FAMILIES = familiesJson as Family[];

@@ -6,6 +6,29 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
+fun propOrEnv(name: String): String {
+    val prop = (project.findProperty(name) as String?)?.trim().orEmpty()
+    if (prop.isNotEmpty()) return prop
+    return System.getenv(name)?.trim().orEmpty()
+}
+
+fun escapeBuildConfig(value: String): String =
+    value.replace("\\", "\\\\").replace("\"", "\\\"")
+
+val feedUrl = propOrEnv("JOBDEDO_FEED_URL")
+    .ifBlank { "https://REPLACE_ME.workers.dev/v1/android-feed" }
+val fallbackFeedUrl = propOrEnv("JOBDEDO_FEED_FALLBACK_URL")
+    .ifBlank { "https://thezomibiefapper.github.io/JobDedo/android-feed.json" }
+
+val releaseKeystoreFile = propOrEnv("JOBDEDO_KEYSTORE_FILE")
+val releaseKeystorePassword = propOrEnv("JOBDEDO_KEYSTORE_PASSWORD")
+val releaseKeyAlias = propOrEnv("JOBDEDO_KEY_ALIAS")
+val releaseKeyPassword = propOrEnv("JOBDEDO_KEY_PASSWORD")
+val hasReleaseSigning = releaseKeystoreFile.isNotBlank() &&
+    releaseKeystorePassword.isNotBlank() &&
+    releaseKeyAlias.isNotBlank() &&
+    releaseKeyPassword.isNotBlank()
+
 android {
     namespace = "com.example"
     compileSdk = 36
@@ -14,8 +37,11 @@ android {
         applicationId = "com.aistudio.jobalert.xmqkvr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
+
+        buildConfigField("String", "FEED_URL", "\"${escapeBuildConfig(feedUrl)}\"")
+        buildConfigField("String", "FEED_FALLBACK_URL", "\"${escapeBuildConfig(fallbackFeedUrl)}\"")
     }
 
     signingConfigs {
@@ -26,17 +52,21 @@ android {
             keyPassword = "android"
         }
         create("release") {
-            storeFile = file("${rootDir}/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            if (hasReleaseSigning) {
+                storeFile = file(releaseKeystoreFile)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -56,6 +86,41 @@ android {
         compose = true
         buildConfig = true
     }
+}
+
+val verifyReleaseConfig = tasks.register("verifyReleaseConfig") {
+    doLast {
+        val problems = mutableListOf<String>()
+        if (!feedUrl.startsWith("https://") ||
+            feedUrl.contains("REPLACE_ME", ignoreCase = true) ||
+            feedUrl.contains("YOUR_WORKER", ignoreCase = true)
+        ) {
+            problems += "JOBDEDO_FEED_URL must be a real https:// Worker URL (got '$feedUrl')"
+        }
+        if (!fallbackFeedUrl.startsWith("https://") ||
+            fallbackFeedUrl.contains("REPLACE_ME", ignoreCase = true) ||
+            fallbackFeedUrl.contains("YOUR_WORKER", ignoreCase = true)
+        ) {
+            problems += "JOBDEDO_FEED_FALLBACK_URL must be a real https:// fallback URL (got '$fallbackFeedUrl')"
+        }
+        if (!hasReleaseSigning) {
+            problems += "Release signing requires JOBDEDO_KEYSTORE_FILE, JOBDEDO_KEYSTORE_PASSWORD, JOBDEDO_KEY_ALIAS, and JOBDEDO_KEY_PASSWORD (debug keystore is forbidden for Play releases)"
+        } else if (!file(releaseKeystoreFile).isFile) {
+            problems += "Release keystore file does not exist: $releaseKeystoreFile"
+        }
+        if (problems.isNotEmpty()) {
+            throw GradleException("Release build guard failed:\n - " + problems.joinToString("\n - "))
+        }
+    }
+}
+
+tasks.matching { task ->
+    task.name == "preReleaseBuild" ||
+        task.name == "bundleRelease" ||
+        task.name == "assembleRelease" ||
+        task.name == "validateSigningRelease"
+}.configureEach {
+    dependsOn(verifyReleaseConfig)
 }
 
 dependencies {
@@ -78,6 +143,7 @@ dependencies {
     ksp(libs.androidx.room.compiler)
 
     implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.okhttp)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
@@ -91,4 +157,6 @@ dependencies {
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services)
     implementation(libs.googleid)
+
+    testImplementation(libs.junit)
 }

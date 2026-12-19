@@ -1,15 +1,19 @@
 name: Refresh data
 
-# Runs every hour: scans the official sources, verifies news, publishes the result to the `data` branch
-# (served by GitHub Pages, so no Cloudflare build is used), and keeps the Android feed on `main` current.
+# Full pipeline lane: scans due official sources, verifies news, enriches notice documents, curates the board,
+# publishes all four snapshots to the Cloudflare Worker (primary), commits fallback copies to the `data` branch
+# (GitHub Pages), and keeps the Android/web offline fallback assets on `main` current.
+#
+# The Worker cron at :07 UTC is the hourly primary trigger; the GitHub schedule below is a 3-hour backup.
 #
 # Switches (Settings -> Secrets and variables -> Actions -> Variables):
 #   REFRESH_ENABLED=false   pause everything          SNAPSHOT_ENABLED=false   stop committing to main
-#   JOBDEDO_PAGES_URL       override the public data URL (default: the project's GitHub Pages address)
+#   JOBDEDO_PAGES_URL       override the public fallback data URL
+#   JOBDEDO_WORKER_URL      Cloudflare Worker base URL (no trailing slash)
 
 on:
   schedule:
-    - cron: "17 * * * *"          # hourly, away from the congested :00 mark
+    - cron: "41 */3 * * *"        # 3-hour fallback; Worker cron (:07) is the hourly primary trigger
   workflow_dispatch:
     inputs:
       mode:
@@ -46,6 +50,8 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       JOBDEDO_PAGES_URL: ${{ vars.JOBDEDO_PAGES_URL }}
+      JOBDEDO_WORKER_URL: ${{ vars.JOBDEDO_WORKER_URL }}
+      JOBDEDO_INGEST_SECRET: ${{ secrets.JOBDEDO_INGEST_SECRET }}
     steps:
       - name: Check out main
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -64,6 +70,12 @@ jobs:
 
       - name: Prepare the data branch
         run: bash scripts/ci/data_branch.sh prepare _data
+
+      - name: Pull latest published snapshots from Worker
+        if: env.JOBDEDO_WORKER_URL != ''
+        env:
+          JOBDEDO_REQUIRE_WORKER: "true"
+        run: python scripts/refresh_data.py pull --data-dir _data --state-file _worker_state.json
 
       - name: Refresh data
         id: refresh
@@ -91,13 +103,21 @@ jobs:
           echo "code=$?" >> "$GITHUB_OUTPUT"
           exit 0
 
+      - name: Publish snapshots to Worker
+        id: publish
+        if: steps.refresh.outputs.mode == 'live' && (steps.refresh.outputs.code == '0' || steps.refresh.outputs.code == '3')
+        continue-on-error: true      # still commit the data-branch/main fallback even if Worker publish fails
+        env:
+          JOBDEDO_REQUIRE_WORKER: ${{ vars.JOBDEDO_WORKER_URL != '' && 'true' || 'false' }}
+        run: python scripts/refresh_data.py publish --data-dir _data --state-file _worker_state.json --mode full --repo-root .
+
       - name: Publish the data branch
         if: steps.refresh.outputs.mode == 'live' && (steps.refresh.outputs.code == '0' || steps.refresh.outputs.code == '3')
         run: bash scripts/ci/data_branch.sh commit _data
 
       - name: Keep main in sync (Android feed + website fallback)
         if: steps.refresh.outputs.mode == 'live' && (steps.refresh.outputs.code == '0' || steps.refresh.outputs.code == '3')
-        continue-on-error: true      # the next hourly run simply retries
+        continue-on-error: true      # the next run simply retries
         env:
           SNAPSHOT_ENABLED: ${{ vars.SNAPSHOT_ENABLED }}
           IN_SNAPSHOT_FORCE: ${{ inputs.snapshot_force }}
@@ -130,11 +150,20 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          CODE: ${{ steps.refresh.outputs.code }}
-        run: bash scripts/ci/notify_issue.sh
-
-      - name: Fail the run when data was held or the pipeline crashed
-        if: steps.refresh.outputs.code == '1' || steps.refresh.outputs.code == '2' || steps.refresh.outputs.code == ''
+          REFRESH_CODE: ${{ steps.refresh.outputs.code }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
         run: |
-          echo "Refresh did not complete (exit code '${{ steps.refresh.outputs.code }}'). Previous data stays live."
+          code="${REFRESH_CODE:-}"
+          if [ "$PUBLISH_OUTCOME" = "failure" ] && { [ "$code" = "0" ] || [ "$code" = "3" ]; }; then
+            code="1"
+            if [ -f _report/report.md ]; then
+              printf '\n### Worker publish\n- Failed to publish snapshots to the Cloudflare Worker; fallback commits still ran.\n' >> _report/report.md
+            fi
+          fi
+          CODE="$code" bash scripts/ci/notify_issue.sh
+
+      - name: Fail the run when data was held, publish failed, or the pipeline crashed
+        if: steps.refresh.outputs.code == '1' || steps.refresh.outputs.code == '2' || steps.refresh.outputs.code == '' || steps.publish.outcome == 'failure'
+        run: |
+          echo "Refresh code='${{ steps.refresh.outputs.code }}', publish outcome='${{ steps.publish.outcome }}'. Previous valid data stays live."
           exit 1

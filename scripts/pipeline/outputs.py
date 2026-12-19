@@ -21,7 +21,7 @@ from .notices import KINDS
 
 SCHEMA_VERSION = 1
 MAX_LIVE_BYTES = 1_500_000
-MAX_CURATED_BYTES = 2_000_000
+MAX_CURATED_BYTES = 1_800_000
 SOURCE_STATES = {"ok", "failing", "degraded", "pending", "discovery", "paused"}
 NEWS_STATUSES = {"TRIPLE_VERIFIED", "DOUBLE_VERIFIED"}
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")

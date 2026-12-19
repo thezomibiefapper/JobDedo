@@ -28,6 +28,7 @@ from .parsers import parse_feed
 from .scanner import (
     RegistryError, Source, blank_status, derive_state, load_registry, merge_notices, scan_many, select_due,
 )
+from .snapshots import build_android_feed, validate_android_feed
 
 # A run where EVERY scanned source fails with one of these means the runner/network is down, not the sources.
 # (robots_unreachable is included because robots.txt is the first request made to every site.)
@@ -37,6 +38,7 @@ STATE_KEYS = ("status", "lastAttemptAt", "lastSuccessAt", "lastChangeAt", "conse
 GOV_SUFFIXES = (".gov.in", ".nic.in", ".ac.in", ".res.in", ".org.in", ".edu.in")
 REGISTRY_REL = "website/src/data/sources.json"
 ANDROID_REL = "android-app/app/src/main/assets/news_feed.json"
+ANDROID_FEED_REL = "android-app/app/src/main/assets/android_feed.json"
 WEB_NEWS_REL = "website/src/data/news-feed.json"
 WEB_FALLBACK_REL = "website/src/data/generated/live.fallback.json"
 
@@ -324,6 +326,19 @@ def run_snapshot(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.dateti
             result["android"].append(ANDROID_REL)
         else:
             result["skipped"].append(f"{ANDROID_REL} (changed, waiting for min interval)")
+
+    android_feed = read_json(data_dir / "android-feed.json")
+    if not isinstance(android_feed, dict) or validate_android_feed(android_feed):
+        android_feed = build_android_feed(live, live["generatedAt"])
+    if not validate_android_feed(android_feed):
+        android_feed_path = repo_root / ANDROID_FEED_REL
+        existing_af = read_json(android_feed_path) or {}
+        if existing_af.get("contentHash") != android_feed.get("contentHash") or not android_feed_path.exists():
+            if due(ANDROID_FEED_REL, android_min_hours):
+                write_text_atomic(android_feed_path, pretty_json(android_feed))
+                result["android"].append(ANDROID_FEED_REL)
+            else:
+                result["skipped"].append(f"{ANDROID_FEED_REL} (changed, waiting for min interval)")
 
     web_data_dir = _web_data_dir(repo_root)
     rel_prefix = "website/src/data" if (repo_root / "website" / "src" / "data").is_dir() else "src/data"

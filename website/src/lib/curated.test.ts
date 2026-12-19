@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import {
   BUNDLED_FAMILIES,
   CURATED_CACHE_KEY,
+  CURATED_HIDDEN_POLL_MS,
+  CURATED_POLL_MS,
+  MAX_CURATED_BYTES,
   bundledCuratedSeed,
   computeDaysLeft,
   createCuratedStore,
@@ -226,13 +229,61 @@ describe("createCuratedStore", () => {
     await store.refresh();
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(store.getSnapshot().origin).toBe("network");
+    expect(store.getSnapshot().endpoint).toBe("fallback");
     expect(store.getSnapshot().status).toBe("ok");
-    expect(JSON.parse(mem.get(CURATED_CACHE_KEY)!).contentHash).toBe("hash123");
+    const env = JSON.parse(mem.get(CURATED_CACHE_KEY)!);
+    expect(env.v).toBe(2);
+    expect(env.entries["https://cdn.example/curated.json"].body.contentHash).toBe("hash123");
+    expect(CURATED_POLL_MS).toBe(5 * 60_000);
+    expect(CURATED_HIDDEN_POLL_MS).toBe(15 * 60_000);
+    expect(MAX_CURATED_BYTES).toBe(1_800_000);
+  });
+
+  it("handles conditional 304 and UTF-8 size cap on curated endpoint", async () => {
+    const etag = `"${"c".repeat(64)}"`;
+    const mem = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => mem.get(k) ?? null,
+      setItem: (k: string, v: string) => void mem.set(k, v),
+    };
+    const fetchImpl = vi
+      .fn()
+      .mockImplementationOnce(() => okResponse(curatedDoc(), { ETag: etag, "X-JobDedo-Checked-At": "2026-12-15T09:50:00Z" }))
+      .mockImplementationOnce(() =>
+        Promise.resolve({
+          ok: false,
+          status: 304,
+          headers: new Headers({ ETag: etag, "X-JobDedo-Checked-At": "2026-12-15T09:58:00Z" }),
+          text: () => Promise.reject(new Error("must not read body")),
+        } as unknown as Response),
+      );
+    const store = createCuratedStore({
+      url: "https://worker.example/v1/curated",
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      storage,
+      now: () => NOW,
+      bundled: bundledCuratedSeed(),
+      baseFamilies: BUNDLED_FAMILIES,
+    });
+    await store.refresh();
+    expect(store.getSnapshot().checkedAt).toBe("2026-12-15T09:50:00Z");
+    await store.refresh();
+    expect(store.getSnapshot()).toMatchObject({ status: "ok", endpoint: "primary", checkedAt: "2026-12-15T09:58:00Z" });
   });
 
   it("keeps newer cached state over older server response", async () => {
     const mem = new Map<string, string>();
-    mem.set(CURATED_CACHE_KEY, JSON.stringify(curatedDoc({ generatedAt: "2026-12-15T09:30:00Z", contentHash: "newer" })));
+    mem.set(CURATED_CACHE_KEY, JSON.stringify({
+      v: 2,
+      savedAt: "2026-12-15T09:30:00Z",
+      entries: {
+        "/api/curated": {
+          etag: null,
+          checkedAt: "2026-12-15T09:30:00Z",
+          body: curatedDoc({ generatedAt: "2026-12-15T09:30:00Z", contentHash: "newer" }),
+        },
+      },
+    }));
     const storage = {
       getItem: (k: string) => mem.get(k) ?? null,
       setItem: (k: string, v: string) => void mem.set(k, v),

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T16:06:19Z",
+  "contentHash": "66598ca595dea065",
+  "items": [
+    {
+      "item_type": "verified_news",
+      "id": "news:cbse-ctet-admit-card-26d926cd",
+      "title": "CTET Admit Card 2026 (OUT): Download December 12 and 13 Exam Hall Ticket PDF at ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "category": "Admit Card",
+      "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
+      "id": "news:dsssb-notification-0fdc25ec",
+      "title": "DSSSB MTS Recruitment 2026: Last Date To Apply for 1075 Posts, Check Direct Link Here",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "category": "Notification",
+      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
+      "id": "news:ibps-result-8adf3806",
+      "title": "IBPS Clerk Prelims Result 2026 Out; Mains Exam on December 27, Check Steps to Download Here",
+      "official_url": "https://www.ibps.in",
+      "category": "Result",
+      "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
+      "id": "news:kendriya-vidyalaya-sanga-result-0c2f3ea0",
+      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
+      "official_url": "https://kvsangathan.nic.in",
+      "category": "Result",
+      "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "exam",
+      "conductingBody": "Kendriya Vidyalaya Sangathan",
+      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
+      "id": "news:uppsc-result-ca028bd8",
+      "title": "Allahabad HC puts UPPSC PCS Prelims exam result 2026 on hold",
+      "official_url": "https://uppsc.up.nic.in",
+      "category": "Result",
+      "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "exam",
+      "conductingBody": "UPPSC",
+      "checkedAt": "18 Dec 2026, 21:36 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    }
+  ]
+}

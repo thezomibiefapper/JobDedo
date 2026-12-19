@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { shouldPollNow } from "./live";
 import sourcesJson from "../data/sources.json";
 import statesJson from "../data/states.json";
 import qualsJson from "../data/qualifications.json";
@@ -6,7 +7,9 @@ import sectorsJson from "../data/sectors.json";
 import intelJson from "../data/exam-intel.json";
 import {
   BUNDLED_FAMILIES,
+  CURATED_HIDDEN_POLL_MS,
   CURATED_POLL_MS,
+  CURATED_VISIBILITY_DEBOUNCE_MS,
   DEFAULT_CURATED_URL,
   bundledCuratedSeed,
   createCuratedStore,
@@ -119,11 +122,9 @@ function getCuratedStore() {
     } catch {
       storage = null;
     }
-    // The site is hosted statically (Cloudflare Pages), where /api/* is only the SPA fallback HTML.
-    // Load the published feed directly; set VITE_CURATED_DATA_URL to point at another or a same-origin endpoint.
     curatedStore = createCuratedStore({
       url: envUrl || DEFAULT_CURATED_URL,
-      fallbackUrl: envUrl ? DEFAULT_CURATED_URL : null,
+      fallbackUrl: envUrl && envUrl !== DEFAULT_CURATED_URL ? DEFAULT_CURATED_URL : null,
       fetchImpl: (...args) => fetch(...args),
       storage,
       now: () => Date.now(),
@@ -150,7 +151,8 @@ function startCuratedPolling(store: ReturnType<typeof createCuratedStore>) {
   }, 60_000);
   window.setInterval(() => {
     store.syncDay();
-    if (typeof document === "undefined" || document.visibilityState === "visible") {
+    const vis = typeof document === "undefined" ? "visible" : document.visibilityState;
+    if (shouldPollNow(vis, store.getSnapshot().lastFetchMs, Date.now(), CURATED_HIDDEN_POLL_MS)) {
       void store.refresh();
     }
   }, CURATED_POLL_MS);
@@ -159,7 +161,7 @@ function startCuratedPolling(store: ReturnType<typeof createCuratedStore>) {
     const s = store.getSnapshot();
     if (
       document.visibilityState === "visible" &&
-      (!s.lastFetchMs || Date.now() - s.lastFetchMs > 5 * 60_000)
+      (!s.lastFetchMs || Date.now() - s.lastFetchMs > CURATED_VISIBILITY_DEBOUNCE_MS)
     ) {
       void store.refresh();
     }

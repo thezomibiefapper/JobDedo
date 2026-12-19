@@ -1,10 +1,26 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  formatDay, CACHE_KEY, bundledSeed, createLiveStore, formatIst, freshness, parseLive, relativeTime, safeUrl,
+  CACHE_KEY,
+  HIDDEN_POLL_MS,
+  LEGACY_CACHE_KEY,
+  MAX_BYTES,
+  VISIBLE_POLL_MS,
+  bundledSeed,
+  createLiveStore,
+  formatDay,
+  formatIst,
+  freshness,
+  parseLive,
+  relativeTime,
+  safeUrl,
+  shouldPollNow,
+  validCheckedAtHeader,
   type LiveData,
 } from "./live";
 
 const NOW = Date.parse("2026-12-15T10:00:00Z");
+const ETAG_1 = `"${"1".repeat(64)}"`;
+const ETAG_2 = `"${"2".repeat(64)}"`;
 
 function notice(over: Record<string, unknown> = {}) {
   return {
@@ -40,6 +56,7 @@ describe("parseLive", () => {
     ["missing timestamp", { generatedAt: undefined }],
     ["null timestamp", { generatedAt: null }],
     ["non-ISO timestamp", { generatedAt: "yesterday" }],
+    ["invalid calendar date", { generatedAt: "2026-02-30T00:00:00Z" }],
     ["timestamp far in the future", { generatedAt: "2027-06-01T00:00:00Z" }],
     ["notices not a list", { notices: {} }],
     ["sources not a list", { sources: "x" }],
@@ -58,7 +75,6 @@ describe("parseLive", () => {
   it("drops notices with dangerous or malformed URLs", () => {
     const bad = ["javascript:alert(1)", "data:text/html,hi", "ftp://x.gov.in/a", "https://user:pw@x.gov.in/", "not a url", "", 5, null];
     const d = parse(doc({ notices: [notice(), ...bad.map((u, i) => notice({ id: `b${i}`, url: u }))] }))!;
-    // 8 of 9 notices are garbage -> the whole document is distrusted
     expect(d).toBeNull();
     const mild = parse(doc({ notices: [notice({ id: "a" }), notice({ id: "b" }), notice({ id: "c" }), notice({ id: "d", url: "javascript:alert(1)" })] }))!;
     expect(mild.notices.map((n) => n.id).sort()).toEqual(["a", "b", "c"]);
@@ -151,7 +167,7 @@ describe("source badge", () => {
   });
 });
 
-describe("safeUrl", () => {
+describe("safeUrl & header validation", () => {
   it.each([
     ["https://upsc.gov.in/a b.pdf?x=1#y", "https://upsc.gov.in/a%20b.pdf?x=1#y"],
     ["http://old.nic.in/x", "http://old.nic.in/x"],
@@ -159,17 +175,32 @@ describe("safeUrl", () => {
   it.each(["javascript:alert(1)", "JaVaScRiPt:alert(1)", "data:text/html,x", "vbscript:x", "file:///etc/passwd", "//evil.com", "https://a:b@x.in/", "https://" + "a".repeat(3000), 42, null, undefined])("rejects %s", (input) => {
     expect(safeUrl(input)).toBeNull();
   });
+  it("validates X-JobDedo-Checked-At strictly", () => {
+    expect(validCheckedAtHeader("2026-12-15T09:55:00Z", NOW)).toBe("2026-12-15T09:55:00Z");
+    expect(validCheckedAtHeader("2026-12-15T12:00:00Z", NOW)).toBeNull(); // > 60 min in future
+    expect(validCheckedAtHeader("2026-02-30T00:00:00Z", NOW)).toBeNull();
+    expect(validCheckedAtHeader("yesterday", NOW)).toBeNull();
+  });
 });
 
-describe("freshness", () => {
+describe("freshness & polling", () => {
   const at = (minutesAgo: number) => new Date(NOW - minutesAgo * 60_000).toISOString().replace(/\.\d{3}Z$/, "Z");
-  it("is fresh within three hours, delayed within twelve, stale beyond", () => {
+  it("is fresh within 15 min, delayed within 60 min, stale beyond", () => {
     expect(freshness(at(5), NOW).state).toBe("fresh");
-    expect(freshness(at(180), NOW).state).toBe("fresh");
-    expect(freshness(at(181), NOW).state).toBe("delayed");
-    expect(freshness(at(720), NOW).state).toBe("delayed");
-    expect(freshness(at(721), NOW).state).toBe("stale");
+    expect(freshness(at(15), NOW).state).toBe("fresh");
+    expect(freshness(at(16), NOW).state).toBe("delayed");
+    expect(freshness(at(60), NOW).state).toBe("delayed");
+    expect(freshness(at(61), NOW).state).toBe("stale");
     expect(freshness(null, NOW)).toMatchObject({ state: "unknown", ageMinutes: null });
+    expect(freshness("bad", NOW)).toMatchObject({ state: "unknown", ageMinutes: null });
+  });
+  it("uses visible/hidden poll thresholds", () => {
+    expect(VISIBLE_POLL_MS).toBe(60_000);
+    expect(HIDDEN_POLL_MS).toBe(300_000);
+    expect(shouldPollNow("visible", NOW - 10_000, NOW)).toBe(true);
+    expect(shouldPollNow("hidden", NOW - 60_000, NOW)).toBe(false);
+    expect(shouldPollNow("hidden", NOW - 300_000, NOW)).toBe(true);
+    expect(shouldPollNow("hidden", null, NOW)).toBe(true);
   });
   it("formats relative times", () => {
     expect(relativeTime(at(0), NOW)).toBe("just now");
@@ -203,25 +234,101 @@ function makeStore(over: Partial<Parameters<typeof createLiveStore>[0]> = {}) {
   const mem = new Map<string, string>();
   const storage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };
   const store = createLiveStore({
-    url: "https://data.example/live.json", fetchImpl: vi.fn(), storage, now: () => NOW, bundled: bundledSeed(NOW), timeoutMs: 50, ...over,
+    url: "https://worker.example/v1/live",
+    fetchImpl: vi.fn(),
+    storage,
+    now: () => NOW,
+    bundled: bundledSeed(NOW),
+    timeoutMs: 50,
+    ...over,
   });
   return { store, mem, storage };
 }
 const okResponse = (body: unknown, extra: Record<string, string> = {}) =>
-  Promise.resolve({ ok: true, status: 200, headers: new Headers(extra), text: () => Promise.resolve(JSON.stringify(body)) } as unknown as Response);
+  Promise.resolve({
+    ok: true,
+    status: 200,
+    headers: new Headers(extra),
+    text: () => Promise.resolve(JSON.stringify(body)),
+  } as unknown as Response);
 
 describe("live store", () => {
-  it("loads, validates, publishes and caches fresh data", async () => {
-    const fetchImpl = vi.fn(() => okResponse(doc()));
-    const { store, mem } = makeStore({ fetchImpl });
+  it("loads, validates, caches v2 envelope with ETag/checkedAt, and handles 304 without parsing body", async () => {
+    let clock = NOW;
+    const textSpy = vi.fn(() => Promise.resolve("should-not-read"));
+    const fetchImpl = vi
+      .fn()
+      .mockImplementationOnce(() =>
+        okResponse(doc(), { ETag: ETAG_1, "X-JobDedo-Checked-At": "2026-12-15T09:59:00Z" }),
+      )
+      .mockImplementationOnce(() =>
+        Promise.resolve({
+          ok: false,
+          status: 304,
+          headers: new Headers({ ETag: ETAG_1, "X-JobDedo-Checked-At": "2026-12-15T10:01:00Z" }),
+          text: textSpy,
+        } as unknown as Response),
+      );
+    const { store, mem } = makeStore({ fetchImpl, now: () => clock });
     await store.refresh();
-    const s = store.getSnapshot();
-    expect(s.origin).toBe("network");
-    expect(s.status).toBe("ok");
-    expect(s.data.generatedAt).toBe("2026-12-15T09:17:00Z");
-    expect(JSON.parse(mem.get(CACHE_KEY)!).generatedAt).toBe("2026-12-15T09:17:00Z");
-    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
-    expect(init).toMatchObject({ cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer" });
+    const s1 = store.getSnapshot();
+    expect(s1.origin).toBe("network");
+    expect(s1.endpoint).toBe("primary");
+    expect(s1.status).toBe("ok");
+    expect(s1.checkedAt).toBe("2026-12-15T09:59:00Z");
+    const env = JSON.parse(mem.get(CACHE_KEY)!);
+    expect(env.v).toBe(2);
+    expect(env.entries["https://worker.example/v1/live"].etag).toBe(ETAG_1);
+    const [, init1] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(init1).toMatchObject({ cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer" });
+
+    clock = NOW + 60_000;
+    await store.refresh();
+    const [, init2] = fetchImpl.mock.calls[1] as unknown as [string, RequestInit];
+    expect((init2.headers as Record<string, string>)["If-None-Match"]).toBe(ETAG_1);
+    expect(textSpy).not.toHaveBeenCalled();
+    expect(store.getSnapshot()).toMatchObject({
+      status: "ok",
+      endpoint: "primary",
+      checkedAt: "2026-12-15T10:01:00Z",
+    });
+  });
+
+  it("falls back to secondary URL on failure and never sends primary ETag to fallback", async () => {
+    const fetchImpl = vi.fn((url: string, init?: RequestInit) => {
+      const inm = (init?.headers as Record<string, string>)?.["If-None-Match"];
+      if (url === "https://worker.example/v1/live") {
+        if (fetchImpl.mock.calls.length === 1) {
+          return okResponse(doc(), { ETag: ETAG_1, "X-JobDedo-Checked-At": "2026-12-15T09:55:00Z" });
+        }
+        return Promise.reject(new TypeError("worker down"));
+      }
+      expect(inm).not.toBe(ETAG_1);
+      if (!inm) {
+        return okResponse(doc({ generatedAt: "2026-12-15T09:30:00Z" }), { ETag: ETAG_2 });
+      }
+      expect(inm).toBe(ETAG_2);
+      return Promise.resolve({
+        ok: false,
+        status: 304,
+        headers: new Headers({ ETag: ETAG_2 }),
+        text: () => Promise.resolve(""),
+      } as unknown as Response);
+    });
+    const { store } = makeStore({
+      fallbackUrl: "https://pages.example/live.json",
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+    await store.refresh();
+    expect(store.getSnapshot().endpoint).toBe("primary");
+    await store.refresh(); // primary fails -> fallback 200 (never sends ETAG_1)
+    expect(store.getSnapshot()).toMatchObject({
+      status: "ok",
+      endpoint: "fallback",
+      checkedAt: "2026-12-15T09:30:00Z",
+    });
+    await store.refresh(); // primary fails -> fallback 304 using ETAG_2
+    expect(store.getSnapshot()).toMatchObject({ status: "ok", endpoint: "fallback" });
   });
 
   it("keeps the previous data when the network fails, the status is bad, or the body is invalid", async () => {
@@ -247,11 +354,21 @@ describe("live store", () => {
     expect(store.getSnapshot().status).toBe("error");
   });
 
-  it("refuses oversized responses", async () => {
-    const fetchImpl = vi.fn(() => okResponse(doc(), { "content-length": "99999999" }));
-    const { store } = makeStore({ fetchImpl });
-    await store.refresh();
-    expect(store.getSnapshot()).toMatchObject({ status: "error", error: "response too large" });
+  it("refuses oversized responses using UTF-8 byte length", async () => {
+    const headerBig = vi.fn(() => okResponse(doc(), { "content-length": String(MAX_BYTES + 1) }));
+    const s1 = makeStore({ fetchImpl: headerBig });
+    await s1.store.refresh();
+    expect(s1.store.getSnapshot()).toMatchObject({ status: "error", error: "response too large" });
+
+    const utf8Text = JSON.stringify({ pad: "🚀".repeat(500_000) });
+    expect(utf8Text.length).toBeLessThan(MAX_BYTES);
+    expect(new TextEncoder().encode(utf8Text).byteLength).toBeGreaterThan(MAX_BYTES);
+    const utf8Big = vi.fn(() =>
+      Promise.resolve({ ok: true, status: 200, headers: new Headers(), text: () => Promise.resolve(utf8Text) } as unknown as Response),
+    );
+    const s2 = makeStore({ fetchImpl: utf8Big });
+    await s2.store.refresh();
+    expect(s2.store.getSnapshot()).toMatchObject({ status: "error", error: "response too large" });
   });
 
   it("shares one in-flight request between concurrent refreshes", async () => {
@@ -261,12 +378,12 @@ describe("live store", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
-  it("starts from a newer cache and tolerates a corrupted or throwing cache", () => {
+  it("migrates legacy v1 cache and tolerates corrupted or throwing storage", () => {
     const cached = doc({ generatedAt: "2026-12-15T08:00:00Z" });
     const { store, mem } = makeStore();
-    mem.set(CACHE_KEY, JSON.stringify(cached));
+    mem.set(LEGACY_CACHE_KEY, JSON.stringify(cached));
     store.init();
-    expect(store.getSnapshot()).toMatchObject({ origin: "cache" });
+    expect(store.getSnapshot()).toMatchObject({ origin: "cache", checkedAt: "2026-12-15T08:00:00Z" });
     expect(store.getSnapshot().data.generatedAt).toBe("2026-12-15T08:00:00Z");
 
     const corrupt = makeStore();
@@ -280,12 +397,23 @@ describe("live store", () => {
   });
 
   it("never replaces newer data with an older server response", async () => {
-    const fetchImpl = vi.fn(() => okResponse(doc({ generatedAt: "2026-12-15T06:00:00Z" })));
+    const fetchImpl = vi.fn(() => okResponse(doc({ generatedAt: "2026-12-15T06:00:00Z" }), { "X-JobDedo-Checked-At": "2026-12-15T09:59:00Z" }));
     const { store, mem } = makeStore({ fetchImpl });
-    mem.set(CACHE_KEY, JSON.stringify(doc({ generatedAt: "2026-12-15T09:00:00Z" })));
+    mem.set(CACHE_KEY, JSON.stringify({
+      v: 2,
+      savedAt: "2026-12-15T09:00:00Z",
+      entries: {
+        "https://worker.example/v1/live": {
+          etag: ETAG_1,
+          checkedAt: "2026-12-15T09:00:00Z",
+          body: doc({ generatedAt: "2026-12-15T09:00:00Z" }),
+        },
+      },
+    }));
     store.init();
     await store.refresh();
     expect(store.getSnapshot().data.generatedAt).toBe("2026-12-15T09:00:00Z");
+    expect(store.getSnapshot().checkedAt).toBe("2026-12-15T09:00:00Z");
     expect(store.getSnapshot().status).toBe("ok");
   });
 
