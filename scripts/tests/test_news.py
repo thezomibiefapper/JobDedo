@@ -173,7 +173,7 @@ def test_newest_stories_sort_first(net):
     assert out["items"][1]["published_at"] == "2026-12-15"
 
 
-def test_anti_hallucination_filters_clickbait_duplicates_and_cross_category_matches(net, monkeypatch):
+def test_anti_hallucination_filters_clickbait_duplicates_and_portal_matching(net):
     # 1. Clickbait & explainer titles are rejected by REJECT_HEADLINE_RE
     assert v.REJECT_HEADLINE_RE.search("RBI Grade A 2026: 5 Critical Notification Details You Can't Miss!")
     assert v.REJECT_HEADLINE_RE.search(
@@ -204,16 +204,7 @@ def test_anti_hallucination_filters_clickbait_duplicates_and_cross_category_matc
         "CBSE CTET",
         "Admit Card",
     )
-    # 5. Cross-category Google News evidence (City Intimation Slip -> Result) and YouTube source are rejected
-    rss = """<rss><channel>
-      <item><title>CTET City Intimation Slip 2026 (OUT): Download December Exam City Details - Jagran Josh</title><source>Jagran Josh</source></item>
-      <item><title>CTET December 2026 Result Declared at ctet.nic.in - YouTube</title><source>YouTube</source></item>
-    </channel></rss>"""
-    orig_fetch = v.fetch_text
-    monkeypatch.setattr(v, "fetch_text", lambda url, **kw: (rss, False) if "news.google.com" in url else orig_fetch(url, **kw))
-    ok, _ = v.google_news_cross_check("CTET December 2026 Result Declared", "CBSE CTET", "Result", ["EdexLive"], NOW.astimezone(v.IST_TZ), {})
-    assert not ok
-    # 6. Clickbait and pure-YouTube carried items are dropped during merge
+    # 5. Clickbait and pure-YouTube carried items are dropped during merge; duplicate CTET keeps TRIPLE_VERIFIED
     prev = {
         "generatedAt": "2026-12-14T00:00:00Z",
         "items": [
@@ -232,3 +223,15 @@ def test_anti_hallucination_filters_clickbait_duplicates_and_cross_category_matc
     net["official"] = []
     out = v.build_payload(prev, NOW)
     assert len(out["items"]) == 1 and out["items"][0]["id"] == "c0"
+
+
+def test_google_news_cross_check_rejects_cross_category_and_youtube(monkeypatch):
+    rss = """<rss><channel>
+      <item><title>CTET City Intimation Slip 2026 (OUT): Download December Exam City Details - Jagran Josh</title><source>Jagran Josh</source></item>
+      <item><title>CTET December 2026 Result Declared at ctet.nic.in - YouTube</title><source>YouTube</source></item>
+    </channel></rss>"""
+    monkeypatch.setattr(v, "fetch_text", lambda url, **kw: (rss, False))
+    ok, _ = v.google_news_cross_check(
+        "CTET December 2026 Result Declared", "CBSE CTET", "Result", ["EdexLive"], NOW.astimezone(v.IST_TZ), {}
+    )
+    assert not ok
