@@ -10,7 +10,7 @@
 <br />
 
 <p align="center">
-  <a href="https://thezomibiefapper.github.io/JobDedo/">
+  <a href="https://jobdedo.pages.dev">
     <img src="https://img.shields.io/badge/Website-Live%20Demo-blue" alt="Website">
   </a>
 </p>
