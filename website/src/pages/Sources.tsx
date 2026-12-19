@@ -2,10 +2,10 @@ import { useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Stamp } from "../components/Bits";
 import { useApp } from "../lib/store";
-import { SOURCES, SECTORS, useCuratedData } from "../lib/data";
+import { SOURCES, useCuratedData } from "../lib/data";
 import { FreshnessChip } from "../components/Fresh";
 import {
-  DOC_STAGE_LABEL, NOTICE_KIND_LABEL, formatDay, formatIst, relativeTime, sourceBadge, useLiveData,
+  DOC_STAGE_LABEL, NOTICE_KIND_LABEL, formatDay, formatIst, relativeTime, safeUrl, sourceBadge, useLiveData,
   type NoticeKind,
 } from "../lib/live";
 
@@ -155,12 +155,10 @@ export function SourcesPage() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
       }
       await Promise.all([live.refresh(), curated.refresh()]);
-      if (live.error) {
-        app.showToast("Could not load the latest scan. Check your connection and try again.");
-      } else if (refreshApi) {
+      if (refreshApi) {
         app.showToast("Official sources re-scanned and board updated");
       } else {
-        app.showToast("Reloaded the latest published scan (scans run every hour)");
+        app.showToast("Checked for the latest published scan (scans run every hour)");
       }
     } catch {
       app.showToast("Could not load the latest scan. Check your connection and try again.");
@@ -427,7 +425,7 @@ export function SourcesPage() {
                     </span>
                   ))}
                   <span className="source-chip muted">
-                    {SECTORS.find((x) => x.code === s.tier.toString())?.label ? "govt" : "verified"}
+                    {s.tier === 1 ? "official" : "discovery"}
                   </span>
                 </div>
               </div>
@@ -437,7 +435,7 @@ export function SourcesPage() {
                 </span>
                 <a
                   className="mini-link"
-                  href={s.homepage || s.url}
+                  href={safeUrl(s.homepage || s.url) || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

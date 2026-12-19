@@ -404,7 +404,17 @@ function parseNotice(slug: string, raw: unknown): Notice | null {
       ? (raw.revisions as { field: string; old_val: string; new_val: string; changed_at: string }[])
       : [],
     sources: Array.isArray(raw.sources)
-      ? (raw.sources as { notice_id: string; source_id: string; url: string; seen_at: string }[])
+      ? raw.sources
+          .filter(
+            (s): s is { notice_id: string; source_id: string; url: string; seen_at: string } =>
+              isObj(s) && typeof s.url === "string" && !!safeUrl(s.url),
+          )
+          .map((s) => ({
+            notice_id: typeof s.notice_id === "string" ? s.notice_id : "",
+            source_id: typeof s.source_id === "string" ? s.source_id : "",
+            url: safeUrl(s.url) || "",
+            seen_at: typeof s.seen_at === "string" ? s.seen_at : "",
+          }))
       : [],
   };
 }

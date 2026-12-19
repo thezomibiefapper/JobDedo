@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -43,7 +44,7 @@ export type Account = {
   name: string;
   email: string;
   picture?: string;
-  provider: "google" | "device" | "puter";
+  provider: "google" | "device";
   createdAt: string;
 };
 
@@ -115,7 +116,7 @@ function write(key: string, value: unknown) {
 }
 
 function parseHash(): Route {
-  const raw = window.location.hash.replace(/^#/, "") || "/";
+  const raw = (window.location.hash.replace(/^#/, "") || "/").split("#")[0];
   const [pathPart, queryPart] = raw.split("?");
   const path = pathPart || "/";
   return {
@@ -148,10 +149,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [dialog, setDialog] = useState<Dialog>(null);
   const [reminderTarget, setReminderTarget] = useState<ReminderTarget | null>(null);
   const [toast, setToast] = useState("");
+  const toastTimerRef = useRef<number | null>(null);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
-    window.setTimeout(() => setToast(""), 3600);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      toastTimerRef.current = null;
+      setToast("");
+    }, 3600);
   }, []);
 
   const navigate = useCallback((path: string) => {
@@ -211,7 +219,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         input?.focus();
         input?.select();
       }
-      if (e.key === "/" && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) {
+      if (
+        e.key === "/" &&
+        !(e.target instanceof HTMLInputElement) &&
+        !(e.target instanceof HTMLTextAreaElement) &&
+        !(e.target instanceof HTMLSelectElement) &&
+        !(e.target instanceof HTMLElement && e.target.isContentEditable)
+      ) {
         e.preventDefault();
         document.getElementById("global-search")?.focus();
       }
@@ -336,7 +350,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
           watched?: string[];
         };
         if (!data || typeof data !== "object") return false;
-        if (data.account) setAccount(data.account);
+        if (data.account && typeof data.account === "object") {
+          const pic =
+            typeof data.account.picture === "string" && data.account.picture.startsWith("https://")
+              ? data.account.picture
+              : undefined;
+          const provider = data.account.provider === "google" ? "google" : "device";
+          setAccount({ ...data.account, picture: pic, provider });
+        }
         if (data.profile !== undefined) setProfile(data.profile);
         if (Array.isArray(data.saved)) setSaved(data.saved);
         if (Array.isArray(data.reminders)) setReminders(data.reminders);

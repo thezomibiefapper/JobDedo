@@ -596,6 +596,16 @@ export function papersForFamily(family: Family): { code: string; name: string }[
 
 /* --------------------------------- Calendars ------------------------------- */
 
+function escapeIcsText(raw: string): string {
+  return String(raw || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, " ")
+    .replace(/\\/g, "\\\\")
+    .replace(/\n/g, "\\n")
+    .replace(/,/g, "\\,")
+    .replace(/;/g, "\\;");
+}
+
 export function icsForMilestones(rows: Milestone[], stamp = new Date()): string {
   const dt = stamp.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   const lines = [
@@ -607,18 +617,20 @@ export function icsForMilestones(rows: Milestone[], stamp = new Date()): string 
   ];
   rows.forEach((r) => {
     const date = r.date.replace(/-/g, "");
+    const summary = `${r.displayTitle} - ${r.orgLine.split(" · ")[1] || "Deadline"}`;
+    const desc = `${r.title}. ${r.note}`;
     lines.push(
       "BEGIN:VEVENT",
-      `UID:${r.id}-${r.date}@jobdedo`,
+      `UID:${escapeIcsText(r.id)}-${date}@jobdedo`,
       `DTSTAMP:${dt}`,
       `DTSTART;VALUE=DATE:${date}`,
-      `SUMMARY:${r.displayTitle} - ${r.orgLine.split(" · ")[1] || "Deadline"}`,
-      `DESCRIPTION:${r.title}. ${r.note}`,
+      `SUMMARY:${escapeIcsText(summary)}`,
+      `DESCRIPTION:${escapeIcsText(desc)}`,
       `URL:${r.officialUrl || "https://upsc.gov.in/"}`,
       "BEGIN:VALARM",
       "TRIGGER:-P10D",
       "ACTION:DISPLAY",
-      `DESCRIPTION:${r.displayTitle} closes in 10 days`,
+      `DESCRIPTION:${escapeIcsText(`${r.displayTitle} closes in 10 days`)}`,
       "END:VALARM",
       "END:VEVENT",
     );
