@@ -51,14 +51,6 @@ def to_ist(t: dt.datetime) -> dt.datetime:
     return t.astimezone(IST)
 
 
-def ist_label(t: dt.datetime) -> str:
-    return to_ist(t).strftime("%d %b %Y, %H:%M IST")
-
-
-def ist_date(t: dt.datetime) -> dt.date:
-    return to_ist(t).date()
-
-
 def sha256_hex(text: str | bytes) -> str:
     data = text.encode("utf-8") if isinstance(text, str) else text
     return hashlib.sha256(data).hexdigest()

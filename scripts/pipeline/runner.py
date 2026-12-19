@@ -36,10 +36,6 @@ INFRA_FAILURES = {"network", "timeout", "deadline", "ssrf", "robots_unreachable"
 STATE_KEYS = ("status", "lastAttemptAt", "lastSuccessAt", "lastChangeAt", "consecutiveFailures", "lastFailureKind", "lastError",
               "itemsSeen", "itemsHistory", "etag", "lastModified", "contentHash", "tlsRelaxed")
 GOV_SUFFIXES = (".gov.in", ".nic.in", ".ac.in", ".res.in", ".org.in", ".edu.in")
-REGISTRY_REL = "website/src/data/sources.json"
-ANDROID_REL = "android-app/app/src/main/assets/news_feed.json"
-ANDROID_FEED_REL = "android-app/app/src/main/assets/android_feed.json"
-WEB_NEWS_REL = "website/src/data/news-feed.json"
 WEB_FALLBACK_REL = "website/src/data/generated/live.fallback.json"
 
 
@@ -303,12 +299,12 @@ def make_fallback(live: dict[str, Any]) -> dict[str, Any]:
 def run_snapshot(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetime, *, android_min_hours: float = 2.0,
                  web_min_hours: float = 12.0, force: bool = False,
                  commit_time: Callable[[pathlib.Path, str], dt.datetime | None] | None = None) -> dict[str, Any]:
-    """Copy the freshest published data into the main branch tree.
+    """Copy the freshest published website fallback data into the main branch tree.
 
-    * Android reads ``news_feed.json`` from the main branch on GitHub, so that file must keep moving.
-    * The website bundles a compact fallback so it still shows something if the data host is unreachable.
-    Each target is rate-limited (it triggers a Cloudflare build) and only written when its content changed.
+    Android manages live updates internally on-device and ships bundled assets as offline initial
+    seeds only, so GitHub bot snapshots never commit churn into ``android-app/`` on ``main``.
     """
+    _ = android_min_hours  # kept for CLI backwards compatibility
     repo_root, data_dir = pathlib.Path(repo_root), pathlib.Path(data_dir)
     commit_time = commit_time or _git_commit_time
     live = read_json(data_dir / "live.json")
@@ -324,33 +320,9 @@ def run_snapshot(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.dateti
         last = commit_time(repo_root, rel)
         return last is None or (now - last) >= dt.timedelta(hours=min_hours)
 
-    android_path = repo_root / ANDROID_REL
-    existing = read_json(android_path) or {}
-    if existing.get("contentHash") != news.get("contentHash") or not android_path.exists():
-        if due(ANDROID_REL, android_min_hours):
-            write_text_atomic(android_path, pretty_json(news))
-            result["android"].append(ANDROID_REL)
-        else:
-            result["skipped"].append(f"{ANDROID_REL} (changed, waiting for min interval)")
-
-    android_feed = read_json(data_dir / "android-feed.json")
-    if not isinstance(android_feed, dict) or validate_android_feed(android_feed):
-        android_feed = build_android_feed(live, live["generatedAt"])
-    if not validate_android_feed(android_feed):
-        android_feed_path = repo_root / ANDROID_FEED_REL
-        existing_af = read_json(android_feed_path) or {}
-        if existing_af.get("contentHash") != android_feed.get("contentHash") or not android_feed_path.exists():
-            if due(ANDROID_FEED_REL, android_min_hours):
-                write_text_atomic(android_feed_path, pretty_json(android_feed))
-                result["android"].append(ANDROID_FEED_REL)
-            else:
-                result["skipped"].append(f"{ANDROID_FEED_REL} (changed, waiting for min interval)")
-
-    web_data_dir = _web_data_dir(repo_root)
     rel_prefix = "website/src/data" if (repo_root / "website" / "src" / "data").is_dir() else "src/data"
     fallback_rel = f"{rel_prefix}/generated/live.fallback.json"
     news_rel = f"{rel_prefix}/news-feed.json"
-    curated_fb_rel = f"{rel_prefix}/generated/curated.fallback.json"
 
     fallback_path = repo_root / fallback_rel
     existing_fb = read_json(fallback_path) or {}
@@ -361,17 +333,12 @@ def run_snapshot(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.dateti
             result["web"] += [fallback_rel, news_rel]
         else:
             result["skipped"].append(f"{fallback_rel} (changed, waiting for min interval)")
-
-    curated = read_json(data_dir / "curated.json")
-    if isinstance(curated, dict) and not validate_curated(curated):
-        curated_fb_path = repo_root / curated_fb_rel
-        existing_cfb = read_json(curated_fb_path) or {}
-        if existing_cfb.get("contentHash") != curated.get("contentHash") or not curated_fb_path.exists():
-            if due(curated_fb_rel, web_min_hours):
-                write_text_atomic(curated_fb_path, pretty_json(curated))
-                result["web"].append(curated_fb_rel)
-            else:
-                result["skipped"].append(f"{curated_fb_rel} (changed, waiting for min interval)")
+    elif (read_json(repo_root / news_rel) or {}).get("contentHash") != news.get("contentHash"):
+        if due(news_rel, web_min_hours):
+            write_text_atomic(repo_root / news_rel, pretty_json(news))
+            result["web"].append(news_rel)
+        else:
+            result["skipped"].append(f"{news_rel} (changed, waiting for min interval)")
     return result
 
 
