@@ -126,33 +126,16 @@ export function AboutPage() {
           <span className="counter-mono">
             Launcher + themed icon · six-motion mascot · 27 exact degrees · no paid server
           </span>
-          <div className="android-parity-links">
-            <a className="btn-secondary btn-sm" href="/downloads/jobdedo-android-update.patch" download>
-              <Icon name="download" size={13} /> Patch (.diff)
-            </a>
-            <a className="btn-secondary btn-sm" href="/downloads/apply-android-update.sh" download>
-              Apply script
-            </a>
-          </div>
         </div>
       </div>
 
-      <h2>How the Career Compass and AI work</h2>
+      <h2>How the Career Compass works</h2>
       <p>
         The Career Compass is a rule-based engine. It reads your qualification level, exact degree,
         age and category and matches them against a hand-curated list of official routes: NIOS,
         IGNOU, DUSOL and state open universities, NPTEL, SWAYAM, Skill India, NAPS and the exams
         already on the JobDedo board. Every route links to the provider&apos;s own domain and carries
-        a last-verified date.
-      </p>
-      <p>
-        The optional AI counselor is free for JobDedo to host. It uses <strong>Puter.js</strong>, a
-        keyless &ldquo;user-pays&rdquo; AI gateway: there is no API key, no developer token bill and
-        no paid server. Your own Puter account covers any AI usage, and the service may ask you to
-        sign in once. The AI is given only the verified option list and is explicitly instructed not
-        to invent fees, dates or eligibility. If it is unavailable, JobDedo falls back to a
-        deterministic plan built from the same verified list. AI is never the source of truth - the
-        official portal is.
+        a last-verified date. Official portals are always the source of truth.
       </p>
 
       <h2>Why the OMR bubble strip?</h2>
@@ -221,7 +204,7 @@ export function PrivacyPage() {
             </div>
             <div>
               <dt>Server-side storage</dt>
-              <dd>None in this preview</dd>
+              <dd>Optional Google sign-in log only</dd>
             </div>
             <div>
               <dt>Data deletion</dt>
@@ -242,11 +225,12 @@ export function PrivacyPage() {
       <h2>Account and cross-device sync</h2>
       <p>
         An account is optional. The <strong>device</strong> option needs only a name and stores
-        everything in this browser. The <strong>Google</strong> option activates when the site owner
-        supplies a free Google OAuth client ID; it requests only your name, email and profile
-        photo, and never your password. Cross-device restore works through a private sync code that
-        you copy yourself - it is encoded locally and is not uploaded to a JobDedo server. Anyone
-        with the code can read the contained slip and saved items, so treat it like a password.
+        everything in this browser. If you choose <strong>Continue with Google</strong>, JobDedo
+        requests your name, email and profile photo (never your password) and records your
+        verified Google name, email and sign-in timestamp in JobDedo&apos;s login sheet. Cross-device
+        restore works through a private sync code that you copy yourself - it is encoded locally and
+        is not uploaded to a JobDedo server. Anyone with the code can read the contained slip and
+        saved items, so treat it like a password.
       </p>
       <h2>What we never store</h2>
       <ul>
@@ -308,12 +292,10 @@ export function TermsPage() {
         <li>Do not attempt to disrupt source fetching, caching or the operator desk.</li>
         <li>Do not misrepresent JobDedo as an official government portal.</li>
       </ul>
-      <h2>Third-party links and AI</h2>
+      <h2>Third-party links</h2>
       <p>
         Official links leave this site. Their terms, cookies and privacy practices apply. We link
-        out because the source of truth should always be visible. The optional AI counselor loads
-        Puter.js and may ask you to sign in with Puter; that interaction is governed by
-        Puter&apos;s terms. JobDedo does not receive a Puter AI bill and does not sell your data.
+        out because the source of truth should always be visible. JobDedo does not sell your data.
       </p>
       <h2>Liability</h2>
       <p>
@@ -328,7 +310,6 @@ export function StatusPage() {
   const curated = useCuratedData();
   const live = useLiveData();
   const enabled = SOURCES.filter((s) => s.enabled).length;
-  const [soundOn, setSoundOn] = useState(false);
   const app = useApp();
   const cycleStamp = live.data.generatedAt || curated.data.generatedAt;
   const cycleDay = cycleStamp ? formatIst(cycleStamp) : fmtDate(curated.todayIso);
@@ -423,25 +404,17 @@ export function StatusPage() {
           <span className="status-pill ok">
             <i /> Operational
           </span>
-          <p>17 verified routes · works with zero AI</p>
+          <p>18 verified routes · works with zero AI</p>
         </div>
         <div className="status-tile">
-          <Icon name="sparkles" size={19} />
-          <strong>Free AI counselor</strong>
-          <span className="status-pill preview">
-            <i /> Optional
-          </span>
-          <p>Keyless Puter gateway · user-pays · offline fallback</p>
-        </div>
-        <div className="status-tile">
-          <Icon name={soundOn ? "sound" : "mute"} size={19} />
+          <Icon name={app.soundOn ? "sound" : "mute"} size={19} />
           <strong>Interface sounds</strong>
           <span className="status-pill ok">
-            <i /> Off by default
+            <i /> {app.soundOn ? "On" : "Muted"}
           </span>
-          <p>Local Web Audio only ·</p>
-          <button type="button" className="btn-secondary btn-sm" onClick={() => { setSoundOn(!soundOn); app.toggleSound(); }}>
-            {soundOn ? "Mute sounds" : "Enable subtle sounds"}
+          <p>Local Web Audio only</p>
+          <button type="button" className="btn-secondary btn-sm" onClick={app.toggleSound}>
+            {app.soundOn ? "Mute sounds" : "Enable subtle sounds"}
           </button>
         </div>
         <div className="status-tile">

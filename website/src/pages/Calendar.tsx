@@ -142,7 +142,7 @@ export function CalendarPage() {
             <span>this month</span>
           </div>
           <div>
-            <strong>{Object.keys(byDate).length}</strong>
+            <strong>{byDate.size}</strong>
             <span>dated days</span>
           </div>
         </div>

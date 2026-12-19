@@ -229,7 +229,14 @@ export function CareerPage() {
             quit, and the free skills that start today.
           </p>
           <div className="career-hero-actions">
-            <a className="btn-cta" href="#/career#compass-plan">
+            <a
+              className="btn-cta"
+              href="#/career"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("compass-plan")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
               <Icon name="compass" size={16} /> Build my next move
             </a>
             <button
@@ -645,7 +652,14 @@ export function CareerPage() {
                 </a>
               ))}
             </div>
-            <a className="plan-cta" href="#degrees">
+            <a
+              className="plan-cta"
+              href="#/career"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("degrees")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
               Compare open degrees <Icon name="arrow" size={13} />
             </a>
           </article>

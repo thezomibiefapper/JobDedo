@@ -402,7 +402,7 @@ export function AccountSheet() {
               <strong>{savedCount}</strong>
               <span>saved items</span>
             </a>
-            <a href="#/saved#reminders" onClick={app.closeDialog}>
+            <a href="#/saved" onClick={app.closeDialog}>
               <strong>{reminderCount}</strong>
               <span>OMR reminders</span>
             </a>

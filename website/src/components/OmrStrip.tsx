@@ -113,7 +113,16 @@ export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; d
           <button
             type="button"
             className="btn-cta btn-sm"
-            onClick={() => app.openReminder({ ...milestone, daysLeft: milestone.daysLeft })}
+            onClick={() =>
+              app.openReminder({
+                noticeId: milestone.id,
+                familyId: milestone.family,
+                title: milestone.title,
+                when: `${fmtDate(milestone.date)} (${milestone.orgLine.split(" · ")[1] || "Deadline"})`,
+                date: milestone.date,
+                days: picked,
+              })
+            }
           >
             <Icon name="bell" size={15} />
             {reminder ? "Edit reminder" : `Remind ${picked}d`}

@@ -158,7 +158,13 @@ export function SavedPage() {
                     <small>{fmtDate(r.date).split(" ").slice(1).join(" ")}</small>
                   </span>
                   <div>
-                    <a href={`#/notice/${r.noticeId}`}>{r.title}</a>
+                    <a
+                      href={`#/notice/${
+                        curated.milestones.find((m) => m.id === r.noticeId)?.slug || r.noticeId
+                      }`}
+                    >
+                      {r.title}
+                    </a>
                     <span className="counter-mono">
                       {r.daysBefore} days before · {r.channel} · {r.contact || "this device"}
                     </span>

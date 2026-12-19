@@ -67,7 +67,7 @@ export function ReminderDialog() {
       familyId: target.familyId,
       title: target.title,
       date: target.date,
-      daysBefore: Math.min(90, Math.max(2, days)),
+      daysBefore: Math.min(90, Math.max(1, days)),
       channel,
       contact: trimmed,
       notifyNew,
@@ -139,7 +139,7 @@ export function ReminderDialog() {
         )}
 
         <div className="pf-field">
-          <span>Remind me days before the deadline (2 to 90)</span>
+          <span>Remind me days before the deadline (1 to 90)</span>
           <div className="bubble-picker">
             {[30, 14, 7, 3].map((d) => (
               <button
@@ -154,10 +154,10 @@ export function ReminderDialog() {
             ))}
             <input
               type="number"
-              min={2}
+              min={1}
               max={90}
               value={days}
-              onChange={(e) => setDays(Math.min(90, Math.max(2, Number(e.target.value) || 2)))}
+              onChange={(e) => setDays(Math.min(90, Math.max(1, Number(e.target.value) || 1)))}
               aria-label="Custom days before deadline"
             />
           </div>
