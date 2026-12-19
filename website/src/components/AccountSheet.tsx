@@ -19,6 +19,8 @@ type GoogleApi = {
 };
 
 const CLIENT_KEY = "jobalert_google_client_v1";
+const DEFAULT_SHEETS_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbyJ55VdTZ754KsFQe0OScrzth5lhw4jPYKPfuYOF0NKrTK1Q4ICKdalgTJBoxGQO_s/exec";
 const APPS_SCRIPT_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
 
 function logWebsiteSignInToSheet(webhookUrl: string, accessToken: string): void {
@@ -87,7 +89,8 @@ export function AccountSheet() {
   const envId =
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GOOGLE_CLIENT_ID || "";
   const sheetsWebhookUrl =
-    (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SHEETS_WEBHOOK_URL || "";
+    (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SHEETS_WEBHOOK_URL ||
+    DEFAULT_SHEETS_WEBHOOK_URL;
   const hasSheetLogging = APPS_SCRIPT_RE.test(sheetsWebhookUrl.trim());
   const storedId =
     typeof window !== "undefined" ? window.localStorage.getItem(CLIENT_KEY) || "" : "";
