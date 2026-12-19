@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T09:24:00Z",
-  "lastChangeAt": "2026-12-19T09:24:00Z",
-  "contentHash": "bbe920a3e7dc15bf",
+  "generatedAt": "2026-12-19T15:29:57Z",
+  "lastChangeAt": "2026-12-19T15:29:57Z",
+  "contentHash": "87654134d5b96ffd",
   "stats": {
     "noticesCount": 146,
-    "boardCount": 32,
-    "eventsCount": 32,
+    "boardCount": 34,
+    "eventsCount": 34,
     "recentCount": 24,
     "unclassifiedCount": 11,
     "archivedCount": 3,
@@ -4459,7 +4459,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/uni_notice.php",
       "pdf_url": null,
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4473,7 +4473,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -4533,7 +4533,7 @@
       "status": "verified",
       "official_url": "http://ibpsreg.ibps.in/csaxvijul26/opresta_decr26/login.php?appid=de18468dfe13a1be466a9b57ee91ea3d",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T18:59:51Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4541,7 +4541,7 @@
           "notice_id": "d5f9a28f6c5ab3",
           "source_id": "ibps",
           "url": "http://ibpsreg.ibps.in/csaxvijul26/opresta_decr26/login.php?appid=de18468dfe13a1be466a9b57ee91ea3d",
-          "seen_at": "2026-12-18T18:59:51Z"
+          "seen_at": "2026-12-19T15:29:57Z"
         }
       ],
       "revisions": [],
@@ -4559,7 +4559,7 @@
       "org": "DSSSB",
       "sector": "state",
       "state_code": "DL",
-      "vacancies": null,
+      "vacancies": "215 Posts",
       "qualification": "12th Pass, Graduate",
       "advt_no": null,
       "location": "DL",
@@ -4570,7 +4570,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/215_2.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/215_2.pdf",
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4584,7 +4584,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -4644,7 +4644,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notification-online-examination-various-post-codes-various-departments-scheduled-15122026-0",
       "pdf_url": null,
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4658,7 +4658,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -4681,7 +4681,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/notice_12.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/notice_12.pdf",
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4695,7 +4695,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -4718,9 +4718,22 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notification-online-examination-post-code-4122-physical-education-teacher-dirctorate-0",
       "pdf_url": null,
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
-      "dates": [],
+      "dates": [
+        {
+          "stage": "exam",
+          "date": "2026-12-14",
+          "confidence": "official",
+          "note": "From the notice text: “...L EDUCATION TEACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON 14.12.2026 & 15.12.2”"
+        },
+        {
+          "stage": "exam",
+          "date": "2026-12-15",
+          "confidence": "official",
+          "note": "From the notice text: “...EACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON 14.12.2026 & 15.12.2026 Dat”"
+        }
+      ],
       "sources": [
         {
           "notice_id": "bddecc620daf97",
@@ -4731,8 +4744,8 @@
       ],
       "revisions": [],
       "history": [],
-      "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "provenance": "official_notice",
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -4744,7 +4757,7 @@
       "org": "DSSSB",
       "sector": "state",
       "state_code": "DL",
-      "vacancies": null,
+      "vacancies": "214 Posts",
       "qualification": "12th Pass, Graduate",
       "advt_no": null,
       "location": "DL",
@@ -4755,7 +4768,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_15_21_0.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_15_21_0.pdf",
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4769,7 +4782,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -4892,9 +4905,9 @@
       "org": "DSSSB",
       "sector": "state",
       "state_code": "DL",
-      "vacancies": null,
+      "vacancies": "04 Posts",
       "qualification": "12th Pass, Graduate",
-      "advt_no": null,
+      "advt_no": "05/24",
       "location": "DL",
       "application_mode": "Online",
       "salary_hint": null,
@@ -4903,7 +4916,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/notice_no_213.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/notice_no_213.pdf",
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4917,7 +4930,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -4977,7 +4990,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/395.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/395.pdf",
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4991,7 +5004,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -5014,7 +5027,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notice-conduct-driving-skill-test-post-code-81324-driver-staff-car-driver-ordinary-grade-0",
       "pdf_url": null,
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5028,7 +5041,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -5051,7 +5064,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notice-no-1679-release-tier-ii-marks-and-calling-e-dossiers-post-assistant-section-officer",
       "pdf_url": null,
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5065,7 +5078,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -5088,7 +5101,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notice-no-1678release-marks-and-calling-e-dossier-post-mason-under-post-code-2125-ndmc",
       "pdf_url": null,
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5102,7 +5115,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -5125,7 +5138,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notice-no-393-notice-release-marks-and-shortlisting-candidates-trade-skill-test-post-cook",
       "pdf_url": null,
-      "last_verified_at": "2026-12-19T09:24:00Z",
+      "last_verified_at": "2026-12-19T15:29:57Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5139,7 +5152,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T15:29:57Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -5598,6 +5611,34 @@
   },
   "board": [
     {
+      "id": "cur-d247939502d29245",
+      "family": "dsssb",
+      "kind": "both",
+      "sector": "state",
+      "state": "DL",
+      "qualification": "12th Pass, Graduate",
+      "mode": "Online",
+      "ageHint": "Check official notice for age limits",
+      "daysLeft": 0,
+      "displayTitle": "DSSSB Delhi & Delhi Police Recruitments",
+      "title": "NOTIFICATION OF ONLINE EXAMINATION FOR THE POST CODE 41/22 PHYSICAL EDUCATION TEACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON & Date",
+      "slug": "dsssb-notification-of-online-examination-for-the-pos-cc2f21",
+      "orgLine": "DSSSB · Exam · 14 Dec 2026",
+      "emblem": "/static/img/emblem-officer.jpg",
+      "daysNum": "",
+      "daysSub": "",
+      "tags": [
+        "Official notice",
+        "12th Pass, Graduate"
+      ],
+      "officialUrl": "https://dsssb.delhi.gov.in/dsssb/notification-online-examination-post-code-4122-physical-education-teacher-dirctorate-0",
+      "date": "2026-12-14",
+      "note": "From the notice text: “...L EDUCATION TEACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON 14.12.2026 & 15.12.2”",
+      "readout": "Select a bubble before 14 Dec 2026",
+      "provenance": "official_notice",
+      "docCheckedAt": "2026-12-19T15:29:57Z"
+    },
+    {
       "id": "01950001-0000-7000-8000-000000000001",
       "family": "ugc-net",
       "kind": "exam",
@@ -5625,6 +5666,34 @@
       "readout": "Select a bubble before 14 Dec 2026",
       "provenance": "curated",
       "docCheckedAt": null
+    },
+    {
+      "id": "cur-7f97641d7675cd61",
+      "family": "dsssb",
+      "kind": "both",
+      "sector": "state",
+      "state": "DL",
+      "qualification": "12th Pass, Graduate",
+      "mode": "Online",
+      "ageHint": "Check official notice for age limits",
+      "daysLeft": 0,
+      "displayTitle": "DSSSB Delhi & Delhi Police Recruitments",
+      "title": "NOTIFICATION OF ONLINE EXAMINATION FOR THE POST CODE 41/22 PHYSICAL EDUCATION TEACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON & Date",
+      "slug": "dsssb-notification-of-online-examination-for-the-pos-cc2f21",
+      "orgLine": "DSSSB · Exam · 15 Dec 2026",
+      "emblem": "/static/img/emblem-officer.jpg",
+      "daysNum": "",
+      "daysSub": "",
+      "tags": [
+        "Official notice",
+        "12th Pass, Graduate"
+      ],
+      "officialUrl": "https://dsssb.delhi.gov.in/dsssb/notification-online-examination-post-code-4122-physical-education-teacher-dirctorate-0",
+      "date": "2026-12-15",
+      "note": "From the notice text: “...EACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON 14.12.2026 & 15.12.2026 Dat”",
+      "readout": "Select a bubble before 15 Dec 2026",
+      "provenance": "official_notice",
+      "docCheckedAt": "2026-12-19T15:29:57Z"
     },
     {
       "id": "01950001-0000-7000-8000-000000000002",
@@ -6528,6 +6597,18 @@
   ],
   "events": [
     {
+      "id": "cur-d247939502d29245",
+      "slug": "dsssb-notification-of-online-examination-for-the-pos-cc2f21",
+      "exam": "NOTIFICATION OF ONLINE EXAMINATION FOR THE POST CODE 41/22 PHYSICAL EDUCATION TEACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON & Date",
+      "org": "DSSSB",
+      "kind": "both",
+      "date": "2026-12-14",
+      "verified": true,
+      "source_id": "dsssb",
+      "note": "From the notice text: “...L EDUCATION TEACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON 14.12.2026 & 15.12.2”",
+      "provenance": "official_notice"
+    },
+    {
       "id": "01950001-0000-7000-8000-000000000001",
       "slug": "ugc-net-december-2026-official",
       "exam": "UGC NET December 2026 Examination (NTA)",
@@ -6538,6 +6619,18 @@
       "source_id": "ugcnet",
       "note": "Official NTA CBT dates: Dec 14–18 & Dec 21, 2026.",
       "provenance": "curated"
+    },
+    {
+      "id": "cur-7f97641d7675cd61",
+      "slug": "dsssb-notification-of-online-examination-for-the-pos-cc2f21",
+      "exam": "NOTIFICATION OF ONLINE EXAMINATION FOR THE POST CODE 41/22 PHYSICAL EDUCATION TEACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON & Date",
+      "org": "DSSSB",
+      "kind": "both",
+      "date": "2026-12-15",
+      "verified": true,
+      "source_id": "dsssb",
+      "note": "From the notice text: “...EACHER OF DIRCTORATE OF EDUCATION SCHEDULED ON 14.12.2026 & 15.12.2026 Dat”",
+      "provenance": "official_notice"
     },
     {
       "id": "01950001-0000-7000-8000-000000000002",
