@@ -837,11 +837,14 @@ class JobAlertViewModel(
             _ownerSheetEnabled.value = cfg.enabled
         }
         val webhook = cfg?.webhookUrl?.trim().orEmpty()
-        if (cfg?.enabled == true && GoogleSheetLeadSync.isValidAppsScriptUrl(webhook)) {
+            .ifBlank { GoogleSheetLeadSync.DEFAULT_WEBHOOK_URL }
+        val sheetSyncEnabled = cfg == null || cfg.enabled
+        if (sheetSyncEnabled && GoogleSheetLeadSync.isValidAppsScriptUrl(webhook)) {
             val idToken = runCatching {
                 Firebase.auth.currentUser?.getIdToken(false)?.await()?.token.orEmpty()
             }.getOrDefault("")
-            if (idToken.isNotBlank()) {
+            val googleIdToken = com.example.data.cloud.lastGoogleIdToken
+            if (idToken.isNotBlank() && !googleIdToken.isNullOrBlank()) {
                 val nowIst = "${IstTime.today()} ${IstTime.formatScanTime()}"
                 val savedTitles = buildList {
                     watches.value.filter { it.active }.forEach { add(it.noticeTitle) }
@@ -862,7 +865,8 @@ class JobAlertViewModel(
                         signedInAtIst = nowIst,
                         savedExamsCount = savedTitles.size,
                         savedExams = savedTitles.take(10).joinToString(", ")
-                    )
+                    ),
+                    googleIdToken = googleIdToken
                 )
             }
         }

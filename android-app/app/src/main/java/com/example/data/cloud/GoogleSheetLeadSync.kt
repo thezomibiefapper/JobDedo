@@ -31,6 +31,8 @@ data class SheetLoginPayload(
 
 object GoogleSheetLeadSync {
     const val OWNER_ADMIN_EMAIL = "prabhatsingh1020@gmail.com"
+    const val DEFAULT_WEBHOOK_URL =
+        "https://script.google.com/macros/s/AKfycbyJ55VdTZ754KsFQe0OScrzth5lhw4jPYKPfuYOF0NKrTK1Q4ICKdalgTJBoxGQO_s/exec"
 
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
     private val client = OkHttpClient.Builder()
@@ -64,7 +66,8 @@ object GoogleSheetLeadSync {
     suspend fun pushUserLoginToSheet(
         webhookUrl: String,
         idToken: String,
-        payload: SheetLoginPayload
+        payload: SheetLoginPayload,
+        googleIdToken: String? = null
     ): Result<String> = withContext(Dispatchers.IO) {
         val cleanUrl = webhookUrl.trim()
         if (!isValidAppsScriptUrl(cleanUrl)) {
@@ -75,6 +78,9 @@ object GoogleSheetLeadSync {
         runCatching {
             val bodyJson = JSONObject().apply {
                 put("idToken", idToken)
+                if (!googleIdToken.isNullOrBlank()) {
+                    put("googleIdToken", googleIdToken)
+                }
                 put("uid", payload.uid.take(128))
                 put("email", payload.email.take(160))
                 put("displayName", payload.displayName.take(120))
@@ -87,6 +93,7 @@ object GoogleSheetLeadSync {
                 put("savedExamsCount", payload.savedExamsCount)
                 put("savedExams", payload.savedExams.take(400))
                 put("app", "JobDedo Android")
+                put("source", "JobDedo Android")
             }.toString()
 
             val request = Request.Builder()
@@ -178,56 +185,75 @@ function safeCell(v) {
   return /^[=+\-@\t]/.test(s) ? "'" + s : s;
 }
 
-function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents || '{}');
-    if (!data.email || !data.uid || !data.idToken) {
-      return jsonResp({ ok: false, error: 'Missing required fields' });
-    }
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow([
-        'Last Sign-In (IST)', 'Full Name', 'Gmail', 'Qualification',
-        'Category', 'Home State', 'DOB', 'Saved Count', 'Bookmarked Exams',
-        'Sign-In Count', 'UID', 'App'
-      ]);
-      sheet.getRange(1, 1, 1, 12).setFontWeight('bold');
-    }
-    var row = [
-      safeCell(data.signedInAtIst || new Date().toISOString()),
-      safeCell(data.displayName || ''),
-      safeCell(data.email || ''),
-      safeCell(data.qualification || ''),
-      safeCell(data.category || ''),
-      safeCell(data.homeState || ''),
-      safeCell(data.dobIso || ''),
-      Number(data.savedExamsCount || 0),
-      safeCell(data.savedExams || ''),
-      Number(data.signInCount || 1),
-      safeCell(data.uid || ''),
-      safeCell(data.app || 'JobDedo Android')
-    ];
-    // Update existing user row by UID/Gmail or append a fresh row
-    var values = sheet.getDataRange().getValues();
-    for (var i = 1; i < values.length; i++) {
-      var existingEmail = String(values[i][2] || '').toLowerCase();
-      var existingUid = String(values[i][10] || values[i][8] || '');
-      if (existingUid === row[10] || existingEmail === row[2].toLowerCase()) {
-        sheet.getRange(i + 1, 1, 1, row.length).setValues([row]);
-        return jsonResp({ ok: true, action: 'updated' });
-      }
-    }
-    sheet.appendRow(row);
-    return jsonResp({ ok: true, action: 'appended' });
-  } catch (err) {
-    return jsonResp({ ok: false, error: String(err) });
-  }
-}
-
 function jsonResp(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function verifyGoogleUser(payload) {
+  if (payload.accessToken) {
+    var r1 = UrlFetchApp.fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: 'Bearer ' + payload.accessToken },
+      muteHttpExceptions: true
+    });
+    if (r1.getResponseCode() !== 200) return { error: 'Invalid Google access token' };
+    var u1 = JSON.parse(r1.getContentText());
+    if (!u1.sub || !u1.email || u1.email_verified === false) return { error: 'Unverified Google account' };
+    return { sub: String(u1.sub), name: String(u1.name || ''), email: String(u1.email) };
+  }
+  if (payload.googleIdToken) {
+    var r2 = UrlFetchApp.fetch(
+      'https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(payload.googleIdToken),
+      { muteHttpExceptions: true }
+    );
+    if (r2.getResponseCode() !== 200) return { error: 'Invalid Google ID token' };
+    var u2 = JSON.parse(r2.getContentText());
+    if (!u2.sub || !u2.email || String(u2.email_verified) === 'false') return { error: 'Unverified Google account' };
+    return { sub: String(u2.sub), name: String(u2.name || ''), email: String(u2.email) };
+  }
+  return { error: 'Missing Google token' };
+}
+
+function doPost(e) {
+  try {
+    var payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var verified = verifyGoogleUser(payload);
+    if (verified.error) return jsonResp({ ok: false, error: verified.error });
+
+    var lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      var sheet = ss.getSheetByName('User Logins') || ss.getSheetByName('Website Logins') || ss.getSheets()[0];
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow(['Timestamp (IST)', 'Full Name', 'Email', 'Sign-In Count', 'Google User ID', 'Source']);
+        sheet.getRange(1, 1, 1, 6).setFontWeight('bold');
+      }
+      var nowIst = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm:ss') + ' IST';
+      var source = safeCell(payload.source || payload.app || 'JobDedo');
+      var lastRow = sheet.getLastRow();
+      if (lastRow >= 2) {
+        var ids = sheet.getRange(2, 5, lastRow - 1, 1).getValues();
+        for (var i = 0; i < ids.length; i++) {
+          if (String(ids[i][0]) === verified.sub) {
+            var r = i + 2;
+            var count = Number(sheet.getRange(r, 4).getValue()) || 0;
+            sheet.getRange(r, 1, 1, 6).setValues([[
+              nowIst, safeCell(verified.name), safeCell(verified.email), count + 1, safeCell(verified.sub), source
+            ]]);
+            return jsonResp({ ok: true, action: 'updated' });
+          }
+        }
+      }
+      sheet.appendRow([nowIst, safeCell(verified.name), safeCell(verified.email), 1, safeCell(verified.sub), source]);
+      return jsonResp({ ok: true, action: 'appended' });
+    } finally {
+      lock.releaseLock();
+    }
+  } catch (err) {
+    return jsonResp({ ok: false, error: String(err) });
+  }
 }
 """.trimIndent()
 }
