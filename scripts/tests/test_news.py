@@ -171,3 +171,64 @@ def test_newest_stories_sort_first(net):
     out = v.build_payload(first, NOW + dt.timedelta(days=2))
     assert [i["conductingBody"] for i in out["items"]][0] == "SSC"  # first seen 2 days later
     assert out["items"][1]["published_at"] == "2026-12-15"
+
+
+def test_anti_hallucination_filters_clickbait_duplicates_and_cross_category_matches(net, monkeypatch):
+    # 1. Clickbait & explainer titles are rejected by REJECT_HEADLINE_RE
+    assert v.REJECT_HEADLINE_RE.search("RBI Grade A 2026: 5 Critical Notification Details You Can't Miss!")
+    assert v.REJECT_HEADLINE_RE.search(
+        "CTET December 2026 Result Date: From 24 to 50 days, how long did CBSE take to declare results in previous editions?"
+    )
+    # 2. All CTET 2026 Admit Card variants collapse to one event cluster
+    ctet_titles = [
+        "CTET Admit Card 2026 (OUT): Download December 12 and 13 Exam Hall Ticket PDF at ctet.nic.in",
+        "CTET Admit Card 2026 Out at ctet.nic.in: Download Exam Hall Ticket PDF Link Active",
+        "CTET Admit Card December 2026 released at ctet.nic.in; two download links available, biometric consent sought",
+        "CTET Admit Card 2026 Released for Download",
+    ]
+    assert len({v.event_cluster_key(t, "CBSE CTET", "Admit Card") for t in ctet_titles}) == 1
+    # 3. IBPS Clerk Prelims Result headlines mentioning Mains date collapse to one cluster
+    k1 = v.event_cluster_key("IBPS Clerk Prelims Result 2026 Out; Mains Exam on December 27", "IBPS", "Result")
+    k2 = v.event_cluster_key("IBPS Clerk Prelims Result 2026 Out: Check Qualifying Status, Main Exam On December 27", "IBPS", "Result")
+    assert k1 == k2
+    # 4. Official portal HTML for an Admit Card must not match a Result headline
+    assert not v.portal_snippet_matches_candidate(
+        "<html>CTET December 2026 Admit Card download link active</html>",
+        "CTET December 2026 Result declared",
+        "CBSE CTET",
+        "Result",
+    )
+    assert v.portal_snippet_matches_candidate(
+        "<html>CTET December 2026 Admit Card download link active</html>",
+        "CTET December 2026 Admit Card released",
+        "CBSE CTET",
+        "Admit Card",
+    )
+    # 5. Cross-category Google News evidence (City Intimation Slip -> Result) and YouTube source are rejected
+    rss = """<rss><channel>
+      <item><title>CTET City Intimation Slip 2026 (OUT): Download December Exam City Details - Jagran Josh</title><source>Jagran Josh</source></item>
+      <item><title>CTET December 2026 Result Declared at ctet.nic.in - YouTube</title><source>YouTube</source></item>
+    </channel></rss>"""
+    orig_fetch = v.fetch_text
+    monkeypatch.setattr(v, "fetch_text", lambda url, **kw: (rss, False) if "news.google.com" in url else orig_fetch(url, **kw))
+    ok, _ = v.google_news_cross_check("CTET December 2026 Result Declared", "CBSE CTET", "Result", ["EdexLive"], NOW.astimezone(v.IST_TZ), {})
+    assert not ok
+    # 6. Clickbait and pure-YouTube carried items are dropped during merge
+    prev = {
+        "generatedAt": "2026-12-14T00:00:00Z",
+        "items": [
+            {"id": "yt1", "title": "RBI Grade A 2026: 5 Critical Notification Details You Can't Miss!", "category": "Notification",
+             "conductingBody": "RBI", "officialUrl": "https://opportunities.rbi.org.in", "discoveredOn": ["YouTube", "IndGovtJobs"],
+             "verificationStatus": "TRIPLE_VERIFIED", "firstSeenAt": "2026-12-14T00:00:00Z", "lastVerifiedAt": "2026-12-14T00:00:00Z"},
+            {"id": "yt2", "title": "UPSC Civil Services 2026 Result Declared at upsc.gov.in", "category": "Result",
+             "conductingBody": "UPSC", "officialUrl": "https://upsc.gov.in", "discoveredOn": ["YouTube"],
+             "verificationStatus": "TRIPLE_VERIFIED", "firstSeenAt": "2026-12-14T00:00:00Z", "lastVerifiedAt": "2026-12-14T00:00:00Z"},
+            *[{"id": f"c{i}", "title": t, "category": "Admit Card", "conductingBody": "CBSE CTET", "officialUrl": "https://ctet.nic.in",
+               "discoveredOn": ["Jagran Josh"], "verificationStatus": "TRIPLE_VERIFIED" if i == 0 else "DOUBLE_VERIFIED",
+               "officialNoticeMatched": i == 0, "firstSeenAt": "2026-12-14T00:00:00Z", "lastVerifiedAt": "2026-12-14T00:00:00Z"}
+              for i, t in enumerate(ctet_titles)],
+        ],
+    }
+    net["official"] = []
+    out = v.build_payload(prev, NOW)
+    assert len(out["items"]) == 1 and out["items"][0]["id"] == "c0"
