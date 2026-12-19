@@ -606,9 +606,11 @@ class JobAlertViewModel(
             _isScanning.value = true
             _scanProgressMessage.value = "Syncing live feed…"
             try {
-                val summary = repository.runRemoteFeedSync { status ->
-                    _scanProgressMessage.value = status
-                }
+                val summary = repository.runRemoteFeedSync(
+                    onProgress = { status ->
+                        _scanProgressMessage.value = status
+                    }
+                )
                 val msg = if (summary.itemsSeen == 0 && summary.itemsNew == 0) {
                     "Feed up to date · no new notices"
                 } else {

@@ -237,7 +237,7 @@ object ExamIntelligenceCatalog {
             reasons += "Requires ${intel.eligibility.minQualification.label} (your profile: ${profile.degree.shortLabel})."
         } else if (!streamOk) {
             fail = true
-            val streamLabel = requiredStreams!!.joinToString(" or ") { streamDisplayName(it) }
+            val streamLabel = requiredStreams.joinToString(" or ") { streamDisplayName(it) }
             reasons += "Requires $streamLabel degree (your profile: ${profile.degree.shortLabel})."
         } else {
             reasons += "Qualification matched (${profile.degree.shortLabel} meets ${intel.eligibility.minQualification.shortLabel})."
