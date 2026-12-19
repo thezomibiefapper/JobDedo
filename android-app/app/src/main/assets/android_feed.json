@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T17:02:16Z",
-  "contentHash": "2de3c6c401b39f74",
+  "generatedAt": "2026-12-19T20:15:41Z",
+  "contentHash": "ed7d433f93fdf547",
   "items": [
     {
       "item_type": "official_notice",
@@ -2022,7 +2022,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "19 Dec 2026, 22:32 IST",
+      "checkedAt": "20 Dec 2026, 01:45 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2042,15 +2042,15 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:ibps-result-8adf3806",
-      "title": "IBPS Clerk Prelims Result 2026 Out; Mains Exam on December 27, Check Steps to Download Here",
+      "id": "news:ibps-result-befa0465",
+      "title": "IBPS SO Mains Score Card 2026 Out at ibps.in: Download CRP SPL-XVI Marks Link Active",
       "official_url": "https://www.ibps.in",
       "category": "Result",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "IBPS",
-      "checkedAt": "19 Dec 2026, 14:54 IST",
+      "checkedAt": "19 Dec 2026, 04:22 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2064,7 +2064,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "19 Dec 2026, 22:32 IST",
+      "checkedAt": "20 Dec 2026, 01:45 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2078,7 +2078,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "19 Dec 2026, 22:32 IST",
+      "checkedAt": "20 Dec 2026, 01:45 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
