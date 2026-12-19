@@ -369,11 +369,16 @@ class JobAlertRepository(context: Context) {
             val primary = themePreferences.getRemoteCatalogUrlOnce().trim()
             val fallback = ThemePreferences.DEFAULT_FALLBACK_CATALOG_URL.trim()
             val urls = listOf(primary, fallback)
-                .filter { it.startsWith("https://") && it.isNotBlank() }
+                .filter {
+                    it.startsWith("https://") &&
+                        it.isNotBlank() &&
+                        !it.contains("REPLACE_ME", ignoreCase = true) &&
+                        !it.contains("YOUR_WORKER", ignoreCase = true)
+                }
                 .distinct()
             var lastError: Exception? = null
             for (url in urls) {
-                onProgress(if (url == primary) "Syncing live feed…" else "Trying backup feed…")
+                onProgress(if (url == urls.first()) "Syncing live feed…" else "Trying backup feed…")
                 val (etag, _) = themePreferences.getFeedCache(url)
                 try {
                     when (val res = ingestor.syncRemoteCatalog(url, etag)) {

@@ -91,7 +91,7 @@ def test_cold_start_spreads_over_runs_and_publishes_valid_files(env):
     assert all(n["backfill"] for n in live2["notices"])  # first-ever scans are not "new today"
     r3 = run(env, NOW + 2 * HOUR)
     assert load(data)["stats"]["sourcesPending"] == 0 and r3.exit_code == 0
-    for name in ("news-feed.json", "status.json", "feed.xml", "index.html", ".nojekyll"):
+    for name in ("news-feed.json", "android-feed.json", "status.json", "feed.xml", "index.html", ".nojekyll"):
         assert (data / name).exists(), name
 
 
