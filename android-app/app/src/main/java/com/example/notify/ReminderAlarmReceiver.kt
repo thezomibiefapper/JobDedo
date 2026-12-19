@@ -33,15 +33,16 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             if (!familyId.isNullOrBlank()) putExtra("open_family_id", familyId)
         }
+        val notifId = watchId.hashCode() and 0x7fffffff
         val contentPending = PendingIntent.getActivity(
             context,
-            watchId.hashCode(),
+            notifId,
             launchIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_jobdedo)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -51,7 +52,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
             .build()
 
         runCatching {
-            NotificationManagerCompat.from(context).notify(watchId.hashCode(), notification)
+            NotificationManagerCompat.from(context).notify(notifId, notification)
         }
     }
 

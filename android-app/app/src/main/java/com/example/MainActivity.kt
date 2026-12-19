@@ -1,9 +1,12 @@
 package com.example
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.data.JobAlertRepository
 import com.example.data.ai.configureAppCheck
@@ -14,6 +17,7 @@ import com.example.ui.viewmodel.JobAlertViewModel
 
 class MainActivity : ComponentActivity() {
     private lateinit var viewModel: JobAlertViewModel
+    private val deepLinkFamilyId = mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,19 +28,34 @@ class MainActivity : ComponentActivity() {
         ReminderAlarmReceiver.ensureChannel(this)
         FeedSyncScheduler.schedulePeriodicSync(this)
 
-        val repository = JobAlertRepository(applicationContext)
+        // Instantiate repository lazily inside Factory so configuration changes reuse the retained instance
         viewModel = ViewModelProvider(
             this,
-            JobAlertViewModel.factory(repository)
+            object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    return JobAlertViewModel(JobAlertRepository(applicationContext)) as T
+                }
+            }
         )[JobAlertViewModel::class.java]
 
-        val initialFamilyId = intent?.getStringExtra("open_family_id")
+        if (savedInstanceState == null) {
+            deepLinkFamilyId.value = intent?.getStringExtra("open_family_id")
+        }
 
         setContent {
             JobAlertApp(
                 viewModel = viewModel,
-                initialFamilyId = initialFamilyId
+                initialFamilyId = deepLinkFamilyId.value
             )
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        intent.getStringExtra("open_family_id")?.let { famId ->
+            deepLinkFamilyId.value = famId
         }
     }
 

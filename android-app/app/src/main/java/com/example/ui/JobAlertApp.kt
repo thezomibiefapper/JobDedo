@@ -754,6 +754,7 @@ fun JobAlertApp(
                         null
                     },
                     onSignOutGoogle = ::launchGoogleSignOut,
+                    onDeleteAccount = { viewModel.deleteCloudAccountAndData() },
                     onSyncWatchesNow = { viewModel.syncCloudNow() },
                     onRefreshOwnerUsers = { viewModel.refreshOwnerUsersAndSheetConfig() },
                     onSaveAndTestSheetWebhook = { url -> viewModel.saveAndTestSheetWebhook(url) },

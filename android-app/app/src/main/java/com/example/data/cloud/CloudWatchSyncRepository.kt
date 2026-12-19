@@ -96,7 +96,8 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
         email: String,
         displayName: String,
         photoUrl: String?,
-        profile: StudentProfile
+        profile: StudentProfile,
+        incrementSignIn: Boolean = false
     ): Result<CloudUserProfileDoc> {
         var docPath = "users/${auth.currentUser?.uid ?: "unauthenticated"}"
         return try {
@@ -116,7 +117,7 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
             val nextCount: Long
             if (snap.exists()) {
                 val prevCount = snap.getLong("signInCount") ?: 1L
-                nextCount = (prevCount + 1L).coerceAtMost(1_000_000L)
+                nextCount = if (incrementSignIn) (prevCount + 1L).coerceAtMost(1_000_000L) else prevCount
                 val updateMap = mutableMapOf<String, Any>(
                     "email" to cleanEmail,
                     "displayName" to cleanName,
@@ -124,9 +125,9 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
                     "category" to cleanCat,
                     "homeState" to cleanState,
                     "dobIso" to cleanDob,
-                    "signInCount" to nextCount,
                     "lastSignInAt" to FieldValue.serverTimestamp()
                 )
+                if (incrementSignIn) updateMap["signInCount"] = FieldValue.increment(1L)
                 if (cleanPhoto != null) updateMap["photoUrl"] = cleanPhoto
                 docRef.update(updateMap).await()
             } else {
@@ -237,6 +238,29 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
         }
     }
 
+    /**
+     * Deletes the signed-in user's watches subcollection, Firestore profile doc, and Firebase Auth account
+     * to satisfy Google Play's in-app Account & Data Deletion requirement.
+     */
+    suspend fun deleteUserAccountAndData(): Result<Unit> {
+        val user = auth.currentUser ?: return Result.failure(IllegalStateException("Not signed in"))
+        val uid = user.uid
+        return try {
+            val watchesSnap = db.collection("users").document(uid).collection("watches").get().await()
+            for (doc in watchesSnap.documents) {
+                doc.reference.delete().await()
+            }
+            db.collection("users").document(uid).delete().await()
+            user.delete().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.DELETE, "users/$uid")
+            Result.failure(e)
+        }
+    }
+
     // --- Per-User Watches (/users/{uid}/watches/{watchId}) ---
 
     fun observeWatches(expectedUid: String): Flow<List<CloudWatchDoc>> = flow {
@@ -280,17 +304,17 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
             val existingSnap = docRef.get().await()
 
             if (existingSnap.exists()) {
-                val updatePayload = mutableMapOf<String, Any?>(
+                val updatePayload = mutableMapOf<String, Any>(
                     "familyId" to familyId,
-                    "noticeId" to watch.noticeId?.take(128),
+                    "noticeId" to (watch.noticeId?.take(128) ?: FieldValue.delete()),
                     "noticeTitle" to title,
-                    "targetDateIso" to watch.targetDateIso?.take(32),
-                    "stageLabel" to watch.stageLabel?.take(64),
+                    "targetDateIso" to (watch.targetDateIso?.take(32) ?: FieldValue.delete()),
+                    "stageLabel" to (watch.stageLabel?.take(64) ?: FieldValue.delete()),
                     "notifyNew" to watch.notifyNew,
                     "daysBefore" to safeDays,
                     "active" to watch.active,
                     "updatedAt" to FieldValue.serverTimestamp()
-                ).filterValues { it != null }
+                )
                 docRef.update(updatePayload).await()
             } else {
                 val createPayload = mutableMapOf<String, Any?>(

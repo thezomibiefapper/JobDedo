@@ -785,14 +785,16 @@ fun CalendarScreen(
                         )
                         Spacer(Modifier.height(8.dp))
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (nextUpcomingDate != null && (selectedDate != null || YearMonth.from(nextUpcomingDate) != visibleMonth)) {
                             InkPrimaryButton(
                                 onClick = {
                                     visibleMonth = YearMonth.from(nextUpcomingDate)
                                     selectedDate = null
                                 },
-                                modifier = Modifier.testTag("cal_jump_next_deadline_btn")
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("cal_jump_next_deadline_btn")
                             ) {
                                 Text(
                                     text = "Jump to ${IstTime.formatHumanDate(nextUpcomingDate)}",
@@ -803,7 +805,9 @@ fun CalendarScreen(
                         if (hasAnyActiveFilter) {
                             InkSecondaryButton(
                                 onClick = { resetAllFilters() },
-                                modifier = Modifier.testTag("cal_empty_reset_filters_btn")
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("cal_empty_reset_filters_btn")
                             ) {
                                 Text("Reset Filters", style = MaterialTheme.typography.labelLarge)
                             }

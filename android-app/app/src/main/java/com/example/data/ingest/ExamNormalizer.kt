@@ -187,7 +187,7 @@ object ExamNormalizer {
 
     fun contentHash(text: String): String {
         val norm = normalizeForFingerprint(text)
-        val digest = MessageDigest.getInstance("SHA-256").digest(norm.toByteArray())
+        val digest = MessageDigest.getInstance("SHA-256").digest(norm.toByteArray(Charsets.UTF_8))
         return digest.take(16).joinToString("") { "%02x".format(it) }
     }
 
@@ -307,17 +307,26 @@ object ExamNormalizer {
         val low = qualText?.lowercase(Locale.ROOT).orEmpty()
         if (low.isBlank()) return false
         return when (filterCode) {
-            "10th" -> "10th" in low || "matric" in low || "8th" in low
-            "12th" -> "12th" in low || "10+2" in low || "inter" in low
-            "iti_diploma" -> "iti" in low || "diploma" in low
-            "graduate" -> "graduate" in low || "bachelor" in low || "any degree" in low || "b.sc" in low || "b.com" in low || "b.a" in low
-            "engineering" -> "b.tech" in low || "b.e." in low || "b.e/" in low || "btech" in low || "engineering" in low
-            "postgrad" -> "post graduate" in low || "mba" in low || "mca" in low || "m.sc" in low || "m.tech" in low || "ph.d" in low || "ca" in low
-            "medical" -> "mbbs" in low || "nursing" in low || "gnm" in low || "anm" in low || "bds" in low || "md/ms" in low || "medical" in low
-            "law" -> "llb" in low || "law" in low
+            "10th" -> QUAL_10TH_RE.containsMatchIn(low)
+            "12th" -> QUAL_12TH_RE.containsMatchIn(low)
+            "iti_diploma" -> QUAL_ITI_RE.containsMatchIn(low)
+            "graduate" -> QUAL_GRAD_RE.containsMatchIn(low)
+            "engineering" -> QUAL_ENG_RE.containsMatchIn(low)
+            "postgrad" -> QUAL_PG_RE.containsMatchIn(low)
+            "medical" -> QUAL_MED_RE.containsMatchIn(low)
+            "law" -> QUAL_LAW_RE.containsMatchIn(low)
             else -> true
         }
     }
+
+    private val QUAL_10TH_RE = Regex("""\b(10th|matric|8th)\b""")
+    private val QUAL_12TH_RE = Regex("""\b(12th|10\+2|intermediate|inter\s+pass)\b""")
+    private val QUAL_ITI_RE = Regex("""\b(iti|diploma)\b""")
+    private val QUAL_GRAD_RE = Regex("""\b(graduate|bachelor|any\s+degree)\b|(?<![a-z]\.)\b(b\.?\s?sc|b\.?\s?com|b\.?\s?a)\b(?!\w)""")
+    private val QUAL_ENG_RE = Regex("""\b(b\.?\s?tech|b\.?\s?e\.?|engineering)\b""")
+    private val QUAL_PG_RE = Regex("""\b(post\s*graduate|mba|mca|m\.?\s?sc|m\.?\s?tech|ph\.?\s?d|chartered\s+accountant|ca\s+inter|ca\s+final)\b""")
+    private val QUAL_MED_RE = Regex("""\b(mbbs|nursing|gnm|anm|bds|md/ms|medical)\b""")
+    private val QUAL_LAW_RE = Regex("""\b(llb|ll\.b|law)\b""")
 
     fun inferStateCode(text: String, sourceId: String): String? {
         val fromSrc = when (sourceId) {
@@ -773,7 +782,7 @@ object ExamNormalizer {
 
     fun extractDatesAndStages(text: String, publishedAt: LocalDate? = null): List<ExtractedDate> {
         val found = mutableListOf<ExtractedDate>()
-        val today = LocalDate.now()
+        val today = com.example.notify.IstTime.today()
         val minAllowed = today.minusDays(14)
         val maxAllowed = today.plusDays(540)
         val defaultYear = publishedAt?.year ?: today.year

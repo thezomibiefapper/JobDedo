@@ -25,6 +25,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.Icon
@@ -179,10 +181,20 @@ fun WatchesScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
+                                val statusIcon = when {
+                                    cloudSyncState.isSyncing -> Icons.Filled.Sync
+                                    cloudSyncState.lastError != null -> Icons.Filled.CloudOff
+                                    else -> Icons.Filled.CloudDone
+                                }
+                                val statusTint = when {
+                                    cloudSyncState.lastError != null -> colors.stampRed
+                                    cloudSyncState.isSyncing -> colors.omr
+                                    else -> colors.verified
+                                }
                                 Icon(
-                                    imageVector = Icons.Filled.CloudDone,
+                                    imageVector = statusIcon,
                                     contentDescription = null,
-                                    tint = colors.verified,
+                                    tint = statusTint,
                                     modifier = Modifier.size(13.dp)
                                 )
                                 Text(

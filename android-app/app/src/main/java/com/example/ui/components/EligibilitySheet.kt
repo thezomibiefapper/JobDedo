@@ -284,7 +284,11 @@ fun EligibilitySheet(
                             append("${intel.eligibility.minAge}+ yrs (No upper age limit)")
                         } else {
                             append("${intel.eligibility.minAge} – ${intel.eligibility.maxAgeGeneral} yrs")
-                            append(" · OBC +3y · SC/ST +5y · PwBD +10y")
+                            if (intel.eligibility.noCategoryRelaxation) {
+                                append(" · no category relaxation")
+                            } else {
+                                append(" · OBC +3y · SC/ST +5y · PwBD +10y")
+                            }
                         }
                         append("\n${intel.eligibility.ageCutoffRule}")
                     }
