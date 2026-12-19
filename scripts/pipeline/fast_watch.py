@@ -193,7 +193,7 @@ def run_fast_watch(
             for o in outcomes
             if o.notices is None and (o.report.get("failureKind") or o.status.get("lastFailureKind")) in INFRA_FAILURES
         ]
-        if len(outcomes) >= 5 and len(infra) == len(outcomes):
+        if outcomes and len(infra) == len(outcomes):
             report["fatal"] = (
                 f"all {len(outcomes)} attempted sources failed with infrastructure/network errors; "
                 "skipping heartbeat so freshness reflects the incident"
