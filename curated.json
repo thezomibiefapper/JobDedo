@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T22:52:29Z",
-  "lastChangeAt": "2026-12-18T22:52:29Z",
-  "contentHash": "4f512f86e991dcee",
+  "generatedAt": "2026-12-19T02:18:10Z",
+  "lastChangeAt": "2026-12-19T02:18:10Z",
+  "contentHash": "b4565d2dfeb9a14f",
   "stats": {
     "noticesCount": 146,
     "boardCount": 32,
     "eventsCount": 32,
     "recentCount": 24,
     "unclassifiedCount": 11,
-    "archivedCount": 1,
+    "archivedCount": 2,
     "officialCount": 130,
     "curatedCount": 16,
     "staleOverridesCount": 0
@@ -3477,7 +3477,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/tender/inviting-bids-hiring-photography-and-videography-cameras-alongwith-video-recordingstill",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3491,7 +3491,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -3514,7 +3514,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/exam_files.php?id=13043",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3528,7 +3528,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -3551,7 +3551,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/tender/request-proposal-rfp-selection-agencyservice-provider-conducting-online-computer-based",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3565,7 +3565,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -3588,7 +3588,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/exam_files.php?id=13030",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3602,7 +3602,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -3625,7 +3625,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf",
       "pdf_url": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf",
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3639,7 +3639,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -3662,7 +3662,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
       "pdf_url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3676,7 +3676,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -3699,7 +3699,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
       "pdf_url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3713,7 +3713,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -3736,9 +3736,22 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/tender/inviting-bids-hiring-photography-and-videography-service-exam-purpose",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
-      "dates": [],
+      "dates": [
+        {
+          "stage": "exam",
+          "date": "2026-03-09",
+          "confidence": "official",
+          "note": "From the notice text: “...EOGRAPHY SERVICE FOR EXAM PURPOSE Open Date : 09-03-2026 04:30 PM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2026-03-09",
+          "confidence": "official",
+          "note": "From the notice text: “...Open Date : 09-03-2026 04:30 PM Close Date : 09-03-2026 04:00 PM”"
+        }
+      ],
       "sources": [
         {
           "notice_id": "7bd64ddee37ea6",
@@ -3749,8 +3762,8 @@
       ],
       "revisions": [],
       "history": [],
-      "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "provenance": "official_notice",
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "dsssb",
       "sourceName": "DSSSB (Delhi)",
       "relaxedTls": false
@@ -3773,7 +3786,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/exam_files.php?id=13044",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3787,7 +3800,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -3810,7 +3823,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
       "pdf_url": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3824,7 +3837,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -3884,7 +3897,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/exam_files.php?id=13040",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3898,7 +3911,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -3921,7 +3934,7 @@
       "status": "verified",
       "official_url": "https://www.jpsc.gov.in/exam_files.php?id=13028",
       "pdf_url": null,
-      "last_verified_at": "2026-12-18T22:52:29Z",
+      "last_verified_at": "2026-12-19T02:18:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3935,7 +3948,7 @@
       "revisions": [],
       "history": [],
       "provenance": "official_notice_nodates",
-      "docCheckedAt": null,
+      "docCheckedAt": "2026-12-19T02:18:10Z",
       "sourceId": "jpsc",
       "sourceName": "JPSC (Jharkhand)",
       "relaxedTls": false
@@ -7322,6 +7335,34 @@
       "readout": "Select a bubble before 14 Sep 2026",
       "provenance": "official_notice",
       "docCheckedAt": "2026-12-18T22:52:29Z"
+    },
+    {
+      "id": "cur-20159530d3fe9c49",
+      "family": "dsssb",
+      "kind": "both",
+      "sector": "state",
+      "state": "DL",
+      "qualification": "12th Pass, Graduate",
+      "mode": "Online",
+      "ageHint": "Check official notice for age limits",
+      "daysLeft": 0,
+      "displayTitle": "DSSSB Delhi & Delhi Police Recruitments",
+      "title": "INVITING BIDS FOR HIRING OF PHOTOGRAPHY AND VIDEOGRAPHY SERVICE FOR EXAM PURPOSE",
+      "slug": "dsssb-inviting-bids-for-hiring-of-photography-and-vi-181acb",
+      "orgLine": "DSSSB · Apply by · 9 Mar 2026",
+      "emblem": "/static/img/emblem-officer.jpg",
+      "daysNum": "",
+      "daysSub": "",
+      "tags": [
+        "Official notice",
+        "12th Pass, Graduate"
+      ],
+      "officialUrl": "https://dsssb.delhi.gov.in/tender/inviting-bids-hiring-photography-and-videography-service-exam-purpose",
+      "date": "2026-03-09",
+      "note": "From the notice text: “...Open Date : 09-03-2026 04:30 PM Close Date : 09-03-2026 04:00 PM”",
+      "readout": "Select a bubble before 9 Mar 2026",
+      "provenance": "official_notice",
+      "docCheckedAt": "2026-12-19T02:18:10Z"
     }
   ],
   "staleOverrides": []

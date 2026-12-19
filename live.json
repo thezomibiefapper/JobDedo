@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T22:52:29Z",
-  "lastChangeAt": "2026-12-18T22:52:29Z",
-  "contentHash": "ed7199a81245a6e5",
+  "generatedAt": "2026-12-19T02:18:10Z",
+  "lastChangeAt": "2026-12-19T02:18:10Z",
+  "contentHash": "b4280f9027ca15ff",
   "stats": {
     "sourcesTotal": 46,
-    "sourcesOk": 18,
-    "sourcesFailing": 24,
-    "sourcesDegraded": 4,
+    "sourcesOk": 17,
+    "sourcesFailing": 5,
+    "sourcesDegraded": 24,
     "sourcesPending": 0,
     "noticesTotal": 141,
     "newLast24h": 1,
@@ -15,8 +15,8 @@
   },
   "news": {
     "schemaVersion": 2,
-    "generatedAt": "2026-12-18T22:52:29Z",
-    "lastCheckedIst": "19 Dec 2026, 04:22 IST",
+    "generatedAt": "2026-12-19T02:18:10Z",
+    "lastCheckedIst": "19 Dec 2026, 07:48 IST",
     "contentHash": "a9f46c19d2d6ef14",
     "preservedPreviousFeed": false,
     "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -32,14 +32,14 @@
       "SarkariResult RSS": false,
       "RojgarResult RSS": false,
       "IndGovtJobs RSS": true,
-      "VacancyJobAlert (Jobs & Offline Forms) RSS": false
+      "VacancyJobAlert (Jobs & Offline Forms) RSS": true
     },
     "verificationStats": {
       "candidatesEvaluated": 30,
       "publishedCount": 18,
-      "newlyVerified": 17,
-      "carriedForward": 1,
-      "heldUnverified": 13
+      "newlyVerified": 13,
+      "carriedForward": 5,
+      "heldUnverified": 17
     },
     "boardAudit": {
       "auditedAt": "2026-12-18T22:52:29Z",
@@ -101,11 +101,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -151,11 +151,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -176,11 +176,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -201,11 +201,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -226,11 +226,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -251,11 +251,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -276,11 +276,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -301,11 +301,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -326,11 +326,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Result (Triple Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -351,11 +351,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -383,7 +383,7 @@
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
         "lastVerifiedAt": "2026-12-18T22:52:29Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "ibps-result-befa0465",
@@ -408,7 +408,7 @@
         "firstSeenAt": "2026-12-18T22:52:29Z",
         "published_at": "2026-12-19",
         "lastVerifiedAt": "2026-12-18T22:52:29Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "ibps-result-fa0a106c",
@@ -433,7 +433,7 @@
         "firstSeenAt": "2026-12-18T22:52:29Z",
         "published_at": "2026-12-19",
         "lastVerifiedAt": "2026-12-18T22:52:29Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "ibps-result-fc278e4e",
@@ -460,7 +460,7 @@
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
         "lastVerifiedAt": "2026-12-18T22:52:29Z",
-        "carried": false
+        "carried": true
       },
       {
         "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -482,11 +482,11 @@
         "officialNoticeMatched": true,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -509,11 +509,11 @@
         "officialNoticeMatched": false,
         "officialTlsWarning": false,
         "verificationStatus": "TRIPLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       },
       {
@@ -534,11 +534,11 @@
         "officialNoticeMatched": false,
         "officialTlsWarning": false,
         "verificationStatus": "DOUBLE_VERIFIED",
-        "checkedAt": "19 Dec 2026, 04:22 IST",
+        "checkedAt": "19 Dec 2026, 07:48 IST",
         "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in.",
         "firstSeenAt": "2026-12-18T16:06:19Z",
         "published_at": "2026-12-18",
-        "lastVerifiedAt": "2026-12-18T22:52:29Z",
+        "lastVerifiedAt": "2026-12-19T02:18:10Z",
         "carried": false
       }
     ]
@@ -2518,7 +2518,11 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": []
     },
     {
       "id": "919f72fa17509b",
@@ -2533,7 +2537,12 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
     },
     {
       "id": "8fe0cbdd10b0e7",
@@ -2548,7 +2557,11 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": []
     },
     {
       "id": "8c9b8f19376e24",
@@ -2563,7 +2576,15 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
     },
     {
       "id": "7f4d7ada609080",
@@ -2586,7 +2607,12 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
     },
     {
       "id": "7d8b0af3684984",
@@ -2601,7 +2627,11 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": []
     },
     {
       "id": "7d2b6565bd59a1",
@@ -2616,7 +2646,11 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": []
     },
     {
       "id": "7bd64ddee37ea6",
@@ -2631,7 +2665,24 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "exam",
+          "date": "2026-03-09",
+          "confidence": "official",
+          "note": "From the notice text: “...EOGRAPHY SERVICE FOR EXAM PURPOSE Open Date : 09-03-2026 04:30 PM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2026-03-09",
+          "confidence": "official",
+          "note": "From the notice text: “...Open Date : 09-03-2026 04:30 PM Close Date : 09-03-2026 04:00 PM”"
+        }
+      ]
     },
     {
       "id": "759dcd4c69901d",
@@ -2646,7 +2697,12 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
     },
     {
       "id": "725ec3d79d9817",
@@ -2669,7 +2725,11 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": []
     },
     {
       "id": "65ea8086a5c5e6",
@@ -2699,7 +2759,11 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": []
     },
     {
       "id": "5eb49505c1a5c5",
@@ -2714,7 +2778,12 @@
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "lastSeenAt": "2026-12-18T22:52:29Z",
-      "backfill": true
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-19T02:18:10Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
     },
     {
       "id": "5be0612f9bac01",
@@ -3385,10 +3454,10 @@
       "parser": "ssc-api",
       "cadence": "1h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3397,7 +3466,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "ibps",
@@ -3406,12 +3475,12 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": "2026-12-18T18:59:51Z",
       "lastChangeAt": "2026-12-18T18:59:51Z",
-      "consecutiveFailures": 0,
-      "lastFailureKind": null,
-      "lastError": null,
+      "consecutiveFailures": 1,
+      "lastFailureKind": "robots_unreachable",
+      "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 11,
       "itemsHistory": [
         11
@@ -3420,7 +3489,7 @@
       "lastModified": null,
       "contentHash": "64524dbe3b0112ab7ba2b3cfbb7f4acde67923286f6713ec1db34fe9ad154a05",
       "tlsRelaxed": false,
-      "status": "ok"
+      "status": "failing"
     },
     {
       "id": "nta-exams",
@@ -3522,10 +3591,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3534,7 +3603,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "cuet",
@@ -3567,10 +3636,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 403",
       "itemsSeen": 0,
@@ -3579,7 +3648,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "nbe",
@@ -3657,10 +3726,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 404",
       "itemsSeen": 0,
@@ -3669,7 +3738,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "rbi",
@@ -3724,10 +3793,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3736,7 +3805,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "indian-army",
@@ -3745,10 +3814,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3757,7 +3826,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "indian-navy",
@@ -3766,10 +3835,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3778,7 +3847,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "indian-airforce",
@@ -3787,10 +3856,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3799,7 +3868,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "coast-guard",
@@ -3808,10 +3877,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3820,7 +3889,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "uppsc",
@@ -3853,10 +3922,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3865,7 +3934,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "rpsc",
@@ -3874,10 +3943,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3886,7 +3955,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "gpsc",
@@ -3895,10 +3964,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3907,7 +3976,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "tnpsc",
@@ -3939,10 +4008,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 3,
+      "consecutiveFailures": 4,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3984,10 +4053,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -3996,7 +4065,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "jpsc",
@@ -4304,12 +4373,12 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 3,
-      "lastFailureKind": "robots_unreachable",
-      "lastError": "robots.txt unreachable; skipping this run",
+      "consecutiveFailures": 4,
+      "lastFailureKind": "network",
+      "lastError": "Remote end closed connection without response",
       "itemsSeen": 0,
       "itemsHistory": [],
       "etag": null,
@@ -4349,10 +4418,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "parse_error",
       "lastError": "page had no links/entries we could read",
       "itemsSeen": 0,
@@ -4361,7 +4430,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "bel",
@@ -4501,10 +4570,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "redirect_blocked",
       "lastError": "redirect left the allowed domain: kvs.gov.in",
       "itemsSeen": 0,
@@ -4513,7 +4582,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "sci",
@@ -4522,10 +4591,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 403",
       "itemsSeen": 0,
@@ -4534,7 +4603,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "esic",
@@ -4543,10 +4612,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4555,7 +4624,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "jipmer",
@@ -4585,10 +4654,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4597,7 +4666,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "mpsc-mh",
@@ -4606,10 +4675,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "parse_error",
       "lastError": "page had no links/entries we could read",
       "itemsSeen": 0,
@@ -4618,7 +4687,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "cgpsc",
@@ -4627,10 +4696,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T18:59:51Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4639,7 +4708,7 @@
       "lastModified": null,
       "contentHash": null,
       "tlsRelaxed": false,
-      "status": "failing"
+      "status": "degraded"
     },
     {
       "id": "apsc-assam",
@@ -4648,10 +4717,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 3,
+      "consecutiveFailures": 4,
       "lastFailureKind": "robots_unreachable",
       "lastError": "robots.txt unreachable; skipping this run",
       "itemsSeen": 0,
@@ -4861,10 +4930,10 @@
       "parser": "html-list",
       "cadence": "6h",
       "enabled": true,
-      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
       "lastChangeAt": null,
-      "consecutiveFailures": 3,
+      "consecutiveFailures": 4,
       "lastFailureKind": "http_4xx",
       "lastError": "HTTP 403",
       "itemsSeen": 0,
