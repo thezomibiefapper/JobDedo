@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T15:29:57Z",
-  "lastChangeAt": "2026-12-19T15:29:57Z",
-  "contentHash": "0d63cd04bc77ae99",
+  "generatedAt": "2026-12-19T17:02:16Z",
+  "lastChangeAt": "2026-12-19T16:46:39Z",
+  "contentHash": "496dfbc0b35714ca",
   "stats": {
     "sourcesTotal": 46,
-    "sourcesOk": 19,
-    "sourcesFailing": 1,
+    "sourcesOk": 20,
+    "sourcesFailing": 0,
     "sourcesDegraded": 26,
     "sourcesPending": 0,
     "noticesTotal": 141,
     "newLast24h": 1,
-    "newsItems": 18
+    "newsItems": 19
   },
   "notices": [
     {
@@ -26,7 +26,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -41,7 +41,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -56,7 +56,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -79,7 +79,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -94,7 +94,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -117,7 +117,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -140,7 +140,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T22:52:29Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-18T22:52:29Z",
@@ -547,7 +547,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -582,7 +582,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -600,7 +600,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -629,7 +629,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -660,7 +660,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -737,7 +737,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -760,7 +760,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -789,7 +789,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -819,7 +819,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -834,7 +834,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -849,7 +849,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -867,7 +867,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -890,7 +890,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -913,7 +913,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -932,7 +932,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -955,7 +955,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -974,7 +974,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -993,7 +993,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1012,7 +1012,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1027,7 +1027,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1058,7 +1058,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1104,7 +1104,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1119,7 +1119,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1138,7 +1138,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1161,7 +1161,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1199,7 +1199,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1226,7 +1226,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1249,7 +1249,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1291,7 +1291,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1306,7 +1306,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1325,7 +1325,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1340,7 +1340,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1385,7 +1385,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true
     },
     {
@@ -1400,7 +1400,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T09:24:00Z",
+      "lastSeenAt": "2026-12-19T16:43:31Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1412,17 +1412,17 @@
     {
       "id": "upsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 3,
+      "consecutiveFailures": 4,
       "itemsSeen": 0
     },
     {
       "id": "ssc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-19T15:29:57Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 4,
+      "consecutiveFailures": 5,
       "itemsSeen": 0
     },
     {
@@ -1436,32 +1436,32 @@
     {
       "id": "nta-exams",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ugcnet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 14
     },
     {
       "id": "csirnet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 9
     },
     {
       "id": "gate",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
@@ -1476,8 +1476,8 @@
     {
       "id": "cuet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
@@ -1492,16 +1492,16 @@
     {
       "id": "nbe",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ctet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
@@ -1524,16 +1524,16 @@
     {
       "id": "rbi",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "isro",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
@@ -1580,8 +1580,8 @@
     {
       "id": "uppsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 26
     },
@@ -1611,10 +1611,10 @@
     },
     {
       "id": "tnpsc",
-      "status": "failing",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
       "lastSuccessAt": "2026-12-18T16:12:57Z",
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "itemsSeen": 7
     },
     {
@@ -1628,8 +1628,8 @@
     {
       "id": "keralapsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
@@ -1644,17 +1644,17 @@
     {
       "id": "jpsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 28
     },
     {
       "id": "ukpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 3,
+      "consecutiveFailures": 4,
       "itemsSeen": 0
     },
     {
@@ -1748,24 +1748,24 @@
     {
       "id": "ongc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
     {
       "id": "bhel",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 5,
+      "consecutiveFailures": 6,
       "itemsSeen": 0
     },
     {
       "id": "pgcil",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
@@ -1804,16 +1804,16 @@
     {
       "id": "sebi",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "lic",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
@@ -1827,10 +1827,10 @@
     },
     {
       "id": "kvs",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-19T15:29:57Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 4,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-19T16:46:39Z",
+      "lastSuccessAt": "2026-12-19T16:46:39Z",
+      "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
@@ -1892,8 +1892,8 @@
     {
       "id": "dsssb",
       "status": "ok",
-      "lastAttemptAt": "2026-12-19T09:24:00Z",
-      "lastSuccessAt": "2026-12-19T09:24:00Z",
+      "lastAttemptAt": "2026-12-19T16:43:31Z",
+      "lastSuccessAt": "2026-12-19T16:43:31Z",
       "consecutiveFailures": 0,
       "itemsSeen": 30
     },

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T15:29:57Z",
-  "lastCheckedIst": "19 Dec 2026, 20:59 IST",
-  "contentHash": "a9f46c19d2d6ef14",
+  "generatedAt": "2026-12-19T17:02:16Z",
+  "lastCheckedIst": "19 Dec 2026, 22:32 IST",
+  "contentHash": "8a6ba3c15dd81f34",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,9 +21,9 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 18,
+    "publishedCount": 19,
     "newlyVerified": 12,
-    "carriedForward": 6,
+    "carriedForward": 7,
     "heldUnverified": 18
   },
   "boardAudit": {
@@ -63,6 +63,32 @@
   ],
   "items": [
     {
+      "id": "rbi-notification-e738e328",
+      "title": "RBI Grade A 2026: 5 Critical Notification Details You Can't Miss!",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "RBI",
+      "officialDomain": "rbi.org.in",
+      "officialUrl": "https://opportunities.rbi.org.in",
+      "official_url": "https://opportunities.rbi.org.in",
+      "discoveredOn": [
+        "YouTube",
+        "IndGovtJobs"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "RBI Grade A Officer Recruitment 2026 - Apply Online for 40 Posts | Last Date 24-12-2026 - IndGovtJobs",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "19 Dec 2026, 22:16 IST",
+      "summary": "RBI · Notification (Triple Verified). Verify directly on rbi.org.in.",
+      "firstSeenAt": "2026-12-19T16:46:39Z",
+      "published_at": "2026-12-19",
+      "lastVerifiedAt": "2026-12-19T16:46:39Z",
+      "carried": true
+    },
+    {
       "id": "cbse-ctet-admit-card-26d926cd",
       "title": "CTET Admit Card 2026 (OUT): Download December 12 and 13 Exam Hall Ticket PDF at ctet.nic.in",
       "category": "Admit Card",
@@ -81,11 +107,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -131,11 +157,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -151,16 +177,16 @@
         "India Today"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET Admit Card 2026 released at ctet.nic.in: How to download hall ticket - Business Standard",
+      "googleEvidenceTitle": "CTET Admit Card 2026 (OUT): Download December 12 and 13 Exam Hall Ticket PDF at ctet.nic.in - Jagran Josh",
       "officialPortalLive": true,
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -181,11 +207,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -206,11 +232,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -231,11 +257,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -256,11 +282,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -281,11 +307,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -306,11 +332,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Result (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -454,20 +480,21 @@
       "official_url": "https://kvsangathan.nic.in",
       "discoveredOn": [
         "India Today",
+        "Telegraph India",
         "The Times of India",
         "PW"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check Librarian, TGT Sanskrit selection panel PDF and download ste - The Times of",
+      "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -490,11 +517,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     },
     {
@@ -515,11 +542,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 20:59 IST",
+      "checkedAt": "19 Dec 2026, 22:32 IST",
       "summary": "CBSE CTET · Admit Card (Double Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T15:29:57Z",
+      "lastVerifiedAt": "2026-12-19T17:02:16Z",
       "carried": false
     }
   ]
