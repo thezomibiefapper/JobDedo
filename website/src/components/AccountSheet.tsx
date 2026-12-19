@@ -19,6 +19,21 @@ type GoogleApi = {
 };
 
 const CLIENT_KEY = "jobalert_google_client_v1";
+const APPS_SCRIPT_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+
+function logWebsiteSignInToSheet(webhookUrl: string, accessToken: string): void {
+  const clean = webhookUrl.trim();
+  if (!APPS_SCRIPT_RE.test(clean) || !accessToken) return;
+  // text/plain + no-cors skips CORS preflight because Google Apps Script Web Apps do not answer OPTIONS.
+  void fetch(clean, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ accessToken, source: "JobDedo Website" }),
+  }).catch(() => {
+    /* keep sign-in working even if optional sheet logging is offline */
+  });
+}
 
 function loadGoogle(): Promise<GoogleApi> {
   return new Promise((resolve, reject) => {
@@ -71,6 +86,9 @@ export function AccountSheet() {
 
   const envId =
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GOOGLE_CLIENT_ID || "";
+  const sheetsWebhookUrl =
+    (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SHEETS_WEBHOOK_URL || "";
+  const hasSheetLogging = APPS_SCRIPT_RE.test(sheetsWebhookUrl.trim());
   const storedId =
     typeof window !== "undefined" ? window.localStorage.getItem(CLIENT_KEY) || "" : "";
   const activeClientId = clientId || storedId || envId;
@@ -152,6 +170,9 @@ export function AccountSheet() {
               provider: "google",
               createdAt: new Date().toISOString(),
             });
+            if (hasSheetLogging && response.access_token) {
+              logWebsiteSignInToSheet(sheetsWebhookUrl, response.access_token);
+            }
             if (user.name && app.profile) {
               app.saveProfile({ ...normalizeProfile(app.profile), name: user.name });
             }
@@ -327,7 +348,10 @@ export function AccountSheet() {
           )}
 
           <p className="signin-privacy">
-            <Icon name="shield" size={14} /> Name &amp; email only. No phone number, no OTP.
+            <Icon name="shield" size={14} />{" "}
+            {hasSheetLogging
+              ? "Google name, email & sign-in time are recorded by JobDedo. No phone number, no OTP."
+              : "Name & email only. No phone number, no OTP."}
             {mode === "signin" && (
               <>
                 {" · "}
