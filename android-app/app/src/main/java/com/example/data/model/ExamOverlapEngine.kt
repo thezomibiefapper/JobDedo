@@ -657,9 +657,12 @@ object ExamOverlapEngine {
         val ids = linkedSetOf<String>()
         validDeadlines.keys.forEach { ids += it }
         listOf(
-            "upsc-cse", "upsc-capf", "upsc-cds", "upsc-nda", "upsc-ese",
-            "ssc-cgl", "ssc-chsl", "ssc-gd", "ibps-po", "ibps-clerk",
-            "rrb-ntpc", "gate", "uppsc", "ugc-net", "ctet"
+            "upsc-cse", "upsc-capf", "upsc-cds", "upsc-nda", "upsc-ese", "afcat",
+            "ssc-cgl", "ssc-chsl", "ssc-gd", "ssc-cpo", "ssc-je",
+            "ibps-po", "ibps-clerk", "ibps-rrb", "sbi-po", "sbi-clerk", "rbi-grade-b",
+            "rrb-ntpc", "rrb-alp", "gate", "isro", "drdo", "jee-main", "neet-ug", "neet-pg", "aiims",
+            "uppsc", "bpsc", "mppsc", "rpsc", "mpsc-mh", "wbpsc", "tnpsc",
+            "ugc-net", "ctet", "cuet-ug", "cuet-pg"
         ).forEach { id ->
             if (families.any { it.id == id } || id in specificVectors) ids += id
         }
@@ -682,12 +685,18 @@ object ExamOverlapEngine {
 
             val marginLabel = when {
                 eval.status == EligibilityStatus.PROFILE_NOT_SET -> "Set DOB"
+                eval.status == EligibilityStatus.CHECK_NOTES -> "Check DOB"
                 eval.status == EligibilityStatus.INELIGIBLE -> {
                     when {
                         exactAgeYears != null && exactAgeYears < intel.eligibility.minAge ->
                             "Wait ${intel.eligibility.minAge - exactAgeYears}y (min ${intel.eligibility.minAge})"
                         yearsMargin != null && yearsMargin < 0 ->
                             "Over by ${-yearsMargin}y (max $maxAge)"
+                        eval.reasons.any { it.startsWith("Requires ") && it.contains("degree") } -> {
+                            val reqStream = intel.eligibility.allowedStreams?.firstOrNull()
+                            if (reqStream != null) "Need ${ExamIntelligenceCatalog.streamDisplayName(reqStream)}"
+                            else "Need ${intel.eligibility.minQualification.shortLabel}"
+                        }
                         else -> "Need ${intel.eligibility.minQualification.shortLabel}"
                     }
                 }

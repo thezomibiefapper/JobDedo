@@ -146,12 +146,14 @@ export function isoAgeCutoff(years: number, from = new Date()): string {
 }
 
 export function categoryRelaxation(category: string): number {
+  if (category === "pwbd") return 10;
   if (category === "obc") return 3;
   if (category === "sc" || category === "st" || category === "sc_st") return 5;
   return 0;
 }
 
 export function categoryLabel(category: string): string {
+  if (category === "pwbd") return "PwBD";
   if (category === "obc") return "OBC-NCL";
   if (category === "sc") return "SC";
   if (category === "st") return "ST";
@@ -161,6 +163,7 @@ export function categoryLabel(category: string): string {
 }
 
 export function categoryChip(category: string): string {
+  if (category === "pwbd") return "PwBD +10y";
   if (category === "obc") return "OBC +3y";
   if (category === "sc") return "SC +5y";
   if (category === "st") return "ST +5y";

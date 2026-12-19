@@ -361,9 +361,11 @@ type IntelSpec = {
   payScaleHint?: string;
   eligibility?: {
     minQualification?: string;
+    allowedStreams?: string[];
     qualificationSummary?: string;
     minAge?: number;
-    maxAgeGeneral?: number;
+    maxAgeGeneral?: number | null;
+    noCategoryRelaxation?: boolean;
     ageCutoffRule?: string;
     attemptsGeneral?: string;
     applicationFee?: string;
@@ -404,7 +406,7 @@ export type CandidateProfile = {
   ageCutoff?: string;
   finalYear?: boolean;
   age: number;
-  category: "general" | "ews" | "obc" | "sc" | "st" | "sc_st";
+  category: "general" | "ews" | "obc" | "sc" | "st" | "sc_st" | "pwbd";
   state: string;
   targetExam: string;
 };
@@ -471,6 +473,14 @@ function minimumRankForNotice(qualification: string | null | undefined): number 
   return rank;
 }
 
+const STREAM_LABEL: Record<string, string> = {
+  engineering: "Engineering (B.E./B.Tech/Diploma)",
+  medical: "Medical / Nursing (MBBS/B.Sc Nursing)",
+  law: "Law (LL.B.)",
+  teaching: "Teaching (B.Ed / D.El.Ed)",
+  science: "Science (PCM / PCB)",
+};
+
 export function checkEligibility(
   family: Family,
   profile: CandidateProfile | null,
@@ -482,28 +492,63 @@ export function checkEligibility(
   const official = officialNoticeFor(family.id);
   const minQual = req.minQualification || "graduate";
   const noticeRank = minimumRankForNotice(official?.qualification);
-  const need = noticeRank ?? QUAL_RANK[minQual] ?? 4;
+  const need = Math.max(noticeRank ?? 0, QUAL_RANK[minQual] ?? 4);
   const level: QualLevel = profileLevel(profile);
   const have = levelRank(level);
+  const stream = profile.degree ? degreeStream(profile.degree) : (profile.stream || "any");
+  const allowedStreams = req.allowedStreams;
+  const streamOk =
+    !allowedStreams ||
+    allowedStreams.length === 0 ||
+    allowedStreams.includes(stream);
+
   const ageMin = req.minAge ?? 18;
-  const ageMax = (req.maxAgeGeneral ?? 32) + categoryRelaxation(profile.category);
-  const ageNotRequired = /12th|10th/i.test(official?.qualification || "");
-  const age = profile.dob
-    ? ageInYears(profile.dob, profile.ageCutoff || defaultCutoffIso(todayIso))
-    : profile.age;
+  const relax = req.noCategoryRelaxation ? 0 : categoryRelaxation(profile.category);
+  const ageMax = req.maxAgeGeneral == null ? null : req.maxAgeGeneral + relax;
+  const cutoffIso = profile.ageCutoff || defaultCutoffIso(todayIso);
+  let ageValid = false;
+  let age = 0;
+  if (profile.dob) {
+    const dobMs = new Date(`${profile.dob}T00:00:00+05:30`).getTime();
+    const cutoffMs = new Date(`${cutoffIso}T00:00:00+05:30`).getTime();
+    if (!Number.isNaN(dobMs) && !Number.isNaN(cutoffMs) && dobMs <= cutoffMs) {
+      age = ageInYears(profile.dob, cutoffIso);
+      ageValid = true;
+    }
+  } else if (typeof profile.age === "number" && profile.age > 0) {
+    age = profile.age;
+    ageValid = true;
+  }
+
   const qualOk = have >= need;
-  const ageOk = ageNotRequired || !age || (age >= ageMin && age <= ageMax);
+  const ageOk = ageValid && age >= ageMin && (ageMax === null || age <= ageMax);
   const fit = syllabusFit(family.id, profile.targetExam, family.sector);
-  let reason = "Qualification & age match";
+  let reason =
+    ageMax === null
+      ? `Qualification & age match (${ageMin}+ yrs, no upper limit)`
+      : `Qualification & age match (${ageMin}–${ageMax} yrs)`;
   if (!qualOk) {
     reason = `Needs ${
       official?.qualification?.toLowerCase().includes("post graduate") || need === 5
         ? "Post Graduate"
         : minQual.replace(/_/g, " ")
     }`;
-  } else if (!ageOk) reason = `Age window ${ageMin}–${ageMax}`;
-  else if (profile.finalYear && have === need) reason = "Final-year eligible · verify";
-  return { eligible: qualOk && ageOk, reason, fit };
+  } else if (!streamOk) {
+    const needed = allowedStreams.map((s) => STREAM_LABEL[s] || s).join(" or ");
+    reason = `Needs ${needed}`;
+  } else if (!ageValid) {
+    reason = "Enter a valid DOB before cut-off";
+  } else if (!ageOk) {
+    reason =
+      ageMax === null
+        ? `Minimum age ${ageMin} yrs`
+        : req.noCategoryRelaxation
+          ? `Age window ${ageMin}–${ageMax} (no category relaxation)`
+          : `Age window ${ageMin}–${ageMax}`;
+  } else if (profile.finalYear && have === need) {
+    reason = "Final-year eligible · verify";
+  }
+  return { eligible: qualOk && streamOk && ageOk, reason, fit };
 }
 
 export function syllabusFit(familyId: string, targetId?: string, sector?: string): number {

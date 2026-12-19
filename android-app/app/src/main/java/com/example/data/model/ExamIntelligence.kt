@@ -121,7 +121,9 @@ data class ExamEligibilitySpec(
     val ageCutoffRule: String,
     val attemptsGeneral: String,
     val applicationFee: String,
-    val specialRequirements: List<String>
+    val specialRequirements: List<String>,
+    val allowedStreams: Set<String>? = null,
+    val noCategoryRelaxation: Boolean = false
 )
 
 data class ExamIntelligence(
@@ -209,6 +211,15 @@ object ExamIntelligenceCatalog {
         val dob = IstTime.parseIsoDate(profile.dobIso) ?: return EligibilityEvaluation(
             EligibilityStatus.PROFILE_NOT_SET, "Check eligibility", null, intel.eligibility.maxAgeGeneral, emptyList()
         )
+        if (dob.isAfter(referenceDate)) {
+            return EligibilityEvaluation(
+                status = EligibilityStatus.CHECK_NOTES,
+                badgeText = "Check DOB",
+                ageYearsMonthsDays = null,
+                effectiveMaxAge = intel.eligibility.maxAgeGeneral,
+                reasons = listOf("Date of birth must be on or before the cutoff date ($referenceDate).")
+            )
+        }
         val period = Period.between(dob, referenceDate)
         val exactAgeStr = "${period.years}y ${period.months}m ${period.days}d"
         val exactYears = period.years
@@ -216,22 +227,28 @@ object ExamIntelligenceCatalog {
         val reasons = mutableListOf<String>()
         var fail = false
 
-        // 1. Qualification match
-        val qualOk = when (intel.eligibility.minQualification) {
-            QualificationLevel.MEDICAL_MBBS -> profile.qualification == QualificationLevel.MEDICAL_MBBS
-            QualificationLevel.BTECH_SCIENCE -> profile.qualification.rank >= QualificationLevel.BTECH_SCIENCE.rank ||
-                profile.qualification == QualificationLevel.GRADUATE
-            else -> profile.qualification.rank >= intel.eligibility.minQualification.rank
-        }
-        if (!qualOk) {
+        // 1. Qualification level & stream match (uses exact DegreeSpecialisation stream)
+        val degreeStream = profile.degree.stream
+        val requiredStreams = intel.eligibility.allowedStreams
+        val levelOk = profile.qualification.rank >= intel.eligibility.minQualification.rank
+        val streamOk = requiredStreams == null || requiredStreams.isEmpty() || degreeStream in requiredStreams
+        if (!levelOk) {
             fail = true
-            reasons += "Requires ${intel.eligibility.minQualification.label} (your profile: ${profile.qualification.shortLabel})."
+            reasons += "Requires ${intel.eligibility.minQualification.label} (your profile: ${profile.degree.shortLabel})."
+        } else if (!streamOk) {
+            fail = true
+            val streamLabel = requiredStreams!!.joinToString(" or ") { streamDisplayName(it) }
+            reasons += "Requires $streamLabel degree (your profile: ${profile.degree.shortLabel})."
         } else {
-            reasons += "Qualification matched (${profile.qualification.shortLabel} meets ${intel.eligibility.minQualification.shortLabel})."
+            reasons += "Qualification matched (${profile.degree.shortLabel} meets ${intel.eligibility.minQualification.shortLabel})."
         }
 
-        // 2. Age check with DoPT category relaxation
-        val relaxation = if (intel.eligibility.maxAgeGeneral != null) profile.category.standardAgeRelaxationYears else 0
+        // 2. Age check with DoPT category relaxation (disabled for NDA/CDS/AFCAT where rules forbid it)
+        val relaxation = if (intel.eligibility.maxAgeGeneral != null && !intel.eligibility.noCategoryRelaxation) {
+            profile.category.standardAgeRelaxationYears
+        } else {
+            0
+        }
         val effectiveMax = intel.eligibility.maxAgeGeneral?.plus(relaxation)
 
         if (exactYears < intel.eligibility.minAge) {
@@ -239,7 +256,8 @@ object ExamIntelligenceCatalog {
             reasons += "Minimum age is ${intel.eligibility.minAge} yrs (you are $exactAgeStr)."
         } else if (effectiveMax != null && exactYears > effectiveMax) {
             fail = true
-            reasons += "Upper age limit for ${profile.category.code} is $effectiveMax yrs (you are $exactAgeStr)."
+            val relaxNote = if (intel.eligibility.noCategoryRelaxation) " — no category relaxation" else ""
+            reasons += "Upper age limit for ${profile.category.code} is $effectiveMax yrs$relaxNote (you are $exactAgeStr)."
         } else {
             val limitDesc = if (effectiveMax == null) "no upper age cap" else "within $effectiveMax yrs (${profile.category.code})"
             reasons += "Age eligible ($exactAgeStr · $limitDesc)."
@@ -270,6 +288,15 @@ object ExamIntelligenceCatalog {
         specificSpecs[familyId]?.let { return it }
         val archetype = archetypeFor(familyId, title)
         return fallbackForArchetype(familyId, archetype)
+    }
+
+    fun streamDisplayName(stream: String): String = when (stream) {
+        "engineering" -> "Engineering (B.E./B.Tech/Diploma)"
+        "medical" -> "Medical / Nursing"
+        "law" -> "Law (LL.B.)"
+        "teaching" -> "Teaching (B.Ed / D.El.Ed)"
+        "science" -> "Science (PCM / PCB)"
+        else -> stream.replaceFirstChar { it.uppercase() }
     }
 
     private val specificSpecs: Map<String, ExamIntelligence> = mapOf(
@@ -412,8 +439,8 @@ object ExamIntelligenceCatalog {
                 minQualification = QualificationLevel.GRADUATE,
                 qualificationSummary = "Bachelor's degree from a recognised university (JSO requires 60% in 12th Maths or Stats).",
                 minAge = 18,
-                maxAgeGeneral = 30,
-                ageCutoffRule = "18–27, 20–30 or 18–32 yrs depending on post (cutoff: 1 Aug).",
+                maxAgeGeneral = 32,
+                ageCutoffRule = "Post-dependent: 18–27, 20–30, or 18–32 yrs (cutoff: 1 Aug) + DoPT relaxation.",
                 attemptsGeneral = "Unlimited within age limit",
                 applicationFee = "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / PwBD / ESM)",
                 specialRequirements = listOf(
@@ -444,8 +471,8 @@ object ExamIntelligenceCatalog {
                 minQualification = QualificationLevel.POSTGRAD,
                 qualificationSummary = "Master's degree with 55% marks (50% for OBC-NCL/SC/ST/PwD) or 4-year UG (75% for PhD/JRF).",
                 minAge = 21,
-                maxAgeGeneral = 30,
-                ageCutoffRule = "JRF max 30 yrs (+5y for Women/OBC/SC/ST/PwD). Assistant Professor & PhD: NO upper age limit.",
+                maxAgeGeneral = null,
+                ageCutoffRule = "Assistant Professor & PhD: NO upper age limit. JRF: max 30 yrs (+5y for Women/OBC/SC/ST/PwD).",
                 attemptsGeneral = "Unlimited",
                 applicationFee = "₹1,150 (Gen) · ₹600 (OBC/EWS) · ₹325 (SC/ST/PwD)",
                 specialRequirements = listOf(
@@ -538,13 +565,14 @@ object ExamIntelligenceCatalog {
                 qualificationSummary = "Graduate for IMA/OTA · Engineering degree for INA · Physics/Maths in 12th or B.Tech for AFA.",
                 minAge = 19,
                 maxAgeGeneral = 25,
-                ageCutoffRule = "19–24 yrs (IMA/INA/AFA), 19–25 yrs (OTA). Unmarried required.",
+                ageCutoffRule = "19–24 yrs (IMA/INA/AFA), 19–25 yrs (OTA). Unmarried required; no category age relaxation.",
                 attemptsGeneral = "Unlimited within age bracket (2 cycles/year)",
                 applicationFee = "₹200 (Male Gen/OBC) · ₹0 (Female / SC / ST)",
                 specialRequirements = listOf(
                     "5-Day SSB Interview (Psychological tests, GTO tasks, Personal Interview).",
                     "Strict Armed Forces medical & visual acuity standards."
-                )
+                ),
+                noCategoryRelaxation = true
             ),
             pattern = listOf(
                 ExamStagePattern("English", "OMR Objective", "100 Marks (120 Qs)", "120 min", "-1/3"),
@@ -589,6 +617,561 @@ object ExamIntelligenceCatalog {
                 SyllabusUnit("up_curr", "12-Month National & UP Current Affairs", "State budget, GI tags, rankings, appointments & summits", "High yield")
             ),
             officialSyllabusUrl = "https://uppsc.up.nic.in/"
+        ),
+
+        "upsc-nda" to ExamIntelligence(
+            familyId = "upsc-nda",
+            archetype = ExamRoleArchetype.DEFENCE,
+            roleTagline = "Army, Navy & Air Force Officer Entry (after 12th)",
+            payScaleHint = "Lieutenant Level 10 · ₹56,100 + ₹15,500 MSP",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.TWELFTH,
+                qualificationSummary = "12th Pass (any stream for Army Wing; Physics & Maths required for Air Force & Navy).",
+                minAge = 16,
+                maxAgeGeneral = 19,
+                ageCutoffRule = "Strict 16.5–19.5 yrs birth-date window; unmarried required; no category age relaxation.",
+                attemptsGeneral = "Unlimited within birth-date window (2 cycles/year)",
+                applicationFee = "₹100 (Gen/OBC/EWS) · ₹0 (SC/ST/Female/Wards of JCOs)",
+                specialRequirements = listOf("5-Day SSB Interview + strict Armed Forces medical standards."),
+                noCategoryRelaxation = true
+            ),
+            pattern = listOf(
+                ExamStagePattern("Mathematics", "OMR Objective", "300 Marks (120 Qs)", "150 min", "-0.83"),
+                ExamStagePattern("General Ability Test (GAT)", "OMR Objective", "600 Marks (150 Qs)", "150 min", "-1.33"),
+                ExamStagePattern("SSB Interview", "5-Day Officer Assessment", "900 Marks", "5 Days", "None")
+            ),
+            syllabusUnits = fallbackForArchetype("upsc-nda", ExamRoleArchetype.DEFENCE).syllabusUnits,
+            officialSyllabusUrl = "https://upsc.gov.in/"
+        ),
+
+        "afcat" to ExamIntelligence(
+            familyId = "afcat",
+            archetype = ExamRoleArchetype.DEFENCE,
+            roleTagline = "Indian Air Force Commissioned Officer (Flying & Ground Duty)",
+            payScaleHint = "Flying Officer Level 10 · ₹56,100 + ₹15,500 MSP",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Graduate (60%) with Physics/Maths in 12th for Flying; B.E./B.Tech for Ground Duty (Tech).",
+                minAge = 20,
+                maxAgeGeneral = 26,
+                ageCutoffRule = "20–24 yrs (Flying), 20–26 yrs (Ground Duty). Unmarried; no category age relaxation.",
+                attemptsGeneral = "Unlimited within age window",
+                applicationFee = "₹550 (all entries)",
+                specialRequirements = listOf("5-Day AFSB Interview + CPSS (Flying branch)."),
+                noCategoryRelaxation = true
+            ),
+            pattern = fallbackForArchetype("afcat", ExamRoleArchetype.DEFENCE).pattern,
+            syllabusUnits = fallbackForArchetype("afcat", ExamRoleArchetype.DEFENCE).syllabusUnits,
+            officialSyllabusUrl = "https://afcat.cdac.in/"
+        ),
+
+        "upsc-ese" to ExamIntelligence(
+            familyId = "upsc-ese",
+            archetype = ExamRoleArchetype.ENGINEERING,
+            roleTagline = "Indian Engineering Services (IES · Group A Gazetted)",
+            payScaleHint = "Pay Level 10 · ₹56,100–1,77,500",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "B.E. / B.Tech in Civil, Mechanical, Electrical or Electronics & Telecom Engineering.",
+                minAge = 21,
+                maxAgeGeneral = 30,
+                ageCutoffRule = "Age as on 1 January of exam year (OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹200 (Gen/OBC) · ₹0 (Female / SC / ST / PwBD)",
+                specialRequirements = listOf("Branch-specific Prelims, Mains & Personality Test."),
+                allowedStreams = setOf("engineering")
+            ),
+            pattern = fallbackForArchetype("upsc-ese", ExamRoleArchetype.ENGINEERING).pattern,
+            syllabusUnits = fallbackForArchetype("upsc-ese", ExamRoleArchetype.ENGINEERING).syllabusUnits,
+            officialSyllabusUrl = "https://upsc.gov.in/"
+        ),
+
+        "ssc-chsl" to ExamIntelligence(
+            familyId = "ssc-chsl",
+            archetype = ExamRoleArchetype.CENTRAL_STAFF,
+            roleTagline = "LDC · JSA · Data Entry Operator (Central Ministries)",
+            payScaleHint = "Pay Level 2 to 5 · ₹19,900–92,300",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.TWELFTH,
+                qualificationSummary = "12th Pass (DEO in certain ministries requires Science with Mathematics).",
+                minAge = 18,
+                maxAgeGeneral = 27,
+                ageCutoffRule = "18–27 yrs as on cutoff date (OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / PwBD / ESM)",
+                specialRequirements = listOf("Typing / Skill Test mandatory in Tier II.")
+            ),
+            pattern = fallbackForArchetype("ssc-chsl", ExamRoleArchetype.CENTRAL_STAFF).pattern,
+            syllabusUnits = fallbackForArchetype("ssc-chsl", ExamRoleArchetype.CENTRAL_STAFF).syllabusUnits,
+            officialSyllabusUrl = "https://ssc.gov.in/"
+        ),
+
+        "ssc-cpo" to ExamIntelligence(
+            familyId = "ssc-cpo",
+            archetype = ExamRoleArchetype.POLICE,
+            roleTagline = "Sub-Inspector · Delhi Police & CAPFs",
+            payScaleHint = "Pay Level 6 · ₹35,400–1,12,400",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Bachelor's degree from a recognised university (LMV DL for male DP SI).",
+                minAge = 20,
+                maxAgeGeneral = 25,
+                ageCutoffRule = "20–25 yrs as on cutoff date (OBC +3y, SC/ST +5y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / ESM)",
+                specialRequirements = listOf("PST/PET physical test & medical examination required.")
+            ),
+            pattern = fallbackForArchetype("ssc-cpo", ExamRoleArchetype.POLICE).pattern,
+            syllabusUnits = fallbackForArchetype("ssc-cpo", ExamRoleArchetype.POLICE).syllabusUnits,
+            officialSyllabusUrl = "https://ssc.gov.in/"
+        ),
+
+        "ssc-je" to ExamIntelligence(
+            familyId = "ssc-je",
+            archetype = ExamRoleArchetype.ENGINEERING,
+            roleTagline = "Junior Engineer · CPWD, MES, BRO, CWC & Central Depts",
+            payScaleHint = "Pay Level 6 · ₹35,400–1,12,400",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.DIPLOMA,
+                qualificationSummary = "Diploma or B.E./B.Tech in Civil, Electrical or Mechanical Engineering.",
+                minAge = 18,
+                maxAgeGeneral = 32,
+                ageCutoffRule = "Post-dependent: 18–30 or 18–32 yrs (OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / PwBD / ESM)",
+                specialRequirements = listOf("Certain departments require 2 yrs experience for Diploma holders."),
+                allowedStreams = setOf("engineering")
+            ),
+            pattern = fallbackForArchetype("ssc-je", ExamRoleArchetype.ENGINEERING).pattern,
+            syllabusUnits = fallbackForArchetype("ssc-je", ExamRoleArchetype.ENGINEERING).syllabusUnits,
+            officialSyllabusUrl = "https://ssc.gov.in/"
+        ),
+
+        "ibps-clerk" to ExamIntelligence(
+            familyId = "ibps-clerk",
+            archetype = ExamRoleArchetype.BANKING,
+            roleTagline = "Customer Service Associate (Clerk) · 11 Public Sector Banks",
+            payScaleHint = "Basic ₹24,050 · Gross ~₹38,000–44,000/month",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Graduation in any discipline + computer literacy + local state language proficiency.",
+                minAge = 20,
+                maxAgeGeneral = 28,
+                ageCutoffRule = "Age as on 1 August of exam year (OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹850 (Gen/OBC/EWS) · ₹175 (SC/ST/PwBD)",
+                specialRequirements = listOf("Local language proficiency mandatory for applied state.")
+            ),
+            pattern = fallbackForArchetype("ibps-clerk", ExamRoleArchetype.BANKING).pattern,
+            syllabusUnits = fallbackForArchetype("ibps-clerk", ExamRoleArchetype.BANKING).syllabusUnits,
+            officialSyllabusUrl = "https://www.ibps.in/"
+        ),
+
+        "ibps-rrb" to ExamIntelligence(
+            familyId = "ibps-rrb",
+            archetype = ExamRoleArchetype.BANKING,
+            roleTagline = "Office Assistant & Officer Scale I/II/III · Regional Rural Banks",
+            payScaleHint = "Clerk ~₹38k · Scale-I PO ~₹68k+",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Graduation in any discipline (local language required; Scale-II/III need experience).",
+                minAge = 18,
+                maxAgeGeneral = 30,
+                ageCutoffRule = "18–28 (Clerk), 18–30 (Scale-I), 21–32 (Scale-II), 21–40 (Scale-III).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹850 (Gen/OBC/EWS) · ₹175 (SC/ST/PwBD)",
+                specialRequirements = listOf("Local language proficiency mandatory.")
+            ),
+            pattern = fallbackForArchetype("ibps-rrb", ExamRoleArchetype.BANKING).pattern,
+            syllabusUnits = fallbackForArchetype("ibps-rrb", ExamRoleArchetype.BANKING).syllabusUnits,
+            officialSyllabusUrl = "https://www.ibps.in/"
+        ),
+
+        "sbi-po" to ExamIntelligence(
+            familyId = "sbi-po",
+            archetype = ExamRoleArchetype.BANKING,
+            roleTagline = "Probationary Officer · State Bank of India",
+            payScaleHint = "Basic ₹48,480 · Gross ~₹80,000–86,000/month",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Graduation in any discipline (final-year candidates may apply provisionally).",
+                minAge = 21,
+                maxAgeGeneral = 30,
+                ageCutoffRule = "21–30 yrs as on 1 April (OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "4 (Gen/EWS) · 7 (OBC/PwBD Gen) · Unlimited (SC/ST)",
+                applicationFee = "₹750 (Gen/OBC/EWS) · ₹0 (SC/ST/PwBD)",
+                specialRequirements = listOf("Clean credit history checked during joining verification.")
+            ),
+            pattern = fallbackForArchetype("sbi-po", ExamRoleArchetype.BANKING).pattern,
+            syllabusUnits = fallbackForArchetype("sbi-po", ExamRoleArchetype.BANKING).syllabusUnits,
+            officialSyllabusUrl = "https://sbi.bank.in/web/careers"
+        ),
+
+        "sbi-clerk" to ExamIntelligence(
+            familyId = "sbi-clerk",
+            archetype = ExamRoleArchetype.BANKING,
+            roleTagline = "Junior Associate (Customer Support & Sales) · SBI",
+            payScaleHint = "Basic ₹24,050 · Gross ~₹42,000–46,000/month",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Graduation in any discipline + proficiency in local language of applied circle.",
+                minAge = 20,
+                maxAgeGeneral = 28,
+                ageCutoffRule = "20–28 yrs as on 1 April (OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹750 (Gen/OBC/EWS) · ₹0 (SC/ST/PwBD)",
+                specialRequirements = listOf("Local Language Test (LPT) required unless studied in 10th/12th.")
+            ),
+            pattern = fallbackForArchetype("sbi-clerk", ExamRoleArchetype.BANKING).pattern,
+            syllabusUnits = fallbackForArchetype("sbi-clerk", ExamRoleArchetype.BANKING).syllabusUnits,
+            officialSyllabusUrl = "https://sbi.bank.in/web/careers"
+        ),
+
+        "rbi-grade-b" to ExamIntelligence(
+            familyId = "rbi-grade-b",
+            archetype = ExamRoleArchetype.BANKING,
+            roleTagline = "Manager (Grade B / DR General) · Reserve Bank of India",
+            payScaleHint = "Basic ₹55,200 · Gross ~₹1,16,000+/month + Housing",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Graduation with 60% marks (50% SC/ST/PwBD) or PG with 55%.",
+                minAge = 21,
+                maxAgeGeneral = 30,
+                ageCutoffRule = "21–30 yrs (M.Phil 32, PhD 34; OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "6 (Gen) · Unlimited (SC/ST/OBC/PwBD)",
+                applicationFee = "₹850 (Gen/OBC/EWS) · ₹100 (SC/ST/PwBD)",
+                specialRequirements = listOf("Phase-II descriptive papers on ESI & Finance/Management.")
+            ),
+            pattern = fallbackForArchetype("rbi-grade-b", ExamRoleArchetype.BANKING).pattern,
+            syllabusUnits = fallbackForArchetype("rbi-grade-b", ExamRoleArchetype.BANKING).syllabusUnits,
+            officialSyllabusUrl = "https://www.rbi.org.in/"
+        ),
+
+        "rrb-alp" to ExamIntelligence(
+            familyId = "rrb-alp",
+            archetype = ExamRoleArchetype.RAILWAY,
+            roleTagline = "Assistant Loco Pilot · Indian Railways",
+            payScaleHint = "Pay Level 2 · ₹19,900–63,200 + Running Allowance",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.TENTH,
+                qualificationSummary = "10th Pass + ITI in specified trade OR 3-year Engineering Diploma / B.E. / B.Tech.",
+                minAge = 18,
+                maxAgeGeneral = 30,
+                ageCutoffRule = "18–30 yrs as on 1 July (OBC +3y, SC/ST +5y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹500 (₹400 refunded after CBT-1) · ₹250 Reserved (Full refund)",
+                specialRequirements = listOf("Strict A-1 visual acuity medical standard + CBAT.")
+            ),
+            pattern = fallbackForArchetype("rrb-alp", ExamRoleArchetype.RAILWAY).pattern,
+            syllabusUnits = fallbackForArchetype("rrb-alp", ExamRoleArchetype.RAILWAY).syllabusUnits,
+            officialSyllabusUrl = "https://rrbapply.gov.in/"
+        ),
+
+        "isro" to ExamIntelligence(
+            familyId = "isro",
+            archetype = ExamRoleArchetype.ENGINEERING,
+            roleTagline = "Scientist / Engineer SC · ISRO Centres (ICRB)",
+            payScaleHint = "Pay Level 10 · ₹56,100–1,77,500",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "B.E. / B.Tech in CS, EC, ME, EE or CE with min 65% aggregate (6.84/10 CGPA).",
+                minAge = 18,
+                maxAgeGeneral = 28,
+                ageCutoffRule = "18–28 yrs (varies 28–30 by centre; OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹250 (Women / SC / ST / PwBD / ESM refunded)",
+                specialRequirements = listOf("65% / 6.84 CGPA cutoff is strictly enforced."),
+                allowedStreams = setOf("engineering")
+            ),
+            pattern = fallbackForArchetype("isro", ExamRoleArchetype.ENGINEERING).pattern,
+            syllabusUnits = fallbackForArchetype("isro", ExamRoleArchetype.ENGINEERING).syllabusUnits,
+            officialSyllabusUrl = "https://www.isro.gov.in/"
+        ),
+
+        "drdo" to ExamIntelligence(
+            familyId = "drdo",
+            archetype = ExamRoleArchetype.ENGINEERING,
+            roleTagline = "Scientist B (RAC) & Technical Cadre (CEPTAM) · DRDO",
+            payScaleHint = "Pay Level 10 · ₹56,100–1,77,500 (Scientist B)",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "First-class B.E./B.Tech + valid GATE score for Scientist B (CEPTAM accepts ITI/Diploma).",
+                minAge = 18,
+                maxAgeGeneral = 28,
+                ageCutoffRule = "Up to 28 yrs Gen (OBC +3y, SC/ST +5y, PwBD +10y).",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹100 (Gen/OBC) · ₹0 (Women / SC / ST / PwD)",
+                specialRequirements = listOf("Valid GATE score required for RAC Scientist B shortlisting."),
+                allowedStreams = setOf("engineering")
+            ),
+            pattern = fallbackForArchetype("drdo", ExamRoleArchetype.ENGINEERING).pattern,
+            syllabusUnits = fallbackForArchetype("drdo", ExamRoleArchetype.ENGINEERING).syllabusUnits,
+            officialSyllabusUrl = "https://drdo.gov.in/"
+        ),
+
+        "jee-main" to ExamIntelligence(
+            familyId = "jee-main",
+            archetype = ExamRoleArchetype.ENGINEERING,
+            roleTagline = "B.E. / B.Tech Admission · NITs, IIITs, GFTIs & JEE Adv",
+            payScaleHint = "National Engineering Entrance (2 Sessions/yr)",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.TWELFTH,
+                qualificationSummary = "Class 12 Pass / appearing with Physics & Mathematics.",
+                minAge = 16,
+                maxAgeGeneral = null,
+                ageCutoffRule = "No age limit to appear (passed Class 12 within last 2 years / appearing).",
+                attemptsGeneral = "3 consecutive years (2 sessions/year)",
+                applicationFee = "₹1,000 (Male Gen) · ₹800 (Female Gen/OBC/EWS) · ₹500 (SC/ST/PwD)",
+                specialRequirements = listOf("Physics & Mathematics mandatory in Class 12."),
+                allowedStreams = setOf("science", "engineering")
+            ),
+            pattern = listOf(ExamStagePattern("Paper 1: B.E. / B.Tech", "CBT (MCQ + Numerical)", "300 Marks (75 Qs)", "180 min", "-1 per wrong")),
+            syllabusUnits = fallbackForArchetype("jee-main", ExamRoleArchetype.ENGINEERING).syllabusUnits,
+            officialSyllabusUrl = "https://jeemain.nta.nic.in/"
+        ),
+
+        "neet-ug" to ExamIntelligence(
+            familyId = "neet-ug",
+            archetype = ExamRoleArchetype.MEDICAL,
+            roleTagline = "MBBS, BDS & AYUSH National Entrance Exam",
+            payScaleHint = "National Medical Entrance (Annual)",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.TWELFTH,
+                qualificationSummary = "Class 12 with Physics, Chemistry & Biology (min 50% PCB Gen, 40% OBC/SC/ST).",
+                minAge = 17,
+                maxAgeGeneral = null,
+                ageCutoffRule = "Min 17 yrs by 31 December of admission year. NO upper age limit.",
+                attemptsGeneral = "Unlimited",
+                applicationFee = "₹1,700 (Gen) · ₹1,600 (OBC/EWS) · ₹1,000 (SC/ST/PwBD)",
+                specialRequirements = listOf("Biology/Biotechnology mandatory in Class 12."),
+                allowedStreams = setOf("science", "medical")
+            ),
+            pattern = fallbackForArchetype("neet-ug", ExamRoleArchetype.MEDICAL).pattern,
+            syllabusUnits = fallbackForArchetype("neet-ug", ExamRoleArchetype.MEDICAL).syllabusUnits,
+            officialSyllabusUrl = "https://neet.nta.nic.in/"
+        ),
+
+        "neet-pg" to ExamIntelligence(
+            familyId = "neet-pg",
+            archetype = ExamRoleArchetype.MEDICAL,
+            roleTagline = "MD / MS / PG Diploma Medical Residency Entrance",
+            payScaleHint = "Residency Stipend ~₹80,000–1,10,000/month",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.MEDICAL_MBBS,
+                qualificationSummary = "MBBS degree + 1-year compulsory rotating internship + NMC/SMC registration.",
+                minAge = 21,
+                maxAgeGeneral = null,
+                ageCutoffRule = "NO upper age limit.",
+                attemptsGeneral = "Unlimited",
+                applicationFee = "₹3,500 (Gen/OBC) · ₹2,500 (SC/ST/PwD)",
+                specialRequirements = listOf("MBBS degree & provisional/permanent NMC registration mandatory."),
+                allowedStreams = setOf("medical")
+            ),
+            pattern = fallbackForArchetype("neet-pg", ExamRoleArchetype.MEDICAL).pattern,
+            syllabusUnits = fallbackForArchetype("neet-pg", ExamRoleArchetype.MEDICAL).syllabusUnits,
+            officialSyllabusUrl = "https://nbe.edu.in/"
+        ),
+
+        "aiims" to ExamIntelligence(
+            familyId = "aiims",
+            archetype = ExamRoleArchetype.MEDICAL,
+            roleTagline = "AIIMS NORCET Nursing Officer & INI-CET PG Entrance",
+            payScaleHint = "Nursing Officer Level 7 · ₹44,900–1,42,400",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.MEDICAL_MBBS,
+                qualificationSummary = "B.Sc. Nursing / Post-Basic B.Sc. Nursing (NORCET) or MBBS (INI-CET).",
+                minAge = 18,
+                maxAgeGeneral = 30,
+                ageCutoffRule = "NORCET: 18–30 yrs (OBC +3y, SC/ST +5y, PwBD +10y). INI-CET: No upper age limit.",
+                attemptsGeneral = "Unlimited within age limit",
+                applicationFee = "₹3,000 (Gen/OBC) · ₹2,400 (SC/ST/EWS)",
+                specialRequirements = listOf("INC / State Nursing Council registration required for NORCET."),
+                allowedStreams = setOf("medical")
+            ),
+            pattern = fallbackForArchetype("aiims", ExamRoleArchetype.MEDICAL).pattern,
+            syllabusUnits = fallbackForArchetype("aiims", ExamRoleArchetype.MEDICAL).syllabusUnits,
+            officialSyllabusUrl = "https://aiimsexams.ac.in/"
+        ),
+
+        "ctet" to ExamIntelligence(
+            familyId = "ctet",
+            archetype = ExamRoleArchetype.ACADEMIA,
+            roleTagline = "Central Teacher Eligibility Test (PRT & TGT · Classes 1–8)",
+            payScaleHint = "Teaching Eligibility Certificate (Lifetime Valid)",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "D.El.Ed / B.El.Ed / B.Ed with required Class 12 or Graduation percentage.",
+                minAge = 18,
+                maxAgeGeneral = null,
+                ageCutoffRule = "NO upper age limit.",
+                attemptsGeneral = "Unlimited",
+                applicationFee = "₹1,000 (1 paper) / ₹1,200 (both) Gen/OBC · ₹500 / ₹600 SC/ST/PwD",
+                specialRequirements = listOf("CTET certificate holds lifetime validity; no negative marking."),
+                allowedStreams = setOf("teaching")
+            ),
+            pattern = fallbackForArchetype("ctet", ExamRoleArchetype.ACADEMIA).pattern,
+            syllabusUnits = fallbackForArchetype("ctet", ExamRoleArchetype.ACADEMIA).syllabusUnits,
+            officialSyllabusUrl = "https://ctet.nic.in/"
+        ),
+
+        "cuet-ug" to ExamIntelligence(
+            familyId = "cuet-ug",
+            archetype = ExamRoleArchetype.ACADEMIA,
+            roleTagline = "Common University Entrance Test (Central Universities UG)",
+            payScaleHint = "UG Admission · DU, JNU, BHU & 250+ Universities",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.TWELFTH,
+                qualificationSummary = "Class 12 Pass or appearing from any recognised board.",
+                minAge = 16,
+                maxAgeGeneral = null,
+                ageCutoffRule = "NO upper age limit for CUET UG.",
+                attemptsGeneral = "Unlimited",
+                applicationFee = "₹1,000+ (based on subjects chosen)",
+                specialRequirements = listOf("Individual universities set subject & minimum-mark requirements.")
+            ),
+            pattern = fallbackForArchetype("cuet-ug", ExamRoleArchetype.ACADEMIA).pattern,
+            syllabusUnits = fallbackForArchetype("cuet-ug", ExamRoleArchetype.ACADEMIA).syllabusUnits,
+            officialSyllabusUrl = "https://cuet.nta.nic.in/"
+        ),
+
+        "cuet-pg" to ExamIntelligence(
+            familyId = "cuet-pg",
+            archetype = ExamRoleArchetype.ACADEMIA,
+            roleTagline = "Common University Entrance Test (Central Universities PG)",
+            payScaleHint = "PG Admission · DU, JNU, BHU & Central Universities",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Bachelor's degree or final-year appearing candidate.",
+                minAge = 18,
+                maxAgeGeneral = null,
+                ageCutoffRule = "NO upper age limit for CUET PG.",
+                attemptsGeneral = "Unlimited",
+                applicationFee = "₹1,200+ (based on papers chosen)",
+                specialRequirements = listOf("Programme-specific subject rules apply per university.")
+            ),
+            pattern = fallbackForArchetype("cuet-pg", ExamRoleArchetype.ACADEMIA).pattern,
+            syllabusUnits = fallbackForArchetype("cuet-pg", ExamRoleArchetype.ACADEMIA).syllabusUnits,
+            officialSyllabusUrl = "https://exams.nta.ac.in/"
+        ),
+
+        "bpsc" to ExamIntelligence(
+            familyId = "bpsc",
+            archetype = ExamRoleArchetype.OFFICER,
+            roleTagline = "Bihar Combined Competitive Examination (SDM · DSP · BDO)",
+            payScaleHint = "Pay Level 9 · ₹53,100–1,67,800",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Bachelor's degree in any discipline from a recognised university.",
+                minAge = 20,
+                maxAgeGeneral = 37,
+                ageCutoffRule = "20–22 min; Male Gen 37, Female/OBC/EBC 40, SC/ST 42 (Bihar domicile).",
+                attemptsGeneral = "Unlimited up to age limit",
+                applicationFee = "₹600 (Gen) · ₹150 (SC/ST/Female/PwD Bihar)",
+                specialRequirements = listOf("Negative marking (-1/3) applies in BPSC Prelims.")
+            ),
+            pattern = fallbackForArchetype("bpsc", ExamRoleArchetype.OFFICER).pattern,
+            syllabusUnits = fallbackForArchetype("bpsc", ExamRoleArchetype.OFFICER).syllabusUnits,
+            officialSyllabusUrl = "https://bpsc.bihar.gov.in/"
+        ),
+
+        "mppsc" to ExamIntelligence(
+            familyId = "mppsc",
+            archetype = ExamRoleArchetype.OFFICER,
+            roleTagline = "MP State Services (Deputy Collector · DSP · Naib Tehsildar)",
+            payScaleHint = "Pay Level 10 · ₹56,100–1,77,500",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Bachelor's degree from a recognised university.",
+                minAge = 21,
+                maxAgeGeneral = 40,
+                ageCutoffRule = "21–40 yrs (Uniformed posts 21–33 yrs; MP domicile relaxations apply).",
+                attemptsGeneral = "Unlimited up to age limit",
+                applicationFee = "₹500 (Gen/Other State) · ₹250 (MP SC/ST/OBC/PwD)",
+                specialRequirements = listOf("No negative marking in MPPSC Prelims.")
+            ),
+            pattern = fallbackForArchetype("mppsc", ExamRoleArchetype.OFFICER).pattern,
+            syllabusUnits = fallbackForArchetype("mppsc", ExamRoleArchetype.OFFICER).syllabusUnits,
+            officialSyllabusUrl = "https://mppsc.mp.gov.in/"
+        ),
+
+        "rpsc" to ExamIntelligence(
+            familyId = "rpsc",
+            archetype = ExamRoleArchetype.OFFICER,
+            roleTagline = "Rajasthan Administrative Service (RAS / RTS)",
+            payScaleHint = "Pay Level 14 (RAS) · ₹56,100+",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Bachelor's degree from a recognised university.",
+                minAge = 21,
+                maxAgeGeneral = 40,
+                ageCutoffRule = "21–40 yrs as on 1 Jan (Rajasthan domicile relaxations apply).",
+                attemptsGeneral = "Unlimited up to age limit",
+                applicationFee = "₹600 (Gen) · ₹400 (Reserved/PwD)",
+                specialRequirements = listOf("Working knowledge of Hindi (Devanagari) & Rajasthani culture.")
+            ),
+            pattern = fallbackForArchetype("rpsc", ExamRoleArchetype.OFFICER).pattern,
+            syllabusUnits = fallbackForArchetype("rpsc", ExamRoleArchetype.OFFICER).syllabusUnits,
+            officialSyllabusUrl = "https://rpsc.rajasthan.gov.in/"
+        ),
+
+        "mpsc-mh" to ExamIntelligence(
+            familyId = "mpsc-mh",
+            archetype = ExamRoleArchetype.OFFICER,
+            roleTagline = "Maharashtra State Services (Rajyaseva · Dy Collector · DySP)",
+            payScaleHint = "Pay Level S-20 · ₹56,100–1,77,500",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Bachelor's degree + Marathi language proficiency.",
+                minAge = 19,
+                maxAgeGeneral = 38,
+                ageCutoffRule = "19–38 yrs Gen (Maharashtra reserved +5y).",
+                attemptsGeneral = "6 (Gen) · 9 (OBC) · Unlimited (SC/ST)",
+                applicationFee = "₹544 (Open) · ₹344 (Reserved)",
+                specialRequirements = listOf("Descriptive Mains pattern aligned with UPSC.")
+            ),
+            pattern = fallbackForArchetype("mpsc-mh", ExamRoleArchetype.OFFICER).pattern,
+            syllabusUnits = fallbackForArchetype("mpsc-mh", ExamRoleArchetype.OFFICER).syllabusUnits,
+            officialSyllabusUrl = "https://mpsc.gov.in/"
+        ),
+
+        "wbpsc" to ExamIntelligence(
+            familyId = "wbpsc",
+            archetype = ExamRoleArchetype.OFFICER,
+            roleTagline = "West Bengal Civil Service (WBCS Executive)",
+            payScaleHint = "Pay Level 16 · ₹56,100–1,44,300",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Bachelor's degree + ability to read, write & speak Bengali.",
+                minAge = 21,
+                maxAgeGeneral = 36,
+                ageCutoffRule = "21–36 yrs (Group B 20–36; OBC +3y, SC/ST +5y).",
+                attemptsGeneral = "Unlimited up to age limit",
+                applicationFee = "₹210 (Gen/OBC) · ₹0 (SC/ST/PwD WB)",
+                specialRequirements = listOf("Bengali language mandatory (except Nepali-speaking hills).")
+            ),
+            pattern = fallbackForArchetype("wbpsc", ExamRoleArchetype.OFFICER).pattern,
+            syllabusUnits = fallbackForArchetype("wbpsc", ExamRoleArchetype.OFFICER).syllabusUnits,
+            officialSyllabusUrl = "https://psc.wb.gov.in/"
+        ),
+
+        "tnpsc" to ExamIntelligence(
+            familyId = "tnpsc",
+            archetype = ExamRoleArchetype.OFFICER,
+            roleTagline = "Tamil Nadu Combined Civil Services (Group I / II / IV)",
+            payScaleHint = "Pay Level 22 (Group I) · ₹56,100–2,05,700",
+            eligibility = ExamEligibilitySpec(
+                minQualification = QualificationLevel.GRADUATE,
+                qualificationSummary = "Bachelor's degree + adequate knowledge of Tamil language.",
+                minAge = 21,
+                maxAgeGeneral = 32,
+                ageCutoffRule = "Group I: 21–32 yrs (higher / no cap for several TN reserved categories).",
+                attemptsGeneral = "Unlimited up to age limit",
+                applicationFee = "₹100 (Prelims) / ₹200 (Mains) + OTR",
+                specialRequirements = listOf("Tamil eligibility paper mandatory in Mains.")
+            ),
+            pattern = fallbackForArchetype("tnpsc", ExamRoleArchetype.OFFICER).pattern,
+            syllabusUnits = fallbackForArchetype("tnpsc", ExamRoleArchetype.OFFICER).syllabusUnits,
+            officialSyllabusUrl = "https://www.tnpsc.gov.in/"
         )
     )
 
@@ -713,10 +1296,11 @@ object ExamIntelligenceCatalog {
                     qualificationSummary = "12th (NDA) or Graduate / B.Tech (CDS / AFCAT).",
                     minAge = 16,
                     maxAgeGeneral = 24,
-                    ageCutoffRule = "Strict birth-date window published per cycle; unmarried required.",
+                    ageCutoffRule = "Strict birth-date window published per cycle; unmarried required; no category relaxation.",
                     attemptsGeneral = "Unlimited inside birth-date window",
                     applicationFee = "₹0–550 depending on entry",
-                    specialRequirements = listOf("5-day SSB / AFSB board + Service Medical Examination.")
+                    specialRequirements = listOf("5-day SSB / AFSB board + Service Medical Examination."),
+                    noCategoryRelaxation = true
                 ),
                 pattern = listOf(
                     ExamStagePattern("Written Exam", "OMR / CBT", "300–900 Marks", "120–300 min", "-1/3"),
@@ -743,7 +1327,8 @@ object ExamIntelligenceCatalog {
                     ageCutoffRule = "28–32 yrs depending on organisation + DoPT relaxation.",
                     attemptsGeneral = "Unlimited within age limit",
                     applicationFee = "₹100–250 (Exempt for Women/SC/ST/PwD)",
-                    specialRequirements = listOf("Branch-specific technical syllabus (CS/EC/EE/ME/CE).")
+                    specialRequirements = listOf("Branch-specific technical syllabus (CS/EC/EE/ME/CE)."),
+                    allowedStreams = setOf("engineering")
                 ),
                 pattern = listOf(
                     ExamStagePattern("Technical Written / CBT", "Objective", "100–200 Marks", "90–120 min", "-1/3 or -0.25"),
@@ -762,14 +1347,15 @@ object ExamIntelligenceCatalog {
                 roleTagline = "Medical / PG Residency / Nursing Officer",
                 payScaleHint = "Nursing Officer Level 7 ₹44,900 · Residency ₹80k–1.1L",
                 eligibility = ExamEligibilitySpec(
-                    minQualification = QualificationLevel.TWELFTH,
-                    qualificationSummary = "12th PCB (NEET UG) · B.Sc Nursing (NORCET) · MBBS + Internship (NEET PG / INI-CET).",
-                    minAge = 17,
+                    minQualification = QualificationLevel.MEDICAL_MBBS,
+                    qualificationSummary = "B.Sc Nursing (NORCET) or MBBS + Internship (NEET PG / INI-CET).",
+                    minAge = 18,
                     maxAgeGeneral = null,
                     ageCutoffRule = "No upper age limit for NEET UG/PG; NORCET 18–30 yrs.",
                     attemptsGeneral = "Unlimited",
                     applicationFee = "₹1,700–3,500 (Concessional for Reserved)",
-                    specialRequirements = listOf("NMC / INC registration mandatory for postgraduate & nursing posts.")
+                    specialRequirements = listOf("NMC / INC registration mandatory for postgraduate & nursing posts."),
+                    allowedStreams = setOf("medical")
                 ),
                 pattern = listOf(
                     ExamStagePattern("CBT / OMR Medical Exam", "Clinical & Conceptual MCQ", "200–800 Marks", "180–210 min", "-1 per wrong")
@@ -787,14 +1373,15 @@ object ExamIntelligenceCatalog {
                 roleTagline = "University Admission / Teaching Eligibility",
                 payScaleHint = "PRT/TGT Level 6–7 · Central Univ Admissions",
                 eligibility = ExamEligibilitySpec(
-                    minQualification = QualificationLevel.TWELFTH,
-                    qualificationSummary = "12th (CUET UG) · Graduate + B.Ed/D.El.Ed (CTET) · Graduate (CUET PG).",
-                    minAge = 17,
+                    minQualification = QualificationLevel.GRADUATE,
+                    qualificationSummary = "Graduate + B.Ed/D.El.Ed (CTET / KVS / TET).",
+                    minAge = 18,
                     maxAgeGeneral = null,
                     ageCutoffRule = "No upper age limit for CTET, CUET UG & CUET PG.",
                     attemptsGeneral = "Unlimited",
                     applicationFee = "₹1,000–1,400",
-                    specialRequirements = listOf("CTET certificate holds lifetime validity.")
+                    specialRequirements = listOf("CTET certificate holds lifetime validity."),
+                    allowedStreams = setOf("teaching")
                 ),
                 pattern = listOf(
                     ExamStagePattern("Standardised CBT / OMR", "Domain + Aptitude", "150–300 Marks", "150 min", "0 (CTET) / -1 (CUET)")
@@ -819,7 +1406,8 @@ object ExamIntelligenceCatalog {
                     ageCutoffRule = "27–30 yrs for General (OBC-NCL +3y, SC/ST +5y, PwBD +10y).",
                     attemptsGeneral = "Unlimited within age limit",
                     applicationFee = "₹300–500 (Exempt for SC/ST/PwBD)",
-                    specialRequirements = listOf("Check if valid GATE score is required or separate PSU CBT is held.")
+                    specialRequirements = listOf("Check if valid GATE score is required or separate PSU CBT is held."),
+                    allowedStreams = setOf("engineering")
                 ),
                 pattern = listOf(
                     ExamStagePattern("GATE Score / PSU CBT", "Core Engineering + Aptitude", "100–150 Marks", "120 min", "-0.25 or -1/3"),
@@ -846,7 +1434,8 @@ object ExamIntelligenceCatalog {
                     ageCutoffRule = "21–35 yrs for Civil Judge; 35–45 yrs for District Judge (State relaxation applies).",
                     attemptsGeneral = "Unlimited within age limit",
                     applicationFee = "₹500–1,500",
-                    specialRequirements = listOf("Bar Council enrollment required for District Judge / Legal Officer posts.")
+                    specialRequirements = listOf("Bar Council enrollment required for District Judge / Legal Officer posts."),
+                    allowedStreams = setOf("law")
                 ),
                 pattern = listOf(
                     ExamStagePattern("Preliminary Objective Test", "Bare Acts + GK", "100–200 Marks", "120 min", "-0.25 or 0"),
