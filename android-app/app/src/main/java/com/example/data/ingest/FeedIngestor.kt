@@ -27,7 +27,13 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 sealed class CatalogSyncResult {
-    data class Updated(val seen: Int, val added: Int, val etag: String?, val checkedAt: String?) : CatalogSyncResult()
+    data class Updated(
+        val seen: Int,
+        val added: Int,
+        val etag: String?,
+        val checkedAt: String?,
+        val generatedAt: String? = null
+    ) : CatalogSyncResult()
     data class NotModified(val etag: String?, val checkedAt: String?) : CatalogSyncResult()
 }
 
@@ -63,6 +69,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
     private val client = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
+        .callTimeout(20, TimeUnit.SECONDS)
         .followRedirects(true)
         .build()
 
@@ -213,7 +220,8 @@ class FeedIngestor(private val dao: JobAlertDao) {
                         seen = seen,
                         added = added,
                         etag = responseEtag,
-                        checkedAt = checkedAt
+                        checkedAt = checkedAt,
+                        generatedAt = root.optCleanString("generatedAt")
                     )
                 }
             } catch (e: IOException) {
@@ -237,8 +245,10 @@ class FeedIngestor(private val dao: JobAlertDao) {
 
     suspend fun scanEnabledFeeds(
         remoteCatalogUrl: String = "",
+        budgetMillis: Long = 90_000L,
         onProgress: (String) -> Unit = {}
     ): ScanSummary = withContext(Dispatchers.IO) {
+        val scanStartMs = System.currentTimeMillis()
         // Purge any legacy noisy Tier-2 rows (Sarkari Yojana, e-KYC, admit cards, results)
         runCatching { purgeNonJobDiscoveryNotices() }
 
@@ -246,7 +256,8 @@ class FeedIngestor(private val dao: JobAlertDao) {
         val htmlPriorityIds = listOf(
             "gate", "ugcnet", "ibps", "rrb", "uppsc",
             "ongc", "bhel", "pgcil", "hal", "sebi", "lic",
-            "kvs", "sci", "esic", "opsc", "mpsc-mh", "dsssb", "apprenticeshipindia"
+            "kvs", "sci", "esic", "opsc", "mpsc-mh", "dsssb", "apprenticeshipindia",
+            "drdo", "tnpsc", "ukpsc"
         )
         val allSources = dao.getEnabledHtmlSources(htmlPriorityIds)
         var checked = 0
@@ -255,7 +266,10 @@ class FeedIngestor(private val dao: JobAlertDao) {
         var totalNew = 0
 
         // Tier 0 ($0/month Static JSON Feed - e.g. free GitHub Actions + GitHub Pages catalog.json)
-        if (remoteCatalogUrl.startsWith("https://")) {
+        if (remoteCatalogUrl.startsWith("https://") &&
+            !remoteCatalogUrl.contains("REPLACE_ME", ignoreCase = true) &&
+            !remoteCatalogUrl.contains("YOUR_WORKER", ignoreCase = true)
+        ) {
             checked++
             onProgress("Fetching static JSON catalog…")
             val jsonRes = runCatching { fetchStaticJsonCatalog(remoteCatalogUrl) }.getOrNull()
@@ -268,7 +282,9 @@ class FeedIngestor(private val dao: JobAlertDao) {
 
         // Tier 1 & 2 RSS/Atom Feeds
         for (source in rssSources) {
+            if (System.currentTimeMillis() - scanStartMs >= budgetMillis) break
             val feedUrl = source.feedUrl ?: continue
+            if (!feedUrl.startsWith("https://")) continue
             checked++
             onProgress("Checking ${source.name}…")
             val startedAt = IstTime.nowIsoUtc()
@@ -358,6 +374,8 @@ class FeedIngestor(private val dao: JobAlertDao) {
 
         // Tier 1 Official HTML Portal Link Check (direct on-device fallback for non-RSS govt portals)
         for (source in allSources) {
+            if (System.currentTimeMillis() - scanStartMs >= budgetMillis) break
+            if (!source.homepage.startsWith("https://")) continue
             checked++
             onProgress("Checking official portal ${source.name}…")
             val startedAt = IstTime.nowIsoUtc()
