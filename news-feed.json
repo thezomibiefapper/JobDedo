@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T20:38:04Z",
-  "lastCheckedIst": "20 Dec 2026, 02:08 IST",
-  "contentHash": "b70a78aafaef9800",
+  "generatedAt": "2026-12-19T23:05:45Z",
+  "lastCheckedIst": "20 Dec 2026, 04:35 IST",
+  "contentHash": "b66818c5c9c2bcd4",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,13 +21,13 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 8,
-    "newlyVerified": 6,
+    "publishedCount": 9,
+    "newlyVerified": 7,
     "carriedForward": 2,
-    "heldUnverified": 24
+    "heldUnverified": 23
   },
   "boardAudit": {
-    "auditedAt": "2026-12-19T15:29:57Z",
+    "auditedAt": "2026-12-19T23:05:45Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -46,8 +46,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": 403,
-        "error": "HTTP 403"
+        "status": null,
+        "error": "timed out"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -62,6 +62,31 @@
     "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
   ],
   "items": [
+    {
+      "id": "ibps-admit-card-594bc237",
+      "title": "IBPS SO Interview Admit Card 2026 OUT: Direct Link to Download Call Letter PDF at ibps.in",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Jagran Josh"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS SO Interview Call Letter 2026 Out @ibps.in, Download Link, Interview Date and Documents Required - Adda247",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-19T23:05:45Z",
+      "published_at": "2026-12-20",
+      "lastVerifiedAt": "2026-12-19T23:05:45Z",
+      "carried": false
+    },
     {
       "id": "ibps-admit-card-89ff8aa3",
       "title": "IBPS Clerk Mains Admit Card 2026 Out, CSA Phase 2 Call Letter Link Active at ibps.in",
@@ -80,11 +105,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-19T20:38:04Z",
+      "lastVerifiedAt": "2026-12-19T23:05:45Z",
       "carried": false
     },
     {
@@ -108,11 +133,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T20:38:04Z",
+      "lastVerifiedAt": "2026-12-19T23:05:45Z",
       "carried": false
     },
     {
@@ -133,11 +158,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T20:38:04Z",
+      "lastVerifiedAt": "2026-12-19T23:05:45Z",
       "carried": false
     },
     {
@@ -211,11 +236,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T20:38:04Z",
+      "lastVerifiedAt": "2026-12-19T23:05:45Z",
       "carried": false
     },
     {
@@ -239,11 +264,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T20:38:04Z",
+      "lastVerifiedAt": "2026-12-19T23:05:45Z",
       "carried": false
     },
     {
@@ -266,11 +291,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T20:38:04Z",
+      "lastVerifiedAt": "2026-12-19T23:05:45Z",
       "carried": false
     }
   ]

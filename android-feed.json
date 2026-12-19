@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T20:38:04Z",
-  "contentHash": "585a98e460933f86",
+  "generatedAt": "2026-12-19T23:05:45Z",
+  "contentHash": "210df893f2b63454",
   "items": [
     {
       "item_type": "official_notice",
@@ -41,6 +41,19 @@
       "published_at": "2026-12-20",
       "source_id": "uppsc",
       "source_name": "UPPSC (Uttar Pradesh)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:13b24c55e08acd",
+      "title": "Online Main Exam Call Letter for CRP-CSA-XVI",
+      "official_url": "https://www.ibps.in/index.php/clerical-cadre-xvi",
+      "category": "Official Notice",
+      "kind": "admit_card",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-19",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)"
     },
     {
       "item_type": "official_notice",
@@ -2000,15 +2013,15 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:ibps-admit-card-89ff8aa3",
-      "title": "IBPS Clerk Mains Admit Card 2026 Out, CSA Phase 2 Call Letter Link Active at ibps.in",
+      "id": "news:ibps-admit-card-594bc237",
+      "title": "IBPS SO Interview Admit Card 2026 OUT: Direct Link to Download Call Letter PDF at ibps.in",
       "official_url": "https://www.ibps.in",
       "category": "Admit Card",
       "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "IBPS",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2022,7 +2035,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2036,7 +2049,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2050,7 +2063,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2064,7 +2077,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "20 Dec 2026, 02:08 IST",
+      "checkedAt": "20 Dec 2026, 04:35 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
