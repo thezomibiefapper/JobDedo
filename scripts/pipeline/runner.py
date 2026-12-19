@@ -263,6 +263,12 @@ def run_refresh(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetim
     pages = options.pages_url or "https://thezomibiefapper.github.io/JobDedo/"
     data_dir.mkdir(parents=True, exist_ok=True)
     write_text_atomic(data_dir / "news-feed.json", pretty_json(news))
+    android_feed = build_android_feed(live, live["generatedAt"])
+    android_feed_errors = validate_android_feed(android_feed)
+    if android_feed_errors:
+        problems.append(f"android-feed.json skipped validation: {'; '.join(android_feed_errors[:3])}")
+    else:
+        write_text_atomic(data_dir / "android-feed.json", pretty_json(android_feed))
     write_text_atomic(data_dir / "feed.xml", render_atom(live, pages))
     write_text_atomic(data_dir / "index.html", render_index_html(live, pages))
     write_text_atomic(data_dir / "status.json", pretty_json(build_status(live, problems)))
