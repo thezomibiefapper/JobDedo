@@ -462,11 +462,11 @@ fun OnboardingSetupScreen(
                     }
                 }
                 val topOverlap = remember(smartTargetId, families, deadlines, draftProfile) {
-                    ExamOverlapEngine.computeOverlapList(
+                    ExamOverlapEngine.buildOverlapRadar(
                         targetFamilyId = smartTargetId,
-                        profile = draftProfile,
+                        deadlines = deadlines,
                         families = families,
-                        deadlines = deadlines
+                        profile = draftProfile
                     ).firstOrNull { it.familyId != smartTargetId && it.overlapPercent >= 40 }
                 }
 
