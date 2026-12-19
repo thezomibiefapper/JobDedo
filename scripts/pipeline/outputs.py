@@ -294,6 +294,7 @@ def render_index_html(live: dict[str, Any], base_url: str = PAGES_URL_DEFAULT) -
         "<ul><li><a href=\"live.json\"><code>live.json</code></a> everything the sources &amp; news feed use</li>"
         "<li><a href=\"curated.json\"><code>curated.json</code></a> curated Calendar, Exam, Board &amp; Recent layer</li>"
         "<li><a href=\"news-feed.json\"><code>news-feed.json</code></a> verified news</li>"
+        "<li><a href=\"android-feed.json\"><code>android-feed.json</code></a> optional read-only mobile snapshot</li>"
         "<li><a href=\"feed.xml\"><code>feed.xml</code></a> Atom feed for any feed reader</li>"
         "<li><a href=\"status.json\"><code>status.json</code></a> health summary</li></ul>"
         "<p>Always confirm dates on the official website linked from each item.</p>"

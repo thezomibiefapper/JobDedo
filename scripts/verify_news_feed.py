@@ -21,14 +21,12 @@ from __future__ import annotations
 
 import datetime as dt
 import email.utils
-import gzip
 import hashlib
 import html
 from html.parser import HTMLParser
 import json
 import pathlib
 import re
-import ssl
 import sys
 import time
 import urllib.error
@@ -36,7 +34,6 @@ import urllib.parse
 import urllib.request
 import concurrent.futures
 import xml.etree.ElementTree as ET
-import zlib
 from typing import Any
 
 try:
@@ -53,7 +50,7 @@ BOARD_JSON = WEB_DATA_DIR / "board.json"
 NOTICES_JSON = WEB_DATA_DIR / "notices.json"
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from pipeline.common import USER_AGENT as UA  # noqa: E402  (honest, identifiable bot UA)
+from pipeline.common import USER_AGENT as UA, write_text_atomic  # noqa: E402  (honest, identifiable bot UA)
 from pipeline.fetcher import Fetcher  # noqa: E402
 
 GOV_TLS_FALLBACK_SUFFIXES = (".gov.in", ".nic.in", ".ac.in", ".res.in", ".org.in", ".edu.in")
@@ -139,7 +136,7 @@ OFFICIAL_BODIES: list[tuple[re.Pattern[str], str, str, str]] = [
     (re.compile(r"\bKPSC\b|\bKarnataka\s+PSC\b", re.I), "KPSC", "kpsc.kar.nic.in", "https://kpsc.kar.nic.in"),
     (re.compile(r"\bKerala\s+PSC\b", re.I), "Kerala PSC", "keralapsc.gov.in", "https://www.keralapsc.gov.in"),
     (re.compile(r"\bAPPSC\b", re.I), "APPSC", "psc.ap.gov.in", "https://psc.ap.gov.in"),
-    (re.compile(r"\bTGPSC\b|\bTSPSC\b", re.I), "TGPSC", "tspsc.gov.in", "https://www.tspsc.gov.in"),
+    (re.compile(r"\bTGPSC\b|\bTSPSC\b", re.I), "TGPSC", "tgpsc.gov.in", "https://www.tgpsc.gov.in/"),
     (re.compile(r"\bGPSC\b", re.I), "GPSC", "gpsc.gujarat.gov.in", "https://gpsc.gujarat.gov.in"),
     (re.compile(r"\bHPSC\b", re.I), "HPSC", "hpsc.gov.in", "https://hpsc.gov.in"),
     (re.compile(r"\bHSSC\b", re.I), "HSSC", "hssc.gov.in", "https://hssc.gov.in"),
@@ -247,12 +244,6 @@ GENERIC_STOPWORDS = {
 }
 
 YEAR_RE = re.compile(r"\b(20\d{2})\b")
-
-
-def is_gov_tls_fallback_allowed(url: str) -> bool:
-    host = urllib.parse.urlparse(url).hostname or ""
-    host = host.lower()
-    return any(host.endswith(suf) for suf in GOV_TLS_FALLBACK_SUFFIXES)
 
 
 _PAGE_FETCHER: Fetcher | None = None
@@ -714,7 +705,7 @@ def google_news_cross_check(
                 if age_days > MAX_GOOGLE_AGE_DAYS:
                     continue
             except Exception:
-                pass
+                continue
 
         ev_core_title = ev_title.rsplit(" - ", 1)[0] if " - " in ev_title else ev_title
         ev_tokens = normalize_exam_tokens(ev_core_title)
@@ -1214,11 +1205,8 @@ def main() -> None:
     """Standalone entry point (kept for local use). CI uses scripts/refresh_data.py instead."""
     previous = load_previous_payload()
     payload = build_payload(previous)
-    ANDROID_OUT.parent.mkdir(parents=True, exist_ok=True)
-    WEB_OUT.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
-    ANDROID_OUT.write_text(text, encoding="utf-8")
-    WEB_OUT.write_text(text, encoding="utf-8")
+    write_text_atomic(WEB_OUT, text)
     stats = payload["verificationStats"]
     print(f"Wrote {stats['publishedCount']} items ({stats['newlyVerified']} new/re-verified, {stats['carriedForward']} carried, "
           f"{stats['heldUnverified']} held) -> {WEB_OUT.name} ({payload['lastCheckedIst']}).")

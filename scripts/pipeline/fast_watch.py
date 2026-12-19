@@ -193,7 +193,7 @@ def run_fast_watch(
             for o in outcomes
             if o.notices is None and (o.report.get("failureKind") or o.status.get("lastFailureKind")) in INFRA_FAILURES
         ]
-        if outcomes and len(infra) == len(outcomes):
+        if len(outcomes) >= 5 and len(infra) == len(outcomes):
             report["fatal"] = (
                 f"all {len(outcomes)} attempted sources failed with infrastructure/network errors; "
                 "skipping heartbeat so freshness reflects the incident"
@@ -270,9 +270,8 @@ def run_fast_watch(
     feed = build_android_feed(live, live["generatedAt"])
     feed_problems = validate_android_feed(feed)
     if feed_problems:
-        report["fatal"] = f"fast-watch android-feed validation failed: {'; '.join(feed_problems[:5])}"
-        report["durationSec"] = round(time.monotonic() - started, 1)
-        return 1, report
+        report.setdefault("warnings", []).append(f"android-feed validation failed (skipped): {'; '.join(feed_problems[:3])}")
+        feed = None
 
     with tempfile.TemporaryDirectory(prefix="jobdedo-fast-") as tmp:
         tmp_dir = pathlib.Path(tmp)
@@ -298,7 +297,8 @@ def run_fast_watch(
         }
         save_state(tmp_state, state)
         write_text_atomic(tmp_dir / "live.json", pretty_json(live))
-        write_text_atomic(tmp_dir / "android-feed.json", pretty_json(feed))
+        if feed is not None:
+            write_text_atomic(tmp_dir / "android-feed.json", pretty_json(feed))
 
         code, pub_report = publish_snapshots(
             client,

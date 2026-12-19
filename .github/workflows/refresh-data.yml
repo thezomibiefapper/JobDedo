@@ -1,8 +1,9 @@
 name: Refresh data
 
 # Full pipeline lane: scans due official sources, verifies news, enriches notice documents, curates the board,
-# publishes all four snapshots to the Cloudflare Worker (primary), commits fallback copies to the `data` branch
-# (GitHub Pages), and keeps the Android/web offline fallback assets on `main` current.
+# publishes snapshots to the Cloudflare Worker (primary), commits fallback copies to the `data` branch
+# (GitHub Pages), and keeps only the website's offline fallback assets on `main` current.
+# Android syncs live data internally on-device and never relies on hourly GitHub bot commits.
 #
 # The Worker cron at :07 UTC is the hourly primary trigger when deployed; the GitHub schedule runs hourly so
 # refreshes stay within 1-3h even with GitHub Actions cron delays before the Worker is configured.
@@ -113,10 +114,11 @@ jobs:
         run: python scripts/refresh_data.py publish --data-dir _data --state-file _worker_state.json --mode full --repo-root .
 
       - name: Publish the data branch
+        id: data_branch
         if: steps.refresh.outputs.mode == 'live' && (steps.refresh.outputs.code == '0' || steps.refresh.outputs.code == '3')
         run: bash scripts/ci/data_branch.sh commit _data
 
-      - name: Keep main in sync (Android feed + website fallback)
+      - name: Keep main in sync (website fallback only; Android updates internally on-device)
         if: steps.refresh.outputs.mode == 'live' && (steps.refresh.outputs.code == '0' || steps.refresh.outputs.code == '3')
         continue-on-error: true      # the next run simply retries
         env:
@@ -129,11 +131,7 @@ jobs:
           [ "${IN_SNAPSHOT_FORCE:-}" = "true" ] && flags+=(--force)
           out="$(python scripts/refresh_data.py snapshot --repo-root . --data-dir _data "${flags[@]}")"
           echo "$out"
-          mapfile -t android < <(python scripts/ci/json_paths.py android <<<"$out")
           mapfile -t web < <(python scripts/ci/json_paths.py web <<<"$out")
-          if [ "${#android[@]}" -gt 0 ]; then
-            bash scripts/ci/commit_main.sh "chore(data): refresh Android news feed [skip ci]" "${android[@]}"
-          fi
           if [ "${#web[@]}" -gt 0 ]; then
             bash scripts/ci/commit_main.sh "chore(data): refresh bundled website fallback" "${web[@]}"
           fi
@@ -153,6 +151,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REFRESH_CODE: ${{ steps.refresh.outputs.code }}
           PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          DATA_BRANCH_OUTCOME: ${{ steps.data_branch.outcome }}
         run: |
           code="${REFRESH_CODE:-}"
           if [ "$PUBLISH_OUTCOME" = "failure" ] && { [ "$code" = "0" ] || [ "$code" = "3" ]; }; then
@@ -161,10 +160,16 @@ jobs:
               printf '\n### Worker publish\n- Failed to publish snapshots to the Cloudflare Worker; fallback commits still ran.\n' >> _report/report.md
             fi
           fi
+          if [ "$DATA_BRANCH_OUTCOME" = "failure" ] && { [ "$code" = "0" ] || [ "$code" = "3" ]; }; then
+            code="1"
+            if [ -f _report/report.md ]; then
+              printf '\n### Data branch publish\n- Failed to commit/push fallback snapshots to the data branch.\n' >> _report/report.md
+            fi
+          fi
           CODE="$code" bash scripts/ci/notify_issue.sh
 
       - name: Fail the run when data was held, publish failed, or the pipeline crashed
-        if: steps.refresh.outputs.code == '1' || steps.refresh.outputs.code == '2' || steps.refresh.outputs.code == '' || steps.publish.outcome == 'failure'
+        if: steps.refresh.outputs.code == '1' || steps.refresh.outputs.code == '2' || steps.refresh.outputs.code == '' || steps.publish.outcome == 'failure' || steps.data_branch.outcome == 'failure'
         run: |
           echo "Refresh code='${{ steps.refresh.outputs.code }}', publish outcome='${{ steps.publish.outcome }}'. Previous valid data stays live."
           exit 1
