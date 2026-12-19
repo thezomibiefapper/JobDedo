@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T20:15:41Z",
-  "contentHash": "ed7d433f93fdf547",
+  "generatedAt": "2026-12-19T20:38:04Z",
+  "contentHash": "585a98e460933f86",
   "items": [
     {
       "item_type": "official_notice",
@@ -2000,29 +2000,29 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:rbi-notification-e738e328",
-      "title": "RBI Grade A 2026: 5 Critical Notification Details You Can't Miss!",
-      "official_url": "https://opportunities.rbi.org.in",
-      "category": "Notification",
-      "summary": "RBI · Notification (Triple Verified). Verify directly on rbi.org.in.",
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "kind": "job",
-      "conductingBody": "RBI",
-      "checkedAt": "19 Dec 2026, 22:16 IST",
+      "id": "news:ibps-admit-card-89ff8aa3",
+      "title": "IBPS Clerk Mains Admit Card 2026 Out, CSA Phase 2 Call Letter Link Active at ibps.in",
+      "official_url": "https://www.ibps.in",
+      "category": "Admit Card",
+      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "checkedAt": "20 Dec 2026, 02:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
     {
       "item_type": "verified_news",
       "id": "news:cbse-ctet-admit-card-26d926cd",
-      "title": "CTET Admit Card 2026 (OUT): Download December 12 and 13 Exam Hall Ticket PDF at ctet.nic.in",
+      "title": "CTET December 2026 Admit Card Out Now! Board Releases Alternate Download Links",
       "official_url": "https://ctet.nic.in",
       "category": "Admit Card",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "20 Dec 2026, 01:45 IST",
+      "checkedAt": "20 Dec 2026, 02:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2036,21 +2036,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "19 Dec 2026, 14:54 IST",
-      "googleCrossChecked": true,
-      "officialPortalLive": true
-    },
-    {
-      "item_type": "verified_news",
-      "id": "news:ibps-result-befa0465",
-      "title": "IBPS SO Mains Score Card 2026 Out at ibps.in: Download CRP SPL-XVI Marks Link Active",
-      "official_url": "https://www.ibps.in",
-      "category": "Result",
-      "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "checkedAt": "19 Dec 2026, 04:22 IST",
+      "checkedAt": "20 Dec 2026, 02:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2064,7 +2050,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "20 Dec 2026, 01:45 IST",
+      "checkedAt": "20 Dec 2026, 02:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2078,7 +2064,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "20 Dec 2026, 01:45 IST",
+      "checkedAt": "20 Dec 2026, 02:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
