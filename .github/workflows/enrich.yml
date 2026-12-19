@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   enrich:
-    if: vars.ENRICH_ENABLED != 'false'
+    if: vars.ENRICH_ENABLED != 'false' && vars.JOBDEDO_WORKER_URL != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

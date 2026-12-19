@@ -439,7 +439,7 @@ class Fetcher:
         return rp.can_fetch(BOT_TOKEN, urllib.parse.urlunparse((parsed.scheme, parsed.netloc, path, "", "", ""))), "robots"
 
     def _load_robots(self, origin: str, host: str, timeout: float):
-        result = self._request_with_retries(origin + "/robots.txt", host, None, None, "text/plain,*/*;q=0.5", min(timeout, 4.0), retries=0)
+        result = self._request_with_retries(origin + "/robots.txt", host, None, None, "text/plain,*/*;q=0.5", min(timeout, 10.0), retries=1)
         if isinstance(result, tuple):
             return None, None  # a redirect on robots.txt: treat as "no robots rules" rather than follow it
         if result.ok and result.status == 200:

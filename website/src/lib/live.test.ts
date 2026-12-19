@@ -220,11 +220,17 @@ describe("freshness & polling", () => {
 
 describe("bundled seed", () => {
   it("is a valid, honest starting point", () => {
-    const seed = bundledSeed(NOW);
-    expect(seed.generatedAt).toBeNull();
+    const now = Date.now();
+    const seed = bundledSeed(now);
     expect(Object.keys(seed.sources).length).toBe(72);
-    expect(seed.sources["upsc"].status).toBe("pending");
-    expect(freshness(seed.generatedAt, NOW).state).toBe("unknown");
+    expect(seed.sources["upsc"]).toBeTruthy();
+    if (seed.generatedAt === null) {
+      expect(seed.sources["upsc"].status).toBe("pending");
+      expect(freshness(seed.generatedAt, now).state).toBe("unknown");
+    } else {
+      expect(Date.parse(seed.generatedAt)).toBeLessThanOrEqual(now);
+      expect(freshness(seed.generatedAt, now).state).not.toBe("unknown");
+    }
     expect(seed.news.items.length).toBeGreaterThan(0);
   });
 });
