@@ -44,6 +44,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import java.io.IOException
+import java.time.Duration
+import java.time.Instant
 import java.util.UUID
 
 class JobAlertRepository(context: Context) {
@@ -363,8 +365,12 @@ class JobAlertRepository(context: Context) {
             .map { n -> ReviewNoticeItemUi(n, (datesByNotice[n.id] ?: emptyList()).sortedBy { it.eventDate }) }
     }
 
-    // --- Remote-only feed sync ($0/month Worker primary + GitHub Pages fallback) ---
-    suspend fun runRemoteFeedSync(onProgress: (String) -> Unit = {}): ScanSummary {
+    // --- Hybrid feed sync (remote JSON feed first + direct on-device RSS/official portal fallback & hourly refresh) ---
+    suspend fun runRemoteFeedSync(
+        onProgress: (String) -> Unit = {},
+        allowDirectFallback: Boolean = true,
+        forceDirect: Boolean = false
+    ): ScanSummary {
         return remoteSyncMutex.withLock {
             val primary = themePreferences.getRemoteCatalogUrlOnce().trim()
             val fallback = ThemePreferences.DEFAULT_FALLBACK_CATALOG_URL.trim()
@@ -377,6 +383,9 @@ class JobAlertRepository(context: Context) {
                 }
                 .distinct()
             var lastError: Exception? = null
+            var remoteSummary: ScanSummary? = null
+            var remoteGeneratedAt: String? = themePreferences.getLastRemoteGeneratedAt()
+
             for (url in urls) {
                 onProgress(if (url == urls.first()) "Syncing live feed…" else "Trying backup feed…")
                 val (etag, _) = themePreferences.getFeedCache(url)
@@ -384,15 +393,17 @@ class JobAlertRepository(context: Context) {
                     when (val res = ingestor.syncRemoteCatalog(url, etag)) {
                         is CatalogSyncResult.NotModified -> {
                             themePreferences.putFeedCache(url, res.etag ?: etag, res.checkedAt)
-                            val label = "Up to date · ${IstTime.formatScanTime()}"
-                            themePreferences.setLastScanLabel(label)
-                            return@withLock ScanSummary(1, 1, 0, 0, IstTime.formatScanTime())
+                            remoteSummary = ScanSummary(1, 1, 0, 0, IstTime.formatScanTime())
+                            break
                         }
                         is CatalogSyncResult.Updated -> {
                             themePreferences.putFeedCache(url, res.etag, res.checkedAt)
-                            val label = "Synced · ${IstTime.formatScanTime()}"
-                            themePreferences.setLastScanLabel(label)
-                            return@withLock ScanSummary(1, 1, res.seen, res.added, IstTime.formatScanTime())
+                            if (!res.generatedAt.isNullOrBlank()) {
+                                remoteGeneratedAt = res.generatedAt
+                                themePreferences.setLastRemoteGeneratedAt(res.generatedAt)
+                            }
+                            remoteSummary = ScanSummary(1, 1, res.seen, res.added, IstTime.formatScanTime())
+                            break
                         }
                     }
                 } catch (e: CancellationException) {
@@ -402,12 +413,70 @@ class JobAlertRepository(context: Context) {
                     lastError = e
                 }
             }
-            throw lastError ?: IOException("No feed URL configured")
+
+            val nowMs = System.currentTimeMillis()
+            val lastDirectMs = themePreferences.getLastDirectScanMillis()
+            val directAgeMs = if (lastDirectMs > 0L) nowMs - lastDirectMs else Long.MAX_VALUE
+            val remoteStale = isRemoteFeedStale(remoteGeneratedAt)
+            val shouldRunDirect = allowDirectFallback && (
+                (remoteSummary == null && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
+                    (forceDirect && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
+                    (remoteStale && directAgeMs >= DIRECT_SCAN_STALE_INTERVAL_MS) ||
+                    directAgeMs >= DIRECT_SCAN_INTERVAL_MS
+                )
+
+            if (shouldRunDirect) {
+                onProgress("Checking official govt portals directly…")
+                val directResult = try {
+                    ingestor.scanEnabledFeeds(
+                        budgetMillis = if (forceDirect) MANUAL_DIRECT_BUDGET_MS else BACKGROUND_DIRECT_BUDGET_MS,
+                        onProgress = onProgress
+                    )
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w("JobAlertRepository", "Direct on-device scan failed: ${e.message?.take(120)}")
+                    lastError = lastError ?: e
+                    null
+                }
+                if (directResult != null && directResult.sourcesSucceeded > 0) {
+                    themePreferences.setLastDirectScanMillis(System.currentTimeMillis())
+                    val combined = ScanSummary(
+                        sourcesChecked = (remoteSummary?.sourcesChecked ?: 0) + directResult.sourcesChecked,
+                        sourcesSucceeded = (remoteSummary?.sourcesSucceeded ?: 0) + directResult.sourcesSucceeded,
+                        itemsSeen = (remoteSummary?.itemsSeen ?: 0) + directResult.itemsSeen,
+                        itemsNew = (remoteSummary?.itemsNew ?: 0) + directResult.itemsNew,
+                        completedAtIst = IstTime.formatScanTime()
+                    )
+                    val labelPrefix = if (remoteSummary == null) "Direct sync" else "Live"
+                    themePreferences.setLastScanLabel("$labelPrefix · ${combined.completedAtIst}")
+                    return@withLock combined
+                }
+            }
+
+            val finalRemote = remoteSummary
+            if (finalRemote != null) {
+                val label = if (finalRemote.itemsSeen == 0 && finalRemote.itemsNew == 0) {
+                    "Up to date · ${finalRemote.completedAtIst}"
+                } else {
+                    "Synced · ${finalRemote.completedAtIst}"
+                }
+                themePreferences.setLastScanLabel(label)
+                return@withLock finalRemote
+            }
+
+            throw lastError ?: IOException("No feed URL configured and direct scan unavailable")
         }
     }
 
     suspend fun runLiveFeedScan(onProgress: (String) -> Unit = {}): ScanSummary =
-        runRemoteFeedSync(onProgress)
+        runRemoteFeedSync(onProgress = onProgress, allowDirectFallback = true, forceDirect = true)
+
+    private fun isRemoteFeedStale(generatedAt: String?): Boolean {
+        if (generatedAt.isNullOrBlank()) return true
+        val parsed = runCatching { Instant.parse(generatedAt.trim()) }.getOrNull() ?: return true
+        return Duration.between(parsed, Instant.now()).toMinutes() > REMOTE_STALE_MINUTES
+    }
 
     // --- Watches & Hybrid Cloud Sync ---
     suspend fun saveWatch(
@@ -719,5 +788,11 @@ class JobAlertRepository(context: Context) {
 
     companion object {
         private val remoteSyncMutex = Mutex()
+        private const val REMOTE_STALE_MINUTES = 45L
+        private const val DIRECT_SCAN_INTERVAL_MS = 60L * 60L * 1000L
+        private const val DIRECT_SCAN_STALE_INTERVAL_MS = 15L * 60L * 1000L
+        private const val DIRECT_SCAN_MANUAL_INTERVAL_MS = 10L * 60L * 1000L
+        private const val BACKGROUND_DIRECT_BUDGET_MS = 60_000L
+        private const val MANUAL_DIRECT_BUDGET_MS = 90_000L
     }
 }

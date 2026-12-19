@@ -99,8 +99,10 @@ object SeedData {
         // 2. Purge any legacy placeholder / fabricated sample notices immediately - zero fake jobs!
         dao.deleteSampleNotices()
 
-        // 3. Upsert ONLY 100% real, verified, officially published 2026-2027 national exam & recruitment calendars
-        //    (grounded strictly in official UPSC, IIT Madras GATE, NTA, and IBPS calendars - live RSS feeds add new jobs automatically).
+        // 3. Seed baseline official calendars only when the database has no notices yet,
+        //    so periodic syncs never overwrite live updates or operator edits.
+        if (dao.countNotices() > 0) return
+
         val verifiedNotices = listOf(
             verifiedNotice(
                 id = "01950001-0000-7000-8000-000000000001",

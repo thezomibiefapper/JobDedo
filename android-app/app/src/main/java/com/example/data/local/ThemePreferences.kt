@@ -3,6 +3,7 @@ package com.example.data.local
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -30,6 +31,8 @@ class ThemePreferences(private val context: Context) {
     private val keyCompletedSyllabus = stringSetPreferencesKey("completed_syllabus_units")
     private val keyRemoteCatalogUrl = stringPreferencesKey("remote_json_catalog_url")
     private val keyFeedEtagCacheJson = stringPreferencesKey("feed_etag_cache_json")
+    private val keyLastRemoteGeneratedAt = stringPreferencesKey("last_remote_generated_at")
+    private val keyLastDirectScanMillis = longPreferencesKey("last_direct_scan_epoch_ms")
     private val keyOperatorMode = booleanPreferencesKey("operator_desk_mode")
     private val keyOnboardingDone = booleanPreferencesKey("onboarding_done_v2")
     private val keyPrimaryTargetFamily = stringPreferencesKey("primary_target_family_id")
@@ -150,6 +153,23 @@ class ThemePreferences(private val context: Context) {
 
     suspend fun setRemoteCatalogUrl(url: String) {
         context.dataStore.edit { it[keyRemoteCatalogUrl] = url.trim() }
+    }
+
+    suspend fun getLastRemoteGeneratedAt(): String? =
+        context.dataStore.data.first()[keyLastRemoteGeneratedAt]?.takeIf { it.isNotBlank() }
+
+    suspend fun setLastRemoteGeneratedAt(generatedAt: String?) {
+        context.dataStore.edit { prefs ->
+            val clean = generatedAt?.trim().orEmpty()
+            if (clean.isEmpty()) prefs.remove(keyLastRemoteGeneratedAt) else prefs[keyLastRemoteGeneratedAt] = clean
+        }
+    }
+
+    suspend fun getLastDirectScanMillis(): Long =
+        context.dataStore.data.first()[keyLastDirectScanMillis] ?: 0L
+
+    suspend fun setLastDirectScanMillis(epochMs: Long) {
+        context.dataStore.edit { it[keyLastDirectScanMillis] = epochMs }
     }
 
     suspend fun getFeedCache(url: String): Pair<String?, String?> {
