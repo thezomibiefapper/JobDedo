@@ -19,6 +19,8 @@ type GoogleApi = {
 };
 
 const CLIENT_KEY = "jobalert_google_client_v1";
+const DEFAULT_GOOGLE_CLIENT_ID =
+  "727433769796-33ofg0am1p88r909s28d89fhpne4du5b.apps.googleusercontent.com";
 const DEFAULT_SHEETS_WEBHOOK_URL =
   "https://script.google.com/macros/s/AKfycbyJ55VdTZ754KsFQe0OScrzth5lhw4jPYKPfuYOF0NKrTK1Q4ICKdalgTJBoxGQO_s/exec";
 const APPS_SCRIPT_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
@@ -87,7 +89,8 @@ export function AccountSheet() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const envId =
-    (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GOOGLE_CLIENT_ID || "";
+    (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GOOGLE_CLIENT_ID ||
+    DEFAULT_GOOGLE_CLIENT_ID;
   const sheetsWebhookUrl =
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SHEETS_WEBHOOK_URL ||
     DEFAULT_SHEETS_WEBHOOK_URL;
