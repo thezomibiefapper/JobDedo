@@ -14,102 +14,509 @@
     "SPECIAL": "Domain / State GK"
   },
   "states": [
-    ["AN", "Andaman & Nicobar (UT)"],
-    ["AP", "Andhra Pradesh (APPSC / Police)"],
-    ["AR", "Arunachal Pradesh (APPSC / APSSB)"],
-    ["AS", "Assam (APSC / SLPRB)"],
-    ["BR", "Bihar (BPSC / BSSC / CSBC)"],
-    ["CH", "Chandigarh (UT Admin / Police)"],
-    ["CG", "Chhattisgarh (CGPSC / Vyapam)"],
-    ["DN", "Dadra & Nagar Haveli and Daman & Diu (UT)"],
-    ["DL", "Delhi (DSSSB / Delhi Police)"],
-    ["GA", "Goa (Goa PSC / Staff Selection)"],
-    ["GJ", "Gujarat (GPSC / GSSSB)"],
-    ["HR", "Haryana (HPSC / HSSC / HKRNL)"],
-    ["HP", "Himachal Pradesh (HPPSC / HPRCA)"],
-    ["JK", "Jammu & Kashmir (JKPSC / JKSSB)"],
-    ["JH", "Jharkhand (JPSC / JSSC)"],
-    ["KA", "Karnataka (KPSC / KEA / KSP)"],
-    ["KL", "Kerala (Kerala PSC)"],
-    ["LA", "Ladakh (LAHDC / SSRB)"],
-    ["LD", "Lakshadweep (UT)"],
-    ["MP", "Madhya Pradesh (MPPSC / MPESB)"],
-    ["MH", "Maharashtra (MPSC / MahaBharti)"],
-    ["MN", "Manipur (MPSC / SSC)"],
-    ["ML", "Meghalaya (Meghalaya PSC)"],
-    ["MZ", "Mizoram (Mizoram PSC)"],
-    ["NL", "Nagaland (NPSC / NSSB)"],
-    ["OD", "Odisha (OPSC / OSSSC / OSSC)"],
-    ["PY", "Puducherry (Govt / JIPMER)"],
-    ["PB", "Punjab (PPSC / PSSSB)"],
-    ["RJ", "Rajasthan (RPSC / RSSB)"],
-    ["SK", "Sikkim (SPSC)"],
-    ["TN", "Tamil Nadu (TNPSC / TNUSRB / TRB)"],
-    ["TS", "Telangana (TGPSC / TSLPRB)"],
-    ["TR", "Tripura (TPSC / TRBT)"],
-    ["UP", "Uttar Pradesh (UPPSC / UPSSSC)"],
-    ["UK", "Uttarakhand (UKPSC / UKSSSC)"],
-    ["WB", "West Bengal (WBPSC / WBSSC / WBPRB)"]
+    [
+      "AN",
+      "Andaman & Nicobar (UT)"
+    ],
+    [
+      "AP",
+      "Andhra Pradesh (APPSC / Police)"
+    ],
+    [
+      "AR",
+      "Arunachal Pradesh (APPSC / APSSB)"
+    ],
+    [
+      "AS",
+      "Assam (APSC / SLPRB)"
+    ],
+    [
+      "BR",
+      "Bihar (BPSC / BSSC / CSBC)"
+    ],
+    [
+      "CH",
+      "Chandigarh (UT Admin / Police)"
+    ],
+    [
+      "CG",
+      "Chhattisgarh (CGPSC / Vyapam)"
+    ],
+    [
+      "DN",
+      "Dadra & Nagar Haveli and Daman & Diu (UT)"
+    ],
+    [
+      "DL",
+      "Delhi (DSSSB / Delhi Police)"
+    ],
+    [
+      "GA",
+      "Goa (Goa PSC / Staff Selection)"
+    ],
+    [
+      "GJ",
+      "Gujarat (GPSC / GSSSB)"
+    ],
+    [
+      "HR",
+      "Haryana (HPSC / HSSC / HKRNL)"
+    ],
+    [
+      "HP",
+      "Himachal Pradesh (HPPSC / HPRCA)"
+    ],
+    [
+      "JK",
+      "Jammu & Kashmir (JKPSC / JKSSB)"
+    ],
+    [
+      "JH",
+      "Jharkhand (JPSC / JSSC)"
+    ],
+    [
+      "KA",
+      "Karnataka (KPSC / KEA / KSP)"
+    ],
+    [
+      "KL",
+      "Kerala (Kerala PSC)"
+    ],
+    [
+      "LA",
+      "Ladakh (LAHDC / SSRB)"
+    ],
+    [
+      "LD",
+      "Lakshadweep (UT)"
+    ],
+    [
+      "MP",
+      "Madhya Pradesh (MPPSC / MPESB)"
+    ],
+    [
+      "MH",
+      "Maharashtra (MPSC / MahaBharti)"
+    ],
+    [
+      "MN",
+      "Manipur (MPSC / SSC)"
+    ],
+    [
+      "ML",
+      "Meghalaya (Meghalaya PSC)"
+    ],
+    [
+      "MZ",
+      "Mizoram (Mizoram PSC)"
+    ],
+    [
+      "NL",
+      "Nagaland (NPSC / NSSB)"
+    ],
+    [
+      "OD",
+      "Odisha (OPSC / OSSSC / OSSC)"
+    ],
+    [
+      "PY",
+      "Puducherry (Govt / JIPMER)"
+    ],
+    [
+      "PB",
+      "Punjab (PPSC / PSSSB)"
+    ],
+    [
+      "RJ",
+      "Rajasthan (RPSC / RSSB)"
+    ],
+    [
+      "SK",
+      "Sikkim (SPSC)"
+    ],
+    [
+      "TN",
+      "Tamil Nadu (TNPSC / TNUSRB / TRB)"
+    ],
+    [
+      "TS",
+      "Telangana (TGPSC / TSLPRB)"
+    ],
+    [
+      "TR",
+      "Tripura (TPSC / TRBT)"
+    ],
+    [
+      "UP",
+      "Uttar Pradesh (UPPSC / UPSSSC)"
+    ],
+    [
+      "UK",
+      "Uttarakhand (UKPSC / UKSSSC)"
+    ],
+    [
+      "WB",
+      "West Bengal (WBPSC / WBSSC / WBPRB)"
+    ]
   ],
   "archetypes": {
-    "OFFICER": { "label": "Civil Services Officer", "emblem": "/static/img/emblem-officer.jpg" },
-    "POLICE": { "label": "Police & Paramilitary", "emblem": "/static/img/emblem-defence.jpg" },
-    "DEFENCE": { "label": "Armed Forces", "emblem": "/static/img/emblem-defence.jpg" },
-    "ENGINEERING": { "label": "Engineering & Space", "emblem": "/static/img/emblem-engineering.jpg" },
-    "PSU_ENERGY": { "label": "PSU & Core Energy", "emblem": "/static/img/emblem-engineering.jpg" },
-    "BANKING": { "label": "Banking & Finance", "emblem": "/static/img/emblem-banking.jpg" },
-    "RAILWAY": { "label": "Indian Railways", "emblem": "/static/img/emblem-banking.jpg" },
-    "MEDICAL": { "label": "Medical & Health", "emblem": "/static/img/emblem-academia.jpg" },
-    "ACADEMIA": { "label": "University & Teaching", "emblem": "/static/img/emblem-academia.jpg" },
-    "LAW_JUDICIARY": { "label": "Law & Judiciary", "emblem": "/static/img/emblem-officer.jpg" },
-    "PRIVATE_TECH": { "label": "Private & Campus", "emblem": "/static/img/emblem-engineering.jpg" },
-    "CENTRAL_STAFF": { "label": "Central Services", "emblem": "/static/img/emblem-officer.jpg" }
+    "OFFICER": {
+      "label": "Civil Services Officer",
+      "emblem": "/static/img/emblem-officer.jpg"
+    },
+    "POLICE": {
+      "label": "Police & Paramilitary",
+      "emblem": "/static/img/emblem-defence.jpg"
+    },
+    "DEFENCE": {
+      "label": "Armed Forces",
+      "emblem": "/static/img/emblem-defence.jpg"
+    },
+    "ENGINEERING": {
+      "label": "Engineering & Space",
+      "emblem": "/static/img/emblem-engineering.jpg"
+    },
+    "PSU_ENERGY": {
+      "label": "PSU & Core Energy",
+      "emblem": "/static/img/emblem-engineering.jpg"
+    },
+    "BANKING": {
+      "label": "Banking & Finance",
+      "emblem": "/static/img/emblem-banking.jpg"
+    },
+    "RAILWAY": {
+      "label": "Indian Railways",
+      "emblem": "/static/img/emblem-banking.jpg"
+    },
+    "MEDICAL": {
+      "label": "Medical & Health",
+      "emblem": "/static/img/emblem-academia.jpg"
+    },
+    "ACADEMIA": {
+      "label": "University & Teaching",
+      "emblem": "/static/img/emblem-academia.jpg"
+    },
+    "LAW_JUDICIARY": {
+      "label": "Law & Judiciary",
+      "emblem": "/static/img/emblem-officer.jpg"
+    },
+    "PRIVATE_TECH": {
+      "label": "Private & Campus",
+      "emblem": "/static/img/emblem-engineering.jpg"
+    },
+    "CENTRAL_STAFF": {
+      "label": "Central Services",
+      "emblem": "/static/img/emblem-officer.jpg"
+    }
   },
   "specificVectors": {
-    "upsc-cse": { "POLITY": 22, "HISTORY_GEO": 24, "ECONOMY": 16, "SCIENCE": 10, "CURRENT_AFFAIRS": 14, "DESCRIPTIVE": 8, "REASONING": 4, "ENGLISH": 2 },
-    "upsc-capf": { "POLITY": 20, "HISTORY_GEO": 22, "SCIENCE": 18, "CURRENT_AFFAIRS": 12, "ECONOMY": 8, "DESCRIPTIVE": 14, "REASONING": 6 },
-    "uppsc": { "POLITY": 20, "HISTORY_GEO": 22, "ECONOMY": 14, "SCIENCE": 10, "CURRENT_AFFAIRS": 14, "DESCRIPTIVE": 8, "SPECIAL": 12 },
-    "bpsc": { "POLITY": 18, "HISTORY_GEO": 24, "SCIENCE": 14, "ECONOMY": 12, "CURRENT_AFFAIRS": 16, "SPECIAL": 16 },
-    "upsc-cds": { "ENGLISH": 30, "QUANT": 24, "POLITY": 12, "HISTORY_GEO": 14, "SCIENCE": 12, "CURRENT_AFFAIRS": 8 },
-    "upsc-nda": { "QUANT": 34, "ENGLISH": 22, "SCIENCE": 20, "HISTORY_GEO": 14, "POLITY": 5, "CURRENT_AFFAIRS": 5 },
-    "afcat": { "QUANT": 26, "ENGLISH": 28, "REASONING": 26, "CURRENT_AFFAIRS": 12, "SCIENCE": 8 },
-    "ibps-po": { "REASONING": 28, "QUANT": 26, "ENGLISH": 22, "ECONOMY": 14, "CURRENT_AFFAIRS": 6, "DESCRIPTIVE": 4 },
-    "ibps-clerk": { "REASONING": 30, "QUANT": 28, "ENGLISH": 22, "ECONOMY": 12, "CURRENT_AFFAIRS": 6, "COMPUTER": 2 },
-    "ibps-rrb": { "REASONING": 30, "QUANT": 30, "ENGLISH": 16, "ECONOMY": 10, "CURRENT_AFFAIRS": 6, "COMPUTER": 8 },
-    "sbi-po": { "REASONING": 28, "QUANT": 26, "ENGLISH": 22, "ECONOMY": 14, "CURRENT_AFFAIRS": 6, "DESCRIPTIVE": 4 },
-    "sbi-clerk": { "REASONING": 30, "QUANT": 28, "ENGLISH": 22, "ECONOMY": 12, "CURRENT_AFFAIRS": 8 },
-    "rbi-grade-b": { "ECONOMY": 34, "CURRENT_AFFAIRS": 18, "DESCRIPTIVE": 16, "REASONING": 14, "QUANT": 10, "ENGLISH": 8 },
-    "ssc-cgl": { "QUANT": 26, "ENGLISH": 28, "REASONING": 22, "POLITY": 6, "HISTORY_GEO": 6, "SCIENCE": 4, "CURRENT_AFFAIRS": 4, "COMPUTER": 4 },
-    "ssc-chsl": { "QUANT": 24, "ENGLISH": 28, "REASONING": 24, "HISTORY_GEO": 6, "POLITY": 6, "CURRENT_AFFAIRS": 6, "COMPUTER": 6 },
-    "ssc-gd": { "REASONING": 25, "QUANT": 25, "ENGLISH": 25, "HISTORY_GEO": 9, "POLITY": 8, "CURRENT_AFFAIRS": 8 },
-    "ssc-cpo": { "ENGLISH": 34, "REASONING": 22, "QUANT": 22, "HISTORY_GEO": 8, "POLITY": 7, "CURRENT_AFFAIRS": 7 },
-    "ssc-je": { "ENG_CORE": 58, "REASONING": 20, "SCIENCE": 10, "CURRENT_AFFAIRS": 12 },
-    "rrb-ntpc": { "QUANT": 30, "REASONING": 28, "SCIENCE": 14, "HISTORY_GEO": 10, "POLITY": 8, "CURRENT_AFFAIRS": 10 },
-    "rrb-alp": { "ENG_CORE": 32, "QUANT": 24, "REASONING": 22, "SCIENCE": 16, "CURRENT_AFFAIRS": 6 },
-    "gate": { "ENG_CORE": 70, "QUANT": 14, "REASONING": 8, "ENGLISH": 8 },
-    "upsc-ese": { "ENG_CORE": 64, "SCIENCE": 14, "QUANT": 10, "CURRENT_AFFAIRS": 8, "DESCRIPTIVE": 4 },
-    "isro": { "ENG_CORE": 78, "QUANT": 12, "REASONING": 10 },
-    "drdo": { "ENG_CORE": 72, "QUANT": 14, "REASONING": 14 },
-    "jee-main": { "ENG_CORE": 34, "SCIENCE": 44, "QUANT": 22 },
-    "neet-ug": { "SCIENCE": 100 },
-    "ugc-net": { "SPECIAL": 66, "REASONING": 10, "QUANT": 8, "ENGLISH": 8, "CURRENT_AFFAIRS": 8 },
-    "ctet": { "SPECIAL": 44, "ENGLISH": 24, "QUANT": 16, "SCIENCE": 16 },
-    "cuet-ug": { "SPECIAL": 50, "ENGLISH": 24, "QUANT": 14, "REASONING": 12 },
-    "cuet-pg": { "SPECIAL": 65, "ENGLISH": 15, "QUANT": 10, "REASONING": 10 }
+    "upsc-cse": {
+      "POLITY": 22,
+      "HISTORY_GEO": 24,
+      "ECONOMY": 16,
+      "SCIENCE": 10,
+      "CURRENT_AFFAIRS": 14,
+      "DESCRIPTIVE": 8,
+      "REASONING": 4,
+      "ENGLISH": 2
+    },
+    "upsc-capf": {
+      "POLITY": 20,
+      "HISTORY_GEO": 22,
+      "SCIENCE": 18,
+      "CURRENT_AFFAIRS": 12,
+      "ECONOMY": 8,
+      "DESCRIPTIVE": 14,
+      "REASONING": 6
+    },
+    "uppsc": {
+      "POLITY": 20,
+      "HISTORY_GEO": 22,
+      "ECONOMY": 14,
+      "SCIENCE": 10,
+      "CURRENT_AFFAIRS": 14,
+      "DESCRIPTIVE": 8,
+      "SPECIAL": 12
+    },
+    "bpsc": {
+      "POLITY": 18,
+      "HISTORY_GEO": 24,
+      "SCIENCE": 14,
+      "ECONOMY": 12,
+      "CURRENT_AFFAIRS": 16,
+      "SPECIAL": 16
+    },
+    "upsc-cds": {
+      "ENGLISH": 30,
+      "QUANT": 24,
+      "POLITY": 12,
+      "HISTORY_GEO": 14,
+      "SCIENCE": 12,
+      "CURRENT_AFFAIRS": 8
+    },
+    "upsc-nda": {
+      "QUANT": 34,
+      "ENGLISH": 22,
+      "SCIENCE": 20,
+      "HISTORY_GEO": 14,
+      "POLITY": 5,
+      "CURRENT_AFFAIRS": 5
+    },
+    "afcat": {
+      "QUANT": 26,
+      "ENGLISH": 28,
+      "REASONING": 26,
+      "CURRENT_AFFAIRS": 12,
+      "SCIENCE": 8
+    },
+    "ibps-po": {
+      "REASONING": 28,
+      "QUANT": 26,
+      "ENGLISH": 22,
+      "ECONOMY": 14,
+      "CURRENT_AFFAIRS": 6,
+      "DESCRIPTIVE": 4
+    },
+    "ibps-clerk": {
+      "REASONING": 30,
+      "QUANT": 28,
+      "ENGLISH": 22,
+      "ECONOMY": 12,
+      "CURRENT_AFFAIRS": 6,
+      "COMPUTER": 2
+    },
+    "ibps-rrb": {
+      "REASONING": 30,
+      "QUANT": 30,
+      "ENGLISH": 16,
+      "ECONOMY": 10,
+      "CURRENT_AFFAIRS": 6,
+      "COMPUTER": 8
+    },
+    "sbi-po": {
+      "REASONING": 28,
+      "QUANT": 26,
+      "ENGLISH": 22,
+      "ECONOMY": 14,
+      "CURRENT_AFFAIRS": 6,
+      "DESCRIPTIVE": 4
+    },
+    "sbi-clerk": {
+      "REASONING": 30,
+      "QUANT": 28,
+      "ENGLISH": 22,
+      "ECONOMY": 12,
+      "CURRENT_AFFAIRS": 8
+    },
+    "rbi-grade-b": {
+      "ECONOMY": 34,
+      "CURRENT_AFFAIRS": 18,
+      "DESCRIPTIVE": 16,
+      "REASONING": 14,
+      "QUANT": 10,
+      "ENGLISH": 8
+    },
+    "ssc-cgl": {
+      "QUANT": 26,
+      "ENGLISH": 28,
+      "REASONING": 22,
+      "POLITY": 6,
+      "HISTORY_GEO": 6,
+      "SCIENCE": 4,
+      "CURRENT_AFFAIRS": 4,
+      "COMPUTER": 4
+    },
+    "ssc-chsl": {
+      "QUANT": 24,
+      "ENGLISH": 28,
+      "REASONING": 24,
+      "HISTORY_GEO": 6,
+      "POLITY": 6,
+      "CURRENT_AFFAIRS": 6,
+      "COMPUTER": 6
+    },
+    "ssc-gd": {
+      "REASONING": 25,
+      "QUANT": 25,
+      "ENGLISH": 25,
+      "HISTORY_GEO": 9,
+      "POLITY": 8,
+      "CURRENT_AFFAIRS": 8
+    },
+    "ssc-cpo": {
+      "ENGLISH": 34,
+      "REASONING": 22,
+      "QUANT": 22,
+      "HISTORY_GEO": 8,
+      "POLITY": 7,
+      "CURRENT_AFFAIRS": 7
+    },
+    "ssc-je": {
+      "ENG_CORE": 58,
+      "REASONING": 20,
+      "SCIENCE": 10,
+      "CURRENT_AFFAIRS": 12
+    },
+    "rrb-ntpc": {
+      "QUANT": 30,
+      "REASONING": 28,
+      "SCIENCE": 14,
+      "HISTORY_GEO": 10,
+      "POLITY": 8,
+      "CURRENT_AFFAIRS": 10
+    },
+    "rrb-alp": {
+      "ENG_CORE": 32,
+      "QUANT": 24,
+      "REASONING": 22,
+      "SCIENCE": 16,
+      "CURRENT_AFFAIRS": 6
+    },
+    "gate": {
+      "ENG_CORE": 70,
+      "QUANT": 14,
+      "REASONING": 8,
+      "ENGLISH": 8
+    },
+    "upsc-ese": {
+      "ENG_CORE": 64,
+      "SCIENCE": 14,
+      "QUANT": 10,
+      "CURRENT_AFFAIRS": 8,
+      "DESCRIPTIVE": 4
+    },
+    "isro": {
+      "ENG_CORE": 78,
+      "QUANT": 12,
+      "REASONING": 10
+    },
+    "drdo": {
+      "ENG_CORE": 72,
+      "QUANT": 14,
+      "REASONING": 14
+    },
+    "jee-main": {
+      "ENG_CORE": 34,
+      "SCIENCE": 44,
+      "QUANT": 22
+    },
+    "neet-ug": {
+      "SCIENCE": 100
+    },
+    "ugc-net": {
+      "SPECIAL": 66,
+      "REASONING": 10,
+      "QUANT": 8,
+      "ENGLISH": 8,
+      "CURRENT_AFFAIRS": 8
+    },
+    "ctet": {
+      "SPECIAL": 44,
+      "ENGLISH": 24,
+      "QUANT": 16,
+      "SCIENCE": 16
+    },
+    "cuet-ug": {
+      "SPECIAL": 50,
+      "ENGLISH": 24,
+      "QUANT": 14,
+      "REASONING": 12
+    },
+    "cuet-pg": {
+      "SPECIAL": 65,
+      "ENGLISH": 15,
+      "QUANT": 10,
+      "REASONING": 10
+    }
   },
   "archetypeVectors": {
-    "OFFICER": { "POLITY": 20, "HISTORY_GEO": 22, "ECONOMY": 14, "SCIENCE": 10, "CURRENT_AFFAIRS": 14, "DESCRIPTIVE": 8, "SPECIAL": 12 },
-    "POLICE": { "REASONING": 26, "QUANT": 24, "ENGLISH": 20, "POLITY": 10, "HISTORY_GEO": 10, "CURRENT_AFFAIRS": 10 },
-    "DEFENCE": { "QUANT": 28, "ENGLISH": 26, "SCIENCE": 16, "HISTORY_GEO": 12, "POLITY": 10, "CURRENT_AFFAIRS": 8 },
-    "BANKING": { "REASONING": 28, "QUANT": 28, "ENGLISH": 22, "ECONOMY": 14, "CURRENT_AFFAIRS": 6, "COMPUTER": 2 },
-    "RAILWAY": { "QUANT": 28, "REASONING": 28, "SCIENCE": 18, "HISTORY_GEO": 10, "POLITY": 8, "CURRENT_AFFAIRS": 8 },
-    "ENGINEERING": { "ENG_CORE": 66, "QUANT": 14, "REASONING": 10, "ENGLISH": 6, "SCIENCE": 4 },
-    "PSU_ENERGY": { "ENG_CORE": 66, "QUANT": 14, "REASONING": 10, "ENGLISH": 6, "SCIENCE": 4 },
-    "ACADEMIA": { "SPECIAL": 62, "REASONING": 12, "ENGLISH": 10, "QUANT": 8, "CURRENT_AFFAIRS": 8 },
-    "MEDICAL": { "SCIENCE": 45, "SPECIAL": 55 },
-    "LAW_JUDICIARY": { "SPECIAL": 50, "POLITY": 22, "ENGLISH": 14, "CURRENT_AFFAIRS": 14 },
-    "PRIVATE_TECH": { "ENG_CORE": 46, "QUANT": 22, "REASONING": 18, "ENGLISH": 14 },
-    "CENTRAL_STAFF": { "QUANT": 26, "ENGLISH": 26, "REASONING": 24, "POLITY": 8, "HISTORY_GEO": 6, "CURRENT_AFFAIRS": 6, "COMPUTER": 4 }
+    "OFFICER": {
+      "POLITY": 20,
+      "HISTORY_GEO": 22,
+      "ECONOMY": 14,
+      "SCIENCE": 10,
+      "CURRENT_AFFAIRS": 14,
+      "DESCRIPTIVE": 8,
+      "SPECIAL": 12
+    },
+    "POLICE": {
+      "REASONING": 26,
+      "QUANT": 24,
+      "ENGLISH": 20,
+      "POLITY": 10,
+      "HISTORY_GEO": 10,
+      "CURRENT_AFFAIRS": 10
+    },
+    "DEFENCE": {
+      "QUANT": 28,
+      "ENGLISH": 26,
+      "SCIENCE": 16,
+      "HISTORY_GEO": 12,
+      "POLITY": 10,
+      "CURRENT_AFFAIRS": 8
+    },
+    "BANKING": {
+      "REASONING": 28,
+      "QUANT": 28,
+      "ENGLISH": 22,
+      "ECONOMY": 14,
+      "CURRENT_AFFAIRS": 6,
+      "COMPUTER": 2
+    },
+    "RAILWAY": {
+      "QUANT": 28,
+      "REASONING": 28,
+      "SCIENCE": 18,
+      "HISTORY_GEO": 10,
+      "POLITY": 8,
+      "CURRENT_AFFAIRS": 8
+    },
+    "ENGINEERING": {
+      "ENG_CORE": 66,
+      "QUANT": 14,
+      "REASONING": 10,
+      "ENGLISH": 6,
+      "SCIENCE": 4
+    },
+    "PSU_ENERGY": {
+      "ENG_CORE": 66,
+      "QUANT": 14,
+      "REASONING": 10,
+      "ENGLISH": 6,
+      "SCIENCE": 4
+    },
+    "ACADEMIA": {
+      "SPECIAL": 62,
+      "REASONING": 12,
+      "ENGLISH": 10,
+      "QUANT": 8,
+      "CURRENT_AFFAIRS": 8
+    },
+    "MEDICAL": {
+      "SCIENCE": 45,
+      "SPECIAL": 55
+    },
+    "LAW_JUDICIARY": {
+      "SPECIAL": 50,
+      "POLITY": 22,
+      "ENGLISH": 14,
+      "CURRENT_AFFAIRS": 14
+    },
+    "PRIVATE_TECH": {
+      "ENG_CORE": 46,
+      "QUANT": 22,
+      "REASONING": 18,
+      "ENGLISH": 14
+    },
+    "CENTRAL_STAFF": {
+      "QUANT": 26,
+      "ENGLISH": 26,
+      "REASONING": 24,
+      "POLITY": 8,
+      "HISTORY_GEO": 6,
+      "CURRENT_AFFAIRS": 6,
+      "COMPUTER": 4
+    }
   },
   "specificSpecs": {
     "gate": {
@@ -124,18 +531,58 @@
         "ageCutoffRule": "No age limit (PSU recruitments usually cap at 26–28 yrs).",
         "attemptsGeneral": "Unlimited",
         "applicationFee": "₹1,800 (Gen/OBC) · ₹900 (Female / SC / ST / PwD)",
-        "specialRequirements": ["Up to two allowed paper combinations permitted.", "GATE score remains valid for 3 years from result declaration."]
+        "specialRequirements": [
+          "Up to two allowed paper combinations permitted.",
+          "GATE score remains valid for 3 years from result declaration."
+        ]
       },
       "pattern": [
-        { "name": "General Aptitude (GA)", "mode": "CBT (MCQ)", "marks": "15 Marks (10 Qs)", "duration": "Shared 180 min", "negativeMarking": "-1/3 (1m), -2/3 (2m)" },
-        { "name": "Core Paper / XH Section", "mode": "CBT (MCQ + MSQ + NAT)", "marks": "85 Marks (55 Qs)", "duration": "Shared 180 min", "negativeMarking": "MCQ only; 0 on MSQ/NAT" }
+        {
+          "name": "General Aptitude (GA)",
+          "mode": "CBT (MCQ)",
+          "marks": "15 Marks (10 Qs)",
+          "duration": "Shared 180 min",
+          "negativeMarking": "-1/3 (1m), -2/3 (2m)"
+        },
+        {
+          "name": "Core Paper / XH Section",
+          "mode": "CBT (MCQ + MSQ + NAT)",
+          "marks": "85 Marks (55 Qs)",
+          "duration": "Shared 180 min",
+          "negativeMarking": "MCQ only; 0 on MSQ/NAT"
+        }
       ],
       "syllabusUnits": [
-        { "id": "gate_ga", "title": "General Aptitude (Verbal & Quantitative)", "subtopics": "Grammar, analogies, numerical computation, data interpretation, spatial aptitude", "weightageHint": "15%" },
-        { "id": "gate_math", "title": "Engineering Mathematics / Reasoning (B1)", "subtopics": "Linear algebra, calculus, probability, discrete math or XH-B1 reasoning", "weightageHint": "13–25%" },
-        { "id": "gate_core1", "title": "Core Subject Foundations", "subtopics": "Algorithms/DS (CS) · Networks/Signals (EC/EE) · Chosen XH Discipline (C1–C6)", "weightageHint": "35%" },
-        { "id": "gate_core2", "title": "Systems, Design & Applied Theory", "subtopics": "OS/DBMS/CN (CS) · Control/Machines (EE) · Advanced Discipline Topics", "weightageHint": "25%" },
-        { "id": "gate_pyq", "title": "10-Year PYQ & Virtual Calculator Drill", "subtopics": "NAT precision drills, MSQ multi-option traps, full 3-hour mocks", "weightageHint": "High yield" }
+        {
+          "id": "gate_ga",
+          "title": "General Aptitude (Verbal & Quantitative)",
+          "subtopics": "Grammar, analogies, numerical computation, data interpretation, spatial aptitude",
+          "weightageHint": "15%"
+        },
+        {
+          "id": "gate_math",
+          "title": "Engineering Mathematics / Reasoning (B1)",
+          "subtopics": "Linear algebra, calculus, probability, discrete math or XH-B1 reasoning",
+          "weightageHint": "13–25%"
+        },
+        {
+          "id": "gate_core1",
+          "title": "Core Subject Foundations",
+          "subtopics": "Algorithms/DS (CS) · Networks/Signals (EC/EE) · Chosen XH Discipline (C1–C6)",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "gate_core2",
+          "title": "Systems, Design & Applied Theory",
+          "subtopics": "OS/DBMS/CN (CS) · Control/Machines (EE) · Advanced Discipline Topics",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "gate_pyq",
+          "title": "10-Year PYQ & Virtual Calculator Drill",
+          "subtopics": "NAT precision drills, MSQ multi-option traps, full 3-hour mocks",
+          "weightageHint": "High yield"
+        }
       ],
       "officialSyllabusUrl": "https://gate2027.iitm.ac.in/"
     },
@@ -151,21 +598,78 @@
         "ageCutoffRule": "Age calculated as on 1 August of the exam year.",
         "attemptsGeneral": "6 (Gen) · 9 (OBC / PwBD) · Unlimited till age limit (SC/ST)",
         "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (Female / SC / ST / PwBD)",
-        "specialRequirements": ["Indian citizen mandatory for IAS, IPS and IFS.", "Physical & medical standards apply for IPS & Railway services."]
+        "specialRequirements": [
+          "Indian citizen mandatory for IAS, IPS and IFS.",
+          "Physical & medical standards apply for IPS & Railway services."
+        ]
       },
       "pattern": [
-        { "name": "Prelims GS Paper I", "mode": "OMR Objective", "marks": "200 Marks (100 Qs)", "duration": "120 min", "negativeMarking": "-1/3 (-0.66)" },
-        { "name": "Prelims CSAT Paper II", "mode": "OMR Qualifying (33%)", "marks": "200 Marks (80 Qs)", "duration": "120 min", "negativeMarking": "-1/3 (-0.83)" },
-        { "name": "Mains (9 Descriptive Papers)", "mode": "Written Pen-Paper", "marks": "1750 Marks (7 merit)", "duration": "3 hrs each", "negativeMarking": "None" },
-        { "name": "Personality Test (Interview)", "mode": "UPSC Board", "marks": "275 Marks", "duration": "~35 min", "negativeMarking": "None" }
+        {
+          "name": "Prelims GS Paper I",
+          "mode": "OMR Objective",
+          "marks": "200 Marks (100 Qs)",
+          "duration": "120 min",
+          "negativeMarking": "-1/3 (-0.66)"
+        },
+        {
+          "name": "Prelims CSAT Paper II",
+          "mode": "OMR Qualifying (33%)",
+          "marks": "200 Marks (80 Qs)",
+          "duration": "120 min",
+          "negativeMarking": "-1/3 (-0.83)"
+        },
+        {
+          "name": "Mains (9 Descriptive Papers)",
+          "mode": "Written Pen-Paper",
+          "marks": "1750 Marks (7 merit)",
+          "duration": "3 hrs each",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Personality Test (Interview)",
+          "mode": "UPSC Board",
+          "marks": "275 Marks",
+          "duration": "~35 min",
+          "negativeMarking": "None"
+        }
       ],
       "syllabusUnits": [
-        { "id": "upsc_polity", "title": "Indian Polity & Governance", "subtopics": "Constitution, Parliament, Federalism, Judiciary, Constitutional Bodies", "weightageHint": "18–22%" },
-        { "id": "upsc_econ", "title": "Indian Economy & Budget", "subtopics": "Monetary policy, RBI, fiscal deficit, inflation, Economic Survey, Agriculture", "weightageHint": "15–18%" },
-        { "id": "upsc_hist", "title": "History, Art & Culture", "subtopics": "Ancient, Medieval, Modern Freedom Struggle (1857–1947), Architecture", "weightageHint": "16%" },
-        { "id": "upsc_geo", "title": "Geography, Environment & Ecology", "subtopics": "Indian & World physical geography, climate change, biodiversity, mapping", "weightageHint": "22%" },
-        { "id": "upsc_sci", "title": "Science, Tech & Current Affairs", "subtopics": "ISRO, biotech, AI policy, international relations, 12-month current events", "weightageHint": "15%" },
-        { "id": "upsc_csat", "title": "CSAT Comprehension & Quant", "subtopics": "Reading comprehension, logical reasoning, basic numeracy (33% qualifying)", "weightageHint": "Qualifying" }
+        {
+          "id": "upsc_polity",
+          "title": "Indian Polity & Governance",
+          "subtopics": "Constitution, Parliament, Federalism, Judiciary, Constitutional Bodies",
+          "weightageHint": "18–22%"
+        },
+        {
+          "id": "upsc_econ",
+          "title": "Indian Economy & Budget",
+          "subtopics": "Monetary policy, RBI, fiscal deficit, inflation, Economic Survey, Agriculture",
+          "weightageHint": "15–18%"
+        },
+        {
+          "id": "upsc_hist",
+          "title": "History, Art & Culture",
+          "subtopics": "Ancient, Medieval, Modern Freedom Struggle (1857–1947), Architecture",
+          "weightageHint": "16%"
+        },
+        {
+          "id": "upsc_geo",
+          "title": "Geography, Environment & Ecology",
+          "subtopics": "Indian & World physical geography, climate change, biodiversity, mapping",
+          "weightageHint": "22%"
+        },
+        {
+          "id": "upsc_sci",
+          "title": "Science, Tech & Current Affairs",
+          "subtopics": "ISRO, biotech, AI policy, international relations, 12-month current events",
+          "weightageHint": "15%"
+        },
+        {
+          "id": "upsc_csat",
+          "title": "CSAT Comprehension & Quant",
+          "subtopics": "Reading comprehension, logical reasoning, basic numeracy (33% qualifying)",
+          "weightageHint": "Qualifying"
+        }
       ],
       "officialSyllabusUrl": "https://upsc.gov.in/"
     },
@@ -181,18 +685,59 @@
         "ageCutoffRule": "Age as on 1 August of the exam year (OBC +3y, SC/ST +5y).",
         "attemptsGeneral": "Unlimited within age limit",
         "applicationFee": "₹200 (Gen/OBC) · ₹0 (Female / SC / ST)",
-        "specialRequirements": ["Height: 165 cm (Men), 157 cm (Women).", "PET: 100m sprint (16s/18s), 800m run (3m45s/4m45s), Long Jump & Shot Put."]
+        "specialRequirements": [
+          "Height: 165 cm (Men), 157 cm (Women).",
+          "PET: 100m sprint (16s/18s), 800m run (3m45s/4m45s), Long Jump & Shot Put."
+        ]
       },
       "pattern": [
-        { "name": "Paper I: General Ability", "mode": "OMR Objective", "marks": "250 Marks (125 Qs)", "duration": "120 min", "negativeMarking": "-1/3" },
-        { "name": "Paper II: Essays & Precis", "mode": "Descriptive Written", "marks": "200 Marks", "duration": "180 min", "negativeMarking": "None" },
-        { "name": "PST / PET & Interview", "mode": "Physical + Board", "marks": "150 Marks (Interview)", "duration": "Multi-day", "negativeMarking": "Qualifying PET" }
+        {
+          "name": "Paper I: General Ability",
+          "mode": "OMR Objective",
+          "marks": "250 Marks (125 Qs)",
+          "duration": "120 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "Paper II: Essays & Precis",
+          "mode": "Descriptive Written",
+          "marks": "200 Marks",
+          "duration": "180 min",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "PST / PET & Interview",
+          "mode": "Physical + Board",
+          "marks": "150 Marks (Interview)",
+          "duration": "Multi-day",
+          "negativeMarking": "Qualifying PET"
+        }
       ],
       "syllabusUnits": [
-        { "id": "capf_polity", "title": "Indian Polity & Internal Security", "subtopics": "Constitution, border security, paramilitary roles, governance", "weightageHint": "22%" },
-        { "id": "capf_sci", "title": "General Science (NCERT 6–10)", "subtopics": "Physics, Chemistry, Biology conceptual questions", "weightageHint": "20%" },
-        { "id": "capf_hist", "title": "History & Geography", "subtopics": "Modern Indian history, physical & Indian geography", "weightageHint": "25%" },
-        { "id": "capf_essay", "title": "Paper II: Essays, Arguments & Reports", "subtopics": "Security issues, counter-argument writing, précis & grammar", "weightageHint": "44% weight" }
+        {
+          "id": "capf_polity",
+          "title": "Indian Polity & Internal Security",
+          "subtopics": "Constitution, border security, paramilitary roles, governance",
+          "weightageHint": "22%"
+        },
+        {
+          "id": "capf_sci",
+          "title": "General Science (NCERT 6–10)",
+          "subtopics": "Physics, Chemistry, Biology conceptual questions",
+          "weightageHint": "20%"
+        },
+        {
+          "id": "capf_hist",
+          "title": "History & Geography",
+          "subtopics": "Modern Indian history, physical & Indian geography",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "capf_essay",
+          "title": "Paper II: Essays, Arguments & Reports",
+          "subtopics": "Security issues, counter-argument writing, précis & grammar",
+          "weightageHint": "44% weight"
+        }
       ],
       "officialSyllabusUrl": "https://upsc.gov.in/"
     },
@@ -208,17 +753,52 @@
         "ageCutoffRule": "Age as on 1 January of exam cycle (OBC +3y, SC/ST +5y).",
         "attemptsGeneral": "Unlimited within age limit",
         "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / ESM)",
-        "specialRequirements": ["PST Height: 170 cm (Male), 157 cm (Female) with regional relaxations.", "PET Race: 5 km in 24 min (Male) · 1.6 km in 8.5 min (Female)."]
+        "specialRequirements": [
+          "PST Height: 170 cm (Male), 157 cm (Female) with regional relaxations.",
+          "PET Race: 5 km in 24 min (Male) · 1.6 km in 8.5 min (Female)."
+        ]
       },
       "pattern": [
-        { "name": "Computer Based Exam (CBE)", "mode": "CBT Objective", "marks": "160 Marks (80 Qs)", "duration": "60 min", "negativeMarking": "-0.25" },
-        { "name": "PST / PET & Medical (DME)", "mode": "Field Test", "marks": "Qualifying", "duration": "1 day", "negativeMarking": "None" }
+        {
+          "name": "Computer Based Exam (CBE)",
+          "mode": "CBT Objective",
+          "marks": "160 Marks (80 Qs)",
+          "duration": "60 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "PST / PET & Medical (DME)",
+          "mode": "Field Test",
+          "marks": "Qualifying",
+          "duration": "1 day",
+          "negativeMarking": "None"
+        }
       ],
       "syllabusUnits": [
-        { "id": "gd_reason", "title": "General Intelligence & Reasoning", "subtopics": "Analogies, coding-decoding, series, mirror images, syllogism", "weightageHint": "25%" },
-        { "id": "gd_gk", "title": "General Knowledge & Static GK", "subtopics": "Polity, history, geography, sports, awards, current affairs", "weightageHint": "25%" },
-        { "id": "gd_math", "title": "Elementary Mathematics", "subtopics": "Percentage, ratio, profit & loss, SI/CI, time & work, mensuration", "weightageHint": "25%" },
-        { "id": "gd_lang", "title": "English / Hindi Language", "subtopics": "Error spotting, fill in the blanks, synonyms, idioms, cloze test", "weightageHint": "25%" }
+        {
+          "id": "gd_reason",
+          "title": "General Intelligence & Reasoning",
+          "subtopics": "Analogies, coding-decoding, series, mirror images, syllogism",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "gd_gk",
+          "title": "General Knowledge & Static GK",
+          "subtopics": "Polity, history, geography, sports, awards, current affairs",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "gd_math",
+          "title": "Elementary Mathematics",
+          "subtopics": "Percentage, ratio, profit & loss, SI/CI, time & work, mensuration",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "gd_lang",
+          "title": "English / Hindi Language",
+          "subtopics": "Error spotting, fill in the blanks, synonyms, idioms, cloze test",
+          "weightageHint": "25%"
+        }
       ],
       "officialSyllabusUrl": "https://ssc.gov.in/"
     },
@@ -230,22 +810,62 @@
         "minQualification": "graduate",
         "qualificationSummary": "Bachelor's degree from a recognised university (JSO requires 60% in 12th Maths or Stats).",
         "minAge": 18,
-        "maxAgeGeneral": 30,
-        "ageCutoffRule": "18–27, 20–30 or 18–32 yrs depending on post (cutoff: 1 Aug).",
+        "maxAgeGeneral": 32,
+        "ageCutoffRule": "Post-dependent: 18–27, 20–30, or 18–32 yrs (cutoff: 1 Aug) + DoPT relaxation.",
         "attemptsGeneral": "Unlimited within age limit",
         "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / PwBD / ESM)",
-        "specialRequirements": ["Computer Proficiency Test (DEST 2000 key depressions / 15 min) mandatory in Tier II.", "Physical standards apply for Inspector (CBIC/CBN/CBI/NIA)."]
+        "specialRequirements": [
+          "Computer Proficiency Test (DEST 2000 key depressions / 15 min) mandatory in Tier II.",
+          "Physical standards apply for Inspector (CBIC/CBN/CBI/NIA)."
+        ]
       },
       "pattern": [
-        { "name": "Tier I (Qualifying)", "mode": "CBT Objective", "marks": "200 Marks (100 Qs)", "duration": "60 min", "negativeMarking": "-0.50" },
-        { "name": "Tier II Paper I (Merit)", "mode": "CBT + Computer + Typing", "marks": "390 Marks (130 Qs)", "duration": "135 min", "negativeMarking": "-1.00" }
+        {
+          "name": "Tier I (Qualifying)",
+          "mode": "CBT Objective",
+          "marks": "200 Marks (100 Qs)",
+          "duration": "60 min",
+          "negativeMarking": "-0.50"
+        },
+        {
+          "name": "Tier II Paper I (Merit)",
+          "mode": "CBT + Computer + Typing",
+          "marks": "390 Marks (130 Qs)",
+          "duration": "135 min",
+          "negativeMarking": "-1.00"
+        }
       ],
       "syllabusUnits": [
-        { "id": "cgl_quant", "title": "Quantitative Aptitude (Arithmetic + Advance)", "subtopics": "Trigonometry, geometry, algebra, mensuration, percentages, number system", "weightageHint": "23%" },
-        { "id": "cgl_eng", "title": "English Comprehension & Grammar", "subtopics": "Active/passive, narration, vocab, idioms, RC passages, para jumbles", "weightageHint": "35% (Tier II)" },
-        { "id": "cgl_reason", "title": "General Intelligence & Reasoning", "subtopics": "Syllogism, seating arrangement, number series, embedded figures", "weightageHint": "23%" },
-        { "id": "cgl_ga", "title": "General Awareness & Current Affairs", "subtopics": "Static GK, Indian Constitution, modern history, economics, science", "weightageHint": "19%" },
-        { "id": "cgl_comp", "title": "Computer Knowledge & Typing (DEST)", "subtopics": "CPU/Memory, MS Office, networking, cyber security + 27 WPM typing", "weightageHint": "Qualifying" }
+        {
+          "id": "cgl_quant",
+          "title": "Quantitative Aptitude (Arithmetic + Advance)",
+          "subtopics": "Trigonometry, geometry, algebra, mensuration, percentages, number system",
+          "weightageHint": "23%"
+        },
+        {
+          "id": "cgl_eng",
+          "title": "English Comprehension & Grammar",
+          "subtopics": "Active/passive, narration, vocab, idioms, RC passages, para jumbles",
+          "weightageHint": "35% (Tier II)"
+        },
+        {
+          "id": "cgl_reason",
+          "title": "General Intelligence & Reasoning",
+          "subtopics": "Syllogism, seating arrangement, number series, embedded figures",
+          "weightageHint": "23%"
+        },
+        {
+          "id": "cgl_ga",
+          "title": "General Awareness & Current Affairs",
+          "subtopics": "Static GK, Indian Constitution, modern history, economics, science",
+          "weightageHint": "19%"
+        },
+        {
+          "id": "cgl_comp",
+          "title": "Computer Knowledge & Typing (DEST)",
+          "subtopics": "CPU/Memory, MS Office, networking, cyber security + 27 WPM typing",
+          "weightageHint": "Qualifying"
+        }
       ],
       "officialSyllabusUrl": "https://ssc.gov.in/"
     },
@@ -257,21 +877,56 @@
         "minQualification": "postgrad",
         "qualificationSummary": "Master's degree with 55% marks (50% for OBC-NCL/SC/ST/PwD) or 4-year UG (75% for PhD/JRF).",
         "minAge": 21,
-        "maxAgeGeneral": 30,
-        "ageCutoffRule": "JRF max 30 yrs (+5y for Women/OBC/SC/ST/PwD). Assistant Professor & PhD: NO upper age limit.",
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "Assistant Professor & PhD: NO upper age limit. JRF: max 30 yrs (+5y Women/OBC/SC/ST/PwD).",
         "attemptsGeneral": "Unlimited",
         "applicationFee": "₹1,150 (Gen) · ₹600 (OBC/EWS) · ₹325 (SC/ST/PwD)",
-        "specialRequirements": ["No negative marking across Paper 1 and Paper 2.", "Conducted twice a year (June & December cycles)."]
+        "specialRequirements": [
+          "No negative marking across Paper 1 and Paper 2.",
+          "Conducted twice a year (June & December cycles)."
+        ]
       },
       "pattern": [
-        { "name": "Paper I: Teaching & Research Aptitude", "mode": "CBT Objective", "marks": "100 Marks (50 Qs)", "duration": "Combined 180 min", "negativeMarking": "No negative marking" },
-        { "name": "Paper II: Subject Specific (83 Subjects)", "mode": "CBT Objective", "marks": "200 Marks (100 Qs)", "duration": "Combined 180 min", "negativeMarking": "No negative marking" }
+        {
+          "name": "Paper I: Teaching & Research Aptitude",
+          "mode": "CBT Objective",
+          "marks": "100 Marks (50 Qs)",
+          "duration": "Combined 180 min",
+          "negativeMarking": "No negative marking"
+        },
+        {
+          "name": "Paper II: Subject Specific (83 Subjects)",
+          "mode": "CBT Objective",
+          "marks": "200 Marks (100 Qs)",
+          "duration": "Combined 180 min",
+          "negativeMarking": "No negative marking"
+        }
       ],
       "syllabusUnits": [
-        { "id": "net_teach", "title": "Teaching & Research Aptitude", "subtopics": "Learning models, research ethics, thesis styles, sampling, ICT", "weightageHint": "Paper I" },
-        { "id": "net_di", "title": "Data Interpretation & Logical Reasoning", "subtopics": "Indian logic (Pramanas), syllogisms, tables & percentage ratios", "weightageHint": "Paper I" },
-        { "id": "net_env", "title": "People, Development & Higher Education", "subtopics": "NEP 2020, SDGs, environmental acts, ancient Indian universities", "weightageHint": "Paper I" },
-        { "id": "net_sub", "title": "Paper II Core Subject (10 Units)", "subtopics": "Your chosen PG discipline (e.g. English, Economics, CS, Psychology, History)", "weightageHint": "67% weight" }
+        {
+          "id": "net_teach",
+          "title": "Teaching & Research Aptitude",
+          "subtopics": "Learning models, research ethics, thesis styles, sampling, ICT",
+          "weightageHint": "Paper I"
+        },
+        {
+          "id": "net_di",
+          "title": "Data Interpretation & Logical Reasoning",
+          "subtopics": "Indian logic (Pramanas), syllogisms, tables & percentage ratios",
+          "weightageHint": "Paper I"
+        },
+        {
+          "id": "net_env",
+          "title": "People, Development & Higher Education",
+          "subtopics": "NEP 2020, SDGs, environmental acts, ancient Indian universities",
+          "weightageHint": "Paper I"
+        },
+        {
+          "id": "net_sub",
+          "title": "Paper II Core Subject (10 Units)",
+          "subtopics": "Your chosen PG discipline (e.g. English, Economics, CS, Psychology, History)",
+          "weightageHint": "67% weight"
+        }
       ],
       "officialSyllabusUrl": "https://ugcnet.nta.ac.in/"
     },
@@ -287,18 +942,58 @@
         "ageCutoffRule": "Age as on 1 August of exam year (OBC +3y, SC/ST +5y).",
         "attemptsGeneral": "Unlimited within age limit",
         "applicationFee": "₹850 (Gen/OBC/EWS) · ₹175 (SC/ST/PwBD)",
-        "specialRequirements": ["Clean CIBIL / credit history checked during bank joining verification."]
+        "specialRequirements": [
+          "Clean CIBIL / credit history checked during bank joining verification."
+        ]
       },
       "pattern": [
-        { "name": "Prelims", "mode": "CBT Sectional Timed", "marks": "100 Marks (100 Qs)", "duration": "60 min", "negativeMarking": "-0.25" },
-        { "name": "Mains (Obj + Descriptive)", "mode": "CBT + Typed Essay/Letter", "marks": "225 Marks", "duration": "210 min", "negativeMarking": "-0.25" },
-        { "name": "Interview", "mode": "Panel (80:20 weightage)", "marks": "100 Marks", "duration": "~20 min", "negativeMarking": "None" }
+        {
+          "name": "Prelims",
+          "mode": "CBT Sectional Timed",
+          "marks": "100 Marks (100 Qs)",
+          "duration": "60 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Mains (Obj + Descriptive)",
+          "mode": "CBT + Typed Essay/Letter",
+          "marks": "225 Marks",
+          "duration": "210 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Interview",
+          "mode": "Panel (80:20 weightage)",
+          "marks": "100 Marks",
+          "duration": "~20 min",
+          "negativeMarking": "None"
+        }
       ],
       "syllabusUnits": [
-        { "id": "po_puzz", "title": "Reasoning & High-Level Puzzles", "subtopics": "Floor/box/circular seating, input-output, critical reasoning", "weightageHint": "Mains 60m" },
-        { "id": "po_di", "title": "Data Analysis & Interpretation", "subtopics": "Caselets, radar/funnel charts, probability & quadratic comparisons", "weightageHint": "Mains 60m" },
-        { "id": "po_eng", "title": "English & Descriptive Writing", "subtopics": "RC inference, connectors, formal letter & banking essay", "weightageHint": "Mains 65m" },
-        { "id": "po_ga", "title": "Banking, Economy & Financial Awareness", "subtopics": "RBI circulars, UPI/NPCI updates, Union Budget, 6-month finance news", "weightageHint": "Mains 40m" }
+        {
+          "id": "po_puzz",
+          "title": "Reasoning & High-Level Puzzles",
+          "subtopics": "Floor/box/circular seating, input-output, critical reasoning",
+          "weightageHint": "Mains 60m"
+        },
+        {
+          "id": "po_di",
+          "title": "Data Analysis & Interpretation",
+          "subtopics": "Caselets, radar/funnel charts, probability & quadratic comparisons",
+          "weightageHint": "Mains 60m"
+        },
+        {
+          "id": "po_eng",
+          "title": "English & Descriptive Writing",
+          "subtopics": "RC inference, connectors, formal letter & banking essay",
+          "weightageHint": "Mains 65m"
+        },
+        {
+          "id": "po_ga",
+          "title": "Banking, Economy & Financial Awareness",
+          "subtopics": "RBI circulars, UPI/NPCI updates, Union Budget, 6-month finance news",
+          "weightageHint": "Mains 40m"
+        }
       ],
       "officialSyllabusUrl": "https://www.ibps.in/"
     },
@@ -314,17 +1009,53 @@
         "ageCutoffRule": "18–30 yrs (12th posts) · 18–33 yrs (Graduate posts) as on 1 July.",
         "attemptsGeneral": "Unlimited within age limit",
         "applicationFee": "₹500 (₹400 refunded after CBT-1) · ₹250 (SC/ST/Female, full refund)",
-        "specialRequirements": ["CBAT (Psycho test) mandatory for Station Master.", "Medical vision standards (A2/B2/C2) vary by post."]
+        "specialRequirements": [
+          "CBAT (Psycho test) mandatory for Station Master.",
+          "Medical vision standards (A2/B2/C2) vary by post."
+        ]
       },
       "pattern": [
-        { "name": "CBT Stage 1 (Screening)", "mode": "CBT Objective", "marks": "100 Marks (100 Qs)", "duration": "90 min", "negativeMarking": "-1/3" },
-        { "name": "CBT Stage 2 (Merit)", "mode": "CBT Objective", "marks": "120 Marks (120 Qs)", "duration": "90 min", "negativeMarking": "-1/3" },
-        { "name": "CBAT / Typing Skill Test", "mode": "Post-Specific", "marks": "Qualifying / 30% SM", "duration": "Variable", "negativeMarking": "None" }
+        {
+          "name": "CBT Stage 1 (Screening)",
+          "mode": "CBT Objective",
+          "marks": "100 Marks (100 Qs)",
+          "duration": "90 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "CBT Stage 2 (Merit)",
+          "mode": "CBT Objective",
+          "marks": "120 Marks (120 Qs)",
+          "duration": "90 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "CBAT / Typing Skill Test",
+          "mode": "Post-Specific",
+          "marks": "Qualifying / 30% SM",
+          "duration": "Variable",
+          "negativeMarking": "None"
+        }
       ],
       "syllabusUnits": [
-        { "id": "rrb_ga", "title": "General Awareness & Railway Static GK", "subtopics": "Indian history, polity, general science, transport, current events", "weightageHint": "40–50 Qs" },
-        { "id": "rrb_math", "title": "Mathematics", "subtopics": "Number system, BODMAS, ratio, profit & loss, trigonometry, geometry", "weightageHint": "30–35 Qs" },
-        { "id": "rrb_reason", "title": "General Intelligence & Reasoning", "subtopics": "Venn diagrams, puzzles, statement-conclusion, data sufficiency", "weightageHint": "30–35 Qs" }
+        {
+          "id": "rrb_ga",
+          "title": "General Awareness & Railway Static GK",
+          "subtopics": "Indian history, polity, general science, transport, current events",
+          "weightageHint": "40–50 Qs"
+        },
+        {
+          "id": "rrb_math",
+          "title": "Mathematics",
+          "subtopics": "Number system, BODMAS, ratio, profit & loss, trigonometry, geometry",
+          "weightageHint": "30–35 Qs"
+        },
+        {
+          "id": "rrb_reason",
+          "title": "General Intelligence & Reasoning",
+          "subtopics": "Venn diagrams, puzzles, statement-conclusion, data sufficiency",
+          "weightageHint": "30–35 Qs"
+        }
       ],
       "officialSyllabusUrl": "https://rrbapply.gov.in/"
     },
@@ -337,21 +1068,64 @@
         "qualificationSummary": "Graduate for IMA/OTA · Engineering degree for INA · Physics/Maths in 12th or B.Tech for AFA.",
         "minAge": 19,
         "maxAgeGeneral": 25,
-        "ageCutoffRule": "19–24 yrs (IMA/INA/AFA), 19–25 yrs (OTA). Unmarried required.",
+        "ageCutoffRule": "19–24 yrs (IMA/INA/AFA), 19–25 yrs (OTA). Unmarried required; no category upper-age relaxation.",
         "attemptsGeneral": "Unlimited within age bracket (2 cycles/year)",
         "applicationFee": "₹200 (Male Gen/OBC) · ₹0 (Female / SC / ST)",
-        "specialRequirements": ["5-Day SSB Interview (Psychological tests, GTO tasks, Personal Interview).", "Strict Armed Forces medical & visual acuity standards."]
+        "specialRequirements": [
+          "5-Day SSB Interview (Psychological tests, GTO tasks, Personal Interview).",
+          "Strict Armed Forces medical & visual acuity standards."
+        ],
+        "noCategoryRelaxation": true
       },
       "pattern": [
-        { "name": "English", "mode": "OMR Objective", "marks": "100 Marks (120 Qs)", "duration": "120 min", "negativeMarking": "-1/3" },
-        { "name": "General Knowledge", "mode": "OMR Objective", "marks": "100 Marks (120 Qs)", "duration": "120 min", "negativeMarking": "-1/3" },
-        { "name": "Elementary Mathematics (IMA/INA/AFA)", "mode": "OMR Objective", "marks": "100 Marks (100 Qs)", "duration": "120 min", "negativeMarking": "-1/3" },
-        { "name": "SSB Interview", "mode": "5-Day Officer Assessment", "marks": "300 Marks (200 OTA)", "duration": "5 Days", "negativeMarking": "None" }
+        {
+          "name": "English",
+          "mode": "OMR Objective",
+          "marks": "100 Marks (120 Qs)",
+          "duration": "120 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "General Knowledge",
+          "mode": "OMR Objective",
+          "marks": "100 Marks (120 Qs)",
+          "duration": "120 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "Elementary Mathematics (IMA/INA/AFA)",
+          "mode": "OMR Objective",
+          "marks": "100 Marks (100 Qs)",
+          "duration": "120 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "SSB Interview",
+          "mode": "5-Day Officer Assessment",
+          "marks": "300 Marks (200 OTA)",
+          "duration": "5 Days",
+          "negativeMarking": "None"
+        }
       ],
       "syllabusUnits": [
-        { "id": "cds_eng", "title": "English Grammar & Usage", "subtopics": "Parts of speech, spotting errors, ordering of sentences, comprehension", "weightageHint": "33%" },
-        { "id": "cds_gk", "title": "Defence GK, Polity, Science & Geography", "subtopics": "NCERT 9–10 science, Indian polity, defence exercises, current affairs", "weightageHint": "33%" },
-        { "id": "cds_math", "title": "Elementary Mathematics (10th Level)", "subtopics": "Algebra, trigonometry, mensuration, geometry, statistics", "weightageHint": "33% (non-OTA)" }
+        {
+          "id": "cds_eng",
+          "title": "English Grammar & Usage",
+          "subtopics": "Parts of speech, spotting errors, ordering of sentences, comprehension",
+          "weightageHint": "33%"
+        },
+        {
+          "id": "cds_gk",
+          "title": "Defence GK, Polity, Science & Geography",
+          "subtopics": "NCERT 9–10 science, Indian polity, defence exercises, current affairs",
+          "weightageHint": "33%"
+        },
+        {
+          "id": "cds_math",
+          "title": "Elementary Mathematics (10th Level)",
+          "subtopics": "Algebra, trigonometry, mensuration, geometry, statistics",
+          "weightageHint": "33% (non-OTA)"
+        }
       ],
       "officialSyllabusUrl": "https://upsc.gov.in/"
     },
@@ -367,19 +1141,1498 @@
         "ageCutoffRule": "Age as on 1 July of exam year (UP domicile SC/ST/OBC +5y).",
         "attemptsGeneral": "Unlimited up to age limit",
         "applicationFee": "₹125 (Gen/OBC/EWS) · ₹65 (SC/ST) · ₹25 (PwD)",
-        "specialRequirements": ["UP-specific GS Paper V & VI replaced optional subjects in Mains.", "OTR (One Time Registration) mandatory on uppsc.up.nic.in."]
+        "specialRequirements": [
+          "UP-specific GS Paper V & VI replaced optional subjects in Mains.",
+          "OTR (One Time Registration) mandatory on uppsc.up.nic.in."
+        ]
       },
       "pattern": [
-        { "name": "Prelims GS-I + CSAT", "mode": "OMR Objective", "marks": "200 + 200 Marks", "duration": "120 min each", "negativeMarking": "-1/3" },
-        { "name": "Mains (Hindi, Essay, GS I–VI)", "mode": "Descriptive Written", "marks": "1500 Marks", "duration": "3 hrs each", "negativeMarking": "None" },
-        { "name": "Personality Test", "mode": "UPPSC Board", "marks": "100 Marks", "duration": "~25 min", "negativeMarking": "None" }
+        {
+          "name": "Prelims GS-I + CSAT",
+          "mode": "OMR Objective",
+          "marks": "200 + 200 Marks",
+          "duration": "120 min each",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "Mains (Hindi, Essay, GS I–VI)",
+          "mode": "Descriptive Written",
+          "marks": "1500 Marks",
+          "duration": "3 hrs each",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Personality Test",
+          "mode": "UPPSC Board",
+          "marks": "100 Marks",
+          "duration": "~25 min",
+          "negativeMarking": "None"
+        }
       ],
       "syllabusUnits": [
-        { "id": "up_gs", "title": "Core GS (Polity, History, Economy, Science)", "subtopics": "Standard UPSC-aligned foundation + factual UPPSC precision", "weightageHint": "Prelims + Mains" },
-        { "id": "up_spec", "title": "Uttar Pradesh Special (Mains GS V & VI)", "subtopics": "UP history, culture, districts, economy, governance & schemes", "weightageHint": "400 Marks" },
-        { "id": "up_curr", "title": "12-Month National & UP Current Affairs", "subtopics": "State budget, GI tags, rankings, appointments & summits", "weightageHint": "High yield" }
+        {
+          "id": "up_gs",
+          "title": "Core GS (Polity, History, Economy, Science)",
+          "subtopics": "Standard UPSC-aligned foundation + factual UPPSC precision",
+          "weightageHint": "Prelims + Mains"
+        },
+        {
+          "id": "up_spec",
+          "title": "Uttar Pradesh Special (Mains GS V & VI)",
+          "subtopics": "UP history, culture, districts, economy, governance & schemes",
+          "weightageHint": "400 Marks"
+        },
+        {
+          "id": "up_curr",
+          "title": "12-Month National & UP Current Affairs",
+          "subtopics": "State budget, GI tags, rankings, appointments & summits",
+          "weightageHint": "High yield"
+        }
       ],
       "officialSyllabusUrl": "https://uppsc.up.nic.in/"
+    },
+    "upsc-nda": {
+      "archetype": "DEFENCE",
+      "roleTagline": "Army, Navy & Air Force Officer Entry (after 12th)",
+      "payScaleHint": "Lieutenant Level 10 · ₹56,100 + ₹15,500 MSP",
+      "eligibility": {
+        "minQualification": "12th",
+        "qualificationSummary": "12th Pass (any stream for Army Wing; Physics & Maths required for Air Force & Navy).",
+        "minAge": 16,
+        "maxAgeGeneral": 19,
+        "noCategoryRelaxation": true,
+        "ageCutoffRule": "Strict 16.5–19.5 yrs birth-date window; unmarried required; no category age relaxation.",
+        "attemptsGeneral": "Unlimited within birth-date window (2 cycles/year)",
+        "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (SC/ST/Female/Wards of JCOs)",
+        "specialRequirements": [
+          "5-Day SSB Interview + strict Armed Forces medical standards."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Mathematics",
+          "mode": "OMR Objective",
+          "marks": "300 Marks (120 Qs)",
+          "duration": "150 min",
+          "negativeMarking": "-0.83"
+        },
+        {
+          "name": "General Ability Test (GAT)",
+          "mode": "OMR Objective",
+          "marks": "600 Marks (150 Qs)",
+          "duration": "150 min",
+          "negativeMarking": "-1.33"
+        },
+        {
+          "name": "SSB Interview",
+          "mode": "5-Day Officer Assessment",
+          "marks": "900 Marks",
+          "duration": "5 Days",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "math",
+          "title": "Mathematics & Numerical Ability",
+          "subtopics": "Algebra, trigonometry, calculus/arithmetic",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "eng",
+          "title": "English & Verbal Reasoning",
+          "subtopics": "Comprehension, grammar, synonyms, military aptitude",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "gk",
+          "title": "Defence Awareness & General Science",
+          "subtopics": "Physics, geography, armed forces current affairs",
+          "weightageHint": "30%"
+        }
+      ],
+      "officialSyllabusUrl": "https://upsc.gov.in/"
+    },
+    "afcat": {
+      "archetype": "DEFENCE",
+      "roleTagline": "Indian Air Force Commissioned Officer (Flying & Ground Duty)",
+      "payScaleHint": "Flying Officer Level 10 · ₹56,100 + ₹15,500 MSP",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Graduate (60% marks) with Physics/Maths in 12th for Flying; B.E./B.Tech for Ground Duty (Tech).",
+        "minAge": 20,
+        "maxAgeGeneral": 26,
+        "noCategoryRelaxation": true,
+        "ageCutoffRule": "20–24 yrs (Flying), 20–26 yrs (Ground Duty). Unmarried required; no category age relaxation.",
+        "attemptsGeneral": "Unlimited within age window",
+        "applicationFee": "₹550 (all entries)",
+        "specialRequirements": [
+          "5-Day AFSB Interview + CPSS (Flying branch)."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Written Exam",
+          "mode": "OMR / CBT",
+          "marks": "300–900 Marks",
+          "duration": "120–300 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "SSB / AFSB Interview",
+          "mode": "5-Day Assessment",
+          "marks": "Merit Linked",
+          "duration": "5 Days",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "math",
+          "title": "Mathematics & Numerical Ability",
+          "subtopics": "Algebra, trigonometry, calculus/arithmetic",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "eng",
+          "title": "English & Verbal Reasoning",
+          "subtopics": "Comprehension, grammar, synonyms, military aptitude",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "gk",
+          "title": "Defence Awareness & General Science",
+          "subtopics": "Physics, geography, armed forces current affairs",
+          "weightageHint": "30%"
+        }
+      ],
+      "officialSyllabusUrl": "https://afcat.cdac.in/"
+    },
+    "upsc-ese": {
+      "archetype": "ENGINEERING",
+      "roleTagline": "Indian Engineering Services (IES · Group A Gazetted)",
+      "payScaleHint": "Pay Level 10 · ₹56,100–1,77,500 + Govt Allowances",
+      "eligibility": {
+        "minQualification": "graduate",
+        "allowedStreams": [
+          "engineering"
+        ],
+        "qualificationSummary": "B.E. / B.Tech in Civil, Mechanical, Electrical or Electronics & Telecom Engineering.",
+        "minAge": 21,
+        "maxAgeGeneral": 30,
+        "ageCutoffRule": "Age as on 1 January of exam year (OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹200 (Gen/OBC) · ₹0 (Female / SC / ST / PwBD)",
+        "specialRequirements": [
+          "Branch-specific Prelims, Mains & Personality Test."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Technical Written / CBT",
+          "mode": "Objective",
+          "marks": "100–200 Marks",
+          "duration": "90–120 min",
+          "negativeMarking": "-1/3 or -0.25"
+        },
+        {
+          "name": "Technical Interview / Paper II",
+          "mode": "Domain Depth",
+          "marks": "Merit",
+          "duration": "Variable",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "core",
+          "title": "Core Engineering Branch Subjects",
+          "subtopics": "Standard GATE / AICTE core discipline syllabus",
+          "weightageHint": "70%"
+        },
+        {
+          "id": "apt",
+          "title": "General Intelligence & Engineering Math",
+          "subtopics": "Aptitude, reasoning & applied math",
+          "weightageHint": "30%"
+        }
+      ],
+      "officialSyllabusUrl": "https://upsc.gov.in/"
+    },
+    "ssc-chsl": {
+      "archetype": "CENTRAL_STAFF",
+      "roleTagline": "LDC · JSA · Data Entry Operator (Central Ministries)",
+      "payScaleHint": "Pay Level 2 to 5 · ₹19,900–92,300",
+      "eligibility": {
+        "minQualification": "12th",
+        "qualificationSummary": "12th Pass (DEO in certain ministries requires Science with Mathematics).",
+        "minAge": 18,
+        "maxAgeGeneral": 27,
+        "ageCutoffRule": "18–27 yrs as on cutoff date (OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / PwBD / ESM)",
+        "specialRequirements": [
+          "Typing / Skill Test mandatory in Tier II."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Tier I CBT",
+          "mode": "Objective",
+          "marks": "200 Marks (100 Qs)",
+          "duration": "60 min",
+          "negativeMarking": "-0.50"
+        },
+        {
+          "name": "Tier II + Typing Test",
+          "mode": "CBT + Skill Test",
+          "marks": "360 Marks",
+          "duration": "135 min",
+          "negativeMarking": "-1.00"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "q",
+          "title": "Quantitative Aptitude & Reasoning",
+          "subtopics": "Arithmetic, algebra, series, analogies, puzzles",
+          "weightageHint": "50%"
+        },
+        {
+          "id": "e",
+          "title": "English Language & General Awareness",
+          "subtopics": "Grammar, vocabulary, static GK & current affairs",
+          "weightageHint": "50%"
+        }
+      ],
+      "officialSyllabusUrl": "https://ssc.gov.in/"
+    },
+    "ssc-cpo": {
+      "archetype": "POLICE",
+      "roleTagline": "Sub-Inspector · Delhi Police & CAPFs",
+      "payScaleHint": "Pay Level 6 · ₹35,400–1,12,400",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor’s degree from a recognised university (valid LMV driving license for male DP SI).",
+        "minAge": 20,
+        "maxAgeGeneral": 25,
+        "ageCutoffRule": "20–25 yrs as on cutoff date (OBC +3y, SC/ST +5y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / ESM)",
+        "specialRequirements": [
+          "PST/PET physical test & medical examination required."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Written CBT / OMR",
+          "mode": "Objective",
+          "marks": "100–200 Marks",
+          "duration": "90–120 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "PST / PET & Medical",
+          "mode": "Field Evaluation",
+          "marks": "Qualifying",
+          "duration": "1 day",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "gk",
+          "title": "General Knowledge & Law/Polity",
+          "subtopics": "Constitution, Indian history, current events, state facts",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "quant",
+          "title": "Reasoning & Quantitative Aptitude",
+          "subtopics": "Arithmetic, series, coding, seating arrangement",
+          "weightageHint": "45%"
+        },
+        {
+          "id": "lang",
+          "title": "Hindi / English Comprehension",
+          "subtopics": "Grammar, vocabulary & passage reading",
+          "weightageHint": "25%"
+        }
+      ],
+      "officialSyllabusUrl": "https://ssc.gov.in/"
+    },
+    "ssc-je": {
+      "archetype": "ENGINEERING",
+      "roleTagline": "Junior Engineer · CPWD, MES, BRO, CWC & Central Depts",
+      "payScaleHint": "Pay Level 6 · ₹35,400–1,12,400",
+      "eligibility": {
+        "minQualification": "iti_diploma",
+        "allowedStreams": [
+          "engineering"
+        ],
+        "qualificationSummary": "Diploma or B.E./B.Tech in Civil, Electrical or Mechanical Engineering.",
+        "minAge": 18,
+        "maxAgeGeneral": 32,
+        "ageCutoffRule": "Post-dependent: 18–30 or 18–32 yrs (OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (Women / SC / ST / PwBD / ESM)",
+        "specialRequirements": [
+          "Certain departments require 2 yrs experience for Diploma holders."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Technical Written / CBT",
+          "mode": "Objective",
+          "marks": "100–200 Marks",
+          "duration": "90–120 min",
+          "negativeMarking": "-1/3 or -0.25"
+        },
+        {
+          "name": "Technical Interview / Paper II",
+          "mode": "Domain Depth",
+          "marks": "Merit",
+          "duration": "Variable",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "core",
+          "title": "Core Engineering Branch Subjects",
+          "subtopics": "Standard GATE / AICTE core discipline syllabus",
+          "weightageHint": "70%"
+        },
+        {
+          "id": "apt",
+          "title": "General Intelligence & Engineering Math",
+          "subtopics": "Aptitude, reasoning & applied math",
+          "weightageHint": "30%"
+        }
+      ],
+      "officialSyllabusUrl": "https://ssc.gov.in/"
+    },
+    "ibps-clerk": {
+      "archetype": "BANKING",
+      "roleTagline": "Customer Service Associate (Clerk) · 11 Public Sector Banks",
+      "payScaleHint": "Basic ₹24,050 · Gross ~₹38,000–44,000/month",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Graduation in any discipline + computer literacy + local state language proficiency.",
+        "minAge": 20,
+        "maxAgeGeneral": 28,
+        "ageCutoffRule": "Age as on 1 August of exam year (OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹850 (Gen/OBC/EWS) · ₹175 (SC/ST/PwBD)",
+        "specialRequirements": [
+          "Must read, write & speak the official language of the applied state."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "CBT Sectional Timed",
+          "marks": "100 Marks",
+          "duration": "60 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Mains",
+          "mode": "CBT Objective",
+          "marks": "200 Marks",
+          "duration": "160–180 min",
+          "negativeMarking": "-0.25"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "re",
+          "title": "Reasoning & Puzzles",
+          "subtopics": "Seating, syllogism, blood relations, inequalities",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "qa",
+          "title": "Quantitative Aptitude & DI",
+          "subtopics": "Simplification, arithmetic, charts & caselets",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "en",
+          "title": "English & Banking Awareness",
+          "subtopics": "RC, cloze test, RBI updates & financial news",
+          "weightageHint": "40%"
+        }
+      ],
+      "officialSyllabusUrl": "https://www.ibps.in/"
+    },
+    "ibps-rrb": {
+      "archetype": "BANKING",
+      "roleTagline": "Office Assistant & Officer Scale I/II/III · Regional Rural Banks",
+      "payScaleHint": "Clerk ~₹38k · Scale-I PO ~₹68k+",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Graduation in any discipline (Scale-II/III require experience; local language required).",
+        "minAge": 18,
+        "maxAgeGeneral": 30,
+        "ageCutoffRule": "18–28 (Clerk), 18–30 (Scale-I), 21–32 (Scale-II), 21–40 (Scale-III).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹850 (Gen/OBC/EWS) · ₹175 (SC/ST/PwBD)",
+        "specialRequirements": [
+          "Local language proficiency mandatory for Office Assistant & Scale-I."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "CBT Sectional Timed",
+          "marks": "100 Marks",
+          "duration": "60 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Mains",
+          "mode": "CBT Objective",
+          "marks": "200 Marks",
+          "duration": "160–180 min",
+          "negativeMarking": "-0.25"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "re",
+          "title": "Reasoning & Puzzles",
+          "subtopics": "Seating, syllogism, blood relations, inequalities",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "qa",
+          "title": "Quantitative Aptitude & DI",
+          "subtopics": "Simplification, arithmetic, charts & caselets",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "en",
+          "title": "English & Banking Awareness",
+          "subtopics": "RC, cloze test, RBI updates & financial news",
+          "weightageHint": "40%"
+        }
+      ],
+      "officialSyllabusUrl": "https://www.ibps.in/"
+    },
+    "sbi-po": {
+      "archetype": "BANKING",
+      "roleTagline": "Probationary Officer · State Bank of India",
+      "payScaleHint": "Basic ₹48,480 · Gross ~₹80,000–86,000/month",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Graduation in any discipline (final-year candidates may apply provisionally).",
+        "minAge": 21,
+        "maxAgeGeneral": 30,
+        "ageCutoffRule": "21–30 yrs as on 1 April (OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "4 (Gen/EWS) · 7 (OBC/PwBD Gen) · Unlimited (SC/ST)",
+        "applicationFee": "₹750 (Gen/OBC/EWS) · ₹0 (SC/ST/PwBD)",
+        "specialRequirements": [
+          "Strict credit history & medical fitness verification at joining."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "CBT Sectional Timed",
+          "marks": "100 Marks (100 Qs)",
+          "duration": "60 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Mains (Obj + Descriptive)",
+          "mode": "CBT + Typed Essay/Letter",
+          "marks": "225 Marks",
+          "duration": "210 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Interview",
+          "mode": "Panel (80:20 weightage)",
+          "marks": "100 Marks",
+          "duration": "~20 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "po_puzz",
+          "title": "Reasoning & High-Level Puzzles",
+          "subtopics": "Floor/box/circular seating, input-output, critical reasoning",
+          "weightageHint": "Mains 60m"
+        },
+        {
+          "id": "po_di",
+          "title": "Data Analysis & Interpretation",
+          "subtopics": "Caselets, radar/funnel charts, probability & quadratic comparisons",
+          "weightageHint": "Mains 60m"
+        },
+        {
+          "id": "po_eng",
+          "title": "English & Descriptive Writing",
+          "subtopics": "RC inference, connectors, formal letter & banking essay",
+          "weightageHint": "Mains 65m"
+        },
+        {
+          "id": "po_ga",
+          "title": "Banking, Economy & Financial Awareness",
+          "subtopics": "RBI circulars, UPI/NPCI updates, Union Budget, 6-month finance news",
+          "weightageHint": "Mains 40m"
+        }
+      ],
+      "officialSyllabusUrl": "https://sbi.bank.in/web/careers"
+    },
+    "sbi-clerk": {
+      "archetype": "BANKING",
+      "roleTagline": "Junior Associate (Customer Support & Sales) · SBI",
+      "payScaleHint": "Basic ₹24,050 · Gross ~₹42,000–46,000/month",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Graduation in any discipline + proficiency in local language of applied circle.",
+        "minAge": 20,
+        "maxAgeGeneral": 28,
+        "ageCutoffRule": "20–28 yrs as on 1 April (OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹750 (Gen/OBC/EWS) · ₹0 (SC/ST/PwBD)",
+        "specialRequirements": [
+          "Local Language Test (LPT) required unless studied in Class 10/12."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "CBT Sectional Timed",
+          "marks": "100 Marks",
+          "duration": "60 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Mains",
+          "mode": "CBT Objective",
+          "marks": "200 Marks",
+          "duration": "160–180 min",
+          "negativeMarking": "-0.25"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "re",
+          "title": "Reasoning & Puzzles",
+          "subtopics": "Seating, syllogism, blood relations, inequalities",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "qa",
+          "title": "Quantitative Aptitude & DI",
+          "subtopics": "Simplification, arithmetic, charts & caselets",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "en",
+          "title": "English & Banking Awareness",
+          "subtopics": "RC, cloze test, RBI updates & financial news",
+          "weightageHint": "40%"
+        }
+      ],
+      "officialSyllabusUrl": "https://sbi.bank.in/web/careers"
+    },
+    "rbi-grade-b": {
+      "archetype": "BANKING",
+      "roleTagline": "Manager (Grade B / DR General) · Reserve Bank of India",
+      "payScaleHint": "Basic ₹55,200 · Gross ~₹1,16,000+/month + Housing",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Graduation with 60% marks (50% SC/ST/PwBD) or PG with 55%.",
+        "minAge": 21,
+        "maxAgeGeneral": 30,
+        "ageCutoffRule": "21–30 yrs (M.Phil up to 32, PhD up to 34; OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "6 (Gen) · Unlimited (SC/ST/OBC/PwBD)",
+        "applicationFee": "₹850 (Gen/OBC/EWS) · ₹100 (SC/ST/PwBD)",
+        "specialRequirements": [
+          "Phase-II descriptive papers on Economic & Social Issues and Finance/Management."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "CBT Sectional Timed",
+          "marks": "100 Marks (100 Qs)",
+          "duration": "60 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Mains (Obj + Descriptive)",
+          "mode": "CBT + Typed Essay/Letter",
+          "marks": "225 Marks",
+          "duration": "210 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Interview",
+          "mode": "Panel (80:20 weightage)",
+          "marks": "100 Marks",
+          "duration": "~20 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "po_puzz",
+          "title": "Reasoning & High-Level Puzzles",
+          "subtopics": "Floor/box/circular seating, input-output, critical reasoning",
+          "weightageHint": "Mains 60m"
+        },
+        {
+          "id": "po_di",
+          "title": "Data Analysis & Interpretation",
+          "subtopics": "Caselets, radar/funnel charts, probability & quadratic comparisons",
+          "weightageHint": "Mains 60m"
+        },
+        {
+          "id": "po_eng",
+          "title": "English & Descriptive Writing",
+          "subtopics": "RC inference, connectors, formal letter & banking essay",
+          "weightageHint": "Mains 65m"
+        },
+        {
+          "id": "po_ga",
+          "title": "Banking, Economy & Financial Awareness",
+          "subtopics": "RBI circulars, UPI/NPCI updates, Union Budget, 6-month finance news",
+          "weightageHint": "Mains 40m"
+        }
+      ],
+      "officialSyllabusUrl": "https://www.rbi.org.in/"
+    },
+    "rrb-alp": {
+      "archetype": "RAILWAY",
+      "roleTagline": "Assistant Loco Pilot · Indian Railways",
+      "payScaleHint": "Pay Level 2 · ₹19,900–63,200 + Running Allowance",
+      "eligibility": {
+        "minQualification": "10th",
+        "qualificationSummary": "10th Pass + ITI in specified trade OR 3-year Engineering Diploma / B.E. / B.Tech.",
+        "minAge": 18,
+        "maxAgeGeneral": 30,
+        "ageCutoffRule": "18–30 yrs as on 1 July (OBC +3y, SC/ST +5y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹500 (₹400 refunded after CBT-1) · ₹250 Reserved (Full refund)",
+        "specialRequirements": [
+          "Strict A-1 visual acuity medical standard (6/6 without glasses) + CBAT."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "CBT Exam",
+          "mode": "Objective Online",
+          "marks": "75–100 Marks",
+          "duration": "60–90 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "Skill / PET / Medical",
+          "mode": "Post Specific",
+          "marks": "Qualifying",
+          "duration": "1 day",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "sci",
+          "title": "General Science (NCERT 10th)",
+          "subtopics": "Physics, Chemistry & Life Sciences",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "math",
+          "title": "Mathematics & Reasoning",
+          "subtopics": "Arithmetic, mensuration, coding, analogies",
+          "weightageHint": "50%"
+        },
+        {
+          "id": "gk",
+          "title": "General Awareness & Current Affairs",
+          "subtopics": "Railways, polity, awards & sports",
+          "weightageHint": "20%"
+        }
+      ],
+      "officialSyllabusUrl": "https://rrbapply.gov.in/"
+    },
+    "isro": {
+      "archetype": "ENGINEERING",
+      "roleTagline": "Scientist / Engineer SC · ISRO Centres (ICRB)",
+      "payScaleHint": "Pay Level 10 · ₹56,100–1,77,500 + Central Allowances",
+      "eligibility": {
+        "minQualification": "graduate",
+        "allowedStreams": [
+          "engineering"
+        ],
+        "qualificationSummary": "B.E. / B.Tech in CS, EC, ME, EE or CE with min 65% aggregate (6.84/10 CGPA).",
+        "minAge": 18,
+        "maxAgeGeneral": 28,
+        "ageCutoffRule": "18–28 yrs (varies 28–30 by centre; OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹250 (Women / SC / ST / PwBD / ESM refunded)",
+        "specialRequirements": [
+          "65% / 6.84 CGPA cutoff is strictly enforced."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Technical Written / CBT",
+          "mode": "Objective",
+          "marks": "100–200 Marks",
+          "duration": "90–120 min",
+          "negativeMarking": "-1/3 or -0.25"
+        },
+        {
+          "name": "Technical Interview / Paper II",
+          "mode": "Domain Depth",
+          "marks": "Merit",
+          "duration": "Variable",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "core",
+          "title": "Core Engineering Branch Subjects",
+          "subtopics": "Standard GATE / AICTE core discipline syllabus",
+          "weightageHint": "70%"
+        },
+        {
+          "id": "apt",
+          "title": "General Intelligence & Engineering Math",
+          "subtopics": "Aptitude, reasoning & applied math",
+          "weightageHint": "30%"
+        }
+      ],
+      "officialSyllabusUrl": "https://www.isro.gov.in/"
+    },
+    "drdo": {
+      "archetype": "ENGINEERING",
+      "roleTagline": "Scientist B (RAC) & Technical Cadre (CEPTAM) · DRDO",
+      "payScaleHint": "Pay Level 10 · ₹56,100–1,77,500 (Scientist B)",
+      "eligibility": {
+        "minQualification": "graduate",
+        "allowedStreams": [
+          "engineering"
+        ],
+        "qualificationSummary": "First-class B.E./B.Tech + valid GATE score for Scientist B (CEPTAM accepts ITI/Diploma).",
+        "minAge": 18,
+        "maxAgeGeneral": 28,
+        "ageCutoffRule": "Up to 28 yrs Gen (OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹100 (Gen/OBC) · ₹0 (Women / SC / ST / PwD)",
+        "specialRequirements": [
+          "Valid GATE score required for RAC Scientist B shortlisting."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Technical Written / CBT",
+          "mode": "Objective",
+          "marks": "100–200 Marks",
+          "duration": "90–120 min",
+          "negativeMarking": "-1/3 or -0.25"
+        },
+        {
+          "name": "Technical Interview / Paper II",
+          "mode": "Domain Depth",
+          "marks": "Merit",
+          "duration": "Variable",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "core",
+          "title": "Core Engineering Branch Subjects",
+          "subtopics": "Standard GATE / AICTE core discipline syllabus",
+          "weightageHint": "70%"
+        },
+        {
+          "id": "apt",
+          "title": "General Intelligence & Engineering Math",
+          "subtopics": "Aptitude, reasoning & applied math",
+          "weightageHint": "30%"
+        }
+      ],
+      "officialSyllabusUrl": "https://drdo.gov.in/"
+    },
+    "jee-main": {
+      "archetype": "ENGINEERING",
+      "roleTagline": "B.E. / B.Tech Admission · NITs, IIITs, GFTIs & JEE Adv",
+      "payScaleHint": "National Engineering Entrance (2 Sessions/yr)",
+      "eligibility": {
+        "minQualification": "12th",
+        "allowedStreams": [
+          "science",
+          "engineering"
+        ],
+        "qualificationSummary": "Class 12 Pass / appearing with Physics & Mathematics (75% aggregate for NIT/IIIT admission).",
+        "minAge": 16,
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "No age limit to appear (must have passed Class 12 within last 2 years / appearing).",
+        "attemptsGeneral": "3 consecutive years (2 sessions/year)",
+        "applicationFee": "₹1,000 (Male Gen) · ₹800 (Female Gen / OBC / EWS) · ₹500 (SC/ST/PwD)",
+        "specialRequirements": [
+          "Physics & Mathematics mandatory in Class 12."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Paper 1: B.E. / B.Tech",
+          "mode": "CBT (MCQ + Numerical)",
+          "marks": "300 Marks (75 Qs)",
+          "duration": "180 min",
+          "negativeMarking": "-1 per wrong"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "core",
+          "title": "Core Engineering Branch Subjects",
+          "subtopics": "Standard GATE / AICTE core discipline syllabus",
+          "weightageHint": "70%"
+        },
+        {
+          "id": "apt",
+          "title": "General Intelligence & Engineering Math",
+          "subtopics": "Aptitude, reasoning & applied math",
+          "weightageHint": "30%"
+        }
+      ],
+      "officialSyllabusUrl": "https://jeemain.nta.nic.in/"
+    },
+    "neet-ug": {
+      "archetype": "MEDICAL",
+      "roleTagline": "MBBS, BDS & AYUSH National Entrance Exam",
+      "payScaleHint": "National Medical Entrance (Annual)",
+      "eligibility": {
+        "minQualification": "12th",
+        "allowedStreams": [
+          "science",
+          "medical"
+        ],
+        "qualificationSummary": "Class 12 with Physics, Chemistry & Biology (min 50% PCB Gen, 40% OBC/SC/ST).",
+        "minAge": 17,
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "Min 17 yrs by 31 December of admission year. NO upper age limit.",
+        "attemptsGeneral": "Unlimited",
+        "applicationFee": "₹1,700 (Gen) · ₹1,600 (OBC/EWS) · ₹1,000 (SC/ST/PwBD)",
+        "specialRequirements": [
+          "Biology/Biotechnology mandatory in Class 12."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "CBT / OMR Medical Exam",
+          "mode": "Clinical & Conceptual MCQ",
+          "marks": "200–800 Marks",
+          "duration": "180–210 min",
+          "negativeMarking": "-1 per wrong"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pre",
+          "title": "Pre-Clinical / Biology & Chemistry",
+          "subtopics": "Anatomy, Physiology, Biochemistry or NCERT Class 11–12 PCB",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "clin",
+          "title": "Clinical Subjects & Case Vignettes",
+          "subtopics": "Medicine, Surgery, OBGYN, Pediatrics, Pathology & Pharmacology",
+          "weightageHint": "65%"
+        }
+      ],
+      "officialSyllabusUrl": "https://neet.nta.nic.in/"
+    },
+    "neet-pg": {
+      "archetype": "MEDICAL",
+      "roleTagline": "MD / MS / PG Diploma Medical Residency Entrance",
+      "payScaleHint": "Residency Stipend ~₹80,000–1,10,000/month",
+      "eligibility": {
+        "minQualification": "graduate",
+        "allowedStreams": [
+          "medical"
+        ],
+        "qualificationSummary": "MBBS degree + 1-year compulsory rotating internship + NMC/SMC registration.",
+        "minAge": 21,
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "NO upper age limit.",
+        "attemptsGeneral": "Unlimited",
+        "applicationFee": "₹3,500 (Gen/OBC) · ₹2,500 (SC/ST/PwD)",
+        "specialRequirements": [
+          "MBBS degree & provisional/permanent NMC registration mandatory."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "CBT / OMR Medical Exam",
+          "mode": "Clinical & Conceptual MCQ",
+          "marks": "200–800 Marks",
+          "duration": "180–210 min",
+          "negativeMarking": "-1 per wrong"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pre",
+          "title": "Pre-Clinical / Biology & Chemistry",
+          "subtopics": "Anatomy, Physiology, Biochemistry or NCERT Class 11–12 PCB",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "clin",
+          "title": "Clinical Subjects & Case Vignettes",
+          "subtopics": "Medicine, Surgery, OBGYN, Pediatrics, Pathology & Pharmacology",
+          "weightageHint": "65%"
+        }
+      ],
+      "officialSyllabusUrl": "https://nbe.edu.in/"
+    },
+    "aiims": {
+      "archetype": "MEDICAL",
+      "roleTagline": "AIIMS NORCET Nursing Officer & INI-CET PG Entrance",
+      "payScaleHint": "Nursing Officer Level 7 · ₹44,900–1,42,400",
+      "eligibility": {
+        "minQualification": "graduate",
+        "allowedStreams": [
+          "medical"
+        ],
+        "qualificationSummary": "B.Sc. Nursing / Post-Basic B.Sc. Nursing (NORCET) or MBBS (INI-CET).",
+        "minAge": 18,
+        "maxAgeGeneral": 30,
+        "ageCutoffRule": "NORCET: 18–30 yrs (OBC +3y, SC/ST +5y, PwBD +10y). INI-CET: No upper age limit.",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹3,000 (Gen/OBC) · ₹2,400 (SC/ST/EWS)",
+        "specialRequirements": [
+          "INC / State Nursing Council registration required for NORCET."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "CBT / OMR Medical Exam",
+          "mode": "Clinical & Conceptual MCQ",
+          "marks": "200–800 Marks",
+          "duration": "180–210 min",
+          "negativeMarking": "-1 per wrong"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pre",
+          "title": "Pre-Clinical / Biology & Chemistry",
+          "subtopics": "Anatomy, Physiology, Biochemistry or NCERT Class 11–12 PCB",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "clin",
+          "title": "Clinical Subjects & Case Vignettes",
+          "subtopics": "Medicine, Surgery, OBGYN, Pediatrics, Pathology & Pharmacology",
+          "weightageHint": "65%"
+        }
+      ],
+      "officialSyllabusUrl": "https://aiimsexams.ac.in/"
+    },
+    "ctet": {
+      "archetype": "ACADEMIA",
+      "roleTagline": "Central Teacher Eligibility Test (PRT & TGT · Classes 1–8)",
+      "payScaleHint": "Teaching Eligibility Certificate (Lifetime Valid)",
+      "eligibility": {
+        "minQualification": "graduate",
+        "allowedStreams": [
+          "teaching"
+        ],
+        "qualificationSummary": "D.El.Ed / B.El.Ed / B.Ed with required Class 12 or Graduation percentage.",
+        "minAge": 18,
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "NO upper age limit.",
+        "attemptsGeneral": "Unlimited",
+        "applicationFee": "₹1,000 (1 paper) / ₹1,200 (both) Gen/OBC · ₹500 / ₹600 SC/ST/PwD",
+        "specialRequirements": [
+          "CTET certificate holds lifetime validity; no negative marking."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Standardised CBT / OMR",
+          "mode": "Domain + Aptitude",
+          "marks": "150–300 Marks",
+          "duration": "150 min",
+          "negativeMarking": "0 (CTET) / -1 (CUET)"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "ped",
+          "title": "Child Pedagogy / General Aptitude",
+          "subtopics": "Learning psychology, inclusive education or general test",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "dom",
+          "title": "Domain Subject & Language",
+          "subtopics": "NCERT core domain syllabus + language comprehension",
+          "weightageHint": "65%"
+        }
+      ],
+      "officialSyllabusUrl": "https://ctet.nic.in/"
+    },
+    "cuet-ug": {
+      "archetype": "ACADEMIA",
+      "roleTagline": "Common University Entrance Test (Central Universities UG)",
+      "payScaleHint": "UG Admission · DU, JNU, BHU & 250+ Universities",
+      "eligibility": {
+        "minQualification": "12th",
+        "qualificationSummary": "Class 12 Pass or appearing from any recognised board.",
+        "minAge": 16,
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "NO upper age limit for CUET UG.",
+        "attemptsGeneral": "Unlimited",
+        "applicationFee": "₹1,000+ (based on subjects chosen)",
+        "specialRequirements": [
+          "Individual universities set subject & minimum-mark requirements."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Standardised CBT / OMR",
+          "mode": "Domain + Aptitude",
+          "marks": "150–300 Marks",
+          "duration": "150 min",
+          "negativeMarking": "0 (CTET) / -1 (CUET)"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "ped",
+          "title": "Child Pedagogy / General Aptitude",
+          "subtopics": "Learning psychology, inclusive education or general test",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "dom",
+          "title": "Domain Subject & Language",
+          "subtopics": "NCERT core domain syllabus + language comprehension",
+          "weightageHint": "65%"
+        }
+      ],
+      "officialSyllabusUrl": "https://cuet.nta.nic.in/"
+    },
+    "cuet-pg": {
+      "archetype": "ACADEMIA",
+      "roleTagline": "Common University Entrance Test (Central Universities PG)",
+      "payScaleHint": "PG Admission · DU, JNU, BHU & Central Universities",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor’s degree or final-year appearing candidate.",
+        "minAge": 18,
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "NO upper age limit for CUET PG.",
+        "attemptsGeneral": "Unlimited",
+        "applicationFee": "₹1,200+ (based on papers chosen)",
+        "specialRequirements": [
+          "Programme-specific subject rules apply per university."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Standardised CBT / OMR",
+          "mode": "Domain + Aptitude",
+          "marks": "150–300 Marks",
+          "duration": "150 min",
+          "negativeMarking": "0 (CTET) / -1 (CUET)"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "ped",
+          "title": "Child Pedagogy / General Aptitude",
+          "subtopics": "Learning psychology, inclusive education or general test",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "dom",
+          "title": "Domain Subject & Language",
+          "subtopics": "NCERT core domain syllabus + language comprehension",
+          "weightageHint": "65%"
+        }
+      ],
+      "officialSyllabusUrl": "https://exams.nta.ac.in/"
+    },
+    "bpsc": {
+      "archetype": "OFFICER",
+      "roleTagline": "Bihar Combined Competitive Examination (SDM · DSP · BDO)",
+      "payScaleHint": "Pay Level 9 · ₹53,100–1,67,800 (State Civil Service)",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor’s degree in any discipline from a recognised university.",
+        "minAge": 20,
+        "maxAgeGeneral": 37,
+        "ageCutoffRule": "20–22 min (post-dependent); Male Gen 37, Female/OBC/EBC 40, SC/ST 42 (Bihar domicile).",
+        "attemptsGeneral": "Unlimited up to age limit",
+        "applicationFee": "₹600 (Gen) · ₹150 (SC/ST/Female/PwD Bihar)",
+        "specialRequirements": [
+          "Negative marking (-1/3) applies in BPSC Prelims."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "Objective Screening",
+          "marks": "200–400 Marks",
+          "duration": "2 hrs/paper",
+          "negativeMarking": "-1/3 or None"
+        },
+        {
+          "name": "Mains",
+          "mode": "Descriptive Written",
+          "marks": "800–1500 Marks",
+          "duration": "3 hrs/paper",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Interview",
+          "mode": "PSC Board",
+          "marks": "100–200 Marks",
+          "duration": "~25 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pol",
+          "title": "Indian Polity & Constitution",
+          "subtopics": "Fundamental rights, Parliament, State Legislature, Panchayati Raj",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "state",
+          "title": "State History, Geography & Schemes",
+          "subtopics": "Regional culture, rivers, budget & welfare programmes",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "econ",
+          "title": "Economy, Science & Current Affairs",
+          "subtopics": "Union & State budgets, environment, national current events",
+          "weightageHint": "45%"
+        }
+      ],
+      "officialSyllabusUrl": "https://bpsc.bihar.gov.in/"
+    },
+    "mppsc": {
+      "archetype": "OFFICER",
+      "roleTagline": "MP State Services (Deputy Collector · DSP · Naib Tehsildar)",
+      "payScaleHint": "Pay Level 10 · ₹56,100–1,77,500",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor’s degree from a recognised university.",
+        "minAge": 21,
+        "maxAgeGeneral": 40,
+        "ageCutoffRule": "21–40 yrs (Uniformed posts 21–33 yrs; MP domicile relaxations apply).",
+        "attemptsGeneral": "Unlimited up to age limit",
+        "applicationFee": "₹500 (Gen/Other State) · ₹250 (MP SC/ST/OBC/PwD)",
+        "specialRequirements": [
+          "No negative marking in MPPSC Prelims."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "Objective Screening",
+          "marks": "200–400 Marks",
+          "duration": "2 hrs/paper",
+          "negativeMarking": "-1/3 or None"
+        },
+        {
+          "name": "Mains",
+          "mode": "Descriptive Written",
+          "marks": "800–1500 Marks",
+          "duration": "3 hrs/paper",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Interview",
+          "mode": "PSC Board",
+          "marks": "100–200 Marks",
+          "duration": "~25 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pol",
+          "title": "Indian Polity & Constitution",
+          "subtopics": "Fundamental rights, Parliament, State Legislature, Panchayati Raj",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "state",
+          "title": "State History, Geography & Schemes",
+          "subtopics": "Regional culture, rivers, budget & welfare programmes",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "econ",
+          "title": "Economy, Science & Current Affairs",
+          "subtopics": "Union & State budgets, environment, national current events",
+          "weightageHint": "45%"
+        }
+      ],
+      "officialSyllabusUrl": "https://mppsc.mp.gov.in/"
+    },
+    "rpsc": {
+      "archetype": "OFFICER",
+      "roleTagline": "Rajasthan Administrative Service (RAS / RTS)",
+      "payScaleHint": "Pay Level 14 (RAS) · ₹56,100+",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor’s degree from a recognised university.",
+        "minAge": 21,
+        "maxAgeGeneral": 40,
+        "ageCutoffRule": "21–40 yrs as on 1 Jan (Rajasthan domicile relaxations apply).",
+        "attemptsGeneral": "Unlimited up to age limit",
+        "applicationFee": "₹600 (Gen) · ₹400 (Reserved/PwD)",
+        "specialRequirements": [
+          "Working knowledge of Hindi (Devanagari) & Rajasthani culture."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "Objective Screening",
+          "marks": "200–400 Marks",
+          "duration": "2 hrs/paper",
+          "negativeMarking": "-1/3 or None"
+        },
+        {
+          "name": "Mains",
+          "mode": "Descriptive Written",
+          "marks": "800–1500 Marks",
+          "duration": "3 hrs/paper",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Interview",
+          "mode": "PSC Board",
+          "marks": "100–200 Marks",
+          "duration": "~25 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pol",
+          "title": "Indian Polity & Constitution",
+          "subtopics": "Fundamental rights, Parliament, State Legislature, Panchayati Raj",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "state",
+          "title": "State History, Geography & Schemes",
+          "subtopics": "Regional culture, rivers, budget & welfare programmes",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "econ",
+          "title": "Economy, Science & Current Affairs",
+          "subtopics": "Union & State budgets, environment, national current events",
+          "weightageHint": "45%"
+        }
+      ],
+      "officialSyllabusUrl": "https://rpsc.rajasthan.gov.in/"
+    },
+    "mpsc-mh": {
+      "archetype": "OFFICER",
+      "roleTagline": "Maharashtra State Services (Rajyaseva · Dy Collector · DySP)",
+      "payScaleHint": "Pay Level S-20 · ₹56,100–1,77,500",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor’s degree + Marathi language proficiency.",
+        "minAge": 19,
+        "maxAgeGeneral": 38,
+        "ageCutoffRule": "19–38 yrs Gen (Maharashtra reserved +5y).",
+        "attemptsGeneral": "6 (Gen) · 9 (OBC) · Unlimited (SC/ST)",
+        "applicationFee": "₹544 (Open) · ₹344 (Reserved)",
+        "specialRequirements": [
+          "Descriptive Mains pattern aligned with UPSC."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "Objective Screening",
+          "marks": "200–400 Marks",
+          "duration": "2 hrs/paper",
+          "negativeMarking": "-1/3 or None"
+        },
+        {
+          "name": "Mains",
+          "mode": "Descriptive Written",
+          "marks": "800–1500 Marks",
+          "duration": "3 hrs/paper",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Interview",
+          "mode": "PSC Board",
+          "marks": "100–200 Marks",
+          "duration": "~25 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pol",
+          "title": "Indian Polity & Constitution",
+          "subtopics": "Fundamental rights, Parliament, State Legislature, Panchayati Raj",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "state",
+          "title": "State History, Geography & Schemes",
+          "subtopics": "Regional culture, rivers, budget & welfare programmes",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "econ",
+          "title": "Economy, Science & Current Affairs",
+          "subtopics": "Union & State budgets, environment, national current events",
+          "weightageHint": "45%"
+        }
+      ],
+      "officialSyllabusUrl": "https://mpsc.gov.in/"
+    },
+    "wbpsc": {
+      "archetype": "OFFICER",
+      "roleTagline": "West Bengal Civil Service (WBCS Executive)",
+      "payScaleHint": "Pay Level 16 · ₹56,100–1,44,300",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor’s degree + ability to read, write & speak Bengali.",
+        "minAge": 21,
+        "maxAgeGeneral": 36,
+        "ageCutoffRule": "21–36 yrs (Group B 20–36; OBC +3y, SC/ST +5y).",
+        "attemptsGeneral": "Unlimited up to age limit",
+        "applicationFee": "₹210 (Gen/OBC) · ₹0 (SC/ST/PwD WB)",
+        "specialRequirements": [
+          "Bengali language mandatory (except Nepali-speaking hills)."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "Objective Screening",
+          "marks": "200–400 Marks",
+          "duration": "2 hrs/paper",
+          "negativeMarking": "-1/3 or None"
+        },
+        {
+          "name": "Mains",
+          "mode": "Descriptive Written",
+          "marks": "800–1500 Marks",
+          "duration": "3 hrs/paper",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Interview",
+          "mode": "PSC Board",
+          "marks": "100–200 Marks",
+          "duration": "~25 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pol",
+          "title": "Indian Polity & Constitution",
+          "subtopics": "Fundamental rights, Parliament, State Legislature, Panchayati Raj",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "state",
+          "title": "State History, Geography & Schemes",
+          "subtopics": "Regional culture, rivers, budget & welfare programmes",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "econ",
+          "title": "Economy, Science & Current Affairs",
+          "subtopics": "Union & State budgets, environment, national current events",
+          "weightageHint": "45%"
+        }
+      ],
+      "officialSyllabusUrl": "https://psc.wb.gov.in/"
+    },
+    "tnpsc": {
+      "archetype": "OFFICER",
+      "roleTagline": "Tamil Nadu Combined Civil Services (Group I / II / IV)",
+      "payScaleHint": "Pay Level 22 (Group I) · ₹56,100–2,05,700",
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor’s degree + adequate knowledge of Tamil language.",
+        "minAge": 21,
+        "maxAgeGeneral": 32,
+        "ageCutoffRule": "Group I: 21–32 yrs (higher / no cap for several TN reserved categories).",
+        "attemptsGeneral": "Unlimited up to age limit",
+        "applicationFee": "₹100 (Prelims) / ₹200 (Mains) + OTR",
+        "specialRequirements": [
+          "Tamil eligibility paper mandatory in Mains."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "Objective Screening",
+          "marks": "200–400 Marks",
+          "duration": "2 hrs/paper",
+          "negativeMarking": "-1/3 or None"
+        },
+        {
+          "name": "Mains",
+          "mode": "Descriptive Written",
+          "marks": "800–1500 Marks",
+          "duration": "3 hrs/paper",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Interview",
+          "mode": "PSC Board",
+          "marks": "100–200 Marks",
+          "duration": "~25 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pol",
+          "title": "Indian Polity & Constitution",
+          "subtopics": "Fundamental rights, Parliament, State Legislature, Panchayati Raj",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "state",
+          "title": "State History, Geography & Schemes",
+          "subtopics": "Regional culture, rivers, budget & welfare programmes",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "econ",
+          "title": "Economy, Science & Current Affairs",
+          "subtopics": "Union & State budgets, environment, national current events",
+          "weightageHint": "45%"
+        }
+      ],
+      "officialSyllabusUrl": "https://www.tnpsc.gov.in/"
     }
   },
   "fallbackSpecs": {
@@ -387,108 +2640,633 @@
       "archetype": "POLICE",
       "roleTagline": "Police & Paramilitary Recruitment",
       "payScaleHint": "Pay Level 3–7 · ₹21,700–1,42,400",
-      "eligibility": { "minQualification": "12th", "qualificationSummary": "10th / 12th / Graduate depending on Constable vs Sub-Inspector post.", "minAge": 18, "maxAgeGeneral": 25, "ageCutoffRule": "Standard DoPT relaxations apply (OBC +3y, SC/ST +5y).", "attemptsGeneral": "Unlimited within age limit", "applicationFee": "₹100–200 (Exempt for Women/SC/ST)", "specialRequirements": ["Physical Standard Test (Height/Chest) & Physical Efficiency Race required."] },
-      "pattern": [{ "name": "Written CBT / OMR", "mode": "Objective", "marks": "100–200 Marks", "duration": "90–120 min", "negativeMarking": "-0.25" }, { "name": "PST / PET & Medical", "mode": "Field Evaluation", "marks": "Qualifying", "duration": "1 day", "negativeMarking": "None" }],
-      "syllabusUnits": [{ "id": "gk", "title": "General Knowledge & Law/Polity", "subtopics": "Constitution, Indian history, current events, state facts", "weightageHint": "30%" }, { "id": "quant", "title": "Reasoning & Quantitative Aptitude", "subtopics": "Arithmetic, series, coding, seating arrangement", "weightageHint": "45%" }, { "id": "lang", "title": "Hindi / English Comprehension", "subtopics": "Grammar, vocabulary & passage reading", "weightageHint": "25%" }],
+      "eligibility": {
+        "minQualification": "12th",
+        "qualificationSummary": "10th / 12th / Graduate depending on Constable vs Sub-Inspector post.",
+        "minAge": 18,
+        "maxAgeGeneral": 25,
+        "ageCutoffRule": "Standard DoPT relaxations apply (OBC +3y, SC/ST +5y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹100–200 (Exempt for Women/SC/ST)",
+        "specialRequirements": [
+          "Physical Standard Test (Height/Chest) & Physical Efficiency Race required."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Written CBT / OMR",
+          "mode": "Objective",
+          "marks": "100–200 Marks",
+          "duration": "90–120 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "PST / PET & Medical",
+          "mode": "Field Evaluation",
+          "marks": "Qualifying",
+          "duration": "1 day",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "gk",
+          "title": "General Knowledge & Law/Polity",
+          "subtopics": "Constitution, Indian history, current events, state facts",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "quant",
+          "title": "Reasoning & Quantitative Aptitude",
+          "subtopics": "Arithmetic, series, coding, seating arrangement",
+          "weightageHint": "45%"
+        },
+        {
+          "id": "lang",
+          "title": "Hindi / English Comprehension",
+          "subtopics": "Grammar, vocabulary & passage reading",
+          "weightageHint": "25%"
+        }
+      ],
       "officialSyllabusUrl": "https://ssc.gov.in/"
     },
     "OFFICER": {
       "archetype": "OFFICER",
       "roleTagline": "State / Central Administrative & Police Officer",
       "payScaleHint": "Pay Level 9–10 · ₹53,100–1,77,500",
-      "eligibility": { "minQualification": "graduate", "qualificationSummary": "Bachelor's degree in any discipline from a recognised university.", "minAge": 21, "maxAgeGeneral": 37, "ageCutoffRule": "Calculated on commission cutoff date (State domicile relaxations apply).", "attemptsGeneral": "Unlimited within age limit", "applicationFee": "₹100–500 (Concessional for Reserved)", "specialRequirements": ["State-specific history, geography & regional language awareness recommended."] },
-      "pattern": [{ "name": "Prelims", "mode": "Objective Screening", "marks": "200–400 Marks", "duration": "2 hrs/paper", "negativeMarking": "-1/3 or None" }, { "name": "Mains", "mode": "Descriptive Written", "marks": "800–1500 Marks", "duration": "3 hrs/paper", "negativeMarking": "None" }, { "name": "Interview", "mode": "PSC Board", "marks": "100–200 Marks", "duration": "~25 min", "negativeMarking": "None" }],
-      "syllabusUnits": [{ "id": "pol", "title": "Indian Polity & Constitution", "subtopics": "Fundamental rights, Parliament, State Legislature, Panchayati Raj", "weightageHint": "25%" }, { "id": "state", "title": "State History, Geography & Schemes", "subtopics": "Regional culture, rivers, budget & welfare programmes", "weightageHint": "30%" }, { "id": "econ", "title": "Economy, Science & Current Affairs", "subtopics": "Union & State budgets, environment, national current events", "weightageHint": "45%" }],
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Bachelor's degree in any discipline from a recognised university.",
+        "minAge": 21,
+        "maxAgeGeneral": 37,
+        "ageCutoffRule": "Calculated on commission cutoff date (State domicile relaxations apply).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹100–500 (Concessional for Reserved)",
+        "specialRequirements": [
+          "State-specific history, geography & regional language awareness recommended."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "Objective Screening",
+          "marks": "200–400 Marks",
+          "duration": "2 hrs/paper",
+          "negativeMarking": "-1/3 or None"
+        },
+        {
+          "name": "Mains",
+          "mode": "Descriptive Written",
+          "marks": "800–1500 Marks",
+          "duration": "3 hrs/paper",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Interview",
+          "mode": "PSC Board",
+          "marks": "100–200 Marks",
+          "duration": "~25 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pol",
+          "title": "Indian Polity & Constitution",
+          "subtopics": "Fundamental rights, Parliament, State Legislature, Panchayati Raj",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "state",
+          "title": "State History, Geography & Schemes",
+          "subtopics": "Regional culture, rivers, budget & welfare programmes",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "econ",
+          "title": "Economy, Science & Current Affairs",
+          "subtopics": "Union & State budgets, environment, national current events",
+          "weightageHint": "45%"
+        }
+      ],
       "officialSyllabusUrl": "https://upsc.gov.in/"
     },
     "BANKING": {
       "archetype": "BANKING",
       "roleTagline": "Public Sector Bank Officer / Associate",
       "payScaleHint": "₹24,050–85,000+ (12th Bipartite Settlement)",
-      "eligibility": { "minQualification": "graduate", "qualificationSummary": "Graduation in any discipline with basic computer literacy.", "minAge": 20, "maxAgeGeneral": 28, "ageCutoffRule": "20–28 yrs (Clerk) or 20–30 yrs (PO/Grade B) + DoPT relaxation.", "attemptsGeneral": "Unlimited within age limit (SBI PO: 4 Gen)", "applicationFee": "₹750–850 (Gen/OBC) · ₹0–175 (SC/ST/PwBD)", "specialRequirements": ["Proficiency in local state language for clerical & RRB cadres."] },
-      "pattern": [{ "name": "Prelims", "mode": "CBT Sectional Timed", "marks": "100 Marks", "duration": "60 min", "negativeMarking": "-0.25" }, { "name": "Mains", "mode": "CBT Objective", "marks": "200 Marks", "duration": "160–180 min", "negativeMarking": "-0.25" }],
-      "syllabusUnits": [{ "id": "re", "title": "Reasoning & Puzzles", "subtopics": "Seating, syllogism, blood relations, inequalities", "weightageHint": "30%" }, { "id": "qa", "title": "Quantitative Aptitude & DI", "subtopics": "Simplification, arithmetic, charts & caselets", "weightageHint": "30%" }, { "id": "en", "title": "English & Banking Awareness", "subtopics": "RC, cloze test, RBI updates & financial news", "weightageHint": "40%" }],
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "Graduation in any discipline with basic computer literacy.",
+        "minAge": 20,
+        "maxAgeGeneral": 28,
+        "ageCutoffRule": "20–28 yrs (Clerk) or 20–30 yrs (PO/Grade B) + DoPT relaxation.",
+        "attemptsGeneral": "Unlimited within age limit (SBI PO: 4 Gen)",
+        "applicationFee": "₹750–850 (Gen/OBC) · ₹0–175 (SC/ST/PwBD)",
+        "specialRequirements": [
+          "Proficiency in local state language for clerical & RRB cadres."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Prelims",
+          "mode": "CBT Sectional Timed",
+          "marks": "100 Marks",
+          "duration": "60 min",
+          "negativeMarking": "-0.25"
+        },
+        {
+          "name": "Mains",
+          "mode": "CBT Objective",
+          "marks": "200 Marks",
+          "duration": "160–180 min",
+          "negativeMarking": "-0.25"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "re",
+          "title": "Reasoning & Puzzles",
+          "subtopics": "Seating, syllogism, blood relations, inequalities",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "qa",
+          "title": "Quantitative Aptitude & DI",
+          "subtopics": "Simplification, arithmetic, charts & caselets",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "en",
+          "title": "English & Banking Awareness",
+          "subtopics": "RC, cloze test, RBI updates & financial news",
+          "weightageHint": "40%"
+        }
+      ],
       "officialSyllabusUrl": "https://www.ibps.in/"
     },
     "RAILWAY": {
       "archetype": "RAILWAY",
       "roleTagline": "Indian Railways Technical & Operations Cadre",
       "payScaleHint": "Pay Level 1–6 · ₹18,000–1,12,400",
-      "eligibility": { "minQualification": "10th", "qualificationSummary": "10th / ITI / Diploma / Graduate depending on ALP, Group D, or NTPC.", "minAge": 18, "maxAgeGeneral": 33, "ageCutoffRule": "18–30/33 yrs as on 1 July (OBC +3y, SC/ST +5y).", "attemptsGeneral": "Unlimited within age limit", "applicationFee": "₹500 (₹400 refunded after CBT) · ₹250 Reserved (Full refund)", "specialRequirements": ["Strict Railway Medical Vision Class (A1 for ALP, A2/B1 for Ops)."] },
-      "pattern": [{ "name": "CBT Exam", "mode": "Objective Online", "marks": "75–100 Marks", "duration": "60–90 min", "negativeMarking": "-1/3" }, { "name": "Skill / PET / Medical", "mode": "Post Specific", "marks": "Qualifying", "duration": "1 day", "negativeMarking": "None" }],
-      "syllabusUnits": [{ "id": "sci", "title": "General Science (NCERT 10th)", "subtopics": "Physics, Chemistry & Life Sciences", "weightageHint": "30%" }, { "id": "math", "title": "Mathematics & Reasoning", "subtopics": "Arithmetic, mensuration, coding, analogies", "weightageHint": "50%" }, { "id": "gk", "title": "General Awareness & Current Affairs", "subtopics": "Railways, polity, awards & sports", "weightageHint": "20%" }],
+      "eligibility": {
+        "minQualification": "10th",
+        "qualificationSummary": "10th / ITI / Diploma / Graduate depending on ALP, Group D, or NTPC.",
+        "minAge": 18,
+        "maxAgeGeneral": 33,
+        "ageCutoffRule": "18–30/33 yrs as on 1 July (OBC +3y, SC/ST +5y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹500 (₹400 refunded after CBT) · ₹250 Reserved (Full refund)",
+        "specialRequirements": [
+          "Strict Railway Medical Vision Class (A1 for ALP, A2/B1 for Ops)."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "CBT Exam",
+          "mode": "Objective Online",
+          "marks": "75–100 Marks",
+          "duration": "60–90 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "Skill / PET / Medical",
+          "mode": "Post Specific",
+          "marks": "Qualifying",
+          "duration": "1 day",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "sci",
+          "title": "General Science (NCERT 10th)",
+          "subtopics": "Physics, Chemistry & Life Sciences",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "math",
+          "title": "Mathematics & Reasoning",
+          "subtopics": "Arithmetic, mensuration, coding, analogies",
+          "weightageHint": "50%"
+        },
+        {
+          "id": "gk",
+          "title": "General Awareness & Current Affairs",
+          "subtopics": "Railways, polity, awards & sports",
+          "weightageHint": "20%"
+        }
+      ],
       "officialSyllabusUrl": "https://rrbapply.gov.in/"
     },
     "DEFENCE": {
       "archetype": "DEFENCE",
       "roleTagline": "Officer / Airman Entry · Indian Armed Forces",
       "payScaleHint": "Level 10 · ₹56,100 + ₹15,500 Military Service Pay",
-      "eligibility": { "minQualification": "12th", "qualificationSummary": "12th (NDA) or Graduate / B.Tech (CDS / AFCAT).", "minAge": 16, "maxAgeGeneral": 24, "ageCutoffRule": "Strict birth-date window published per cycle; unmarried required.", "attemptsGeneral": "Unlimited inside birth-date window", "applicationFee": "₹0–550 depending on entry", "specialRequirements": ["5-day SSB / AFSB board + Service Medical Examination."] },
-      "pattern": [{ "name": "Written Exam", "mode": "OMR / CBT", "marks": "300–900 Marks", "duration": "120–300 min", "negativeMarking": "-1/3" }, { "name": "SSB / AFSB Interview", "mode": "5-Day Assessment", "marks": "Merit Linked", "duration": "5 Days", "negativeMarking": "None" }],
-      "syllabusUnits": [{ "id": "math", "title": "Mathematics & Numerical Ability", "subtopics": "Algebra, trigonometry, calculus/arithmetic", "weightageHint": "35%" }, { "id": "eng", "title": "English & Verbal Reasoning", "subtopics": "Comprehension, grammar, synonyms, military aptitude", "weightageHint": "35%" }, { "id": "gk", "title": "Defence Awareness & General Science", "subtopics": "Physics, geography, armed forces current affairs", "weightageHint": "30%" }],
+      "eligibility": {
+        "minQualification": "12th",
+        "qualificationSummary": "12th (NDA) or Graduate / B.Tech (CDS / AFCAT).",
+        "minAge": 16,
+        "maxAgeGeneral": 24,
+        "ageCutoffRule": "Strict birth-date window published per cycle; unmarried required.",
+        "attemptsGeneral": "Unlimited inside birth-date window",
+        "applicationFee": "₹0–550 depending on entry",
+        "specialRequirements": [
+          "5-day SSB / AFSB board + Service Medical Examination."
+        ],
+        "noCategoryRelaxation": true
+      },
+      "pattern": [
+        {
+          "name": "Written Exam",
+          "mode": "OMR / CBT",
+          "marks": "300–900 Marks",
+          "duration": "120–300 min",
+          "negativeMarking": "-1/3"
+        },
+        {
+          "name": "SSB / AFSB Interview",
+          "mode": "5-Day Assessment",
+          "marks": "Merit Linked",
+          "duration": "5 Days",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "math",
+          "title": "Mathematics & Numerical Ability",
+          "subtopics": "Algebra, trigonometry, calculus/arithmetic",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "eng",
+          "title": "English & Verbal Reasoning",
+          "subtopics": "Comprehension, grammar, synonyms, military aptitude",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "gk",
+          "title": "Defence Awareness & General Science",
+          "subtopics": "Physics, geography, armed forces current affairs",
+          "weightageHint": "30%"
+        }
+      ],
       "officialSyllabusUrl": "https://joinindianarmy.nic.in/"
     },
     "ENGINEERING": {
       "archetype": "ENGINEERING",
       "roleTagline": "Scientist / Engineer / Junior Engineer Cadre",
       "payScaleHint": "Pay Level 6–10 · ₹35,400–1,77,500",
-      "eligibility": { "minQualification": "iti_diploma", "qualificationSummary": "Diploma / B.E. / B.Tech / M.Sc in relevant branch (65% or 6.84 CGPA for ISRO/DRDO).", "minAge": 18, "maxAgeGeneral": 30, "ageCutoffRule": "28–32 yrs depending on organisation + DoPT relaxation.", "attemptsGeneral": "Unlimited within age limit", "applicationFee": "₹100–250 (Exempt for Women/SC/ST/PwD)", "specialRequirements": ["Branch-specific technical syllabus (CS/EC/EE/ME/CE)."] },
-      "pattern": [{ "name": "Technical Written / CBT", "mode": "Objective", "marks": "100–200 Marks", "duration": "90–120 min", "negativeMarking": "-1/3 or -0.25" }, { "name": "Technical Interview / Paper II", "mode": "Domain Depth", "marks": "Merit", "duration": "Variable", "negativeMarking": "None" }],
-      "syllabusUnits": [{ "id": "core", "title": "Core Engineering Branch Subjects", "subtopics": "Standard GATE / AICTE core discipline syllabus", "weightageHint": "70%" }, { "id": "apt", "title": "General Intelligence & Engineering Math", "subtopics": "Aptitude, reasoning & applied math", "weightageHint": "30%" }],
+      "eligibility": {
+        "minQualification": "iti_diploma",
+        "qualificationSummary": "Diploma / B.E. / B.Tech / M.Sc in relevant branch (65% or 6.84 CGPA for ISRO/DRDO).",
+        "minAge": 18,
+        "maxAgeGeneral": 30,
+        "ageCutoffRule": "28–32 yrs depending on organisation + DoPT relaxation.",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹100–250 (Exempt for Women/SC/ST/PwD)",
+        "specialRequirements": [
+          "Branch-specific technical syllabus (CS/EC/EE/ME/CE)."
+        ],
+        "allowedStreams": [
+          "engineering"
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Technical Written / CBT",
+          "mode": "Objective",
+          "marks": "100–200 Marks",
+          "duration": "90–120 min",
+          "negativeMarking": "-1/3 or -0.25"
+        },
+        {
+          "name": "Technical Interview / Paper II",
+          "mode": "Domain Depth",
+          "marks": "Merit",
+          "duration": "Variable",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "core",
+          "title": "Core Engineering Branch Subjects",
+          "subtopics": "Standard GATE / AICTE core discipline syllabus",
+          "weightageHint": "70%"
+        },
+        {
+          "id": "apt",
+          "title": "General Intelligence & Engineering Math",
+          "subtopics": "Aptitude, reasoning & applied math",
+          "weightageHint": "30%"
+        }
+      ],
       "officialSyllabusUrl": "https://www.isro.gov.in/"
     },
     "MEDICAL": {
       "archetype": "MEDICAL",
       "roleTagline": "Medical / PG Residency / Nursing Officer",
       "payScaleHint": "Nursing Officer Level 7 ₹44,900 · Residency ₹80k–1.1L",
-      "eligibility": { "minQualification": "12th", "qualificationSummary": "12th PCB (NEET UG) · B.Sc Nursing (NORCET) · MBBS + Internship (NEET PG / INI-CET).", "minAge": 17, "maxAgeGeneral": null, "ageCutoffRule": "No upper age limit for NEET UG/PG; NORCET 18–30 yrs.", "attemptsGeneral": "Unlimited", "applicationFee": "₹1,700–3,500 (Concessional for Reserved)", "specialRequirements": ["NMC / INC registration mandatory for postgraduate & nursing posts."] },
-      "pattern": [{ "name": "CBT / OMR Medical Exam", "mode": "Clinical & Conceptual MCQ", "marks": "200–800 Marks", "duration": "180–210 min", "negativeMarking": "-1 per wrong" }],
-      "syllabusUnits": [{ "id": "pre", "title": "Pre-Clinical / Biology & Chemistry", "subtopics": "Anatomy, Physiology, Biochemistry or NCERT Class 11–12 PCB", "weightageHint": "35%" }, { "id": "clin", "title": "Clinical Subjects & Case Vignettes", "subtopics": "Medicine, Surgery, OBGYN, Pediatrics, Pathology & Pharmacology", "weightageHint": "65%" }],
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "12th PCB (NEET UG) · B.Sc Nursing (NORCET) · MBBS + Internship (NEET PG / INI-CET).",
+        "minAge": 17,
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "No upper age limit for NEET UG/PG; NORCET 18–30 yrs.",
+        "attemptsGeneral": "Unlimited",
+        "applicationFee": "₹1,700–3,500 (Concessional for Reserved)",
+        "specialRequirements": [
+          "NMC / INC registration mandatory for postgraduate & nursing posts."
+        ],
+        "allowedStreams": [
+          "medical"
+        ]
+      },
+      "pattern": [
+        {
+          "name": "CBT / OMR Medical Exam",
+          "mode": "Clinical & Conceptual MCQ",
+          "marks": "200–800 Marks",
+          "duration": "180–210 min",
+          "negativeMarking": "-1 per wrong"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "pre",
+          "title": "Pre-Clinical / Biology & Chemistry",
+          "subtopics": "Anatomy, Physiology, Biochemistry or NCERT Class 11–12 PCB",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "clin",
+          "title": "Clinical Subjects & Case Vignettes",
+          "subtopics": "Medicine, Surgery, OBGYN, Pediatrics, Pathology & Pharmacology",
+          "weightageHint": "65%"
+        }
+      ],
       "officialSyllabusUrl": "https://nbe.edu.in/"
     },
     "ACADEMIA": {
       "archetype": "ACADEMIA",
       "roleTagline": "University Admission / Teaching Eligibility",
       "payScaleHint": "PRT/TGT Level 6–7 · Central Univ Admissions",
-      "eligibility": { "minQualification": "12th", "qualificationSummary": "12th (CUET UG) · Graduate + B.Ed/D.El.Ed (CTET) · Graduate (CUET PG).", "minAge": 17, "maxAgeGeneral": null, "ageCutoffRule": "No upper age limit for CTET, CUET UG & CUET PG.", "attemptsGeneral": "Unlimited", "applicationFee": "₹1,000–1,400", "specialRequirements": ["CTET certificate holds lifetime validity."] },
-      "pattern": [{ "name": "Standardised CBT / OMR", "mode": "Domain + Aptitude", "marks": "150–300 Marks", "duration": "150 min", "negativeMarking": "0 (CTET) / -1 (CUET)" }],
-      "syllabusUnits": [{ "id": "ped", "title": "Child Pedagogy / General Aptitude", "subtopics": "Learning psychology, inclusive education or general test", "weightageHint": "35%" }, { "id": "dom", "title": "Domain Subject & Language", "subtopics": "NCERT core domain syllabus + language comprehension", "weightageHint": "65%" }],
+      "eligibility": {
+        "minQualification": "12th",
+        "qualificationSummary": "12th (CUET UG) · Graduate + B.Ed/D.El.Ed (CTET) · Graduate (CUET PG).",
+        "minAge": 17,
+        "maxAgeGeneral": null,
+        "ageCutoffRule": "No upper age limit for CTET, CUET UG & CUET PG.",
+        "attemptsGeneral": "Unlimited",
+        "applicationFee": "₹1,000–1,400",
+        "specialRequirements": [
+          "CTET certificate holds lifetime validity."
+        ],
+        "allowedStreams": [
+          "teaching"
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Standardised CBT / OMR",
+          "mode": "Domain + Aptitude",
+          "marks": "150–300 Marks",
+          "duration": "150 min",
+          "negativeMarking": "0 (CTET) / -1 (CUET)"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "ped",
+          "title": "Child Pedagogy / General Aptitude",
+          "subtopics": "Learning psychology, inclusive education or general test",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "dom",
+          "title": "Domain Subject & Language",
+          "subtopics": "NCERT core domain syllabus + language comprehension",
+          "weightageHint": "65%"
+        }
+      ],
       "officialSyllabusUrl": "https://exams.nta.ac.in/"
     },
     "PSU_ENERGY": {
       "archetype": "PSU_ENERGY",
       "roleTagline": "Maharatna / Navratna PSU Executive & Trainee Engineer",
       "payScaleHint": "E1/E2 IDA Grade · ₹50,000–1,60,000 + Perks & PRP",
-      "eligibility": { "minQualification": "engineering", "qualificationSummary": "Full-time B.E./B.Tech / Diploma / MBA (60–65% aggregate); many Maharatna PSUs shortlist via GATE score.", "minAge": 18, "maxAgeGeneral": 28, "ageCutoffRule": "27–30 yrs for General (OBC-NCL +3y, SC/ST +5y, PwBD +10y).", "attemptsGeneral": "Unlimited within age limit", "applicationFee": "₹300–500 (Exempt for SC/ST/PwBD)", "specialRequirements": ["Check if valid GATE score is required or separate PSU CBT is held."] },
-      "pattern": [{ "name": "GATE Score / PSU CBT", "mode": "Core Engineering + Aptitude", "marks": "100–150 Marks", "duration": "120 min", "negativeMarking": "-0.25 or -1/3" }, { "name": "Group Discussion & Technical Interview", "mode": "Domain + HR", "marks": "15–25% Weightage", "duration": "30 min", "negativeMarking": "None" }],
-      "syllabusUnits": [{ "id": "core", "title": "Core Engineering Discipline (GATE Level)", "subtopics": "Discipline fundamentals (EE / EC / ME / CE / CS / CH / IN)", "weightageHint": "70%" }, { "id": "apt", "title": "Quantitative Aptitude, Reasoning & General English", "subtopics": "Data interpretation, logical puzzles & technical comprehension", "weightageHint": "20%" }, { "id": "psu", "title": "PSU Sector Awareness & Interview Prep", "subtopics": "Energy transition, plant operations & project fundamentals", "weightageHint": "10%" }],
+      "eligibility": {
+        "minQualification": "engineering",
+        "qualificationSummary": "Full-time B.E./B.Tech / Diploma / MBA (60–65% aggregate); many Maharatna PSUs shortlist via GATE score.",
+        "minAge": 18,
+        "maxAgeGeneral": 28,
+        "ageCutoffRule": "27–30 yrs for General (OBC-NCL +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹300–500 (Exempt for SC/ST/PwBD)",
+        "specialRequirements": [
+          "Check if valid GATE score is required or separate PSU CBT is held."
+        ],
+        "allowedStreams": [
+          "engineering"
+        ]
+      },
+      "pattern": [
+        {
+          "name": "GATE Score / PSU CBT",
+          "mode": "Core Engineering + Aptitude",
+          "marks": "100–150 Marks",
+          "duration": "120 min",
+          "negativeMarking": "-0.25 or -1/3"
+        },
+        {
+          "name": "Group Discussion & Technical Interview",
+          "mode": "Domain + HR",
+          "marks": "15–25% Weightage",
+          "duration": "30 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "core",
+          "title": "Core Engineering Discipline (GATE Level)",
+          "subtopics": "Discipline fundamentals (EE / EC / ME / CE / CS / CH / IN)",
+          "weightageHint": "70%"
+        },
+        {
+          "id": "apt",
+          "title": "Quantitative Aptitude, Reasoning & General English",
+          "subtopics": "Data interpretation, logical puzzles & technical comprehension",
+          "weightageHint": "20%"
+        },
+        {
+          "id": "psu",
+          "title": "PSU Sector Awareness & Interview Prep",
+          "subtopics": "Energy transition, plant operations & project fundamentals",
+          "weightageHint": "10%"
+        }
+      ],
       "officialSyllabusUrl": "https://ongcindia.com/"
     },
     "LAW_JUDICIARY": {
       "archetype": "LAW_JUDICIARY",
       "roleTagline": "Judicial Services / High Court / Supreme Court Legal Cadre",
       "payScaleHint": "Civil Judge Pay Matrix · ₹77,840–1,36,520 + Judicial Allowances",
-      "eligibility": { "minQualification": "graduate", "qualificationSummary": "3-year or 5-year LL.B. degree from a Bar Council of India recognised university.", "minAge": 21, "maxAgeGeneral": 35, "ageCutoffRule": "21–35 yrs for Civil Judge; 35–45 yrs for District Judge (State relaxation applies).", "attemptsGeneral": "Unlimited within age limit", "applicationFee": "₹500–1,500", "specialRequirements": ["Bar Council enrollment required for District Judge / Legal Officer posts."] },
-      "pattern": [{ "name": "Preliminary Objective Test", "mode": "Bare Acts + GK", "marks": "100–200 Marks", "duration": "120 min", "negativeMarking": "-0.25 or 0" }, { "name": "Mains Written + Viva Voce", "mode": "Judgment Writing & Law Papers", "marks": "600–1000 Marks", "duration": "3 hrs/paper", "negativeMarking": "None" }],
-      "syllabusUnits": [{ "id": "const", "title": "Constitutional & Administrative Law", "subtopics": "Fundamental rights, writs, judiciary & landmark judgments", "weightageHint": "25%" }, { "id": "crim", "title": "BNS / BNSS / BSA (Criminal Law & Evidence)", "subtopics": "Substantive criminal offences, procedure & evidence rules", "weightageHint": "35%" }, { "id": "civil", "title": "CPC, Contract Act, Transfer of Property & Local Laws", "subtopics": "Civil jurisdiction, injunctions, specific relief & state acts", "weightageHint": "40%" }],
+      "eligibility": {
+        "minQualification": "graduate",
+        "qualificationSummary": "3-year or 5-year LL.B. degree from a Bar Council of India recognised university.",
+        "minAge": 21,
+        "maxAgeGeneral": 35,
+        "ageCutoffRule": "21–35 yrs for Civil Judge; 35–45 yrs for District Judge (State relaxation applies).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹500–1,500",
+        "specialRequirements": [
+          "Bar Council enrollment required for District Judge / Legal Officer posts."
+        ],
+        "allowedStreams": [
+          "law"
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Preliminary Objective Test",
+          "mode": "Bare Acts + GK",
+          "marks": "100–200 Marks",
+          "duration": "120 min",
+          "negativeMarking": "-0.25 or 0"
+        },
+        {
+          "name": "Mains Written + Viva Voce",
+          "mode": "Judgment Writing & Law Papers",
+          "marks": "600–1000 Marks",
+          "duration": "3 hrs/paper",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "const",
+          "title": "Constitutional & Administrative Law",
+          "subtopics": "Fundamental rights, writs, judiciary & landmark judgments",
+          "weightageHint": "25%"
+        },
+        {
+          "id": "crim",
+          "title": "BNS / BNSS / BSA (Criminal Law & Evidence)",
+          "subtopics": "Substantive criminal offences, procedure & evidence rules",
+          "weightageHint": "35%"
+        },
+        {
+          "id": "civil",
+          "title": "CPC, Contract Act, Transfer of Property & Local Laws",
+          "subtopics": "Civil jurisdiction, injunctions, specific relief & state acts",
+          "weightageHint": "40%"
+        }
+      ],
       "officialSyllabusUrl": "https://www.sci.gov.in/recruitments/"
     },
     "PRIVATE_TECH": {
       "archetype": "PRIVATE_TECH",
       "roleTagline": "Vetted Corporate Campus, Off-Campus & NATS/NAPS Drive",
       "payScaleHint": "₹3.5L–11.5L CTC (Ninja/Digital/Prime) · Paid Stipend for Apprentices",
-      "eligibility": { "minQualification": "iti_diploma", "qualificationSummary": "B.E./B.Tech, MCA, M.Sc or Graduate (60% consistent academics for IT drives); ITI/Diploma/Graduate for NATS/NAPS.", "minAge": 18, "maxAgeGeneral": 28, "ageCutoffRule": "Recent graduating cohorts (typically 0–2 yrs gap allowed; check active drive rules).", "attemptsGeneral": "Multiple test windows per year", "applicationFee": "₹0 on official company NextStep / NAPS portals", "specialRequirements": ["No active backlogs at the time of joining; apply only on official career portals."] },
-      "pattern": [{ "name": "Foundation & Aptitude Test", "mode": "Numerical + Verbal + Reasoning", "marks": "65–75 min", "duration": "Adaptive / Fixed", "negativeMarking": "None" }, { "name": "Hands-on Coding & Technical Interview", "mode": "DSA + Projects", "marks": "2 Coding Qs + Panel", "duration": "90 min", "negativeMarking": "None" }],
-      "syllabusUnits": [{ "id": "apt", "title": "Numerical & Logical Reasoning", "subtopics": "Percentages, permutations, probability, puzzles & DI", "weightageHint": "30%" }, { "id": "dsa", "title": "Data Structures, Algorithms & Coding", "subtopics": "Arrays, strings, recursion, trees, graphs, SQL & OOPS", "weightageHint": "50%" }, { "id": "core", "title": "CS Fundamentals & Project Interview", "subtopics": "DBMS, OS, Computer Networks & resume deep-dive", "weightageHint": "20%" }],
+      "eligibility": {
+        "minQualification": "iti_diploma",
+        "qualificationSummary": "B.E./B.Tech, MCA, M.Sc or Graduate (60% consistent academics for IT drives); ITI/Diploma/Graduate for NATS/NAPS.",
+        "minAge": 18,
+        "maxAgeGeneral": 28,
+        "ageCutoffRule": "Recent graduating cohorts (typically 0–2 yrs gap allowed; check active drive rules).",
+        "attemptsGeneral": "Multiple test windows per year",
+        "applicationFee": "₹0 on official company NextStep / NAPS portals",
+        "specialRequirements": [
+          "No active backlogs at the time of joining; apply only on official career portals."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Foundation & Aptitude Test",
+          "mode": "Numerical + Verbal + Reasoning",
+          "marks": "65–75 min",
+          "duration": "Adaptive / Fixed",
+          "negativeMarking": "None"
+        },
+        {
+          "name": "Hands-on Coding & Technical Interview",
+          "mode": "DSA + Projects",
+          "marks": "2 Coding Qs + Panel",
+          "duration": "90 min",
+          "negativeMarking": "None"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "apt",
+          "title": "Numerical & Logical Reasoning",
+          "subtopics": "Percentages, permutations, probability, puzzles & DI",
+          "weightageHint": "30%"
+        },
+        {
+          "id": "dsa",
+          "title": "Data Structures, Algorithms & Coding",
+          "subtopics": "Arrays, strings, recursion, trees, graphs, SQL & OOPS",
+          "weightageHint": "50%"
+        },
+        {
+          "id": "core",
+          "title": "CS Fundamentals & Project Interview",
+          "subtopics": "DBMS, OS, Computer Networks & resume deep-dive",
+          "weightageHint": "20%"
+        }
+      ],
       "officialSyllabusUrl": "https://www.apprenticeshipindia.gov.in/"
     },
     "CENTRAL_STAFF": {
       "archetype": "CENTRAL_STAFF",
       "roleTagline": "Central Government Ministerial & Staff Recruitment",
       "payScaleHint": "Pay Level 1–6 · ₹18,000–1,12,400",
-      "eligibility": { "minQualification": "10th", "qualificationSummary": "10th Pass (MTS) · 12th Pass (CHSL) · Graduate (CGL).", "minAge": 18, "maxAgeGeneral": 27, "ageCutoffRule": "18–25/27 yrs as on cutoff date (OBC +3y, SC/ST +5y, PwBD +10y).", "attemptsGeneral": "Unlimited within age limit", "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (Women/SC/ST/PwBD)", "specialRequirements": ["Typing skill test required for LDC/JSA/DEO posts."] },
-      "pattern": [{ "name": "Tier I CBT", "mode": "Objective", "marks": "200 Marks (100 Qs)", "duration": "60 min", "negativeMarking": "-0.50" }, { "name": "Tier II + Typing Test", "mode": "CBT + Skill Test", "marks": "360 Marks", "duration": "135 min", "negativeMarking": "-1.00" }],
-      "syllabusUnits": [{ "id": "q", "title": "Quantitative Aptitude & Reasoning", "subtopics": "Arithmetic, algebra, series, analogies, puzzles", "weightageHint": "50%" }, { "id": "e", "title": "English Language & General Awareness", "subtopics": "Grammar, vocabulary, static GK & current affairs", "weightageHint": "50%" }],
+      "eligibility": {
+        "minQualification": "10th",
+        "qualificationSummary": "10th Pass (MTS) · 12th Pass (CHSL) · Graduate (CGL).",
+        "minAge": 18,
+        "maxAgeGeneral": 27,
+        "ageCutoffRule": "18–25/27 yrs as on cutoff date (OBC +3y, SC/ST +5y, PwBD +10y).",
+        "attemptsGeneral": "Unlimited within age limit",
+        "applicationFee": "₹100 (Gen/OBC/EWS) · ₹0 (Women/SC/ST/PwBD)",
+        "specialRequirements": [
+          "Typing skill test required for LDC/JSA/DEO posts."
+        ]
+      },
+      "pattern": [
+        {
+          "name": "Tier I CBT",
+          "mode": "Objective",
+          "marks": "200 Marks (100 Qs)",
+          "duration": "60 min",
+          "negativeMarking": "-0.50"
+        },
+        {
+          "name": "Tier II + Typing Test",
+          "mode": "CBT + Skill Test",
+          "marks": "360 Marks",
+          "duration": "135 min",
+          "negativeMarking": "-1.00"
+        }
+      ],
+      "syllabusUnits": [
+        {
+          "id": "q",
+          "title": "Quantitative Aptitude & Reasoning",
+          "subtopics": "Arithmetic, algebra, series, analogies, puzzles",
+          "weightageHint": "50%"
+        },
+        {
+          "id": "e",
+          "title": "English Language & General Awareness",
+          "subtopics": "Grammar, vocabulary, static GK & current affairs",
+          "weightageHint": "50%"
+        }
+      ],
       "officialSyllabusUrl": "https://ssc.gov.in/"
     }
   }

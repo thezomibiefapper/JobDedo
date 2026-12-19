@@ -80,8 +80,13 @@ fun EligibilitySheet(
     var selectedCat by remember(profile.category) { mutableStateOf(profile.category) }
     var showQuickEdit by remember(profile.isConfigured) { mutableStateOf(!profile.isConfigured) }
 
-    val liveProfile = remember(dobInput, selectedQual, selectedCat, profile.homeStateCode) {
-        StudentProfile(dobInput, selectedQual, selectedCat, profile.homeStateCode)
+    val liveProfile = remember(dobInput, selectedQual, selectedCat, profile.homeStateCode, profile.degreeCode) {
+        val keptDegree = if (selectedQual == profile.qualification && profile.degreeCode.isNotBlank()) {
+            profile.degreeCode
+        } else {
+            com.example.data.model.DegreeSpecialisation.defaultFor(selectedQual).code
+        }
+        StudentProfile(dobInput, selectedQual, selectedCat, profile.homeStateCode, keptDegree)
     }
     val evaluation = remember(liveProfile, intel) {
         ExamIntelligenceCatalog.evaluateEligibility(liveProfile, intel)

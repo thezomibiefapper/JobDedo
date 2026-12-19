@@ -132,9 +132,14 @@ fun StudentToolsScreen(
     val context = LocalContext.current
     val tactile = rememberTactileFeedback()
 
-    // Profile & Age calculator state
-    var dobText by remember(profile.dobIso) { mutableStateOf(profile.dobIso.ifBlank { "2002-07-15" }) }
-    var cutoffText by remember { mutableStateOf("2027-08-01") }
+    // Profile & Age calculator state (default cutoff = next 1 August dynamically; DOB starts empty until entered)
+    val defaultCutoffIso = remember {
+        val today = IstTime.today()
+        val year = if (today.monthValue < 8 || (today.monthValue == 8 && today.dayOfMonth <= 1)) today.year else today.year + 1
+        "$year-08-01"
+    }
+    var dobText by remember(profile.dobIso) { mutableStateOf(profile.dobIso) }
+    var cutoffText by remember(defaultCutoffIso) { mutableStateOf(defaultCutoffIso) }
     var selectedQual by remember(profile.qualification) { mutableStateOf(profile.qualification) }
     var selectedDegree by remember(profile.qualification, profile.degreeCode) {
         mutableStateOf(DegreeSpecialisation.fromCode(profile.degreeCode) ?: DegreeSpecialisation.defaultFor(profile.qualification))

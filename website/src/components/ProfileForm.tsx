@@ -211,6 +211,7 @@ export function ProfileForm({
             ["obc", "OBC +3y"],
             ["sc", "SC +5y"],
             ["st", "ST +5y"],
+            ["pwbd", "PwBD +10y"],
           ].map(([code, label]) => (
             <button
               key={code}

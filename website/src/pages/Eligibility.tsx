@@ -20,6 +20,7 @@ import {
 import {
   ageOnDate,
   categoryChip,
+  categoryLabel,
   categoryRelaxation,
   degreeLabel,
   degreeShort,
@@ -60,7 +61,7 @@ export function EligibilityPage() {
     () =>
       liveFamilies
         .map((family) => {
-          const result = checkEligibility(family, active);
+          const result = checkEligibility(family, active, curated.todayIso);
           const milestone = curated.milestones
             .filter((m) => m.family === family.id && m.daysLeft >= 0)
             .sort((a, b) => a.date.localeCompare(b.date))[0];
@@ -70,7 +71,7 @@ export function EligibilityPage() {
           (a, b) =>
             Number(b.result.eligible) - Number(a.result.eligible) || b.result.fit - a.result.fit,
         ),
-    [active, liveFamilies, curated.milestones],
+    [active, liveFamilies, curated.milestones, curated.todayIso],
   );
 
   const eligibleCount = matches.filter((m) => m.result.eligible).length;
@@ -196,7 +197,7 @@ export function EligibilityPage() {
                   </div>
                   <div>
                     <span className="pf-mini-label">Category</span>
-                    <strong>{categoryChip(active.category)} · +{categoryRelaxation(active.category)} yrs</strong>
+                    <strong>{categoryLabel(active.category)} · +{categoryRelaxation(active.category)} yrs</strong>
                   </div>
                   <div>
                     <span className="pf-mini-label">Home state</span>
@@ -275,9 +276,12 @@ export function EligibilityPage() {
               <ul className="elig-match-list">
                 {shown.map(({ family, result, milestone }) => {
                   const spec = specForFamily(family.id, family.sector);
-                  const window = `${spec.eligibility?.minAge ?? 18}–${
-                    (spec.eligibility?.maxAgeGeneral ?? 32) + categoryRelaxation(active.category)
-                  } yrs`;
+                  const relax = spec.eligibility?.noCategoryRelaxation ? 0 : categoryRelaxation(active.category);
+                  const minAge = spec.eligibility?.minAge ?? 18;
+                  const window =
+                    spec.eligibility?.maxAgeGeneral == null
+                      ? `${minAge}+ yrs (no max)`
+                      : `${minAge}–${spec.eligibility.maxAgeGeneral + relax} yrs`;
                   return (
                     <li key={family.id} className={`elig-match ${result.eligible ? "ok" : "locked"}`}>
                       <Emblem src={emblemForFamily(family.id, family.sector)} size={48} />
@@ -290,7 +294,7 @@ export function EligibilityPage() {
                             </span>
                           ) : (
                             <span className="elig-status no">
-                              <Icon name="lock" size={11} /> {result.reason}
+                              <Icon name="lock" size={11} /> NOT ELIGIBLE
                             </span>
                           )}
                           {result.eligible && result.fit > 0 && (
@@ -448,7 +452,7 @@ function OverlapRadar({ profile, onEdit }: { profile: CandidateProfile; onEdit: 
             value={targetId}
             onChange={(e) => setTargetId(e.target.value)}
           >
-            {curated.families.filter((f) => f.next_date).map((f) => (
+            {curated.families.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.name} ({f.org_abbr})
               </option>
@@ -520,7 +524,7 @@ function OverlapRadar({ profile, onEdit }: { profile: CandidateProfile; onEdit: 
               value={compareId}
               onChange={(e) => setCompareId(e.target.value)}
             >
-              {curated.families.filter((f) => f.next_date).map((f) => (
+              {curated.families.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.name}
                 </option>
