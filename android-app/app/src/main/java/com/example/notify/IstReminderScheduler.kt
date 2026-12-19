@@ -47,7 +47,7 @@ class IstReminderScheduler(private val context: Context) {
             putExtra(ReminderAlarmReceiver.EXTRA_TITLE, "Preview: ${watch.noticeTitle}")
             putExtra(
                 ReminderAlarmReceiver.EXTRA_BODY,
-                "Your OMR bubble alert (${watch.daysBefore}d before ${watch.targetDateIso?.let { IstTime.formatHumanDate(it) } ?: "official notice"}) will fire at 09:00 IST."
+                "Your OMR bubble alert (${watch.daysBefore}d before ${watch.targetDateIso?.let { IstTime.formatHumanDate(it) } ?: "official notice"}) will fire around 09:00 IST (Android may defer in Doze)."
             )
             putExtra(ReminderAlarmReceiver.EXTRA_FAMILY_ID, watch.familyId)
         }
@@ -73,7 +73,7 @@ class IstReminderScheduler(private val context: Context) {
         }
         return PendingIntent.getBroadcast(
             context,
-            watchId.hashCode(),
+            watchId.hashCode() and 0x7fffffff,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

@@ -35,8 +35,11 @@ interface JobAlertDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertSources(sources: List<SourceEntity>)
 
-    @Query("SELECT COUNT(*) FROM exam_families")
-    suspend fun countFamilies(): Int
+    @Query("SELECT COUNT(*) FROM organisations")
+    suspend fun countOrganisations(): Int
+
+    @Query("SELECT id FROM exam_families")
+    suspend fun getAllFamilyIds(): List<String>
 
     @Query("SELECT * FROM organisations ORDER BY name ASC")
     fun observeOrganisations(): Flow<List<OrganisationEntity>>
@@ -49,9 +52,6 @@ interface JobAlertDao {
 
     @Query("SELECT * FROM exam_families WHERE id = :id OR slug = :id LIMIT 1")
     suspend fun getFamilyByIdOrSlug(id: String): ExamFamilyEntity?
-
-    @Query("SELECT * FROM exam_families WHERE orgId = :orgId AND id != :excludeId AND active = 1 ORDER BY name ASC LIMIT 6")
-    suspend fun getRelatedFamilies(orgId: String, excludeId: String): List<ExamFamilyEntity>
 
     // --- Notices & Dates ---
     @Query("SELECT COUNT(*) FROM notices")
@@ -81,9 +81,6 @@ interface JobAlertDao {
     @Query("SELECT * FROM notices ORDER BY COALESCE(publishedAt, firstSeenAt) DESC")
     fun observeAllNotices(): Flow<List<NoticeEntity>>
 
-    @Query("SELECT * FROM notices WHERE familyId = :familyId ORDER BY COALESCE(publishedAt, firstSeenAt) DESC")
-    fun observeNoticesByFamily(familyId: String): Flow<List<NoticeEntity>>
-
     @Query("SELECT * FROM notices WHERE slug = :slug OR id = :slug LIMIT 1")
     suspend fun getNoticeBySlugOrId(slug: String): NoticeEntity?
 
@@ -97,16 +94,10 @@ interface JobAlertDao {
     fun observeAllDates(): Flow<List<NoticeDateEntity>>
 
     @Query("SELECT * FROM notice_dates WHERE noticeId = :noticeId ORDER BY eventDate ASC")
-    fun observeDatesForNotice(noticeId: String): Flow<List<NoticeDateEntity>>
-
-    @Query("SELECT * FROM notice_dates WHERE noticeId = :noticeId ORDER BY eventDate ASC")
     suspend fun getDatesForNotice(noticeId: String): List<NoticeDateEntity>
 
     @Query("SELECT * FROM notice_dates WHERE id = :dateId LIMIT 1")
     suspend fun getNoticeDateById(dateId: String): NoticeDateEntity?
-
-    @Query("SELECT * FROM notice_sources WHERE noticeId = :noticeId ORDER BY seenAt DESC")
-    fun observeSourcesForNotice(noticeId: String): Flow<List<NoticeSourceEntity>>
 
     @Query("SELECT * FROM notice_sources")
     fun observeAllNoticeSources(): Flow<List<NoticeSourceEntity>>
@@ -114,11 +105,8 @@ interface JobAlertDao {
     @Query("SELECT * FROM revisions ORDER BY id DESC LIMIT 40")
     fun observeRecentRevisions(): Flow<List<RevisionEntity>>
 
-    @Query("SELECT * FROM revisions WHERE familyId = :familyId ORDER BY id DESC LIMIT 30")
-    fun observeRevisionsForFamily(familyId: String): Flow<List<RevisionEntity>>
-
-    @Query("SELECT * FROM revisions WHERE noticeId = :noticeId ORDER BY id DESC LIMIT 30")
-    fun observeRevisionsForNotice(noticeId: String): Flow<List<RevisionEntity>>
+    @Query("DELETE FROM revisions WHERE id NOT IN (SELECT id FROM revisions ORDER BY id DESC LIMIT 200)")
+    suspend fun pruneRevisions()
 
     @Query("DELETE FROM notices WHERE id = :noticeId")
     suspend fun deleteNoticeById(noticeId: String)
@@ -134,12 +122,6 @@ interface JobAlertDao {
 
     @Query("DELETE FROM notice_dates WHERE confidence = 'reported' AND stage = 'notification'")
     suspend fun deleteUnverifiedNotificationDates()
-
-    @Query("UPDATE notice_dates SET noticeId = :targetNoticeId WHERE noticeId = :duplicateNoticeId")
-    suspend fun moveDatesToTarget(duplicateNoticeId: String, targetNoticeId: String)
-
-    @Query("UPDATE notice_sources SET noticeId = :targetNoticeId WHERE noticeId = :duplicateNoticeId")
-    suspend fun moveSourcesToTarget(duplicateNoticeId: String, targetNoticeId: String)
 
     @Transaction
     suspend fun mergeDuplicateNotice(duplicateId: String, targetId: String) {
@@ -170,8 +152,8 @@ interface JobAlertDao {
     @Insert
     suspend fun insertScanRun(run: ScanRunEntity)
 
-    @Query("SELECT * FROM scan_runs ORDER BY id DESC LIMIT 30")
-    fun observeRecentScanRuns(): Flow<List<ScanRunEntity>>
+    @Query("DELETE FROM scan_runs WHERE id NOT IN (SELECT id FROM scan_runs ORDER BY id DESC LIMIT 200)")
+    suspend fun pruneScanRuns()
 
     // --- Watches & OMR Bubble Picks ---
     @Query("SELECT * FROM watches ORDER BY active DESC, updatedAtMillis DESC")
@@ -179,9 +161,6 @@ interface JobAlertDao {
 
     @Query("SELECT * FROM watches")
     suspend fun getAllWatchesOnce(): List<WatchEntity>
-
-    @Query("SELECT * FROM watches WHERE id = :id LIMIT 1")
-    suspend fun getWatchById(id: String): WatchEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertWatch(watch: WatchEntity)
@@ -196,16 +175,10 @@ interface JobAlertDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAiBrief(brief: com.example.data.model.AiBriefCacheEntity)
 
-    @Query("DELETE FROM ai_brief_cache WHERE cacheKey = :cacheKey")
-    suspend fun deleteAiBriefByKey(cacheKey: String)
-
     // --- Cached AI Notification Cycle Forecasts ($0/mo quota saver) ---
     @Query("SELECT * FROM ai_cycle_forecast_cache WHERE cacheKey = :cacheKey LIMIT 1")
     suspend fun getAiCycleForecastByKey(cacheKey: String): com.example.data.model.AiCycleForecastCacheEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAiCycleForecast(forecast: com.example.data.model.AiCycleForecastCacheEntity)
-
-    @Query("DELETE FROM ai_cycle_forecast_cache WHERE cacheKey = :cacheKey")
-    suspend fun deleteAiCycleForecastByKey(cacheKey: String)
 }

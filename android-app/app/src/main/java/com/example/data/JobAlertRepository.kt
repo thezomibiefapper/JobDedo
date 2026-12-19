@@ -80,11 +80,17 @@ class JobAlertRepository(context: Context) {
     }
 
     suspend fun ensureSeeded() {
-        SeedData.seedIfEmpty(appContext, dao)
-        if (dao.countNotices() == 0) {
-            runCatching { ingestor.ingestBundledNewsFeed(appContext) }
+        seedMutex.withLock {
+            runCatching { SeedData.seedIfEmpty(appContext, dao) }
+            val prefs = appContext.getSharedPreferences("jobdedo_seed", Context.MODE_PRIVATE)
+            if (!prefs.getBoolean("bundled_feed_seeded_v1", false)) {
+                val res = runCatching { ingestor.ingestBundledNewsFeed(appContext) }
+                if (res.isSuccess) {
+                    prefs.edit().putBoolean("bundled_feed_seeded_v1", true).apply()
+                }
+            }
+            runCatching { ingestor.purgeNonJobDiscoveryNotices() }
         }
-        runCatching { ingestor.purgeNonJobDiscoveryNotices() }
     }
 
     val isNightMode: Flow<Boolean> = themePreferences.isNightMode
@@ -365,12 +371,13 @@ class JobAlertRepository(context: Context) {
             .map { n -> ReviewNoticeItemUi(n, (datesByNotice[n.id] ?: emptyList()).sortedBy { it.eventDate }) }
     }
 
-    // --- Hybrid feed sync (remote JSON feed first + direct on-device RSS/official portal fallback & hourly refresh) ---
+    // --- Hybrid internal sync (direct on-device official portal/RSS sync >= every 1h + optional read-only feed cache) ---
     suspend fun runRemoteFeedSync(
         onProgress: (String) -> Unit = {},
         allowDirectFallback: Boolean = true,
         forceDirect: Boolean = false
     ): ScanSummary {
+        ensureSeeded()
         return remoteSyncMutex.withLock {
             val primary = themePreferences.getRemoteCatalogUrlOnce().trim()
             val fallback = ThemePreferences.DEFAULT_FALLBACK_CATALOG_URL.trim()
@@ -384,6 +391,7 @@ class JobAlertRepository(context: Context) {
                 .distinct()
             var lastError: Exception? = null
             var remoteSummary: ScanSummary? = null
+            var remoteRespondedFresh = false
             var remoteGeneratedAt: String? = themePreferences.getLastRemoteGeneratedAt()
 
             for (url in urls) {
@@ -393,6 +401,7 @@ class JobAlertRepository(context: Context) {
                     when (val res = ingestor.syncRemoteCatalog(url, etag)) {
                         is CatalogSyncResult.NotModified -> {
                             themePreferences.putFeedCache(url, res.etag ?: etag, res.checkedAt)
+                            remoteRespondedFresh = true
                             remoteSummary = ScanSummary(1, 1, 0, 0, IstTime.formatScanTime())
                             break
                         }
@@ -402,6 +411,7 @@ class JobAlertRepository(context: Context) {
                                 remoteGeneratedAt = res.generatedAt
                                 themePreferences.setLastRemoteGeneratedAt(res.generatedAt)
                             }
+                            remoteRespondedFresh = true
                             remoteSummary = ScanSummary(1, 1, res.seen, res.added, IstTime.formatScanTime())
                             break
                         }
@@ -417,7 +427,7 @@ class JobAlertRepository(context: Context) {
             val nowMs = System.currentTimeMillis()
             val lastDirectMs = themePreferences.getLastDirectScanMillis()
             val directAgeMs = if (lastDirectMs > 0L) nowMs - lastDirectMs else Long.MAX_VALUE
-            val remoteStale = isRemoteFeedStale(remoteGeneratedAt)
+            val remoteStale = !remoteRespondedFresh && isRemoteFeedStale(remoteGeneratedAt)
             val shouldRunDirect = allowDirectFallback && (
                 (remoteSummary == null && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
                     (forceDirect && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
@@ -427,6 +437,8 @@ class JobAlertRepository(context: Context) {
 
             if (shouldRunDirect) {
                 onProgress("Checking official govt portals directly…")
+                // Record attempt timestamp upfront so total outages respect cooldown instead of hammering 28 portals every 15m.
+                themePreferences.setLastDirectScanMillis(System.currentTimeMillis())
                 val directResult = try {
                     ingestor.scanEnabledFeeds(
                         budgetMillis = if (forceDirect) MANUAL_DIRECT_BUDGET_MS else BACKGROUND_DIRECT_BUDGET_MS,
@@ -440,7 +452,6 @@ class JobAlertRepository(context: Context) {
                     null
                 }
                 if (directResult != null && directResult.sourcesSucceeded > 0) {
-                    themePreferences.setLastDirectScanMillis(System.currentTimeMillis())
                     val combined = ScanSummary(
                         sourcesChecked = (remoteSummary?.sourcesChecked ?: 0) + directResult.sourcesChecked,
                         sourcesSucceeded = (remoteSummary?.sourcesSucceeded ?: 0) + directResult.sourcesSucceeded,
@@ -450,10 +461,12 @@ class JobAlertRepository(context: Context) {
                     )
                     val labelPrefix = if (remoteSummary == null) "Direct sync" else "Live"
                     themePreferences.setLastScanLabel("$labelPrefix · ${combined.completedAtIst}")
+                    runCatching { dao.pruneScanRuns(); dao.pruneRevisions() }
                     return@withLock combined
                 }
             }
 
+            runCatching { dao.pruneScanRuns(); dao.pruneRevisions() }
             val finalRemote = remoteSummary
             if (finalRemote != null) {
                 val label = if (finalRemote.itemsSeen == 0 && finalRemote.itemsNew == 0) {
@@ -468,9 +481,6 @@ class JobAlertRepository(context: Context) {
             throw lastError ?: IOException("No feed URL configured and direct scan unavailable")
         }
     }
-
-    suspend fun runLiveFeedScan(onProgress: (String) -> Unit = {}): ScanSummary =
-        runRemoteFeedSync(onProgress = onProgress, allowDirectFallback = true, forceDirect = true)
 
     private fun isRemoteFeedStale(generatedAt: String?): Boolean {
         if (generatedAt.isNullOrBlank()) return true
@@ -787,6 +797,7 @@ class JobAlertRepository(context: Context) {
     }
 
     companion object {
+        private val seedMutex = Mutex()
         private val remoteSyncMutex = Mutex()
         private const val REMOTE_STALE_MINUTES = 45L
         private const val DIRECT_SCAN_INTERVAL_MS = 60L * 60L * 1000L

@@ -7,10 +7,7 @@ import androidx.core.content.FileProvider
 import com.example.data.model.DeadlineRowUi
 import java.io.File
 import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
 import java.time.ZoneOffset
-import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
 object IcsExporter {
@@ -18,6 +15,8 @@ object IcsExporter {
     private val icsStampFmt = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC)
 
     private fun escapeIcs(raw: String): String = raw
+        .replace("\r\n", "\n")
+        .replace("\r", " ")
         .replace("\\", "\\\\")
         .replace("\n", "\\n")
         .replace(",", "\\,")
@@ -83,8 +82,8 @@ object IcsExporter {
 
     fun openAddToAndroidCalendar(context: Context, deadline: DeadlineRowUi): Boolean {
         val date = IstTime.parseIsoDate(deadline.eventDateIso) ?: return false
-        val startMillis = ZonedDateTime.of(date, LocalTime.of(9, 0), IstTime.ZONE).toInstant().toEpochMilli()
-        val endMillis = ZonedDateTime.of(date, LocalTime.of(10, 0), IstTime.ZONE).toInstant().toEpochMilli()
+        val startMillis = date.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+        val endMillis = date.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
         return runCatching {
             val intent = Intent(Intent.ACTION_INSERT).apply {
                 data = CalendarContract.Events.CONTENT_URI

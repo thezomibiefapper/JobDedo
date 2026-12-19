@@ -787,7 +787,7 @@ fun StudentToolsScreen(
             }
         }
 
-        // Clean Play Store independence footer (without dev/RSS slop)
+        // Independence disclaimer footer
         item(key = "independence_footer") {
             Text(
                 text = "JobDedo is an independent student utility and is not affiliated with UPSC, SSC, NTA, IBPS, RRB, or any government body. Always confirm final dates and relaxations on the official notification.",

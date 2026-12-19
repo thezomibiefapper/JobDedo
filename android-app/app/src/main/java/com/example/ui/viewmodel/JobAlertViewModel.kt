@@ -655,10 +655,11 @@ class JobAlertViewModel(
 
     fun toggleBookmark(request: ReminderSheetRequest) {
         val existing = watches.value.firstOrNull { w ->
-            w.active && (
-                (!request.noticeId.isNullOrBlank() && w.noticeId == request.noticeId) ||
-                    w.familyId == request.familyId
-                )
+            w.active && if (!request.noticeId.isNullOrBlank()) {
+                w.noticeId == request.noticeId
+            } else {
+                w.noticeId.isNullOrBlank() && w.familyId == request.familyId
+            }
         }
         if (existing != null) {
             viewModelScope.launch {
@@ -767,7 +768,8 @@ class JobAlertViewModel(
                     displayName = displayName.orEmpty(),
                     photoUrl = photoUrl,
                     profile = studentProfile.value,
-                    extraSavedTitle = pendingReq?.title
+                    extraSavedTitle = pendingReq?.title,
+                    incrementSignIn = true
                 )
             }
             if (GoogleSheetLeadSync.isOwnerAdmin(email)) {
@@ -822,13 +824,15 @@ class JobAlertViewModel(
         displayName: String,
         photoUrl: String?,
         profile: StudentProfile,
-        extraSavedTitle: String? = null
+        extraSavedTitle: String? = null,
+        incrementSignIn: Boolean = false
     ) {
         val savedRes = repository.cloudSync.upsertUserProfile(
             email = email,
             displayName = displayName,
             photoUrl = photoUrl,
-            profile = profile
+            profile = profile,
+            incrementSignIn = incrementSignIn
         )
         val savedDoc = savedRes.getOrNull() ?: return
         val cfg = repository.cloudSync.getSheetSyncConfig().getOrNull()
@@ -923,7 +927,8 @@ class JobAlertViewModel(
                     dobIso = profile.dobIso.orEmpty(),
                     signInCount = 1L,
                     signedInAtIst = "${IstTime.today()} ${IstTime.formatScanTime()}"
-                )
+                ),
+                googleIdToken = com.example.data.cloud.lastGoogleIdToken
             )
             _isTestingSheet.value = false
             if (pushRes.isSuccess) {
@@ -977,10 +982,33 @@ class JobAlertViewModel(
         cloudObserverJob = null
         _isSigningIn.value = false
         _registeredUsers.value = emptyList()
+        _ownerWebhookUrl.value = ""
+        _ownerSheetEnabled.value = false
+        _pendingBookmarkRequest.value = null
+        _aiBriefState.value = AiBriefUiState.Idle
+        _cycleForecastState.value = CycleForecastUiState.Idle
         _cloudSyncState.value = CloudSyncUiState(
             isSignedIn = false,
             statusText = "Local-only mode · Sign in with Google to back up watches"
         )
+    }
+
+    fun deleteCloudAccountAndData(onComplete: (Boolean) -> Unit = {}) {
+        viewModelScope.launch {
+            _cloudSyncState.update { it.copy(isSyncing = true, lastError = null) }
+            val res = repository.cloudSync.deleteUserAccountAndData()
+            if (res.isSuccess) {
+                com.example.data.cloud.lastGoogleIdToken = null
+                onUserSignedOut()
+                showToast("Account and cloud data deleted")
+                onComplete(true)
+            } else {
+                val msg = res.exceptionOrNull()?.localizedMessage ?: "Sign in again to delete your account"
+                _cloudSyncState.update { it.copy(isSyncing = false, lastError = msg) }
+                showToast(msg)
+                onComplete(false)
+            }
+        }
     }
 
     fun syncCloudNow() {

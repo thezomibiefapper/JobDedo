@@ -33,10 +33,13 @@ object AdmitCardRenderer {
             val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
             val safeFile = payload.rollNo.replace(Regex("[^a-zA-Z0-9_-]"), "_").take(40)
             val file = File(exportDir, "jobdedo_admit_${safeFile}.png")
-            FileOutputStream(file).use { out ->
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+            try {
+                FileOutputStream(file).use { out ->
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+                }
+            } finally {
+                bitmap.recycle()
             }
-            bitmap.recycle()
 
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
             val intent = Intent(Intent.ACTION_SEND).apply {

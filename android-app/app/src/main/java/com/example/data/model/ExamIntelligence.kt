@@ -181,7 +181,7 @@ object ExamIntelligenceCatalog {
                 t.contains("medical") || t.contains("nursing") || t.contains("neet") || t.contains("aiims") || t.contains("norcet") || t.contains("jipmer") || t.contains("esic") ->
                 ExamRoleArchetype.MEDICAL
             id in setOf("ugc-net", "ctet", "cuet-ug", "cuet-pg", "kvs-nvs-emrs", "iit-nit-faculty", "state-tet") ||
-                t.contains("teacher") || t.contains("net") || t.contains("cuet") || t.contains("professor") || t.contains("kvs") || t.contains("tet") ->
+                t.contains("teacher") || Regex("""\bnet\b""").containsMatchIn(t) || t.contains("cuet") || t.contains("professor") || t.contains("kvs") || Regex("""\btet\b""").containsMatchIn(t) ->
                 ExamRoleArchetype.ACADEMIA
             id in setOf(
                 "upsc-cse", "uppsc", "mppsc", "rpsc", "gpsc", "tnpsc", "appsc", "tgpsc", "keralapsc",
@@ -1465,7 +1465,7 @@ object ExamIntelligenceCatalog {
                     specialRequirements = listOf("No active backlogs at the time of joining; apply only on official career portals.")
                 ),
                 pattern = listOf(
-                    ExamStagePattern("Foundation & Aptitude Test", "Numerical + Verbal + Reasoning", "65–75 min", "Adaptive / Fixed", "None"),
+                    ExamStagePattern("Foundation & Aptitude Test", "Numerical + Verbal + Reasoning", "Adaptive / Fixed", "65–75 min", "None"),
                     ExamStagePattern("Hands-on Coding & Technical Interview", "DSA + Projects", "2 Coding Qs + Panel", "90 min", "None")
                 ),
                 syllabusUnits = listOf(

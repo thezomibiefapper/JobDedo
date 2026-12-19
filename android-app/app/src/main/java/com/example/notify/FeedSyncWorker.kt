@@ -10,9 +10,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Remote-only periodic feed sync executed via WorkManager (no FCM, no foreground service,
- * no on-device scraping). Periodic timing is best-effort under Doze/App Standby/OEM limits;
- * foreground open/refresh runs immediately.
+ * Hybrid periodic feed sync executed internally via WorkManager (no FCM, no Play Store updates,
+ * no foreground service). Pulls the latest read-only remote feed when reachable and falls back to
+ * direct on-device official portal / RSS fetching when remote is stale (>=45m) or unreachable, or
+ * every 60m. Periodic timing is best-effort under Doze/App Standby/OEM limits; foreground open
+ * triggers an immediate check.
  */
 class FeedSyncWorker(
     appContext: Context,
@@ -21,14 +23,14 @@ class FeedSyncWorker(
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         try {
             val repo = JobAlertRepository(applicationContext)
-            runCatching { repo.ensureSeeded() }
+            repo.ensureSeeded()
             repo.runRemoteFeedSync()
             Result.success()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w("FeedSyncWorker", "remote feed sync failed (attempt ${runAttemptCount + 1})")
-            if (runAttemptCount < 3) Result.retry() else Result.failure()
+            Log.w("FeedSyncWorker", "feed sync failed (attempt ${runAttemptCount + 1})")
+            if (runAttemptCount < 2) Result.retry() else Result.failure()
         }
     }
 }

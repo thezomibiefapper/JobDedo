@@ -33,9 +33,15 @@ object SeedData {
     ]""".trimIndent()
 
     suspend fun seedIfEmpty(context: Context, dao: JobAlertDao) {
-        // 1. Load & upsert all 94 Organisations, 127 Exam/Job Families, and 71 Sources from bundled catalog_v2.json
-        val rawJson = context.assets.open("catalog_v2.json").bufferedReader().use { it.readText() }
-        val root = JSONObject(rawJson)
+        // 1. Load & upsert Organisations, Exam/Job Families, and 72 Sources from bundled catalog_v2.json
+        //    only once per catalog_commit (or when tables are empty), avoiding repeat JSON parses on every sync.
+        val prefs = context.getSharedPreferences("jobdedo_seed", Context.MODE_PRIVATE)
+        val hasOrgs = dao.countOrganisations() > 0
+        val seededCommit = prefs.getString("catalog_commit", null)
+        if (!hasOrgs || seededCommit == null) {
+            val rawJson = context.assets.open("catalog_v2.json").bufferedReader().use { it.readText() }
+            val root = JSONObject(rawJson)
+            val catalogCommit = root.optString("source_commit", "v2")
 
         val orgsArr = root.getJSONArray("organisations")
         val orgs = ArrayList<OrganisationEntity>(orgsArr.length())
@@ -95,6 +101,8 @@ object SeedData {
             )
         }
         dao.insertSources(sources)
+            prefs.edit().putString("catalog_commit", catalogCommit).apply()
+        }
 
         // 2. Purge any legacy placeholder / fabricated sample notices immediately - zero fake jobs!
         dao.deleteSampleNotices()
@@ -362,7 +370,7 @@ object SeedData {
                 slug = "sbi-rajbhasha-adhikari-sco-2026-official",
                 title = "SBI Rajbhasha Adhikari (Specialist Cadre Officer JMGS-I) 2026",
                 kind = "job",
-                officialUrl = "https://sbi.bank.in/web/careers/current-openings",
+                officialUrl = "https://sbi.bank.in/web/careers",
                 summary = "Official SBI CRPD notification (CRPD/SCO/2026-27/32) for 21 regular Rajbhasha Adhikari posts. Online registration closes Dec 20, 2026; test tentatively in Jan 2027.",
                 publishedAt = "2026-11-30",
                 sourceId = "sbi",
@@ -380,7 +388,7 @@ object SeedData {
                 slug = "sbi-sco-circle-defence-capf-advisor-2026-official",
                 title = "SBI Specialist Cadre Officer (Circle Defence & CAPF Advisor) 2026",
                 kind = "job",
-                officialUrl = "https://sbi.bank.in/web/careers/current-openings",
+                officialUrl = "https://sbi.bank.in/web/careers",
                 summary = "Official SBI CRPD engagement (CRPD/SCO/2026-27/33) for Circle Defence Banking Advisor & Circle Advisor (CAPF). Last date to apply online: Dec 31, 2026.",
                 publishedAt = "2026-12-10",
                 sourceId = "sbi",
@@ -425,8 +433,8 @@ object SeedData {
             NoticeDateEntity("01950002-0000-7000-8000-000000000023", "01950001-0000-7000-8000-000000000012", "exam", "2027-09-19", "day", "official", "upsc", "https://upsc.gov.in/", "UPSC CDS (II) 2027 written examination.", false, "2026-12-13T06:00:00Z"),
             NoticeDateEntity("01950002-0000-7000-8000-000000000027", "01950001-0000-7000-8000-000000000013", "application_end", "2026-12-24", "day", "official", "rbi", "https://www.rbi.org.in/", "RBI Grade 'A' (DR) General online application & fee closes (6:00 PM IST).", false, "2026-12-13T06:00:00Z"),
             NoticeDateEntity("01950002-0000-7000-8000-000000000028", "01950001-0000-7000-8000-000000000013", "exam", "2027-01-18", "day", "official", "rbi", "https://www.rbi.org.in/", "RBI Grade 'A' (DR) General Online Exam (Paper I & II).", false, "2026-12-13T06:00:00Z"),
-            NoticeDateEntity("01950002-0000-7000-8000-000000000029", "01950001-0000-7000-8000-000000000014", "application_end", "2026-12-20", "day", "official", "sbi", "https://sbi.bank.in/web/careers/current-openings", "SBI Rajbhasha Adhikari (CRPD/SCO/2026-27/32) last date to apply.", false, "2026-12-13T06:00:00Z"),
-            NoticeDateEntity("01950002-0000-7000-8000-000000000030", "01950001-0000-7000-8000-000000000015", "application_end", "2026-12-31", "day", "official", "sbi", "https://sbi.bank.in/web/careers/current-openings", "SBI CDBA & CAPF Advisor (CRPD/SCO/2026-27/33) last date to apply.", false, "2026-12-13T06:00:00Z")
+            NoticeDateEntity("01950002-0000-7000-8000-000000000029", "01950001-0000-7000-8000-000000000014", "application_end", "2026-12-20", "day", "official", "sbi", "https://sbi.bank.in/web/careers", "SBI Rajbhasha Adhikari (CRPD/SCO/2026-27/32) last date to apply.", false, "2026-12-13T06:00:00Z"),
+            NoticeDateEntity("01950002-0000-7000-8000-000000000030", "01950001-0000-7000-8000-000000000015", "application_end", "2026-12-31", "day", "official", "sbi", "https://sbi.bank.in/web/careers", "SBI CDBA & CAPF Advisor (CRPD/SCO/2026-27/33) last date to apply.", false, "2026-12-13T06:00:00Z")
         )
         dao.upsertNoticeDates(verifiedDates)
 

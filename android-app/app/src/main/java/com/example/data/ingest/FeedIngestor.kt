@@ -11,6 +11,7 @@ import com.example.data.model.RevisionEntity
 import com.example.data.model.ScanRunEntity
 import com.example.data.model.SourceEntity
 import com.example.notify.IstTime
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -66,12 +67,7 @@ data class ScanSummary(
 )
 
 class FeedIngestor(private val dao: JobAlertDao) {
-    private val client = OkHttpClient.Builder()
-        .connectTimeout(10, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
-        .callTimeout(20, TimeUnit.SECONDS)
-        .followRedirects(true)
-        .build()
+    private val client: OkHttpClient get() = sharedClient
 
     suspend fun purgeNonJobDiscoveryNotices() {
         val reported = dao.getReportedNotices()
@@ -322,7 +318,8 @@ class FeedIngestor(private val dao: JobAlertDao) {
                             )
                         )
                     } else if (response.isSuccessful) {
-                        val body = response.body?.string().orEmpty().take(2 * 1024 * 1024)
+                        val stream = response.body?.byteStream() ?: continue
+                        val body = AndroidFeedContract.readBoundedUtf8(stream, 2 * 1024 * 1024)
                         val candidates = parseRssOrAtom(body).take(25)
                         var addedForSource = 0
                         for (c in candidates) {
@@ -361,6 +358,8 @@ class FeedIngestor(private val dao: JobAlertDao) {
                         recordSourceError(source, startedAt, finishedAt, code, "HTTP $code")
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 recordSourceError(
                     source,
@@ -411,7 +410,8 @@ class FeedIngestor(private val dao: JobAlertDao) {
                             )
                         )
                     } else if (response.isSuccessful) {
-                        val html = response.body?.string().orEmpty().take(2 * 1024 * 1024)
+                        val stream = response.body?.byteStream() ?: continue
+                        val html = AndroidFeedContract.readBoundedUtf8(stream, 2 * 1024 * 1024)
                         val candidates = extractOfficialHtmlNotices(html, source.homepage).take(15)
                         var added = 0
                         for (c in candidates) {
@@ -447,6 +447,8 @@ class FeedIngestor(private val dao: JobAlertDao) {
                         recordSourceError(source, startedAt, finishedAt, code, "HTTP $code")
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 recordSourceError(source, startedAt, IstTime.nowIsoUtc(), null, e.message?.take(120) ?: "Portal unreachable")
             }
@@ -571,6 +573,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
             officialDomains = ALL_OFFICIAL_DOMAINS_CSV,
             notes = "Verified static JSON feed"
         )
+        val validFamilies = dao.getAllFamilyIds().toSet()
         var added = 0
         for (i in 0 until arr.length()) {
             val obj = arr.optJSONObject(i) ?: continue
@@ -670,7 +673,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
                 structuredDates = parsedDates,
                 preVerifiedOfficial = isPreVerified
             )
-            if (ingestCandidate(pseudoSource, candidate)) {
+            if (runCatching { ingestCandidate(pseudoSource, candidate, validFamilies) }.getOrDefault(false)) {
                 added++
             }
         }
@@ -696,25 +699,15 @@ class FeedIngestor(private val dao: JobAlertDao) {
 
         for (m in anchorRegex.findAll(cleanedHtml)) {
             val rawHref = m.groupValues[1].trim()
-            if (rawHref.startsWith("javascript:", ignoreCase = true) ||
-                rawHref.startsWith("mailto:", ignoreCase = true) ||
-                rawHref.startsWith("tel:", ignoreCase = true)
-            ) {
-                continue
-            }
             val text = ExamNormalizer.cleanText(m.groupValues[2], 160)
             if (text.length < 18) continue
             val lower = text.lowercase(Locale.ROOT)
             if (blockedLinkText.any { lower.contains(it) }) continue
             if (examKeywords.none { lower.contains(it) }) continue
-            val resolved = when {
-                rawHref.startsWith("http://") || rawHref.startsWith("https://") -> rawHref
-                rawHref.startsWith("/") -> {
-                    val hostRoot = Regex("""^(https?://[^/]+)""").find(baseUrl)?.groupValues?.get(1) ?: baseTrim
-                    "$hostRoot$rawHref"
-                }
-                else -> "$baseTrim/$rawHref"
-            }
+            val resolved = runCatching {
+                URI(baseUrl).resolve(rawHref).toString()
+            }.getOrNull() ?: continue
+            if (!AndroidFeedContract.isSafeHttpUrl(resolved)) continue
             if (seen.add("$resolved|$lower")) {
                 results += FeedCandidate(
                     title = text,
@@ -756,7 +749,11 @@ class FeedIngestor(private val dao: JobAlertDao) {
         )
     }
 
-    private suspend fun ingestCandidate(source: SourceEntity, candidate: FeedCandidate): Boolean {
+    private suspend fun ingestCandidate(
+        source: SourceEntity,
+        candidate: FeedCandidate,
+        validFamilies: Set<String>? = null
+    ): Boolean {
         val cleanTitle = ExamNormalizer.cleanText(candidate.title, 180)
         if (cleanTitle.length < 6 || candidate.url.isBlank()) return false
 
@@ -785,7 +782,12 @@ class FeedIngestor(private val dao: JobAlertDao) {
         }
 
         val (detectedFamilyId, paperTag) = ExamNormalizer.identifyFamilyAndPaper(cleanTitle, source.id)
-        val familyId = candidate.familyIdOverride ?: detectedFamilyId
+        val rawFamilyId = candidate.familyIdOverride ?: detectedFamilyId
+        val familyId = if (validFamilies != null && rawFamilyId !in validFamilies) {
+            if ("unmatched" in validFamilies) "unmatched" else return false
+        } else {
+            rawFamilyId
+        }
 
         // Check URL or Jaro-Winkler fuzzy match within the same family.
         // Avoid collapsing distinct notices that share a generic conducting-body homepage URL.
@@ -868,21 +870,23 @@ class FeedIngestor(private val dao: JobAlertDao) {
                         dateChanged = true
                     } else {
                         conflictFound = true
-                        dao.insertRevision(
-                            RevisionEntity(
-                                entity = "notice_date",
-                                entityId = sameStage.id,
-                                noticeId = existing.id,
-                                familyId = existing.familyId,
-                                noticeTitle = existing.title,
-                                noticeSlug = existing.slug,
-                                field = "${ed.stage} (reported conflict)",
-                                oldValue = sameStage.eventDate,
-                                newValue = iso,
-                                sourceId = source.id,
-                                changedAt = nowIst
+                        if (!existing.dateConflict) {
+                            dao.insertRevision(
+                                RevisionEntity(
+                                    entity = "notice_date",
+                                    entityId = sameStage.id,
+                                    noticeId = existing.id,
+                                    familyId = existing.familyId,
+                                    noticeTitle = existing.title,
+                                    noticeSlug = existing.slug,
+                                    field = "${ed.stage} (reported conflict)",
+                                    oldValue = sameStage.eventDate,
+                                    newValue = iso,
+                                    sourceId = source.id,
+                                    changedAt = nowIst
+                                )
                             )
-                        )
+                        }
                     }
                 } else if (isOfficialSource && dateConfidence == "official" && sameStage.confidence != "official") {
                     dao.upsertNoticeDate(
@@ -1011,7 +1015,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
             while (eventType != XmlPullParser.END_DOCUMENT) {
                 when (eventType) {
                     XmlPullParser.START_TAG -> {
-                        val tag = parser.name.lowercase()
+                        val tag = parser.name.lowercase(Locale.ROOT)
                         when (tag) {
                             "item", "entry" -> {
                                 inItem = true
@@ -1024,9 +1028,12 @@ class FeedIngestor(private val dao: JobAlertDao) {
                             }
                             "title" -> if (inItem) title = safeNextText(parser)
                             "link" -> if (inItem) {
+                                val rel = parser.getAttributeValue(null, "rel").orEmpty()
                                 val href = parser.getAttributeValue(null, "href")
                                 val text = safeNextText(parser)
-                                if (link.isBlank()) link = (href ?: text).trim()
+                                val chosen = (href ?: text).trim()
+                                val isAlternate = rel.isBlank() || rel.equals("alternate", ignoreCase = true)
+                                if (chosen.isNotBlank() && (link.isBlank() || isAlternate)) link = chosen
                             }
                             "description", "summary" -> if (inItem && desc.isBlank()) {
                                 desc = safeNextText(parser)
@@ -1046,7 +1053,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
                         }
                     }
                     XmlPullParser.END_TAG -> {
-                        val tag = parser.name.lowercase()
+                        val tag = parser.name.lowercase(Locale.ROOT)
                         if ((tag == "item" || tag == "entry") && inItem) {
                             inItem = false
                             if (title.isNotBlank() && link.isNotBlank()) {
@@ -1097,6 +1104,15 @@ class FeedIngestor(private val dao: JobAlertDao) {
     }.getOrDefault(false)
 
     companion object {
+        private val sharedClient: OkHttpClient by lazy {
+            OkHttpClient.Builder()
+                .connectTimeout(10, TimeUnit.SECONDS)
+                .readTimeout(15, TimeUnit.SECONDS)
+                .callTimeout(20, TimeUnit.SECONDS)
+                .followRedirects(true)
+                .build()
+        }
+
         private val lastStaticJsonEtag = java.util.concurrent.ConcurrentHashMap<String, String>()
 
         private val IST_HUMAN_DATE_FMT: DateTimeFormatter =

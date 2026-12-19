@@ -25,20 +25,22 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.BookmarkAdded
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -48,6 +50,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -312,6 +315,7 @@ fun GoogleAccountBottomSheet(
     onSignInWithGoogle: () -> Unit,
     onContinueGuestBookmark: (() -> Unit)?,
     onSignOutGoogle: () -> Unit,
+    onDeleteAccount: () -> Unit,
     onSyncWatchesNow: () -> Unit,
     onRefreshOwnerUsers: () -> Unit,
     onSaveAndTestSheetWebhook: (String) -> Unit,
@@ -327,6 +331,7 @@ fun GoogleAccountBottomSheet(
 
     var webhookInput by remember(ownerWebhookUrl) { mutableStateOf(ownerWebhookUrl) }
     var sheetSetupExpanded by remember(ownerWebhookUrl) { mutableStateOf(ownerWebhookUrl.isBlank()) }
+    var showDeleteConfirm by remember { mutableStateOf(false) }
 
     LaunchedEffect(isOwner) {
         if (isOwner) onRefreshOwnerUsers()
@@ -495,7 +500,7 @@ fun GoogleAccountBottomSheet(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "Uses your name & Gmail only. Zero spam.",
+                        text = "Syncs name, email, saved exams & eligibility profile to your account.",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.inkMuted
                     )
@@ -666,13 +671,50 @@ fun GoogleAccountBottomSheet(
                                     horizontalArrangement = Arrangement.Center,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                                 ) {
-                                    Icon(Icons.Filled.Logout, contentDescription = null, tint = colors.stampRed, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = colors.stampRed, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(6.dp))
                                     Text("Sign out", style = MaterialTheme.typography.labelLarge, color = colors.stampRed)
                                 }
                             }
                         }
+                        Spacer(Modifier.height(8.dp))
+                        TextButton(
+                            onClick = { showDeleteConfirm = true },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("account_sheet_delete_account_btn")
+                        ) {
+                            Icon(Icons.Filled.DeleteOutline, contentDescription = null, tint = colors.stampRed, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Delete account & cloud data", style = MaterialTheme.typography.labelMedium, color = colors.stampRed)
+                        }
                     }
+                }
+
+                if (showDeleteConfirm) {
+                    AlertDialog(
+                        onDismissRequest = { showDeleteConfirm = false },
+                        title = { Text("Delete account & cloud data?") },
+                        text = {
+                            Text("This permanently deletes your JobDedo account and synced watches from Firestore. Local exam data on this device stays unaffected.")
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    showDeleteConfirm = false
+                                    onDeleteAccount()
+                                    onDismiss()
+                                }
+                            ) {
+                                Text("Delete permanently", color = colors.stampRed)
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { showDeleteConfirm = false }) {
+                                Text("Cancel")
+                            }
+                        }
+                    )
                 }
 
                 // Owner-Only Google Sheet Lead Sync Panel (prabhatsingh1020@gmail.com)
