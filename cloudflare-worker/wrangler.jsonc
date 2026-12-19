@@ -1,0 +1,29 @@
+{
+  "name": "jobdedo-data",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jobdedo-data",
+      "database_id": "<D1_DATABASE_ID>",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    // UTC. 3 triggers total (free plan allows 5 per account).
+    // For initial rollout, omit/comment triggers until snapshots are bootstrapped via manual Refresh data.
+    "crons": [
+      "*/5 * * * *",                 // fast lane
+      "3,13,23,33,43,53 * * * *",    // enrichment lane
+      "7 * * * *"                    // full lane
+    ]
+  },
+  "vars": {
+    "GITHUB_REPO": "<GITHUB_OWNER>/<GITHUB_REPO>",
+    "GITHUB_REF": "main",
+    "FAST_WORKFLOW": "fast-watch.yml",
+    "ENRICH_WORKFLOW": "enrich.yml",
+    "FULL_WORKFLOW": "refresh-data.yml"
+  }
+}

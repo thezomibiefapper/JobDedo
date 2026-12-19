@@ -240,10 +240,13 @@ def test_snapshot_writes_targets_once_and_respects_rate_limits(env):
     run(env)
     never = lambda root, rel: None  # noqa: E731 - "never committed before"
     first = rn.run_snapshot(repo, data, NOW, commit_time=never)
-    assert rn.ANDROID_REL in first["android"] and rn.WEB_FALLBACK_REL in first["web"]
+    assert rn.ANDROID_REL in first["android"] and rn.ANDROID_FEED_REL in first["android"] and rn.WEB_FALLBACK_REL in first["web"]
     assert "website/src/data/generated/curated.fallback.json" in first["web"]
     android = json.loads((repo / rn.ANDROID_REL).read_text())
     assert android["items"][0]["id"] == "upsc-notification-abc"
+    android_feed = json.loads((repo / rn.ANDROID_FEED_REL).read_text())
+    assert android_feed["schemaVersion"] == 1
+    assert any(it["item_type"] == "official_notice" for it in android_feed["items"])
     fb = json.loads((repo / rn.WEB_FALLBACK_REL).read_text())
     assert len(fb["notices"]) <= 60 and fb["contentHash"] == load(data)["contentHash"]
     again = rn.run_snapshot(repo, data, NOW, commit_time=never)
@@ -253,7 +256,7 @@ def test_snapshot_writes_targets_once_and_respects_rate_limits(env):
         news=lambda p, n, **k: dict(fake_news(p, n), contentHash="news-hash-2"))
     recent = lambda root, rel: NOW + HOUR  # noqa: E731 - file was committed 1 hour ago
     limited = rn.run_snapshot(repo, data, NOW + 2 * HOUR, commit_time=recent)
-    assert limited["android"] == [] and limited["web"] == [] and len(limited["skipped"]) == 3
+    assert limited["android"] == [] and limited["web"] == [] and len(limited["skipped"]) == 4
     forced = rn.run_snapshot(repo, data, NOW + 2 * HOUR, commit_time=recent, force=True)
     assert forced["android"] and forced["web"]
     later = rn.run_snapshot(repo, data, NOW + 20 * HOUR, commit_time=lambda root, rel: NOW)

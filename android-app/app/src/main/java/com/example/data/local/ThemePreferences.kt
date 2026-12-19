@@ -6,6 +6,8 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.BuildConfig
+import com.example.data.ingest.AndroidFeedContract
 import com.example.data.model.ExamSkillDomain
 import com.example.data.model.QualificationLevel
 import com.example.data.model.ReservationCategory
@@ -13,6 +15,7 @@ import com.example.data.model.StudentProfile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import org.json.JSONObject
 
 private val Context.dataStore by preferencesDataStore(name = "jobalert_prefs")
 
@@ -26,6 +29,7 @@ class ThemePreferences(private val context: Context) {
     private val keyHomeState = stringPreferencesKey("student_home_state")
     private val keyCompletedSyllabus = stringSetPreferencesKey("completed_syllabus_units")
     private val keyRemoteCatalogUrl = stringPreferencesKey("remote_json_catalog_url")
+    private val keyFeedEtagCacheJson = stringPreferencesKey("feed_etag_cache_json")
     private val keyOperatorMode = booleanPreferencesKey("operator_desk_mode")
     private val keyOnboardingDone = booleanPreferencesKey("onboarding_done_v2")
     private val keyPrimaryTargetFamily = stringPreferencesKey("primary_target_family_id")
@@ -148,12 +152,56 @@ class ThemePreferences(private val context: Context) {
         context.dataStore.edit { it[keyRemoteCatalogUrl] = url.trim() }
     }
 
+    suspend fun getFeedCache(url: String): Pair<String?, String?> {
+        val raw = context.dataStore.data.first()[keyFeedEtagCacheJson].orEmpty()
+        if (raw.isBlank()) return null to null
+        return runCatching {
+            val root = JSONObject(raw)
+            val entry = root.optJSONObject(url) ?: return@runCatching null to null
+            val etag = AndroidFeedContract.cleanEtag(entry.optString("etag"))
+            val checkedAt = entry.optString("checkedAt").takeIf { it.isNotBlank() && it != "null" }
+            etag to checkedAt
+        }.getOrElse {
+            context.dataStore.edit { prefs -> prefs.remove(keyFeedEtagCacheJson) }
+            null to null
+        }
+    }
+
+    suspend fun putFeedCache(url: String, etag: String?, checkedAt: String?) {
+        val cleanUrl = url.trim()
+        if (cleanUrl.isEmpty()) return
+        context.dataStore.edit { prefs ->
+            val root = runCatching {
+                val raw = prefs[keyFeedEtagCacheJson].orEmpty()
+                if (raw.isBlank()) JSONObject() else JSONObject(raw)
+            }.getOrElse { JSONObject() }
+
+            val entry = JSONObject()
+            AndroidFeedContract.cleanEtag(etag)?.let { entry.put("etag", it) }
+            checkedAt?.takeIf { it.isNotBlank() }?.let { entry.put("checkedAt", it) }
+            root.remove(cleanUrl)
+            root.put(cleanUrl, entry)
+
+            val keys = mutableListOf<String>()
+            val iter = root.keys()
+            while (iter.hasNext()) keys.add(iter.next())
+            while (keys.size > AndroidFeedContract.MAX_CACHE_ENTRIES) {
+                val oldest = keys.removeAt(0)
+                root.remove(oldest)
+            }
+            prefs[keyFeedEtagCacheJson] = root.toString()
+        }
+    }
+
     suspend fun setOperatorMode(enabled: Boolean) {
         context.dataStore.edit { it[keyOperatorMode] = enabled }
     }
 
     companion object {
-        const val DEFAULT_REMOTE_CATALOG_URL =
-            "https://raw.githubusercontent.com/thezomibiefapper/JobDedo/main/android-app/app/src/main/assets/news_feed.json"
+        val DEFAULT_REMOTE_CATALOG_URL: String
+            get() = BuildConfig.FEED_URL
+
+        val DEFAULT_FALLBACK_CATALOG_URL: String
+            get() = BuildConfig.FEED_FALLBACK_URL
     }
 }

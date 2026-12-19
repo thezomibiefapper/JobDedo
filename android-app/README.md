@@ -15,3 +15,45 @@ Ad-free Indian government exam & job deadline tracker built with **Kotlin**, **J
 - **⌘K Quick Command Search**: Fuzzy instant jump across exam families, notices, sources, and quick actions.
 - **Operator Verification Desk**: Review reported notices, resolve conflicting dates, edit dates/stages with revision logs, approve/cancel/reject/merge duplicates, and publish manual official notices.
 - **Local-First + Optional Google Cloud Sync**: Works completely offline with zero login; optional Google Sign-In in **Watches** syncs active watches across devices via Firestore.
+
+## Live Feed Delivery (Zero-Cost Worker + WorkManager)
+
+Since `1.1.0` (`versionCode = 2`), Android uses **remote-only conditional feed sync** (no on-device HTML/RSS scraping in the periodic path, no FCM, no foreground service, no exact alarm):
+
+- **Foreground:** opening or returning to the app triggers an immediate remote sync (30 s debounce).
+- **Background:** `FeedSyncScheduler` schedules unique periodic `WorkManager` work (`jobdedo-feed-sync-v1`, 15 min minimum interval, 5 min flex, `NetworkType.CONNECTED`, 30 s exponential backoff) and cancels legacy `JobScheduler` job id `7401`.
+- **Caching & fallback:** per-URL `ETag` and `X-JobDedo-Checked-At` are persisted in DataStore (`feed_etag_cache_json`, max 4 URLs). On primary failure, the repository falls back to `FEED_FALLBACK_URL` (`android-feed.json` on GitHub Pages) using that URL's own ETag. Offline first launch seeds `assets/android_feed.json` (falling back to legacy `assets/news_feed.json`).
+- **Honest WorkManager limits:** periodic background execution is inexact and may be deferred by Doze, App Standby buckets, battery savers, or OEM task killers; force-stopping the app blocks work until next launch.
+
+## Build Configuration & Play Store Release Gates
+
+Pass these via Gradle properties (`-P...`), `gradle.properties`, or environment variables (never commit real hostnames, keystores, or passwords):
+
+| Property / Env Var | Purpose |
+|---|---|
+| `JOBDEDO_FEED_URL` | Primary feed endpoint (`https://<WORKER_SUBDOMAIN>/v1/android-feed`) |
+| `JOBDEDO_FEED_FALLBACK_URL` | Static backup endpoint (`https://<owner>.github.io/<repo>/android-feed.json`) |
+| `JOBDEDO_KEYSTORE_FILE` | Path to Play upload keystore (`.jks`/`.keystore`, outside git) |
+| `JOBDEDO_KEYSTORE_PASSWORD` | Upload keystore password |
+| `JOBDEDO_KEY_ALIAS` | Upload key alias |
+| `JOBDEDO_KEY_PASSWORD` | Upload key password |
+
+Release tasks (`preReleaseBuild`, `bundleRelease`, `assembleRelease`, `validateSigningRelease`) run `verifyReleaseConfig`, which **fails fast** if `FEED_URL`/`FEED_FALLBACK_URL` contain `REPLACE_ME`/`YOUR_WORKER`, do not use `https://`, or if real release signing properties are missing. Debug signing is never used for release builds.
+
+```bash
+cd android-app
+./gradlew :app:compileDebugKotlin :app:testDebugUnitTest
+./gradlew :app:bundleRelease   # requires real JOBDEDO_FEED_URL + release signing env vars
+```
+
+*(Place your team-provided `google-services.json` in `android-app/app/` for full Firebase/Google Services builds; never commit it.)*
+
+## Manual / Device Test Matrix
+
+1. First launch offline seeds `android_feed.json` only when Room has zero notices; legacy `news_feed.json` remains accepted.
+2. Opening the app fetches `200`, persists ETag/checkedAt per URL; next sync sends `If-None-Match` and gets `304` (no DB write, no body parse).
+3. Blocking primary falls back to GitHub Pages `android-feed.json` with its own ETag; blocking both leaves Room intact and retries cleanly.
+4. Malformed feed payload leaves existing Room data and persisted ETag untouched.
+5. Foreground refresh is debounced within 30 s and does not run concurrently with manual refresh.
+6. Upgrade from `1.0.0` cancels legacy JobScheduler job `7401` and schedules WorkManager (`adb shell dumpsys jobscheduler | grep -i -A8 "com.aistudio.jobalert.xmqkvr"`, `adb logcat -s FeedSyncWorker`).
+7. Verify zero RSS/HTML requests are made during periodic or foreground sync.

@@ -11,7 +11,8 @@ data class ExtractedDate(
     val stage: String,
     val eventDate: LocalDate,
     val needsReview: Boolean = false,
-    val note: String? = null
+    val note: String? = null,
+    val confidence: String? = null
 )
 
 data class ExtractedJobMetadata(

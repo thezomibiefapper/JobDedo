@@ -4,8 +4,8 @@
 # Comments are throttled to every 6th hour so a long outage does not spam the issue (and your inbox).
 set -euo pipefail
 
-LABEL="data-refresh"
-TITLE="Data refresh needs attention"
+LABEL="${ISSUE_LABEL:-data-refresh}"
+TITLE="${ISSUE_TITLE:-Data refresh needs attention}"
 CODE="${CODE:-unknown}"
 HOUR="${NOW_HOUR:-$(date -u +%H)}"
 REPORT="${REPORT_FILE:-_report/report.md}"
@@ -20,6 +20,7 @@ describe() {
     1) echo "The pipeline crashed or its configuration is broken (for example an invalid sources.json)." ;;
     2) echo "A publish gate HELD the update. The previous data is still live; nothing was overwritten." ;;
     3) echo "Data was published, but something needs a look (see the details below)." ;;
+    4) echo "${ISSUE_MESSAGE:-The delivery watchdog found a stale or unreachable snapshot.}" ;;
     *) echo "The run ended unexpectedly (exit code: ${CODE}). The previous data is still live." ;;
   esac
 }

@@ -1,11 +1,13 @@
 package com.example.data
 
 import android.content.Context
+import android.util.Log
 import com.example.data.ai.ExamCycleForecastAiService
 import com.example.data.ai.ExamCycleForecastRequest
 import com.example.data.ai.ExamStrategistAiService
 import com.example.data.cloud.CloudWatchDoc
 import com.example.data.cloud.CloudWatchSyncRepository
+import com.example.data.ingest.CatalogSyncResult
 import com.example.data.ingest.ExamNormalizer
 import com.example.data.ingest.FeedIngestor
 import com.example.data.ingest.ScanSummary
@@ -34,10 +36,14 @@ import com.example.data.model.TickerItemUi
 import com.example.data.model.WatchEntity
 import com.example.notify.IstReminderScheduler
 import com.example.notify.IstTime
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
+import java.io.IOException
 import java.util.UUID
 
 class JobAlertRepository(context: Context) {
@@ -73,7 +79,9 @@ class JobAlertRepository(context: Context) {
 
     suspend fun ensureSeeded() {
         SeedData.seedIfEmpty(appContext, dao)
-        runCatching { ingestor.ingestBundledNewsFeed(appContext) }
+        if (dao.countNotices() == 0) {
+            runCatching { ingestor.ingestBundledNewsFeed(appContext) }
+        }
         runCatching { ingestor.purgeNonJobDiscoveryNotices() }
     }
 
@@ -355,13 +363,46 @@ class JobAlertRepository(context: Context) {
             .map { n -> ReviewNoticeItemUi(n, (datesByNotice[n.id] ?: emptyList()).sortedBy { it.eventDate }) }
     }
 
-    // --- Live RSS, HTML & Static JSON Ingestion ($0/month) ---
-    suspend fun runLiveFeedScan(onProgress: (String) -> Unit = {}): ScanSummary {
-        val catalogUrl = themePreferences.getRemoteCatalogUrlOnce()
-        val summary = ingestor.scanEnabledFeeds(remoteCatalogUrl = catalogUrl, onProgress = onProgress)
-        themePreferences.setLastScanLabel("Checked ${summary.completedAtIst}")
-        return summary
+    // --- Remote-only feed sync ($0/month Worker primary + GitHub Pages fallback) ---
+    suspend fun runRemoteFeedSync(onProgress: (String) -> Unit = {}): ScanSummary {
+        return remoteSyncMutex.withLock {
+            val primary = themePreferences.getRemoteCatalogUrlOnce().trim()
+            val fallback = ThemePreferences.DEFAULT_FALLBACK_CATALOG_URL.trim()
+            val urls = listOf(primary, fallback)
+                .filter { it.startsWith("https://") && it.isNotBlank() }
+                .distinct()
+            var lastError: Exception? = null
+            for (url in urls) {
+                onProgress(if (url == primary) "Syncing live feed…" else "Trying backup feed…")
+                val (etag, _) = themePreferences.getFeedCache(url)
+                try {
+                    when (val res = ingestor.syncRemoteCatalog(url, etag)) {
+                        is CatalogSyncResult.NotModified -> {
+                            themePreferences.putFeedCache(url, res.etag ?: etag, res.checkedAt)
+                            val label = "Up to date · ${IstTime.formatScanTime()}"
+                            themePreferences.setLastScanLabel(label)
+                            return@withLock ScanSummary(1, 1, 0, 0, IstTime.formatScanTime())
+                        }
+                        is CatalogSyncResult.Updated -> {
+                            themePreferences.putFeedCache(url, res.etag, res.checkedAt)
+                            val label = "Synced · ${IstTime.formatScanTime()}"
+                            themePreferences.setLastScanLabel(label)
+                            return@withLock ScanSummary(1, 1, res.seen, res.added, IstTime.formatScanTime())
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w("JobAlertRepository", "Remote feed sync failed for endpoint: ${e.message?.take(120)}")
+                    lastError = e
+                }
+            }
+            throw lastError ?: IOException("No feed URL configured")
+        }
     }
+
+    suspend fun runLiveFeedScan(onProgress: (String) -> Unit = {}): ScanSummary =
+        runRemoteFeedSync(onProgress)
 
     // --- Watches & Hybrid Cloud Sync ---
     suspend fun saveWatch(
@@ -669,5 +710,9 @@ class JobAlertRepository(context: Context) {
                 GatePaper(obj.getString("code"), obj.getString("name"))
             }
         }.getOrDefault(emptyList())
+    }
+
+    companion object {
+        private val remoteSyncMutex = Mutex()
     }
 }

@@ -204,12 +204,36 @@ class JobAlertViewModel(
     val isTestingSheet: StateFlow<Boolean> = _isTestingSheet.asStateFlow()
 
     private var cloudObserverJob: Job? = null
+    @Volatile
+    private var lastRemoteSyncAttemptMs: Long = 0L
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
             repository.ensureSeeded()
-            // Quietly pull live official & discovery RSS feeds in background so genuine live jobs flow in automatically
-            runCatching { repository.runLiveFeedScan() }
+            refreshRemoteFeedOnForeground()
+        }
+    }
+
+    /**
+     * Quiet immediate remote-feed sync triggered on app open / return to foreground.
+     * Debounced to avoid duplicate calls within 30 seconds and never overlaps manual sync.
+     */
+    fun refreshRemoteFeedOnForeground() {
+        if (_isScanning.value) return
+        val nowMs = System.currentTimeMillis()
+        if (lastRemoteSyncAttemptMs > 0L && nowMs - lastRemoteSyncAttemptMs < FOREGROUND_SYNC_DEBOUNCE_MS) {
+            return
+        }
+        lastRemoteSyncAttemptMs = nowMs
+        viewModelScope.launch(Dispatchers.IO) {
+            if (_isScanning.value) return@launch
+            try {
+                repository.runRemoteFeedSync()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(VM_AI_TAG, "Quiet foreground feed sync failed: ${e.message?.take(120)}")
+            }
         }
     }
 
@@ -577,25 +601,25 @@ class JobAlertViewModel(
 
     fun runLiveFeedScan() {
         if (_isScanning.value) return
+        lastRemoteSyncAttemptMs = System.currentTimeMillis()
         viewModelScope.launch(Dispatchers.IO) {
             _isScanning.value = true
-            _scanProgressMessage.value = "Connecting to official & discovery feeds…"
+            _scanProgressMessage.value = "Syncing live feed…"
             try {
-                val summary = repository.runLiveFeedScan { status ->
+                val summary = repository.runRemoteFeedSync { status ->
                     _scanProgressMessage.value = status
                 }
-                val failedCount = (summary.sourcesChecked - summary.sourcesSucceeded).coerceAtLeast(0)
-                val msg = buildString {
-                    append("Checked ${summary.sourcesChecked} feeds · ")
-                    append("${summary.itemsNew} new notices (${summary.itemsSeen} scanned)")
-                    if (failedCount > 0) append(" · $failedCount unreachable")
+                val msg = if (summary.itemsSeen == 0 && summary.itemsNew == 0) {
+                    "Feed up to date · no new notices"
+                } else {
+                    "Feed synced · ${summary.itemsNew} new notices (${summary.itemsSeen} seen)"
                 }
                 _scanProgressMessage.value = msg
                 showToast(msg)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                val err = "Scan finished with network error: ${e.localizedMessage ?: "offline"}"
+                val err = "Feed sync failed: ${e.localizedMessage ?: "offline"}"
                 _scanProgressMessage.value = err
                 showToast(err)
             } finally {
@@ -1039,6 +1063,8 @@ class JobAlertViewModel(
     }
 
     companion object {
+        private const val FOREGROUND_SYNC_DEBOUNCE_MS = 30_000L
+
         fun factory(repository: JobAlertRepository): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")

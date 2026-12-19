@@ -1,0 +1,40 @@
+name: Fast watch
+
+# Fast lane: conditional listing scans of healthy tier-1 official sources, merged and published to the Worker.
+# Worker cron (*/5 * * * *) is the primary trigger; the GitHub schedule below is a 15-minute fallback.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"        # fallback only; Worker cron dispatches every 5 min
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jobdedo-fast-watch
+  cancel-in-progress: false
+
+jobs:
+  fast-watch:
+    if: vars.FAST_WATCH_ENABLED != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: python -m pip install --disable-pip-version-check -r scripts/requirements.txt
+
+      - name: Run fast watch and publish live + android-feed
+        env:
+          PYTHONUNBUFFERED: "1"
+          JOBDEDO_WORKER_URL: ${{ vars.JOBDEDO_WORKER_URL }}
+          JOBDEDO_INGEST_SECRET: ${{ secrets.JOBDEDO_INGEST_SECRET }}
+          JOBDEDO_REQUIRE_WORKER: "true"
+        run: python scripts/refresh_data.py fast-watch --repo-root . --budget-seconds 240

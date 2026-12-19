@@ -10,7 +10,15 @@ __pycache__/
 .ruff_cache/
 _data/
 _report/
+_worker_state.json
 .jobdedo-data/
+cloudflare-worker/node_modules/
+cloudflare-worker/dist/
+cloudflare-worker/.wrangler/
+cloudflare-worker/.dev.vars
+cloudflare-worker/wrangler.staging.jsonc
+.dev.vars
+wrangler.staging.jsonc
 android-app/.gradle/
 android-app/build/
 android-app/app/build/

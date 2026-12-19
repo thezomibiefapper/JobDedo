@@ -2,6 +2,7 @@ package com.example.data.ingest
 
 import android.content.Context
 import android.util.Xml
+import com.example.BuildConfig
 import com.example.data.local.JobAlertDao
 import com.example.data.model.NoticeDateEntity
 import com.example.data.model.NoticeEntity
@@ -15,6 +16,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.xmlpull.v1.XmlPullParser
+import java.io.IOException
 import java.io.StringReader
 import java.net.URI
 import java.time.LocalDate
@@ -23,6 +25,11 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.TimeUnit
+
+sealed class CatalogSyncResult {
+    data class Updated(val seen: Int, val added: Int, val etag: String?, val checkedAt: String?) : CatalogSyncResult()
+    data class NotModified(val etag: String?, val checkedAt: String?) : CatalogSyncResult()
+}
 
 data class FeedCandidate(
     val title: String,
@@ -78,20 +85,155 @@ class FeedIngestor(private val dao: JobAlertDao) {
     }
 
     /**
-     * Ingests the bundled triple-verified news_feed.json asset so Android consumes
-     * the verification pipeline output immediately even before a remote scan.
+     * Ingests the bundled android_feed.json (falling back to legacy news_feed.json) so Android
+     * has official notices + verified news immediately on offline first launch.
      */
     suspend fun ingestBundledNewsFeed(context: Context): Pair<Int, Int> = withContext(Dispatchers.IO) {
-        val raw = runCatching {
+        val androidFeedRaw = runCatching {
+            context.assets.open("android_feed.json").bufferedReader().use { it.readText() }
+        }.getOrNull()
+        if (!androidFeedRaw.isNullOrBlank()) {
+            return@withContext ingestJsonCatalogPayload(
+                raw = androidFeedRaw,
+                sourceId = "bundled-android-feed",
+                sourceName = "Verified Exam Feed",
+                sourceUrl = "https://jobdedo.app/android-feed.json",
+                requireStrictEnvelope = true
+            )
+        }
+        val legacyRaw = runCatching {
             context.assets.open("news_feed.json").bufferedReader().use { it.readText() }
         }.getOrNull() ?: return@withContext 0 to 0
         ingestJsonCatalogPayload(
-            raw = raw,
+            raw = legacyRaw,
             sourceId = "bundled-news-feed",
-            sourceName = "Verified Exam News Feed",
-            sourceUrl = "https://jobdedo.app/news-feed.json"
+            sourceName = "Verified Exam Feed",
+            sourceUrl = "https://jobdedo.app/news-feed.json",
+            requireStrictEnvelope = false
         )
     }
+
+    /**
+     * Remote-only conditional GET for android-feed.json / Worker /v1/android-feed.
+     * Validates schema and byte cap before ingesting or returning ETag so callers only persist
+     * ETags for fully accepted payloads.
+     */
+    suspend fun syncRemoteCatalog(url: String, ifNoneMatch: String?): CatalogSyncResult =
+        withContext(Dispatchers.IO) {
+            val startedAt = IstTime.nowIsoUtc()
+            val cleanInm = AndroidFeedContract.cleanEtag(ifNoneMatch)
+            val reqBuilder = Request.Builder()
+                .url(url)
+                .header("Accept", "application/json")
+                .header("User-Agent", "JobDedo-Android/${BuildConfig.VERSION_NAME}")
+            cleanInm?.let { reqBuilder.header("If-None-Match", it) }
+
+            var recordedError = false
+            try {
+                client.newCall(reqBuilder.build()).execute().use { response ->
+                    val code = response.code
+                    val finishedAt = IstTime.nowIsoUtc()
+                    val responseEtag = AndroidFeedContract.cleanEtag(response.header("ETag"))
+                    val checkedAt = AndroidFeedContract.validCheckedAt(response.header("X-JobDedo-Checked-At"))
+
+                    if (code == 304) {
+                        dao.insertScanRun(
+                            ScanRunEntity(
+                                sourceId = "android-feed",
+                                startedAt = startedAt,
+                                finishedAt = finishedAt,
+                                status = "ok",
+                                httpStatus = 304,
+                                itemsSeen = 0,
+                                itemsNew = 0,
+                                error = null
+                            )
+                        )
+                        return@withContext CatalogSyncResult.NotModified(
+                            etag = responseEtag ?: cleanInm,
+                            checkedAt = checkedAt
+                        )
+                    }
+                    if (code !in 200..299) {
+                        recordedError = true
+                        dao.insertScanRun(
+                            ScanRunEntity(
+                                sourceId = "android-feed",
+                                startedAt = startedAt,
+                                finishedAt = finishedAt,
+                                status = "error",
+                                httpStatus = code,
+                                itemsSeen = 0,
+                                itemsNew = 0,
+                                error = "HTTP $code"
+                            )
+                        )
+                        throw IOException("HTTP $code")
+                    }
+
+                    val declaredLength = response.header("Content-Length")?.toLongOrNull() ?: 0L
+                    if (declaredLength > AndroidFeedContract.MAX_FEED_BYTES) {
+                        throw IOException("Feed response exceeded ${AndroidFeedContract.MAX_FEED_BYTES} bytes")
+                    }
+                    val bodyStream = response.body?.byteStream()
+                        ?: throw IOException("Empty android feed response body")
+                    val raw = AndroidFeedContract.readBoundedUtf8(bodyStream, AndroidFeedContract.MAX_FEED_BYTES)
+
+                    // Validate root envelope before ingesting or returning ETag
+                    val root = runCatching { org.json.JSONObject(raw) }.getOrNull()
+                        ?: throw IOException("invalid android feed")
+                    if (root.optInt("schemaVersion", -1) != AndroidFeedContract.SCHEMA_VERSION) {
+                        throw IOException("invalid android feed")
+                    }
+                    val arr = root.optJSONArray("items") ?: throw IOException("invalid android feed")
+                    if (arr.length() > AndroidFeedContract.MAX_FEED_ITEMS) {
+                        throw IOException("invalid android feed")
+                    }
+
+                    val (seen, added) = ingestJsonCatalogPayload(
+                        raw = raw,
+                        sourceId = "android-feed",
+                        sourceName = "Verified Exam Feed",
+                        sourceUrl = url,
+                        requireStrictEnvelope = true
+                    )
+                    dao.insertScanRun(
+                        ScanRunEntity(
+                            sourceId = "android-feed",
+                            startedAt = startedAt,
+                            finishedAt = finishedAt,
+                            status = if (added > 0) "changed" else "ok",
+                            httpStatus = code,
+                            itemsSeen = seen,
+                            itemsNew = added,
+                            error = null
+                        )
+                    )
+                    CatalogSyncResult.Updated(
+                        seen = seen,
+                        added = added,
+                        etag = responseEtag,
+                        checkedAt = checkedAt
+                    )
+                }
+            } catch (e: IOException) {
+                if (!recordedError) {
+                    dao.insertScanRun(
+                        ScanRunEntity(
+                            sourceId = "android-feed",
+                            startedAt = startedAt,
+                            finishedAt = IstTime.nowIsoUtc(),
+                            status = "error",
+                            httpStatus = null,
+                            itemsSeen = 0,
+                            itemsNew = 0,
+                            error = e.message?.take(140) ?: "Feed sync error"
+                        )
+                    )
+                }
+                throw e
+            }
+        }
 
     suspend fun scanEnabledFeeds(
         remoteCatalogUrl: String = "",
@@ -383,10 +525,21 @@ class FeedIngestor(private val dao: JobAlertDao) {
         raw: String,
         sourceId: String,
         sourceName: String,
-        sourceUrl: String
+        sourceUrl: String,
+        requireStrictEnvelope: Boolean = false
     ): Pair<Int, Int> {
         val root = runCatching { org.json.JSONObject(raw) }.getOrNull() ?: return 0 to 0
-        val arr = root.optJSONArray("items") ?: root.optJSONArray("events") ?: return 0 to 0
+        if (requireStrictEnvelope && root.optInt("schemaVersion", -1) != AndroidFeedContract.SCHEMA_VERSION) {
+            throw IOException("invalid android feed")
+        }
+        val arr = if (requireStrictEnvelope) {
+            root.optJSONArray("items") ?: throw IOException("invalid android feed")
+        } else {
+            root.optJSONArray("items") ?: root.optJSONArray("events") ?: return 0 to 0
+        }
+        if (requireStrictEnvelope && arr.length() > AndroidFeedContract.MAX_FEED_ITEMS) {
+            throw IOException("invalid android feed")
+        }
         val pseudoSource = SourceEntity(
             id = sourceId,
             name = sourceName,
@@ -405,13 +558,16 @@ class FeedIngestor(private val dao: JobAlertDao) {
             val obj = arr.optJSONObject(i) ?: continue
             val verificationStatus = obj.optCleanString("verificationStatus")
                 ?: obj.optCleanString("verification_status")
-            if (verificationStatus.equals("UNVERIFIED_HELD", ignoreCase = true)) continue
+            if (AndroidFeedContract.isHeldStatus(verificationStatus)) continue
 
             val title = obj.optCleanString("title") ?: continue
             val link = obj.optCleanString("official_url")
                 ?: obj.optCleanString("officialUrl")
                 ?: obj.optCleanString("url")
                 ?: continue
+            if (!AndroidFeedContract.isSafeHttpUrl(link)) continue
+
+            val itemType = obj.optCleanString("item_type")
             val conductingBody = obj.optCleanString("conductingBody")
             val category = obj.optCleanString("category")
             val evidence = obj.optCleanString("googleEvidenceTitle")
@@ -436,10 +592,17 @@ class FeedIngestor(private val dao: JobAlertDao) {
                 ?: ""
             val pub = parseFeedDate(pubRaw)
             val familyId = obj.optCleanString("family_id") ?: obj.optCleanString("familyId")
-            val kind = obj.optCleanString("kind") ?: when {
-                category.equals("Notification", ignoreCase = true) -> "job"
-                !category.isNullOrBlank() -> "exam"
-                else -> null
+            val rawWireKind = obj.optCleanString("kind")
+            val kind = if (rawWireKind != null) {
+                AndroidFeedContract.mapWireKind(rawWireKind)
+            } else if (itemType == "official_notice") {
+                null
+            } else {
+                when {
+                    category.equals("Notification", ignoreCase = true) -> "job"
+                    !category.isNullOrBlank() -> "exam"
+                    else -> null
+                }
             }
             val vacancies = obj.optCleanString("vacancies")
             val qualification = obj.optCleanString("qualification")
@@ -457,19 +620,19 @@ class FeedIngestor(private val dao: JobAlertDao) {
                     val stage = dObj.optCleanString("stage") ?: continue
                     val rawDate = dObj.optCleanString("event_date") ?: dObj.optCleanString("date") ?: continue
                     val eventDate = parseFeedDate(rawDate) ?: continue
-                    val conf = dObj.optCleanString("confidence") ?: "official"
+                    val conf = AndroidFeedContract.normalizeConfidence(dObj.optCleanString("confidence"))
                     val note = dObj.optCleanString("note")
                     parsedDates += ExtractedDate(
                         stage = stage,
                         eventDate = eventDate,
                         note = note,
-                        needsReview = conf != "official"
+                        needsReview = conf != "official",
+                        confidence = conf
                     )
                 }
             }
 
-            val isPreVerified = verificationStatus.equals("TRIPLE_VERIFIED", ignoreCase = true) ||
-                verificationStatus.equals("DOUBLE_VERIFIED", ignoreCase = true)
+            val isPreVerified = AndroidFeedContract.isPreVerifiedStatus(verificationStatus)
 
             val candidate = FeedCandidate(
                 title = title,
@@ -597,7 +760,9 @@ class FeedIngestor(private val dao: JobAlertDao) {
             ExamNormalizer.urlMatchesOfficialDomains(canonicalUrl, source.officialDomains)
 
         // Tier-2 Discovery Firewall: strictly block Sarkari Yojana, e-KYC, school admissions, admit cards & results
-        if (!isOfficialSource && !ExamNormalizer.isRelevantJobOrExam(cleanTitle, cleanFullText, candidate.categories, kind)) {
+        if (!isOfficialSource && !candidate.preVerifiedOfficial &&
+            !ExamNormalizer.isRelevantJobOrExam(cleanTitle, cleanFullText, candidate.categories, kind)
+        ) {
             return false
         }
 
@@ -635,6 +800,9 @@ class FeedIngestor(private val dao: JobAlertDao) {
 
             for (ed in extractedDates) {
                 val iso = ed.eventDate.toString()
+                val dateConfidence = ed.confidence ?: confidence
+                val dateNeedsReview = ed.needsReview || dateConfidence != "official" || !isOfficialSource
+                val dateVerifiedAt = if (isOfficialSource && dateConfidence == "official") nowIso else null
                 val sameStage = existingDates.firstOrNull { it.stage == ed.stage }
                 if (sameStage == null) {
                     dao.upsertNoticeDate(
@@ -643,12 +811,12 @@ class FeedIngestor(private val dao: JobAlertDao) {
                             noticeId = existing.id,
                             stage = ed.stage,
                             eventDate = iso,
-                            confidence = confidence,
+                            confidence = dateConfidence,
                             sourceId = source.id,
                             officialUrl = if (isOfficialSource) canonicalUrl else existing.officialUrl,
                             note = ed.note,
-                            needsReview = ed.needsReview || !isOfficialSource,
-                            verifiedAt = if (isOfficialSource) nowIso else null
+                            needsReview = dateNeedsReview,
+                            verifiedAt = dateVerifiedAt
                         )
                     )
                 } else if (sameStage.eventDate != iso) {
@@ -656,11 +824,12 @@ class FeedIngestor(private val dao: JobAlertDao) {
                         dao.upsertNoticeDate(
                             sameStage.copy(
                                 eventDate = iso,
-                                confidence = "official",
+                                confidence = dateConfidence,
                                 sourceId = source.id,
                                 officialUrl = canonicalUrl,
-                                needsReview = false,
-                                verifiedAt = nowIso
+                                note = ed.note ?: sameStage.note,
+                                needsReview = dateNeedsReview,
+                                verifiedAt = dateVerifiedAt
                             )
                         )
                         dao.insertRevision(
@@ -697,7 +866,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
                             )
                         )
                     }
-                } else if (isOfficialSource && sameStage.confidence != "official") {
+                } else if (isOfficialSource && dateConfidence == "official" && sameStage.confidence != "official") {
                     dao.upsertNoticeDate(
                         sameStage.copy(confidence = "official", verifiedAt = nowIso, needsReview = false)
                     )
@@ -783,18 +952,21 @@ class FeedIngestor(private val dao: JobAlertDao) {
         dao.insertNoticeSource(NoticeSourceEntity(noticeId, source.id, canonicalUrl, nowIso))
 
         for (ed in extractedDates) {
+            val dateConfidence = ed.confidence ?: confidence
+            val dateNeedsReview = ed.needsReview || dateConfidence != "official" || !isOfficialSource
+            val dateVerifiedAt = if (isOfficialSource && dateConfidence == "official") nowIso else null
             dao.upsertNoticeDate(
                 NoticeDateEntity(
                     id = UUID.randomUUID().toString(),
                     noticeId = noticeId,
                     stage = ed.stage,
                     eventDate = ed.eventDate.toString(),
-                    confidence = confidence,
+                    confidence = dateConfidence,
                     sourceId = source.id,
                     officialUrl = if (isOfficialSource) canonicalUrl else null,
                     note = ed.note,
-                    needsReview = ed.needsReview || !isOfficialSource,
-                    verifiedAt = if (isOfficialSource) nowIso else null
+                    needsReview = dateNeedsReview,
+                    verifiedAt = dateVerifiedAt
                 )
             )
         }
