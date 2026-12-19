@@ -1,266 +1,1660 @@
 {
   "schemaVersion": 1,
-  "generatedAt": null,
-  "lastChangeAt": null,
-  "contentHash": "bootstrap",
+  "generatedAt": "2026-12-19T02:18:10Z",
+  "lastChangeAt": "2026-12-19T02:18:10Z",
+  "contentHash": "b4280f9027ca15ff",
   "stats": {
     "sourcesTotal": 46,
-    "sourcesOk": 0,
-    "sourcesFailing": 0,
-    "sourcesDegraded": 0,
-    "sourcesPending": 46,
-    "noticesTotal": 0,
-    "newLast24h": 0,
-    "newsItems": 0
+    "sourcesOk": 17,
+    "sourcesFailing": 5,
+    "sourcesDegraded": 24,
+    "sourcesPending": 0,
+    "noticesTotal": 141,
+    "newLast24h": 1,
+    "newsItems": 18
   },
-  "notices": [],
+  "notices": [
+    {
+      "id": "99327ba4573da1",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, CHIKITSA ADHIKARI (AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/2026...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdT0mxBhStGXU=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": "2026-12-20",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "91934a0fbd7dbc",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO. D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR GENERAL SURGERY, S-08/11...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rv13cFQp166b=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": "2026-12-20",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "11bb8960fdf710",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, CHIKITSA ADHIKARI (AYURVED) S-09/05",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjKKsih8bLTaq=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": "2026-12-20",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "3bfaad9354684e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ANSWER KEY FOR ADVT. NO. A-1/E-1/2026, COMBINED STATE / UPPER SUBORDINATE SERVICES (PRE.) EXAMINATION - 2026",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdZ7bJ9EmQn9n=",
+      "linkKind": "notice",
+      "kind": "answer_key",
+      "publishedOn": "2026-12-19",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "298bc57126365f",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) S-09/06",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjI+X70XaoE7Y=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": "2026-12-19",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "1426bf0db6cfd9",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) (SCREENING) EXAM- 2025, DATED:-19/12/2026...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdXTix3EUgE4v=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": "2026-12-19",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "0a781ae973a470",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "31 Dec 2026 UPPSC Exam Calendar 2026",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagmIqec6cDg6Bagq4jCvO4Zt=",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T22:52:29Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "d913dbf4c0e748",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "DPA Recruitment of AEE and ATM Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/dpaaaesep26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-05",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 C”"
+        }
+      ],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "bcd1a6336b0a21",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Scores of Online Preliminary Examination for CRP-RRBs-XV - Officers Scale I",
+      "url": "https://www.ibps.in/index.php/rural-bank-xv",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": "2026-12-18",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 2,
+      "docChecked": "2026-12-18T22:52:29Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "9f447515467790",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I)) Registration From 30-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/sbirajmoct26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-11-30",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-30",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 30/11/2026 C”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "CRPD/SCO/2026-27/32"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "867e8d87c38960",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "MANIT Recruitment of various Group ‘B’ & ‘C’ Non-Teaching Positions Registration From 13-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/manitboct26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-11-13",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-13",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 13/11/2026 C”"
+        }
+      ],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "626cb7b0975f46",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "NSEL Direct Recruitment of Various Posts Registration From 09-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/nseclnove26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-09",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-09",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 09/12/2026 C”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "RECTT/2/NSC/2026"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "424554c0738dbf",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "RCF Recruitment of Various Posts Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/rcfvpjul26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-05",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 05:00 PM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-05",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 05/01/2027 05:00 PM”"
+        }
+      ]
+    },
+    {
+      "id": "1f18357c00d765",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "RBI Recruitment for the Post of Officers Registration From 04-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/rbiocsgaug26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-04",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-04",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 04/12/2026 (12:00 AM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-10",
+          "confidence": "official",
+          "note": "From the notice text: “...06:00 PM) Last date for printing your application 10/01/2027 O”"
+        }
+      ]
+    },
+    {
+      "id": "1e169501e33e5b",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "IPPB Recruitment of Cyber Security Experts Registration From 05-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/ippbcsenov26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-05",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-05",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 05/12/2026 at 10:00”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-09",
+          "confidence": "official",
+          "note": "From the notice text: “...11:59 PM Last date for printing your application 09/01/2027 O”"
+        }
+      ]
+    },
+    {
+      "id": "1be7bf64b98439",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "CRNSSBL Recruitment of Junior Officers (Clerical Grade) Registration From 12-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/crnssbloct26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-12",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-12",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 12/12/2026 C”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-15",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 15/01/2027 O”"
+        }
+      ]
+    },
+    {
+      "id": "19a39aeb900288",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "IEB Direct Recruitment Drive for Management Trainees and Managers Registration From 27-Nov-2026",
+      "url": "https://ibpsreg.ibps.in/iebmtmnov26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-11-27",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T18:59:51Z",
+      "lastSeenAt": "2026-12-18T18:59:51Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T18:59:51Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-11-27",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 27/11/2026 C”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "HRM/"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "f0e2dec9e00148",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "COMBINED TECHNICAL SERVICES EXAMINATION (DIPLOMA / ITI LEVEL) (Counselling)(NOTIFICATION NO. 10/2025)",
+      "url": "https://www.tnpsc.gov.in/english/Counselling.aspx",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": [],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "ed751736cab759",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Declaration of results of UGC NET June 2025 -reg.",
+      "url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "e49c3372e3265c",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "COMBINED TECHNICAL SERVICES EXAMINATION (NON - INTERVIEW POSTS - II) (Notification)",
+      "url": "https://www.tnpsc.gov.in/english/notification.aspx",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docVersion": 3,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docDates": [],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "e254bace758807",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC - NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202526and27-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docError": "no readable text"
+    },
+    {
+      "id": "d7135f2b307dde",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Extension of last date for submission of online application form for UGC – NET June 2025.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-extension-of-dates-for-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      }
+    },
+    {
+      "id": "d5fe45e03e1aec",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "20 Dec 2026 NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, CHIKITSA ADHIKARI (AYURVED) S-09/05",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagnQ0%2FTjMEfCjAwR0kJ5346+=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-20",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "d0eb06b5c5940a",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "31 Dec 2026 NOTICE REGARDING ADVT. NO. D-6/E-1/2025, MEDICAL HEALTH AND FAMILY WELFARE DEPARTMENT UTTAR PRADESH, DENTAL SURGEON S-8/02",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagkIY3nIrO0zxAYQ8Jqy3+nN=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "cac154958f699e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "18 Dec 2026 NOTICE REGARDING DISTRICT INFORMATION SLIP / ADMIT CARD FOR ADVT. NO:D-6/E-1/2025,CHIKITSA ADHIKARI (UNANI) (SCREENING) EXAM- 2025",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdU6CwtSiK9FV=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-18",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "bfedd82c5e614f",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "DEPARTMENTAL EXAMINATIONS - DECEMBER 2026 (Notification)",
+      "url": "https://www.tnpsc.gov.in/english/DNotification.aspx",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": null,
+          "end": null,
+          "month": "2026-12",
+          "precision": "month",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": [],
+      "docInfo": {
+        "advtNo": "tification"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "b866ac3245555e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "UPPSC Exam Calendar 2026",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagmIqec6cDg6BUi0bxHlS%2FBa=",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "ae2724e103fd57",
+      "sourceId": "lic",
+      "sourceName": "LIC of India Careers",
+      "title": "Recruitment of AAO Generalists Specialists Assistant Engineers 2025",
+      "url": "https://licindia.in/recruitment-of-aao-generalists/-specialists/-assistant-engineers-2025",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docDates": [],
+      "docInfo": {
+        "advtNo": "tification"
+      }
+    },
+    {
+      "id": "aa87acd2aa18cc",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "19 Dec 2026 NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) (SCREENING) .....",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdYJzrHu4vNjy=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-19",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "a3c8cc8e608405",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "LIST OF PROVISIONALLY SELECTED CANDIDATES IN ADVT. NO. A-5/E-1/2025, ASSISTANT TEACHER TRAINED GRADUATE (M./F.) EXAM 2025, SUBJECT-MUSIC",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq+iDwu2k57EW=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": "2026-12-18",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "a300051297ad16",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONARY MEDICINE (T.B. AND CHEST), S-08/117...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rj8AIVJYBxN7=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "9ec9887a6b4149",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-5/E-1/2025, PLANNING DEPARTMENT UTTAR PRADESH / JOINT DIRECTOR (EVALUATION), S-02/06...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+RivHh9oXvtP+=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "9e7307908b0dae",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Opening of the online portal for submission of Online Application Form for UGC-NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-opening-of-the-online-portal-for-submission-of-online-application-form-for-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:12:57Z",
+      "docError": "no readable text"
+    },
+    {
+      "id": "9cff3441f69dec",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/31...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rls+BbDBzicW=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "957b29e57c2e2e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "15 Jan 2027 NOTICE REGARDING EMAIL-ID OF UPPSC...",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdfIF8nH3Lczl=",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2027-01-15",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "9446c4cf30c220",
+      "sourceId": "pgcil",
+      "sourceName": "Power Grid Corporation (POWERGRID)",
+      "title": "Empanelment of Inquiry Officers",
+      "url": "https://www.powergrid.in/hi/job-opportunities/pauuchataacha-adhaikaaraiyaon-kaa-empanelment",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": []
+    },
+    {
+      "id": "901a2777618a81",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, MEDICAL HEALTH AND FAMILY WELFARE DEPARTMENT UTTAR PRADESH, DENTAL SURGEON S-8/02",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagkIY3nIrO0zxJUy3AgqZ4Ub=",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "8f7f30ae73cac4",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC – NET June 2025 – reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202528-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": []
+    },
+    {
+      "id": "8bb8948830a6f4",
+      "sourceId": "lic",
+      "sourceName": "LIC of India Careers",
+      "title": "Engagement of Chief Financial Officer- on contract basis",
+      "url": "https://licindia.in/engagement-of-chief-financial-officer-on-contract-basis",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:21:59Z",
+      "docVersion": 2,
+      "docDates": []
+    },
+    {
+      "id": "89a30f819ec1bc",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC NET June 2025 - Reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docError": "no readable text"
+    },
+    {
+      "id": "6e8bef20efd42b",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO. D-1/E-1/2026,MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY)/ASSISTANT PROFESSOR EMERGENCY MEDICINE, S-08/43",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq47NrLLiwkPi=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "6e3e5bff3f6c2c",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "NOTICE REGARDING EMAIL-ID OF UPPSC...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdd+9RnmGGZHK=",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "6847a792d22140",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "20 Dec 2026 NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, CHIKITSA ADHIKARI (AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/20.....",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdSKBHxcde6Zz=",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-20",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "664042d432e3b3",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "THE CBT RESPONSE PORTIONS PERTAINS TO THE POSTS IN COMBINED TECHNICAL SERVICES EXAMINATION (DIPLOMA/ITI LEVEL) CONDUCTED BY THE COMMISSION, HAVE BEEN HOSTED ON THE COMMISSION’S WEBSITE ON 18.12.2026 FOR DOWNLOADING BY TH",
+      "url": "https://www.tnpsc.gov.in/english/press_releases.aspx",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-18",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "5c0a2977200772",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "UGC NET EXAM JUNE 2025 SUBJECT/CATEGORY WISE CUTOFF MARKS.",
+      "url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "5bdae378aa3d10",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Examination Schedule of UGC - NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docError": "no readable text"
+    },
+    {
+      "id": "592619b2805189",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE/PULMONARY MEDICINE (TB AND CHEST), S-08/12...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+RunOQcqYfW9K=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "58074a0b451f8e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "26 Dec 2026 RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONAR.....",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+Rl+QyhCPiGTx=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-26",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "4f30af64639677",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "CORRIGENDUM NOTICE REGARDING ADVT.NO.D-6/E-1/2025, DIRECTORATE OF UNANI UTTAR PRADESH / CHIKITSA ADHIKARI (UNANI), S-11/30",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagkz0o52o77EYadVpmKbwEUn=",
+      "linkKind": "notice",
+      "kind": "corrigendum",
+      "publishedOn": "2026-12-18",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "3f09af2be2430d",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "Forex Bank Empanelment",
+      "url": "https://ongcindia.com/web/eng/forex-bank-empanelment",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docDates": []
+    },
+    {
+      "id": "3c12fd4dae544e",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "26 Dec 2026 RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/31...",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+RiaMqghqkqTy=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-26",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "3abb1631ecc2fc",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "26 Dec 2026 RESULT OF ADVT. NO:-D-5/E-1/2025, PLANNING DEPARTMENT UTTAR PRADESH / JOINT DIRECTOR (EVALUATION), S-02/06...",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+RtDGhuRgiyAL=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-26",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "35e26b46c8bc71",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "Scheme of Examination",
+      "url": "https://www.tnpsc.gov.in/English/scheme.html",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docDates": []
+    },
+    {
+      "id": "3546d112b20a9f",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "27 Dec 2026 RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/05...",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+Rq4bXywJdNOO=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-27",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "2f5cfe705554f5",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC NET June 2025 - reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docError": "no readable text"
+    },
+    {
+      "id": "2dc18751aa99e0",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "UGC-NET June 2025 : Final Answer Key",
+      "url": "https://ugcnet.nta.ac.in/AnswerKey_june2025.html",
+      "linkKind": "notice",
+      "kind": "answer_key",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "2c200667d7f411",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/05...",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Ruxenxa0FgCl=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "26d940d8db6ff2",
+      "sourceId": "tnpsc",
+      "sourceName": "TNPSC (Tamil Nadu)",
+      "title": "MAINS-01.12.2025 AND 08.12.2025 TO 10.12.2025-COMBINED CIVIL SERVICES EXAMINATION - IA (GROUP IA SERVICE) (Results)",
+      "url": "https://www.tnpsc.gov.in/english/latest_results.aspx",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2025-12-08",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        },
+        {
+          "start": "2025-12-10",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true
+    },
+    {
+      "id": "25f4af83ba6e73",
+      "sourceId": "ugcnet",
+      "sourceName": "UGC NET (NTA)",
+      "title": "Release of Admit Card for UGC – NET June 2025 – reg.",
+      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T22:52:29Z",
+      "backfill": true
+    },
+    {
+      "id": "15127798f2ef0a",
+      "sourceId": "rbi",
+      "sourceName": "Reserve Bank of India Opportunities",
+      "title": "Recruitment related Announcements",
+      "url": "https://opportunities.rbi.org.in/Scripts/resultsnew.aspx",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-18T16:12:57Z",
+      "lastSeenAt": "2026-12-18T16:12:57Z",
+      "backfill": true,
+      "docAttempts": 1,
+      "docChecked": "2026-12-18T16:27:31Z",
+      "docVersion": 3,
+      "docDates": []
+    }
+  ],
   "sources": [
     {
       "id": "upsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "failing",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 2,
       "itemsSeen": 0
     },
     {
       "id": "ssc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "ibps",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "status": "failing",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
+      "lastSuccessAt": "2026-12-18T18:59:51Z",
+      "consecutiveFailures": 1,
+      "itemsSeen": 11
     },
     {
       "id": "nta-exams",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ugcnet",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 14
     },
     {
       "id": "csirnet",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 9
     },
     {
       "id": "gate",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "rrb",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "cuet",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 1
     },
     {
       "id": "neet",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "nbe",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ctet",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 2
     },
     {
       "id": "aiims",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "sbi",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "rbi",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "status": "failing",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "consecutiveFailures": 1,
+      "itemsSeen": 1
     },
     {
       "id": "isro",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "drdo",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "indian-army",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "indian-navy",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "indian-airforce",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "coast-guard",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "uppsc",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 26
     },
     {
       "id": "mppsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "rpsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "gpsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "tnpsc",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
-      "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "status": "failing",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T16:12:57Z",
+      "consecutiveFailures": 1,
+      "itemsSeen": 7
     },
     {
       "id": "appsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 4,
       "itemsSeen": 0
     },
     {
       "id": "keralapsc",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 2
     },
     {
       "id": "hpsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "jpsc",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 28
     },
     {
       "id": "ukpsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "failing",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 2,
       "itemsSeen": 0
     },
     {
@@ -353,34 +1747,34 @@
     },
     {
       "id": "ongc",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 2
     },
     {
       "id": "bhel",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 4,
       "itemsSeen": 0
     },
     {
       "id": "pgcil",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 1
     },
     {
       "id": "hal",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
@@ -409,19 +1803,19 @@
     },
     {
       "id": "sebi",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "lic",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 2
     },
     {
       "id": "nabard",
@@ -433,26 +1827,26 @@
     },
     {
       "id": "kvs",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "sci",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "esic",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
@@ -465,43 +1859,43 @@
     },
     {
       "id": "opsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "mpsc-mh",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "cgpsc",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 3,
       "itemsSeen": 0
     },
     {
       "id": "apsc-assam",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 4,
       "itemsSeen": 0
     },
     {
       "id": "dsssb",
-      "status": "pending",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-18T22:52:29Z",
+      "lastSuccessAt": "2026-12-18T22:52:29Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 0
+      "itemsSeen": 30
     },
     {
       "id": "wbpsc",
@@ -569,10 +1963,10 @@
     },
     {
       "id": "apprenticeshipindia",
-      "status": "pending",
-      "lastAttemptAt": null,
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-19T02:18:10Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 4,
       "itemsSeen": 0
     },
     {
