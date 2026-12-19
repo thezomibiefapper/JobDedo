@@ -176,9 +176,46 @@ REJECT_HEADLINE_RE = re.compile(
     r"buy\s*now|previous\s*year|question\s*paper|syllabus|salary|books|strategy|preparation|how\s+to|"
     r"expected\s+cut\s*-?\s*off|expected\s+date|\bsoon\b|\bshortly\b|\bawaited\b|likely\s+to|"
     r"to\s+be\s+released|no\s+official\s+update|rumour|rumor|free\s+pdf|best\s+books|eligibility\s+criteria|"
-    r"exam\s+pattern|selection\s+process|job\s+profile|work\s+profile|contact\s+us|about\s+us|sitemap",
+    r"exam\s+pattern|selection\s+process|job\s+profile|work\s+profile|contact\s+us|about\s+us|sitemap|"
+    r"can'?t\s+miss|critical\s+.*details|previous\s+editions|how\s+long\s+did|take\s+to\s+declare|"
+    r"from\s+\d+\s+to\s+\d+\s+days|dress\s+code",
     re.I,
 )
+
+# Non-news / social video platforms that must never count as independent corroboration
+DISALLOWED_DISCOVERY_SOURCES_RE = re.compile(
+    r"youtube|instagram|facebook|telegram|whatsapp|reddit|quora|twitter|x\.com",
+    re.I,
+)
+
+# Category-specific terms required when claiming the official portal snippet matches a headline
+CATEGORY_SNIPPET_RE: dict[str, re.Pattern[str]] = {
+    "Admit Card": re.compile(r"admit\s*card|hall\s*ticket|call\s*letter|city\s*intimation", re.I),
+    "Result": re.compile(r"\bresult\b|merit\s*list|score\s*card|shortlist|select(?:ion)?\s*panel|allotment", re.I),
+    "Answer Key": re.compile(r"answer\s*key|response\s*sheet", re.I),
+    "Notification": re.compile(r"notification|recruitment|vacanc(?:y|ies)|advt|apply\s*online|corrigendum", re.I),
+}
+
+# Single-exam conducting bodies where (body, category, month-cycle, year) identifies one event
+SINGLE_EXAM_BODIES = {
+    "cbse ctet",
+    "nta ugc net",
+    "nta jee main",
+    "nta neet",
+    "gate official",
+    "gate 2027 official",
+}
+
+MONTH_TOKEN_RE = re.compile(
+    r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b",
+    re.I,
+)
+MONTH_CANON = {
+    "jan": "jan", "january": "jan", "feb": "feb", "february": "feb", "mar": "mar", "march": "mar",
+    "apr": "apr", "april": "apr", "may": "may", "jun": "jun", "june": "jun",
+    "jul": "jul", "july": "jul", "aug": "aug", "august": "aug", "sep": "sep", "sept": "sep", "september": "sep",
+    "oct": "oct", "october": "oct", "nov": "nov", "november": "nov", "dec": "dec", "december": "dec",
+}
 
 # Negative phrases in Google News titles that mean "NOT officially released yet"
 NEGATIVE_EVIDENCE_RE = re.compile(
@@ -199,11 +236,13 @@ CONFLICT_EXAM_GROUPS: list[set[str]] = [
 
 GENERIC_STOPWORDS = {
     "the", "and", "for", "with", "from", "out", "link", "direct", "download", "check", "here",
-    "official", "portal", "website", "pdf", "date", "dates", "exam", "examination", "online",
+    "official", "portal", "website", "pdf", "date", "dates", "exam", "exams", "examination", "online",
     "apply", "today", "last", "tier", "phase", "stage", "paper", "card", "admit", "hall",
     "ticket", "call", "letter", "result", "results", "notification", "recruitment", "vacancy",
     "vacancies", "answer", "key", "score", "scorecard", "merit", "list", "post", "posts",
     "category", "wise", "marks", "roll", "number", "india", "indian", "board", "commission",
+    "active", "available", "released", "declared", "steps", "guidelines", "competitive",
+    "details", "status", "at", "in", "on", "of", "to", "by", "nic", "gov", "com", "org",
     "2024", "2025", "2026", "2027", "2028",
 }
 
@@ -573,6 +612,8 @@ def fetch_google_news_discovery(current_year: int) -> tuple[list[dict[str, str]]
                     continue
                 if REJECT_HEADLINE_RE.search(core_title) or NEGATIVE_EVIDENCE_RE.search(core_title):
                     continue
+                if DISALLOWED_DISCOVERY_SOURCES_RE.search(publisher):
+                    continue
                 if is_stale_year_headline(core_title, current_year):
                     continue
                 found.append({
@@ -588,18 +629,27 @@ def fetch_google_news_discovery(current_year: int) -> tuple[list[dict[str, str]]
 
 def event_cluster_key(title: str, body: str, category: str) -> str:
     """Cluster headlines about the exact same exam + stage across independent publishers."""
+    body_l = body.lower()
     body_toks = normalize_exam_tokens(body)
     toks = normalize_exam_tokens(title) - body_toks
     years = YEAR_RE.findall(title)
     year_tag = years[-1] if years else ""
+    if body_l in SINGLE_EXAM_BODIES:
+        # Within ITEM_TTL_DAYS (10d), a single-exam body has one active cycle per category & year.
+        return f"{body_l}|{category.lower()}|single|{year_tag}"
     code_toks: list[str] = []
     for group in CONFLICT_EXAM_GROUPS:
-        code_toks.extend(sorted(toks & group))
+        matched = toks & group
+        # In result/answer-key headlines like "IBPS Clerk Prelims Result; Mains Exam on Dec 27",
+        # keep the declared stage ("prelims") rather than splitting on the forward reference to "mains".
+        if category in {"Result", "Answer Key"} and "prelims" in matched and "mains" in matched:
+            matched = matched - {"mains"}
+        code_toks.extend(sorted(matched))
     if code_toks:
         sig = "-".join(sorted(set(code_toks))[:4])
     else:
         sig = "-".join(sorted(toks)[:3])
-    return f"{body.lower()}|{category.lower()}|{sig}|{year_tag}"
+    return f"{body_l}|{category.lower()}|{sig}|{year_tag}"
 
 
 def _publisher_conflicts_with_discovery(evidence_title: str, publisher: str, discovered_on: list[str]) -> bool:
@@ -648,6 +698,8 @@ def google_news_cross_check(
         ev_title = entry["title"]
         if not ev_title or NEGATIVE_EVIDENCE_RE.search(ev_title):
             continue
+        if DISALLOWED_DISCOVERY_SOURCES_RE.search(entry["source"]):
+            continue
         if _publisher_conflicts_with_discovery(ev_title, entry["source"], discovered_on):
             continue
 
@@ -667,6 +719,9 @@ def google_news_cross_check(
         ev_core_title = ev_title.rsplit(" - ", 1)[0] if " - " in ev_title else ev_title
         ev_tokens = normalize_exam_tokens(ev_core_title)
 
+        # Must match the same update category (e.g. a City Intimation Slip cannot verify a Result article)
+        if category != "Exam Update" and classify_category(ev_core_title) != category:
+            continue
         # Must match the conducting body
         if body_tokens and not (body_tokens & ev_tokens):
             continue
@@ -687,13 +742,16 @@ def google_news_cross_check(
     return False, ""
 
 
-def portal_snippet_matches_candidate(snippet: str, title: str, body: str) -> bool:
+def portal_snippet_matches_candidate(snippet: str, title: str, body: str, category: str = "Exam Update") -> bool:
     if not snippet:
         return False
     cand_tokens = normalize_exam_tokens(title) - normalize_exam_tokens(body)
     if not cand_tokens:
         return False
     plain = re.sub(r"<[^>]+>", " ", snippet).lower()
+    cat_re = CATEGORY_SNIPPET_RE.get(category)
+    if cat_re is not None and not cat_re.search(plain):
+        return False
     matched = [tok for tok in cand_tokens if re.search(rf"\b{re.escape(tok)}\b", plain)]
     needed = 1 if len(cand_tokens) <= 2 else 2
     return len(matched) >= needed
@@ -754,7 +812,7 @@ def collect_audit_urls() -> tuple[list[str], list[str]]:
     return web_urls, android_urls
 
 
-ITEM_TTL_DAYS = 21          # a verified story stays visible this long after it was last re-verified
+ITEM_TTL_DAYS = 10          # a verified story stays visible this long after it was last re-verified
 MAX_FEED_ITEMS = 60
 IST_TZ = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
@@ -845,7 +903,20 @@ def build_payload(
     previous = previous if isinstance(previous, dict) else {}
     prev_items = [i for i in (previous.get("items") or []) if isinstance(i, dict) and i.get("title")]
     prev_generated = _parse_iso(previous.get("generatedAt")) or _parse_ist_label(previous.get("lastCheckedIst")) or (now_utc - dt.timedelta(days=1))
-    prev_by_key = {_item_key(i): i for i in prev_items}
+    prev_by_key: dict[str, dict[str, Any]] = {}
+    for prev_it in prev_items:
+        k = _item_key(prev_it)
+        cur = prev_by_key.get(k)
+        if cur is None:
+            prev_by_key[k] = prev_it
+        else:
+            def _rank(x: dict[str, Any]) -> tuple[int, int]:
+                return (
+                    0 if x.get("verificationStatus") == "TRIPLE_VERIFIED" else 1,
+                    0 if x.get("officialNoticeMatched") else 1,
+                )
+            if _rank(prev_it) < _rank(cur):
+                prev_by_key[k] = prev_it
 
     raw_items: list[dict[str, str]] = []
     warnings: list[str] = []
@@ -961,16 +1032,17 @@ def build_payload(
         official_direct = bool(c.pop("_officialDirect", False))
         clustered_evidence = str(c.pop("_corroboratingTitle", "") or "")
         official_notice_matched = official_direct or portal_snippet_matches_candidate(
-            str(probe.get("snippet") or ""), c["title"], c["conductingBody"],
+            str(probe.get("snippet") or ""), c["title"], c["conductingBody"], c["category"],
         )
 
-        independent_sources = len(set(c["discoveredOn"]))
+        clean_sources = [s for s in set(c["discoveredOn"]) if not DISALLOWED_DISCOVERY_SOURCES_RE.search(s)]
+        independent_sources = len(clean_sources)
         if independent_sources >= 2 and clustered_evidence:
             google_ok, google_match = True, clustered_evidence
         else:
             google_ok, google_match = google_news_cross_check(
                 title=c["title"], body=c["conductingBody"], category=c["category"],
-                discovered_on=c["discoveredOn"], now_ist=now_ist, query_cache=google_query_cache,
+                discovered_on=clean_sources or c["discoveredOn"], now_ist=now_ist, query_cache=google_query_cache,
             )
 
         if (official_notice_matched and google_ok) or (official_live and independent_sources >= 2 and google_ok):
@@ -1029,6 +1101,12 @@ def build_payload(
     ttl = dt.timedelta(days=ITEM_TTL_DAYS)
     for key, prev in prev_by_key.items():
         if key in new_keys or prev.get("verificationStatus") == "UNVERIFIED_HELD":
+            continue
+        prev_title = str(prev.get("title") or "")
+        if REJECT_HEADLINE_RE.search(prev_title):
+            continue
+        prev_sources = [str(s) for s in (prev.get("discoveredOn") or [])]
+        if prev_sources and all(DISALLOWED_DISCOVERY_SOURCES_RE.search(s) for s in prev_sources):
             continue
         last_verified = _parse_iso(prev.get("lastVerifiedAt")) or prev_generated
         if now_utc - last_verified > ttl:
