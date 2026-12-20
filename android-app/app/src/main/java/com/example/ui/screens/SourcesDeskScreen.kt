@@ -20,13 +20,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MergeType
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.MergeType
 import androidx.compose.material.icons.filled.RssFeed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -234,9 +234,16 @@ fun SourcesDeskScreen(
                 }
             }
 
-            // Tier-0 Website Catalog Sync (/api/v1/catalog.json)
+            // Tier-0 Android Feed Sync (schemaVersion: 1 android-feed.json)
             item(key = "remote_catalog_sync") {
-                var catalogDraft by remember(remoteCatalogUrl) { mutableStateOf(remoteCatalogUrl) }
+                val effectiveCatalogUrl = remember(remoteCatalogUrl) {
+                    remoteCatalogUrl.trim().takeUnless {
+                        it.isBlank() ||
+                            it.contains("REPLACE_ME", ignoreCase = true) ||
+                            it.contains("YOUR_WORKER", ignoreCase = true)
+                    }.orEmpty()
+                }
+                var catalogDraft by remember(effectiveCatalogUrl) { mutableStateOf(effectiveCatalogUrl) }
                 PaperCard(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -245,7 +252,7 @@ fun SourcesDeskScreen(
                     contentPadding = PaddingValues(16.dp)
                 ) {
                     Text(
-                        text = "WEBSITE CATALOG SYNC (TIER-0)",
+                        text = "LIVE FEED SYNC (TIER-0)",
                         fontFamily = MonoFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
@@ -253,7 +260,7 @@ fun SourcesDeskScreen(
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "Connect your JobDedo website /api/v1/catalog.json endpoint for instant structured dates & metadata.",
+                        text = "Connect a JobDedo schemaVersion: 1 android-feed.json endpoint for instant structured dates & metadata.",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.inkSoft
                     )
@@ -261,7 +268,8 @@ fun SourcesDeskScreen(
                     OutlinedTextField(
                         value = catalogDraft,
                         onValueChange = { catalogDraft = it },
-                        label = { Text("https://your-site.pages.dev/api/v1/catalog.json") },
+                        label = { Text("android-feed.json endpoint (HTTPS)") },
+                        placeholder = { Text("https://your-host/android-feed.json") },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier
@@ -272,12 +280,12 @@ fun SourcesDeskScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         InkSecondaryButton(
                             onClick = { onSaveRemoteCatalogUrl(catalogDraft.trim()) },
-                            enabled = catalogDraft.trim() != remoteCatalogUrl,
+                            enabled = catalogDraft.trim() != effectiveCatalogUrl,
                             modifier = Modifier.testTag("save_remote_catalog_btn")
                         ) {
                             Text("Save Endpoint", style = MaterialTheme.typography.labelLarge)
                         }
-                        if (remoteCatalogUrl.isNotBlank()) {
+                        if (effectiveCatalogUrl.isNotBlank()) {
                             InkSecondaryButton(
                                 onClick = {
                                     catalogDraft = ""
@@ -625,7 +633,7 @@ fun SourcesDeskScreen(
                                 onClick = { mergingNoticeId = notice.id },
                                 modifier = Modifier.testTag("desk_merge_${notice.id}")
                             ) {
-                                Icon(Icons.Filled.MergeType, contentDescription = "Merge duplicate", modifier = Modifier.size(15.dp))
+                                Icon(Icons.AutoMirrored.Filled.MergeType, contentDescription = "Merge duplicate", modifier = Modifier.size(15.dp))
                             }
                             InkSecondaryButton(
                                 onClick = { onRejectNotice(notice.id) },

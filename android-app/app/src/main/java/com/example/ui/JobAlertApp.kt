@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -86,7 +85,6 @@ import com.example.data.cloud.attemptAutoSignIn
 import com.example.data.cloud.onGoogleSignInClicked
 import com.example.data.cloud.signOutGoogle
 import com.example.notify.IcsExporter
-import com.example.notify.IstTime
 import com.example.ui.components.AiStrategistSheet
 import com.example.ui.components.BrandMarkDot
 import com.example.ui.components.CommandSearchSheet
@@ -107,7 +105,6 @@ import com.example.ui.screens.StudentToolsScreen
 import com.example.ui.screens.WatchesScreen
 import com.example.ui.theme.BodyFont
 import com.example.ui.theme.BrandLogoFont
-import com.example.ui.theme.EditorialSerifFont
 import com.example.ui.theme.ExamHallTheme
 import com.example.ui.theme.LocalExamHallColors
 import com.example.ui.theme.MonoFont

@@ -426,8 +426,19 @@ class JobAlertRepository(context: Context) {
 
             val nowMs = System.currentTimeMillis()
             val lastDirectMs = themePreferences.getLastDirectScanMillis()
-            val directAgeMs = if (lastDirectMs > 0L) nowMs - lastDirectMs else Long.MAX_VALUE
-            val remoteStale = !remoteRespondedFresh && isRemoteFeedStale(remoteGeneratedAt)
+            val remoteStale = isRemoteFeedStale(remoteGeneratedAt)
+            val effectiveLastDirectMs = if (
+                lastDirectMs == 0L &&
+                remoteRespondedFresh &&
+                !remoteStale &&
+                (remoteSummary?.itemsSeen ?: 0) > 0
+            ) {
+                themePreferences.setLastDirectScanMillis(nowMs)
+                nowMs
+            } else {
+                lastDirectMs
+            }
+            val directAgeMs = if (effectiveLastDirectMs > 0L) nowMs - effectiveLastDirectMs else Long.MAX_VALUE
             val shouldRunDirect = allowDirectFallback && (
                 (remoteSummary == null && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
                     (forceDirect && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||

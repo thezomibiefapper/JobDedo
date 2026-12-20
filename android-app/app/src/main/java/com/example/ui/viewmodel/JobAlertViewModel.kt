@@ -2,7 +2,6 @@ package com.example.ui.viewmodel
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.data.JobAlertRepository
 import com.example.data.ai.AiStrategistRequest
@@ -326,13 +325,6 @@ class JobAlertViewModel(
     fun skipOnboarding() {
         viewModelScope.launch {
             repository.setOnboardingCompleted(true)
-        }
-    }
-
-    fun resetForFirstTimeTesting() {
-        viewModelScope.launch {
-            resetBoardFilters()
-            repository.resetForFirstTimeUser()
         }
     }
 
@@ -848,7 +840,9 @@ class JobAlertViewModel(
                 Firebase.auth.currentUser?.getIdToken(false)?.await()?.token.orEmpty()
             }.getOrDefault("")
             val googleIdToken = com.example.data.cloud.lastGoogleIdToken
-            if (idToken.isNotBlank() && !googleIdToken.isNullOrBlank()) {
+            if (googleIdToken.isNullOrBlank()) {
+                Log.w(VM_AI_TAG, "Skipping Google Sheet sync for ${savedDoc.uid}: missing Google ID token on returning session")
+            } else if (idToken.isNotBlank()) {
                 val nowIst = "${IstTime.today()} ${IstTime.formatScanTime()}"
                 val savedTitles = buildList {
                     watches.value.filter { it.active }.forEach { add(it.noticeTitle) }
@@ -1098,13 +1092,5 @@ class JobAlertViewModel(
 
     companion object {
         private const val FOREGROUND_SYNC_DEBOUNCE_MS = 30_000L
-
-        fun factory(repository: JobAlertRepository): ViewModelProvider.Factory =
-            object : ViewModelProvider.Factory {
-                @Suppress("UNCHECKED_CAST")
-                override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    return JobAlertViewModel(repository) as T
-                }
-            }
     }
 }

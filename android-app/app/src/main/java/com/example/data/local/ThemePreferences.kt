@@ -68,7 +68,11 @@ class ThemePreferences(private val context: Context) {
     }
 
     val remoteCatalogUrl: Flow<String> = context.dataStore.data.map { prefs ->
-        prefs[keyRemoteCatalogUrl]?.takeIf { it.isNotBlank() } ?: DEFAULT_REMOTE_CATALOG_URL
+        if (prefs.contains(keyRemoteCatalogUrl)) {
+            prefs[keyRemoteCatalogUrl].orEmpty()
+        } else {
+            DEFAULT_REMOTE_CATALOG_URL
+        }
     }
 
     val isOperatorMode: Flow<Boolean> = context.dataStore.data.map { prefs ->
@@ -89,9 +93,14 @@ class ThemePreferences(private val context: Context) {
             .toSet()
     }
 
-    suspend fun getRemoteCatalogUrlOnce(): String =
-        context.dataStore.data.first()[keyRemoteCatalogUrl]?.takeIf { it.isNotBlank() }
-            ?: DEFAULT_REMOTE_CATALOG_URL
+    suspend fun getRemoteCatalogUrlOnce(): String {
+        val prefs = context.dataStore.data.first()
+        return if (prefs.contains(keyRemoteCatalogUrl)) {
+            prefs[keyRemoteCatalogUrl].orEmpty()
+        } else {
+            DEFAULT_REMOTE_CATALOG_URL
+        }
+    }
 
     suspend fun setNightMode(enabled: Boolean) {
         context.dataStore.edit { it[keyNightMode] = enabled }

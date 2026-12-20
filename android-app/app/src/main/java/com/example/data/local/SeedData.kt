@@ -38,69 +38,68 @@ object SeedData {
         val prefs = context.getSharedPreferences("jobdedo_seed", Context.MODE_PRIVATE)
         val hasOrgs = dao.countOrganisations() > 0
         val seededCommit = prefs.getString("catalog_commit", null)
-        if (!hasOrgs || seededCommit == null) {
-            val rawJson = context.assets.open("catalog_v2.json").bufferedReader().use { it.readText() }
-            val root = JSONObject(rawJson)
-            val catalogCommit = root.optString("source_commit", "v2")
+        val rawJson = context.assets.open("catalog_v2.json").bufferedReader().use { it.readText() }
+        val root = JSONObject(rawJson)
+        val catalogCommit = root.optString("source_commit", "v2")
+        if (!hasOrgs || seededCommit != catalogCommit) {
+            val orgsArr = root.getJSONArray("organisations")
+            val orgs = ArrayList<OrganisationEntity>(orgsArr.length())
+            for (i in 0 until orgsArr.length()) {
+                val o = orgsArr.getJSONObject(i)
+                orgs += OrganisationEntity(
+                    id = o.getString("id"),
+                    name = o.getString("name"),
+                    abbreviation = o.getString("abbreviation"),
+                    homepage = o.getString("homepage"),
+                    kind = o.getString("kind"),
+                    sector = o.optString("sector", "central"),
+                    stateCode = o.optString("stateCode").takeIf { it.isNotBlank() && it != "null" }
+                )
+            }
+            dao.insertOrganisations(orgs)
+            dao.updateOrganisations(orgs)
 
-        val orgsArr = root.getJSONArray("organisations")
-        val orgs = ArrayList<OrganisationEntity>(orgsArr.length())
-        for (i in 0 until orgsArr.length()) {
-            val o = orgsArr.getJSONObject(i)
-            orgs += OrganisationEntity(
-                id = o.getString("id"),
-                name = o.getString("name"),
-                abbreviation = o.getString("abbreviation"),
-                homepage = o.getString("homepage"),
-                kind = o.getString("kind"),
-                sector = o.optString("sector", "central"),
-                stateCode = o.optString("stateCode").takeIf { it.isNotBlank() && it != "null" }
-            )
-        }
-        dao.insertOrganisations(orgs)
-        dao.updateOrganisations(orgs)
+            val famsArr = root.getJSONArray("families")
+            val families = ArrayList<ExamFamilyEntity>(famsArr.length())
+            for (i in 0 until famsArr.length()) {
+                val f = famsArr.getJSONObject(i)
+                val hasGate = f.optBoolean("hasGatePapers", false)
+                families += ExamFamilyEntity(
+                    id = f.getString("id"),
+                    slug = f.getString("slug"),
+                    name = f.getString("name"),
+                    orgId = f.getString("orgId"),
+                    category = f.getString("category"),
+                    description = f.getString("description"),
+                    papersJson = if (hasGate) GATE_PAPERS_JSON else null,
+                    active = true,
+                    sector = f.optString("sector", "central"),
+                    stateCode = f.optString("stateCode").takeIf { it.isNotBlank() && it != "null" },
+                    qualificationLevel = f.optString("qualificationLevel").takeIf { it.isNotBlank() && it != "null" }
+                )
+            }
+            dao.insertFamilies(families)
+            dao.updateFamilies(families)
 
-        val famsArr = root.getJSONArray("families")
-        val families = ArrayList<ExamFamilyEntity>(famsArr.length())
-        for (i in 0 until famsArr.length()) {
-            val f = famsArr.getJSONObject(i)
-            val hasGate = f.optBoolean("hasGatePapers", false)
-            families += ExamFamilyEntity(
-                id = f.getString("id"),
-                slug = f.getString("slug"),
-                name = f.getString("name"),
-                orgId = f.getString("orgId"),
-                category = f.getString("category"),
-                description = f.getString("description"),
-                papersJson = if (hasGate) GATE_PAPERS_JSON else null,
-                active = true,
-                sector = f.optString("sector", "central"),
-                stateCode = f.optString("stateCode").takeIf { it.isNotBlank() && it != "null" },
-                qualificationLevel = f.optString("qualificationLevel").takeIf { it.isNotBlank() && it != "null" }
-            )
-        }
-        dao.insertFamilies(families)
-        dao.updateFamilies(families)
-
-        val srcArr = root.getJSONArray("sources")
-        val sources = ArrayList<SourceEntity>(srcArr.length())
-        for (i in 0 until srcArr.length()) {
-            val s = srcArr.getJSONObject(i)
-            sources += SourceEntity(
-                id = s.getString("id"),
-                name = s.getString("name"),
-                homepage = s.getString("homepage"),
-                feedUrl = s.optString("feedUrl").takeIf { it.isNotBlank() && it != "null" },
-                kind = s.getString("kind"),
-                tier = s.getInt("tier"),
-                parser = s.getString("parser"),
-                cadence = s.getString("cadence"),
-                enabled = s.optBoolean("enabled", true),
-                officialDomains = s.optString("officialDomains", ""),
-                notes = s.optString("notes", "")
-            )
-        }
-        dao.insertSources(sources)
+            val srcArr = root.getJSONArray("sources")
+            val sources = ArrayList<SourceEntity>(srcArr.length())
+            for (i in 0 until srcArr.length()) {
+                val s = srcArr.getJSONObject(i)
+                sources += SourceEntity(
+                    id = s.getString("id"),
+                    name = s.getString("name"),
+                    homepage = s.getString("homepage"),
+                    feedUrl = s.optString("feedUrl").takeIf { it.isNotBlank() && it != "null" },
+                    kind = s.getString("kind"),
+                    tier = s.getInt("tier"),
+                    parser = s.getString("parser"),
+                    cadence = s.getString("cadence"),
+                    enabled = s.optBoolean("enabled", true),
+                    officialDomains = s.optString("officialDomains", ""),
+                    notes = s.optString("notes", "")
+                )
+            }
+            dao.upsertSourcesPreservingState(sources)
             prefs.edit().putString("catalog_commit", catalogCommit).apply()
         }
 

@@ -3,7 +3,9 @@ package com.example.notify
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import com.example.data.local.JobAlertDatabase
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -31,9 +33,17 @@ class BootRescheduleReceiver : BroadcastReceiver() {
                 watches.filter { it.active && it.daysBefore in 1..90 && !it.targetDateIso.isNullOrBlank() }
                     .forEach { scheduler.scheduleForWatch(it) }
                 FeedSyncScheduler.schedulePeriodicSync(appContext)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to reschedule reminders or periodic sync for $action", e)
             } finally {
                 pendingResult.finish()
             }
         }
+    }
+
+    companion object {
+        private const val TAG = "BootRescheduleReceiver"
     }
 }

@@ -3,7 +3,6 @@ package com.example.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +31,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -62,7 +60,6 @@ import com.example.data.model.ExamOverlapEngine
 import com.example.data.model.FamilySummaryUi
 import com.example.data.model.QualificationLevel
 import com.example.data.model.ReservationCategory
-import com.example.data.model.SectorTaxonomy
 import com.example.data.model.StudentProfile
 import com.example.notify.IstTime
 import com.example.ui.components.BrandMarkDot

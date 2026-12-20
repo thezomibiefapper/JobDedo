@@ -13,6 +13,11 @@ import com.example.data.model.SourceEntity
 import com.example.notify.IstTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -68,6 +73,38 @@ data class ScanSummary(
 
 class FeedIngestor(private val dao: JobAlertDao) {
     private val client: OkHttpClient get() = sharedClient
+    private val directClient: OkHttpClient get() = directScanClient
+
+    private data class FetchTask(val source: SourceEntity, val isRss: Boolean)
+
+    private sealed class FetchedSourceResult {
+        abstract val source: SourceEntity
+        abstract val startedAt: String
+
+        data class NotModified(
+            override val source: SourceEntity,
+            override val startedAt: String,
+            val finishedAt: String
+        ) : FetchedSourceResult()
+
+        data class Success(
+            override val source: SourceEntity,
+            override val startedAt: String,
+            val finishedAt: String,
+            val httpStatus: Int,
+            val etag: String?,
+            val lastModified: String?,
+            val candidates: List<FeedCandidate>
+        ) : FetchedSourceResult()
+
+        data class Error(
+            override val source: SourceEntity,
+            override val startedAt: String,
+            val finishedAt: String,
+            val httpStatus: Int?,
+            val error: String
+        ) : FetchedSourceResult()
+    }
 
     suspend fun purgeNonJobDiscoveryNotices() {
         val reported = dao.getReportedNotices()
@@ -194,7 +231,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
                     }
 
                     val (seen, added) = ingestJsonCatalogPayload(
-                        raw = raw,
+                        root = root,
                         sourceId = "android-feed",
                         sourceName = "Verified Exam Feed",
                         sourceUrl = url,
@@ -240,11 +277,11 @@ class FeedIngestor(private val dao: JobAlertDao) {
         }
 
     suspend fun scanEnabledFeeds(
-        remoteCatalogUrl: String = "",
         budgetMillis: Long = 90_000L,
         onProgress: (String) -> Unit = {}
     ): ScanSummary = withContext(Dispatchers.IO) {
         val scanStartMs = System.currentTimeMillis()
+        val deadlineMs = scanStartMs + budgetMillis
         // Purge any legacy noisy Tier-2 rows (Sarkari Yojana, e-KYC, admit cards, results)
         runCatching { purgeNonJobDiscoveryNotices() }
 
@@ -256,201 +293,114 @@ class FeedIngestor(private val dao: JobAlertDao) {
             "drdo", "tnpsc", "ukpsc"
         )
         val allSources = dao.getEnabledHtmlSources(htmlPriorityIds)
+        val orderedTasks = (
+            rssSources.map { FetchTask(it, isRss = true) } +
+                allSources.map { FetchTask(it, isRss = false) }
+            ).sortedBy { it.source.tier }
+
+        val semaphore = Semaphore(DIRECT_SCAN_CONCURRENCY)
+        val fetchedResults = coroutineScope {
+            orderedTasks.map { task ->
+                async(Dispatchers.IO) {
+                    semaphore.withPermit {
+                        if (System.currentTimeMillis() >= deadlineMs) return@withPermit null
+                        val source = task.source
+                        if (task.isRss) {
+                            val feedUrl = source.feedUrl ?: return@withPermit null
+                            if (!feedUrl.startsWith("https://")) return@withPermit null
+                            onProgress("Checking ${source.name}…")
+                            fetchRssSource(source, feedUrl)
+                        } else {
+                            if (!source.homepage.startsWith("https://")) return@withPermit null
+                            onProgress("Checking official portal ${source.name}…")
+                            fetchHtmlSource(source)
+                        }
+                    }
+                }
+            }.awaitAll().filterNotNull()
+        }
+
         var checked = 0
         var succeeded = 0
         var totalSeen = 0
         var totalNew = 0
 
-        // Tier 0 ($0/month Static JSON Feed - e.g. free GitHub Actions + GitHub Pages catalog.json)
-        if (remoteCatalogUrl.startsWith("https://") &&
-            !remoteCatalogUrl.contains("REPLACE_ME", ignoreCase = true) &&
-            !remoteCatalogUrl.contains("YOUR_WORKER", ignoreCase = true)
-        ) {
+        for (res in fetchedResults) {
             checked++
-            onProgress("Fetching static JSON catalog…")
-            val jsonRes = runCatching { fetchStaticJsonCatalog(remoteCatalogUrl) }.getOrNull()
-            if (jsonRes != null) {
-                succeeded++
-                totalSeen += jsonRes.first
-                totalNew += jsonRes.second
-            }
-        }
-
-        // Tier 1 & 2 RSS/Atom Feeds
-        for (source in rssSources) {
-            if (System.currentTimeMillis() - scanStartMs >= budgetMillis) break
-            val feedUrl = source.feedUrl ?: continue
-            if (!feedUrl.startsWith("https://")) continue
-            checked++
-            onProgress("Checking ${source.name}…")
-            val startedAt = IstTime.nowIsoUtc()
-            try {
-                val reqBuilder = Request.Builder()
-                    .url(feedUrl)
-                    .header("User-Agent", "jobalert-android/2.0 (Independent Student Utility)")
-                    .header("Accept", "application/rss+xml, application/atom+xml, application/xml, text/xml")
-                source.etag?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-None-Match", it) }
-                source.lastModified?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-Modified-Since", it) }
-
-                client.newCall(reqBuilder.build()).execute().use { response ->
-                    val code = response.code
-                    val finishedAt = IstTime.nowIsoUtc()
-                    if (code == 304) {
-                        succeeded++
-                        dao.updateSource(
-                            source.copy(
-                                lastSuccessAt = finishedAt,
-                                lastHttpStatus = 304,
-                                lastError = null,
-                                failureCount = 0
-                            )
+            when (res) {
+                is FetchedSourceResult.NotModified -> {
+                    succeeded++
+                    dao.updateSource(
+                        res.source.copy(
+                            lastSuccessAt = res.finishedAt,
+                            lastHttpStatus = 304,
+                            lastError = null,
+                            failureCount = 0
                         )
-                        dao.insertScanRun(
-                            ScanRunEntity(
-                                sourceId = source.id,
-                                startedAt = startedAt,
-                                finishedAt = finishedAt,
-                                status = "ok",
-                                httpStatus = 304,
-                                itemsSeen = 0,
-                                itemsNew = 0,
-                                error = null
-                            )
+                    )
+                    dao.insertScanRun(
+                        ScanRunEntity(
+                            sourceId = res.source.id,
+                            startedAt = res.startedAt,
+                            finishedAt = res.finishedAt,
+                            status = "ok",
+                            httpStatus = 304,
+                            itemsSeen = 0,
+                            itemsNew = 0,
+                            error = null
                         )
-                    } else if (response.isSuccessful) {
-                        val stream = response.body?.byteStream() ?: continue
-                        val body = AndroidFeedContract.readBoundedUtf8(stream, 2 * 1024 * 1024)
-                        val candidates = parseRssOrAtom(body).take(25)
+                    )
+                }
+                is FetchedSourceResult.Success -> {
+                    try {
                         var addedForSource = 0
-                        for (c in candidates) {
-                            if (ingestCandidate(source, c)) {
+                        for (c in res.candidates) {
+                            if (ingestCandidate(res.source, c)) {
                                 addedForSource++
                             }
                         }
                         succeeded++
-                        totalSeen += candidates.size
+                        totalSeen += res.candidates.size
                         totalNew += addedForSource
 
                         dao.updateSource(
-                            source.copy(
-                                etag = response.header("ETag") ?: source.etag,
-                                lastModified = response.header("Last-Modified") ?: source.lastModified,
-                                lastSuccessAt = finishedAt,
-                                lastHttpStatus = code,
+                            res.source.copy(
+                                etag = res.etag ?: res.source.etag,
+                                lastModified = res.lastModified ?: res.source.lastModified,
+                                lastSuccessAt = res.finishedAt,
+                                lastHttpStatus = res.httpStatus,
                                 lastError = null,
                                 failureCount = 0,
-                                itemsSeenLast = candidates.size
+                                itemsSeenLast = res.candidates.size
                             )
                         )
                         dao.insertScanRun(
                             ScanRunEntity(
-                                sourceId = source.id,
-                                startedAt = startedAt,
-                                finishedAt = finishedAt,
+                                sourceId = res.source.id,
+                                startedAt = res.startedAt,
+                                finishedAt = res.finishedAt,
                                 status = if (addedForSource > 0) "changed" else "ok",
-                                httpStatus = code,
-                                itemsSeen = candidates.size,
+                                httpStatus = res.httpStatus,
+                                itemsSeen = res.candidates.size,
                                 itemsNew = addedForSource,
                                 error = null
                             )
                         )
-                    } else {
-                        recordSourceError(source, startedAt, finishedAt, code, "HTTP $code")
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        recordSourceError(
+                            res.source,
+                            res.startedAt,
+                            IstTime.nowIsoUtc(),
+                            res.httpStatus,
+                            e.message?.take(140) ?: "Ingest error"
+                        )
                     }
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                recordSourceError(
-                    source,
-                    startedAt,
-                    IstTime.nowIsoUtc(),
-                    null,
-                    e.message?.take(140) ?: "Network error"
-                )
-            }
-        }
-
-        // Tier 1 Official HTML Portal Link Check (direct on-device fallback for non-RSS govt portals)
-        for (source in allSources) {
-            if (System.currentTimeMillis() - scanStartMs >= budgetMillis) break
-            if (!source.homepage.startsWith("https://")) continue
-            checked++
-            onProgress("Checking official portal ${source.name}…")
-            val startedAt = IstTime.nowIsoUtc()
-            try {
-                val reqBuilder = Request.Builder()
-                    .url(source.homepage)
-                    .header("User-Agent", "jobalert-android/2.0 (Independent Student Utility)")
-                source.etag?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-None-Match", it) }
-                source.lastModified?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-Modified-Since", it) }
-                client.newCall(reqBuilder.build()).execute().use { response ->
-                    val code = response.code
-                    val finishedAt = IstTime.nowIsoUtc()
-                    if (code == 304) {
-                        succeeded++
-                        dao.updateSource(
-                            source.copy(
-                                lastSuccessAt = finishedAt,
-                                lastHttpStatus = 304,
-                                lastError = null,
-                                failureCount = 0
-                            )
-                        )
-                        dao.insertScanRun(
-                            ScanRunEntity(
-                                sourceId = source.id,
-                                startedAt = startedAt,
-                                finishedAt = finishedAt,
-                                status = "ok",
-                                httpStatus = 304,
-                                itemsSeen = 0,
-                                itemsNew = 0,
-                                error = null
-                            )
-                        )
-                    } else if (response.isSuccessful) {
-                        val stream = response.body?.byteStream() ?: continue
-                        val html = AndroidFeedContract.readBoundedUtf8(stream, 2 * 1024 * 1024)
-                        val candidates = extractOfficialHtmlNotices(html, source.homepage).take(15)
-                        var added = 0
-                        for (c in candidates) {
-                            if (ingestCandidate(source, c)) added++
-                        }
-                        succeeded++
-                        totalSeen += candidates.size
-                        totalNew += added
-                        dao.updateSource(
-                            source.copy(
-                                etag = response.header("ETag") ?: source.etag,
-                                lastModified = response.header("Last-Modified") ?: source.lastModified,
-                                lastSuccessAt = finishedAt,
-                                lastHttpStatus = code,
-                                lastError = null,
-                                failureCount = 0,
-                                itemsSeenLast = candidates.size
-                            )
-                        )
-                        dao.insertScanRun(
-                            ScanRunEntity(
-                                sourceId = source.id,
-                                startedAt = startedAt,
-                                finishedAt = finishedAt,
-                                status = if (added > 0) "changed" else "ok",
-                                httpStatus = code,
-                                itemsSeen = candidates.size,
-                                itemsNew = added,
-                                error = null
-                            )
-                        )
-                    } else {
-                        recordSourceError(source, startedAt, finishedAt, code, "HTTP $code")
-                    }
+                is FetchedSourceResult.Error -> {
+                    recordSourceError(res.source, res.startedAt, res.finishedAt, res.httpStatus, res.error)
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                recordSourceError(source, startedAt, IstTime.nowIsoUtc(), null, e.message?.take(120) ?: "Portal unreachable")
             }
         }
 
@@ -463,81 +413,98 @@ class FeedIngestor(private val dao: JobAlertDao) {
         )
     }
 
-    private suspend fun fetchStaticJsonCatalog(url: String): Pair<Int, Int> {
+    private fun fetchRssSource(source: SourceEntity, feedUrl: String): FetchedSourceResult {
         val startedAt = IstTime.nowIsoUtc()
-        val reqBuilder = Request.Builder()
-            .url(url)
-            .header("Accept", "application/json")
-        lastStaticJsonEtag[url]?.let { reqBuilder.header("If-None-Match", it) }
+        var responseCode: Int? = null
         return try {
-            client.newCall(reqBuilder.build()).execute().use { res ->
+            val reqBuilder = Request.Builder()
+                .url(feedUrl)
+                .header("User-Agent", "jobalert-android/2.0 (Independent Student Utility)")
+                .header("Accept", "application/rss+xml, application/atom+xml, application/xml, text/xml")
+            source.etag?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-None-Match", it) }
+            source.lastModified?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-Modified-Since", it) }
+
+            directClient.newCall(reqBuilder.build()).execute().use { response ->
+                val code = response.code
+                responseCode = code
                 val finishedAt = IstTime.nowIsoUtc()
-                if (res.code == 304) {
-                    dao.insertScanRun(
-                        ScanRunEntity(
-                            sourceId = "static-json",
+                when {
+                    code == 304 -> FetchedSourceResult.NotModified(source, startedAt, finishedAt)
+                    response.isSuccessful -> {
+                        val stream = response.body?.byteStream()
+                            ?: return FetchedSourceResult.Error(source, startedAt, finishedAt, code, "Empty response body")
+                        val body = AndroidFeedContract.readBoundedUtf8(stream, 2 * 1024 * 1024)
+                        val candidates = parseRssOrAtom(body).take(25)
+                        FetchedSourceResult.Success(
+                            source = source,
                             startedAt = startedAt,
                             finishedAt = finishedAt,
-                            status = "ok",
-                            httpStatus = 304,
-                            itemsSeen = 0,
-                            itemsNew = 0,
-                            error = null
+                            httpStatus = code,
+                            etag = response.header("ETag"),
+                            lastModified = response.header("Last-Modified"),
+                            candidates = candidates
                         )
-                    )
-                    return 0 to 0
+                    }
+                    else -> FetchedSourceResult.Error(source, startedAt, finishedAt, code, "HTTP $code")
                 }
-                if (!res.isSuccessful) {
-                    dao.insertScanRun(
-                        ScanRunEntity(
-                            sourceId = "static-json",
-                            startedAt = startedAt,
-                            finishedAt = finishedAt,
-                            status = "error",
-                            httpStatus = res.code,
-                            itemsSeen = 0,
-                            itemsNew = 0,
-                            error = "HTTP ${res.code}"
-                        )
-                    )
-                    return 0 to 0
-                }
-                res.header("ETag")?.takeIf { it.isNotBlank() }?.let { lastStaticJsonEtag[url] = it }
-                val raw = res.body?.string().orEmpty().take(4 * 1024 * 1024)
-                val (seen, added) = ingestJsonCatalogPayload(
-                    raw = raw,
-                    sourceId = "static-json",
-                    sourceName = "Zero-Cost Static Feed",
-                    sourceUrl = url
-                )
-                dao.insertScanRun(
-                    ScanRunEntity(
-                        sourceId = "static-json",
-                        startedAt = startedAt,
-                        finishedAt = finishedAt,
-                        status = if (added > 0) "changed" else "ok",
-                        httpStatus = res.code,
-                        itemsSeen = seen,
-                        itemsNew = added,
-                        error = null
-                    )
-                )
-                seen to added
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            dao.insertScanRun(
-                ScanRunEntity(
-                    sourceId = "static-json",
-                    startedAt = startedAt,
-                    finishedAt = IstTime.nowIsoUtc(),
-                    status = "error",
-                    httpStatus = null,
-                    itemsSeen = 0,
-                    itemsNew = 0,
-                    error = e.message?.take(140) ?: "Static feed error"
-                )
+            FetchedSourceResult.Error(
+                source = source,
+                startedAt = startedAt,
+                finishedAt = IstTime.nowIsoUtc(),
+                httpStatus = responseCode,
+                error = e.message?.take(140) ?: "Network error"
             )
-            0 to 0
+        }
+    }
+
+    private fun fetchHtmlSource(source: SourceEntity): FetchedSourceResult {
+        val startedAt = IstTime.nowIsoUtc()
+        var responseCode: Int? = null
+        return try {
+            val reqBuilder = Request.Builder()
+                .url(source.homepage)
+                .header("User-Agent", "jobalert-android/2.0 (Independent Student Utility)")
+            source.etag?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-None-Match", it) }
+            source.lastModified?.takeIf { it.isNotBlank() }?.let { reqBuilder.header("If-Modified-Since", it) }
+
+            directClient.newCall(reqBuilder.build()).execute().use { response ->
+                val code = response.code
+                responseCode = code
+                val finishedAt = IstTime.nowIsoUtc()
+                when {
+                    code == 304 -> FetchedSourceResult.NotModified(source, startedAt, finishedAt)
+                    response.isSuccessful -> {
+                        val stream = response.body?.byteStream()
+                            ?: return FetchedSourceResult.Error(source, startedAt, finishedAt, code, "Empty response body")
+                        val html = AndroidFeedContract.readBoundedUtf8(stream, 2 * 1024 * 1024)
+                        val candidates = extractOfficialHtmlNotices(html, source.homepage).take(15)
+                        FetchedSourceResult.Success(
+                            source = source,
+                            startedAt = startedAt,
+                            finishedAt = finishedAt,
+                            httpStatus = code,
+                            etag = response.header("ETag"),
+                            lastModified = response.header("Last-Modified"),
+                            candidates = candidates
+                        )
+                    }
+                    else -> FetchedSourceResult.Error(source, startedAt, finishedAt, code, "HTTP $code")
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            FetchedSourceResult.Error(
+                source = source,
+                startedAt = startedAt,
+                finishedAt = IstTime.nowIsoUtc(),
+                httpStatus = responseCode,
+                error = e.message?.take(120) ?: "Portal unreachable"
+            )
         }
     }
 
@@ -549,6 +516,22 @@ class FeedIngestor(private val dao: JobAlertDao) {
         requireStrictEnvelope: Boolean = false
     ): Pair<Int, Int> {
         val root = runCatching { org.json.JSONObject(raw) }.getOrNull() ?: return 0 to 0
+        return ingestJsonCatalogPayload(
+            root = root,
+            sourceId = sourceId,
+            sourceName = sourceName,
+            sourceUrl = sourceUrl,
+            requireStrictEnvelope = requireStrictEnvelope
+        )
+    }
+
+    private suspend fun ingestJsonCatalogPayload(
+        root: org.json.JSONObject,
+        sourceId: String,
+        sourceName: String,
+        sourceUrl: String,
+        requireStrictEnvelope: Boolean = false
+    ): Pair<Int, Int> {
         if (requireStrictEnvelope && root.optInt("schemaVersion", -1) != AndroidFeedContract.SCHEMA_VERSION) {
             throw IOException("invalid android feed")
         }
@@ -673,7 +656,11 @@ class FeedIngestor(private val dao: JobAlertDao) {
                 structuredDates = parsedDates,
                 preVerifiedOfficial = isPreVerified
             )
-            if (runCatching { ingestCandidate(pseudoSource, candidate, validFamilies) }.getOrDefault(false)) {
+            val itemSourceId = obj.optCleanString("source_id")
+                ?: obj.optCleanString("sourceId")
+                ?: sourceId
+            val itemSource = if (itemSourceId == sourceId) pseudoSource else pseudoSource.copy(id = itemSourceId)
+            if (runCatching { ingestCandidate(itemSource, candidate, validFamilies) }.getOrDefault(false)) {
                 added++
             }
         }
@@ -695,7 +682,6 @@ class FeedIngestor(private val dao: JobAlertDao) {
         val blockedLinkText = listOf("login", "sign up", "privacy", "terms", "contact us", "about us", "sitemap", "feedback", "rti", "skip to main")
         val results = mutableListOf<FeedCandidate>()
         val seen = mutableSetOf<String>()
-        val baseTrim = baseUrl.trimEnd('/')
 
         for (m in anchorRegex.findAll(cleanedHtml)) {
             val rawHref = m.groupValues[1].trim()
@@ -998,79 +984,77 @@ class FeedIngestor(private val dao: JobAlertDao) {
     private fun parseRssOrAtom(xml: String): List<FeedCandidate> {
         if (xml.isBlank()) return emptyList()
         val results = mutableListOf<FeedCandidate>()
-        runCatching {
-            val parser = Xml.newPullParser()
-            parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
-            parser.setInput(StringReader(xml))
+        val parser = Xml.newPullParser()
+        parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+        parser.setInput(StringReader(xml))
 
-            var inItem = false
-            var title = ""
-            var link = ""
-            var desc = ""
-            var fullContent = ""
-            var pubDate = ""
-            val categories = mutableListOf<String>()
+        var inItem = false
+        var title = ""
+        var link = ""
+        var desc = ""
+        var fullContent = ""
+        var pubDate = ""
+        val categories = mutableListOf<String>()
 
-            var eventType = parser.eventType
-            while (eventType != XmlPullParser.END_DOCUMENT) {
-                when (eventType) {
-                    XmlPullParser.START_TAG -> {
-                        val tag = parser.name.lowercase(Locale.ROOT)
-                        when (tag) {
-                            "item", "entry" -> {
-                                inItem = true
-                                title = ""
-                                link = ""
-                                desc = ""
-                                fullContent = ""
-                                pubDate = ""
-                                categories.clear()
-                            }
-                            "title" -> if (inItem) title = safeNextText(parser)
-                            "link" -> if (inItem) {
-                                val rel = parser.getAttributeValue(null, "rel").orEmpty()
-                                val href = parser.getAttributeValue(null, "href")
-                                val text = safeNextText(parser)
-                                val chosen = (href ?: text).trim()
-                                val isAlternate = rel.isBlank() || rel.equals("alternate", ignoreCase = true)
-                                if (chosen.isNotBlank() && (link.isBlank() || isAlternate)) link = chosen
-                            }
-                            "description", "summary" -> if (inItem && desc.isBlank()) {
-                                desc = safeNextText(parser)
-                            }
-                            "content", "content:encoded" -> if (inItem && fullContent.isBlank()) {
-                                fullContent = safeNextText(parser)
-                            }
-                            "pubdate", "published", "updated", "dc:date" -> if (inItem && pubDate.isBlank()) {
-                                pubDate = safeNextText(parser)
-                            }
-                            "category" -> if (inItem) {
-                                val term = parser.getAttributeValue(null, "term")
-                                val text = safeNextText(parser)
-                                val cat = (term ?: text).trim()
-                                if (cat.isNotBlank()) categories += cat
-                            }
+        var eventType = parser.eventType
+        while (eventType != XmlPullParser.END_DOCUMENT) {
+            when (eventType) {
+                XmlPullParser.START_TAG -> {
+                    val tag = parser.name.lowercase(Locale.ROOT)
+                    when (tag) {
+                        "item", "entry" -> {
+                            inItem = true
+                            title = ""
+                            link = ""
+                            desc = ""
+                            fullContent = ""
+                            pubDate = ""
+                            categories.clear()
                         }
-                    }
-                    XmlPullParser.END_TAG -> {
-                        val tag = parser.name.lowercase(Locale.ROOT)
-                        if ((tag == "item" || tag == "entry") && inItem) {
-                            inItem = false
-                            if (title.isNotBlank() && link.isNotBlank()) {
-                                results += FeedCandidate(
-                                    title = title,
-                                    url = link,
-                                    publishedAt = parseFeedDate(pubDate),
-                                    summary = desc.ifBlank { fullContent },
-                                    categories = categories.toList(),
-                                    rawContent = fullContent
-                                )
-                            }
+                        "title" -> if (inItem) title = safeNextText(parser)
+                        "link" -> if (inItem) {
+                            val rel = parser.getAttributeValue(null, "rel").orEmpty()
+                            val href = parser.getAttributeValue(null, "href")
+                            val text = safeNextText(parser)
+                            val chosen = (href ?: text).trim()
+                            val isAlternate = rel.isBlank() || rel.equals("alternate", ignoreCase = true)
+                            if (chosen.isNotBlank() && (link.isBlank() || isAlternate)) link = chosen
+                        }
+                        "description", "summary" -> if (inItem && desc.isBlank()) {
+                            desc = safeNextText(parser)
+                        }
+                        "content", "content:encoded" -> if (inItem && fullContent.isBlank()) {
+                            fullContent = safeNextText(parser)
+                        }
+                        "pubdate", "published", "updated", "dc:date" -> if (inItem && pubDate.isBlank()) {
+                            pubDate = safeNextText(parser)
+                        }
+                        "category" -> if (inItem) {
+                            val term = parser.getAttributeValue(null, "term")
+                            val text = safeNextText(parser)
+                            val cat = (term ?: text).trim()
+                            if (cat.isNotBlank()) categories += cat
                         }
                     }
                 }
-                eventType = parser.next()
+                XmlPullParser.END_TAG -> {
+                    val tag = parser.name.lowercase(Locale.ROOT)
+                    if ((tag == "item" || tag == "entry") && inItem) {
+                        inItem = false
+                        if (title.isNotBlank() && link.isNotBlank()) {
+                            results += FeedCandidate(
+                                title = title,
+                                url = link,
+                                publishedAt = parseFeedDate(pubDate),
+                                summary = desc.ifBlank { fullContent },
+                                categories = categories.toList(),
+                                rawContent = fullContent
+                            )
+                        }
+                    }
+                }
             }
+            eventType = parser.next()
         }
         return results
     }
@@ -1113,7 +1097,15 @@ class FeedIngestor(private val dao: JobAlertDao) {
                 .build()
         }
 
-        private val lastStaticJsonEtag = java.util.concurrent.ConcurrentHashMap<String, String>()
+        private val directScanClient: OkHttpClient by lazy {
+            sharedClient.newBuilder()
+                .connectTimeout(8, TimeUnit.SECONDS)
+                .readTimeout(10, TimeUnit.SECONDS)
+                .callTimeout(12, TimeUnit.SECONDS)
+                .build()
+        }
+
+        private const val DIRECT_SCAN_CONCURRENCY = 4
 
         private val IST_HUMAN_DATE_FMT: DateTimeFormatter =
             DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
