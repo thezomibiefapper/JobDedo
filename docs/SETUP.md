@@ -10,7 +10,7 @@ This project runs on **$0/month with no credit card**, using **Cloudflare Worker
 - **Compute lanes (GitHub Actions Free):**
   - `fast-watch.yml` (Worker cron `*/5 * * * *`, GitHub fallback `*/15 * * * *`): conditional listing scans of healthy tier-1 sources, publishes `live` and `android-feed`.
   - `enrich.yml` (Worker cron `3,13,23,33,43,53 * * * *`, GitHub fallback `23,53 * * * *`): reads pending official notice PDFs/pages, rebuilds `curated`, publishes `live`, `curated`, and `android-feed`.
-  - `refresh-data.yml` (Worker cron `7 * * * *`, GitHub fallback `41 */3 * * *`): full scan + news verification + enrichment + curation, publishes all four snapshots to the Worker, then updates the `data` branch (GitHub Pages fallback) and `main` offline assets (`news_feed.json`, `android_feed.json`, website fallback).
+  - `refresh-data.yml` (Worker cron `7 * * * *`, GitHub fallback `17 * * * *`): full scan + news verification + enrichment + curation, publishes all four snapshots to the Worker, then updates the `data` branch (GitHub Pages fallback) and `main` offline website fallback assets (`website/src/data/generated/live.fallback.json`, `website/src/data/news-feed.json`). Android syncs internally on-device and receives no bot commits.
   - `watchdog.yml` (`*/30 * * * *`): checks `/health`, `/v1/manifest` ages/sizes/ETags, `GITHUB_DISPATCH_TOKEN_EXPIRES_AT`, and Worker dispatch trigger source; opens/closes the separate `delivery-watchdog` issue.
 - **Clients:**
   - **Android (primary target):** WorkManager 15-minute periodic remote-only sync + immediate foreground sync (30 s debounce) reading `/v1/android-feed` with persisted per-URL ETag/304 caching and GitHub Pages fallback.
@@ -68,6 +68,6 @@ npx wrangler d1 execute jobdedo-data --remote --command \
 ## Honest delivery limits
 
 - Latency work improves delivery for **reachable** healthy tier-1 official sources; it does not bypass `robots.txt`, WAFs, CAPTCHAs, or 403/404 sites (see [`docs/SOURCE_REVIEW_LOG.md`](SOURCE_REVIEW_LOG.md)).
-- Website visible tabs normally see healthy-source notices within a few minutes (60 s live poll); GitHub Pages fallback refreshes every 3 hours when Worker cron is unavailable.
+- Website visible tabs normally see healthy-source notices within a few minutes (60 s live poll); GitHub Pages fallback refreshes hourly when Worker cron is unavailable.
 - Android foreground open/refresh syncs immediately; background WorkManager sync (15 min minimum) is best-effort under Doze, App Standby, battery savers, and OEM task killers (no FCM or foreground service is used).
 - Watch the Cloudflare Workers Free cap (100,000 requests/day, including 304s).

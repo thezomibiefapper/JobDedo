@@ -16,12 +16,12 @@ import datetime as dt
 import re
 import statistics
 import urllib.parse
-from typing import Any, Callable
+from typing import Any
 
 from .common import iso_z, parse_iso, sha256_hex, to_ist
 from .dates import extract_dates, in_window
 from .fetcher import Fetcher, FetchResult, registrable_domain
-from .notices import canonical_url, classify_kind, is_candidate_title, notice_id, same_site
+from .notices import classify_kind, is_candidate_title, notice_id, same_site
 from .parsers import RawItem, parse_for
 
 CADENCE_MINUTES = {"30m": 30, "1h": 60, "6h": 360, "24h": 1440}

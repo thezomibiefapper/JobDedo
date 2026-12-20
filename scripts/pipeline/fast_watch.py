@@ -270,8 +270,9 @@ def run_fast_watch(
     feed = build_android_feed(live, live["generatedAt"])
     feed_problems = validate_android_feed(feed)
     if feed_problems:
-        report.setdefault("warnings", []).append(f"android-feed validation failed (skipped): {'; '.join(feed_problems[:3])}")
-        feed = None
+        report["fatal"] = f"android-feed validation failed: {'; '.join(feed_problems[:5])}"
+        report["durationSec"] = round(time.monotonic() - started, 1)
+        return 1, report
 
     with tempfile.TemporaryDirectory(prefix="jobdedo-fast-") as tmp:
         tmp_dir = pathlib.Path(tmp)
@@ -297,8 +298,7 @@ def run_fast_watch(
         }
         save_state(tmp_state, state)
         write_text_atomic(tmp_dir / "live.json", pretty_json(live))
-        if feed is not None:
-            write_text_atomic(tmp_dir / "android-feed.json", pretty_json(feed))
+        write_text_atomic(tmp_dir / "android-feed.json", pretty_json(feed))
 
         code, pub_report = publish_snapshots(
             client,

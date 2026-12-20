@@ -13,8 +13,9 @@ JobDedo Daily News Feed & Triple-Check Verification Pipeline (Zero Paid APIs)
    board.json & notices.json (handling both list and dict schemas).
 5. Preserves the last known good feed if upstream discovery fails (never wipes items
    to [] on outage) and writes dual-compatible JSON to:
-   - android-app/app/src/main/assets/news_feed.json (primary)
-   - website/src/data/news-feed.json (secondary)
+   - website/src/data/news-feed.json (WEB_OUT; main() writes WEB_OUT only)
+   (android-app/app/src/main/assets/news_feed.json is only a read fallback in
+   load_previous_payload().)
 """
 
 from __future__ import annotations
@@ -29,9 +30,7 @@ import pathlib
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 import concurrent.futures
 import xml.etree.ElementTree as ET
 from typing import Any
@@ -50,7 +49,7 @@ BOARD_JSON = WEB_DATA_DIR / "board.json"
 NOTICES_JSON = WEB_DATA_DIR / "notices.json"
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from pipeline.common import USER_AGENT as UA, write_text_atomic  # noqa: E402  (honest, identifiable bot UA)
+from pipeline.common import write_text_atomic  # noqa: E402
 from pipeline.fetcher import Fetcher  # noqa: E402
 
 GOV_TLS_FALLBACK_SUFFIXES = (".gov.in", ".nic.in", ".ac.in", ".res.in", ".org.in", ".edu.in")
@@ -201,17 +200,6 @@ SINGLE_EXAM_BODIES = {
     "nta neet",
     "gate official",
     "gate 2027 official",
-}
-
-MONTH_TOKEN_RE = re.compile(
-    r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b",
-    re.I,
-)
-MONTH_CANON = {
-    "jan": "jan", "january": "jan", "feb": "feb", "february": "feb", "mar": "mar", "march": "mar",
-    "apr": "apr", "april": "apr", "may": "may", "jun": "jun", "june": "jun",
-    "jul": "jul", "july": "jul", "aug": "aug", "august": "aug", "sep": "sep", "sept": "sep", "september": "sep",
-    "oct": "oct", "october": "oct", "nov": "nov", "november": "nov", "dec": "dec", "december": "dec",
 }
 
 # Negative phrases in Google News titles that mean "NOT officially released yet"

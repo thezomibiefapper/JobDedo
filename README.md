@@ -5,7 +5,6 @@
 [![GitHub repo size](https://img.shields.io/github/repo-size/thezomibiefapper/JobDedo)](https://github.com/thezomibiefapper/JobDedo)
 [![GitHub stars](https://img.shields.io/github/stars/thezomibiefapper/JobDedo)](https://github.com/thezomibiefapper/JobDedo/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/thezomibiefapper/JobDedo)](https://github.com/thezomibiefapper/JobDedo/network)
-[![License](https://img.shields.io/github/license/thezomibiefapper/JobDedo)](https://github.com/thezomibiefapper/JobDedo/blob/main/LICENSE)
 
 <br />
 
@@ -36,6 +35,13 @@
 
 <br />
 
+## 🏗️ Architecture
+
+- **Android (primary):** Syncs live updates internally on-device via WorkManager, with an optional read-only Cloudflare Worker / `data` branch feed fallback. Automated bot commits never write into `android-app/`.
+- **Website (secondary):** Consumes snapshots from the Cloudflare Worker (with the `data` branch as GitHub Pages fallback) and keeps bot-maintained offline fallbacks (`website/src/data/generated/live.fallback.json` and `website/src/data/news-feed.json`) on `main`.
+
+<br />
+
 ## 🛠️ Tech stack (weren't expecting this, were you?)
 
 <div align="center">
@@ -46,7 +52,7 @@
 | **Mobile** | Kotlin, Jetpack Compose, Room, DataStore |
 | **Backend** | Cloudflare Worker, D1 (Free tier) |
 | **Automation** | Python, GitHub Actions (Free tier) |
-| **Data pipeline** | 24+ pytest tests, hourly cron schedules |
+| **Data pipeline** | 216+ pytest tests, hourly cron schedules |
 
 </div>
 
@@ -56,7 +62,7 @@
 
 | Metric | Value |
 | :--- | :--- |
-| **Sources scanned** | 52+ official Indian recruitment portals |
+| **Sources scanned** | 72 portals (46 enabled official, 6 enabled discovery, 20 paused) |
 | **Exam families** | 126+ tracked with syllabus overlap |
 | **Degree codes** | 28+ with DoPT category relaxation |
 | **States/UTs** | 36 supported |

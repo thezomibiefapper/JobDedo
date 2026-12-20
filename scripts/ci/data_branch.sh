@@ -26,13 +26,15 @@ commit_all() {  # commit_all <message>
 prepare() {
   rm -rf "$DIR"
   git worktree prune   # must come AFTER removing the directory, or the stale registration still blocks the branch
-  if git ls-remote --exit-code --heads "$REMOTE" "$BRANCH" >/dev/null 2>&1; then
+  local ls_err=""
+  if ls_err="$(git ls-remote --exit-code --heads "$REMOTE" "$BRANCH" 2>&1 >/dev/null)"; then
     git fetch --no-tags --prune "$REMOTE" "+refs/heads/$BRANCH:refs/remotes/$REMOTE/$BRANCH"
     git worktree add -q -B "$BRANCH" "$DIR" "refs/remotes/$REMOTE/$BRANCH"
     echo "data branch: checked out existing '$BRANCH' ($(git -C "$DIR" rev-list --count HEAD) commits)"
   else
     ls_rc=$?
     if [ "$ls_rc" -ne 2 ]; then
+      [ -n "$ls_err" ] && printf '%s\n' "$ls_err" >&2
       echo "data branch: failed to query '$REMOTE/$BRANCH' (exit $ls_rc); refusing to create orphan branch" >&2
       return "$ls_rc"
     fi

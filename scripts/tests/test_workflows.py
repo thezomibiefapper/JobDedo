@@ -30,7 +30,11 @@ def test_workflows_parse_and_match_worker_cron_mapping():
     assert fast[True]["schedule"] == [{"cron": "*/15 * * * *"}]
     assert enrich[True]["schedule"] == [{"cron": "23,53 * * * *"}]
     assert watchdog[True]["schedule"] == [{"cron": "*/30 * * * *"}]
-    assert "android-app/app/src/main/assets/android_feed.json" in ci[True]["push"]["paths-ignore"]
+    ignored = ci[True]["push"]["paths-ignore"]
+    assert "android-app/app/src/main/assets/android_feed.json" not in ignored
+    assert "android-app/app/src/main/assets/news_feed.json" not in ignored
+    assert "website/src/data/generated/**" in ignored
+    assert "website/src/data/news-feed.json" in ignored
     assert "worker" in ci["jobs"]
 
     # Check Worker wrangler.jsonc cron strings match src/index.ts constants

@@ -5,8 +5,6 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - "android-app/app/src/main/assets/news_feed.json"
-      - "android-app/app/src/main/assets/android_feed.json"
       - "website/src/data/generated/**"
       - "website/src/data/news-feed.json"
 
