@@ -153,14 +153,19 @@ jobs:
           PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
           DATA_BRANCH_OUTCOME: ${{ steps.data_branch.outcome }}
         run: |
-          code="${REFRESH_CODE:-}"
-          if [ "$PUBLISH_OUTCOME" = "failure" ] && { [ "$code" = "0" ] || [ "$code" = "3" ]; }; then
+          orig_code="${REFRESH_CODE:-}"
+          code="$orig_code"
+          if [ "$PUBLISH_OUTCOME" = "failure" ] && { [ "$orig_code" = "0" ] || [ "$orig_code" = "3" ]; }; then
             code="1"
             if [ -f _report/report.md ]; then
-              printf '\n### Worker publish\n- Failed to publish snapshots to the Cloudflare Worker; fallback commits still ran.\n' >> _report/report.md
+              if [ "$DATA_BRANCH_OUTCOME" = "failure" ]; then
+                printf '\n### Worker publish\n- Failed to publish snapshots to the Cloudflare Worker (data branch publish also failed).\n' >> _report/report.md
+              else
+                printf '\n### Worker publish\n- Failed to publish snapshots to the Cloudflare Worker; fallback commits still ran.\n' >> _report/report.md
+              fi
             fi
           fi
-          if [ "$DATA_BRANCH_OUTCOME" = "failure" ] && { [ "$code" = "0" ] || [ "$code" = "3" ]; }; then
+          if [ "$DATA_BRANCH_OUTCOME" = "failure" ] && { [ "$orig_code" = "0" ] || [ "$orig_code" = "3" ]; }; then
             code="1"
             if [ -f _report/report.md ]; then
               printf '\n### Data branch publish\n- Failed to commit/push fallback snapshots to the data branch.\n' >> _report/report.md
@@ -171,5 +176,5 @@ jobs:
       - name: Fail the run when data was held, publish failed, or the pipeline crashed
         if: steps.refresh.outputs.code == '1' || steps.refresh.outputs.code == '2' || steps.refresh.outputs.code == '' || steps.publish.outcome == 'failure' || steps.data_branch.outcome == 'failure'
         run: |
-          echo "Refresh code='${{ steps.refresh.outputs.code }}', publish outcome='${{ steps.publish.outcome }}'. Previous valid data stays live."
+          echo "Refresh code='${{ steps.refresh.outputs.code }}', publish outcome='${{ steps.publish.outcome }}', data branch outcome='${{ steps.data_branch.outcome }}'. Previous valid data stays live."
           exit 1

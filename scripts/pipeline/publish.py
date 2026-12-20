@@ -16,8 +16,8 @@ from .curate import curate_live
 from .enrich import enrich_notices
 from .fetcher import Fetcher
 from .outputs import check_curated_gates, validate_curated, validate_live
-from .runner import GOV_SUFFIXES, STATE_KEYS, _web_data_dir
-from .scanner import RegistryError, blank_status, load_registry
+from .runner import GOV_SUFFIXES, _web_data_dir
+from .scanner import RegistryError, load_registry
 from .snapshots import (
     SNAPSHOT_FILES,
     build_android_feed,
@@ -778,6 +778,8 @@ def render_lane_report_md(report: dict[str, Any]) -> str:
             lines.append(f"- **publish error:** {pub['error']}")
     for failure in report.get("curatedGateFailures") or []:
         lines.append(f"- curated gate held: {failure}")
+    for warning in report.get("warnings") or []:
+        lines.append(f"- warning: {warning}")
     for problem in report.get("problems") or []:
         lines.append(f"- warning: {problem}")
     return "\n".join(lines) + "\n"

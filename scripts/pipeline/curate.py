@@ -10,7 +10,7 @@ import datetime as dt
 import re
 from typing import Any
 
-from .common import canonical_json, iso_z, parse_iso, sha256_hex, short_hash, to_ist
+from .common import canonical_json, iso_z, sha256_hex, short_hash, to_ist
 
 CURATED_SCHEMA_VERSION = 1
 EXPIRY_DAYS = 30

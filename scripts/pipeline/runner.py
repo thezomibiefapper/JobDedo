@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import dataclasses
 import datetime as dt
-import json
 import pathlib
 import subprocess
 import time
@@ -20,8 +19,8 @@ from .common import iso_z, parse_iso, pretty_json, read_json, to_ist, write_text
 from .curate import curate_live
 from .fetcher import Fetcher
 from .outputs import (
-    SCHEMA_VERSION, build_status, check_curated_gates, check_gates, content_hash,
-    render_atom, render_index_html, validate_curated, validate_live,
+    PAGES_URL_DEFAULT, SCHEMA_VERSION, build_status, check_curated_gates, check_gates, content_hash,
+    render_atom, render_index_html, validate_live,
 )
 from .enrich import enrich_notices
 from .parsers import parse_feed
@@ -252,19 +251,22 @@ def run_refresh(repo_root: pathlib.Path, data_dir: pathlib.Path, now: dt.datetim
     if curated_failures:
         problems.extend(f"curated gate held: {f}" for f in curated_failures)
 
+    android_feed = build_android_feed(live, live["generatedAt"])
+    android_feed_errors = validate_android_feed(android_feed)
+    if android_feed_errors:
+        failures.extend(f"android-feed: {err}" for err in android_feed_errors)
+        problems.extend(f"android-feed validation failed: {err}" for err in android_feed_errors[:5])
+        report["durationSec"] = round(time.monotonic() - started, 1)
+        return RunResult(2, False, report)
+
     if options.mode == "dry-run":
         report["durationSec"] = round(time.monotonic() - started, 1)
         return RunResult(2 if curated_failures else (3 if problems else 0), False, report)
 
-    pages = options.pages_url or "https://thezomibiefapper.github.io/JobDedo/"
+    pages = options.pages_url or PAGES_URL_DEFAULT
     data_dir.mkdir(parents=True, exist_ok=True)
     write_text_atomic(data_dir / "news-feed.json", pretty_json(news))
-    android_feed = build_android_feed(live, live["generatedAt"])
-    android_feed_errors = validate_android_feed(android_feed)
-    if android_feed_errors:
-        problems.append(f"android-feed.json skipped validation: {'; '.join(android_feed_errors[:3])}")
-    else:
-        write_text_atomic(data_dir / "android-feed.json", pretty_json(android_feed))
+    write_text_atomic(data_dir / "android-feed.json", pretty_json(android_feed))
     write_text_atomic(data_dir / "feed.xml", render_atom(live, pages))
     write_text_atomic(data_dir / "index.html", render_index_html(live, pages))
     write_text_atomic(data_dir / "status.json", pretty_json(build_status(live, problems)))
