@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T23:05:45Z",
-  "contentHash": "210df893f2b63454",
+  "generatedAt": "2026-12-20T01:55:14Z",
+  "contentHash": "5731472ee5e0b9a6",
   "items": [
     {
       "item_type": "official_notice",
@@ -2013,15 +2013,29 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:ibps-admit-card-594bc237",
-      "title": "IBPS SO Interview Admit Card 2026 OUT: Direct Link to Download Call Letter PDF at ibps.in",
-      "official_url": "https://www.ibps.in",
+      "id": "news:sidbi-admit-card-5ea5f33b",
+      "title": "SIDBI Grade A and B Admit Card 2026 Out @sidbi.in for Phase 1 and 2, Download Call Letter",
+      "official_url": "https://www.sidbi.in",
       "category": "Admit Card",
-      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
+      "summary": "SIDBI · Admit Card (Triple Verified). Verify directly on sidbi.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "exam",
+      "conductingBody": "SIDBI",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
+      "id": "news:ibps-result-2de87019",
+      "title": "IBPS Clerk Cut Off 2026, Check State and Category Wise Minimum Qualifying Marks",
+      "official_url": "https://www.ibps.in",
+      "category": "Result",
+      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "IBPS",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2035,7 +2049,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2049,7 +2063,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2063,7 +2077,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2077,7 +2091,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }

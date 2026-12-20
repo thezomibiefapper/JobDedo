@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T23:05:45Z",
-  "lastCheckedIst": "20 Dec 2026, 04:35 IST",
-  "contentHash": "b66818c5c9c2bcd4",
+  "generatedAt": "2026-12-20T01:55:14Z",
+  "lastCheckedIst": "20 Dec 2026, 07:25 IST",
+  "contentHash": "307a0d9942dc187b",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -10,21 +10,21 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
-    "VacancyJobAlert (Jobs & Offline Forms) RSS": true
+    "VacancyJobAlert (Jobs & Offline Forms) RSS": false
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 9,
-    "newlyVerified": 7,
-    "carriedForward": 2,
-    "heldUnverified": 23
+    "publishedCount": 11,
+    "newlyVerified": 11,
+    "carriedForward": 0,
+    "heldUnverified": 19
   },
   "boardAudit": {
     "auditedAt": "2026-12-19T23:05:45Z",
@@ -56,12 +56,86 @@
       }
     ]
   },
-  "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
-  ],
+  "warnings": [],
   "items": [
+    {
+      "id": "sidbi-admit-card-5ea5f33b",
+      "title": "SIDBI Grade A and B Admit Card 2026 Out @sidbi.in for Phase 1 and 2, Download Call Letter",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "SIDBI",
+      "officialDomain": "sidbi.in",
+      "officialUrl": "https://www.sidbi.in",
+      "official_url": "https://www.sidbi.in",
+      "discoveredOn": [
+        "Adda247",
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "SIDBI Grade A & B Admit Card 2026 Out, Download Hall Ticket for Phase 1 & 2 Exam - Testbook News",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
+      "summary": "SIDBI · Admit Card (Triple Verified). Verify directly on sidbi.in.",
+      "firstSeenAt": "2026-12-20T01:55:14Z",
+      "published_at": "2026-12-20",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
+      "carried": false
+    },
+    {
+      "id": "ibps-result-2de87019",
+      "title": "IBPS Clerk Cut Off 2026, Check State and Category Wise Minimum Qualifying Marks",
+      "category": "Result",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Prelims Result 2026 Out @ibps.in, [CRP CSA-XVI] Check Qualifying Marks - Bankersadda",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
+      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-20T01:55:14Z",
+      "published_at": "2026-12-20",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
+      "carried": false
+    },
+    {
+      "id": "ibps-admit-card-89ff8aa3",
+      "title": "IBPS Clerk Admit Card 2026 OUT: Direct Link to Download CSA XVI Mains Hall Ticket PDF at ibps.in",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Jagran Josh",
+        "Testbook News",
+        "SarkariResult"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Mains Admit Card 2026 Out, CSA Phase 2 Call Letter Link Active at ibps.in - Testbook News",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
+      "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-19T20:38:04Z",
+      "published_at": "2026-12-20",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
+      "carried": false
+    },
     {
       "id": "ibps-admit-card-594bc237",
       "title": "IBPS SO Interview Admit Card 2026 OUT: Direct Link to Download Call Letter PDF at ibps.in",
@@ -80,36 +154,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T23:05:45Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-19T23:05:45Z",
-      "carried": false
-    },
-    {
-      "id": "ibps-admit-card-89ff8aa3",
-      "title": "IBPS Clerk Mains Admit Card 2026 Out, CSA Phase 2 Call Letter Link Active at ibps.in",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Testbook News"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Mains Admit Card 2026 Out @ibps.in, Download Hall Ticket PDF - Adda247",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
-      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-19T20:38:04Z",
-      "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-19T23:05:45Z",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
       "carried": false
     },
     {
@@ -133,11 +182,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T23:05:45Z",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
       "carried": false
     },
     {
@@ -158,37 +207,12 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T23:05:45Z",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
       "carried": false
-    },
-    {
-      "id": "ibps-result-befa0465",
-      "title": "IBPS SO Mains Score Card 2026 Out at ibps.in: Download CRP SPL-XVI Marks Link Active",
-      "category": "Result",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Jagran Josh"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS SO Mains Score Card 2026 OUT: Download Specialist Officer Marks @ibps.in - PW",
-      "officialPortalLive": true,
-      "officialNoticeMatched": true,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 04:22 IST",
-      "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-18T22:52:29Z",
-      "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-18T22:52:29Z",
-      "carried": true
     },
     {
       "id": "ibps-result-fa0a106c",
@@ -208,12 +232,12 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "19 Dec 2026, 04:22 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-18T22:52:29Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
+      "carried": false
     },
     {
       "id": "ibps-result-fc278e4e",
@@ -236,11 +260,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T23:05:45Z",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
       "carried": false
     },
     {
@@ -264,11 +288,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T23:05:45Z",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
       "carried": false
     },
     {
@@ -291,11 +315,36 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 04:35 IST",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-19T23:05:45Z",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
+      "carried": false
+    },
+    {
+      "id": "ibps-result-befa0465",
+      "title": "IBPS SO Mains Cut Off 2026 Out, Check Post-Wise and Category-Wise Marks",
+      "category": "Result",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS SO Mains Cut Off 2026 OUT, Check Post-Wise and Category-Wise Qualifying Marks - Bankersadda",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "20 Dec 2026, 07:25 IST",
+      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-18T22:52:29Z",
+      "published_at": "2026-12-19",
+      "lastVerifiedAt": "2026-12-20T01:55:14Z",
       "carried": false
     }
   ]
