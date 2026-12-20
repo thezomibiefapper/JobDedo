@@ -547,14 +547,16 @@ export type ScoredPathway = {
 function modeAllowed(p: Pathway, mode: CareerInput["mode"]): boolean {
   if (mode === "any") return true;
   if (mode === "distance") return p.modes.includes("Distance");
-  if (mode === "online") return p.modes.includes("Online") || p.modes.includes("Distance") || p.modes.includes("Free");
-  return p.modes.includes("Regular") || p.modes.includes("Distance") || p.modes.includes("Free");
+  if (mode === "online") return p.modes.includes("Online");
+  return p.modes.includes("Regular");
 }
 
 export function scorePathways(input: CareerInput): ScoredPathway[] {
   return PATHWAYS.filter((p) => {
     if (!p.entryLevels.includes(input.level)) return false;
     if (!p.streams.includes("any") && !p.streams.includes(input.stream as Pathway["streams"][number])) return false;
+    if (p.minAge !== undefined && input.age < p.minAge) return false;
+    if (p.maxAge !== undefined && input.age > p.maxAge) return false;
     if (input.budget === "zero" && p.costClass !== "free") return false;
     if (input.budget === "low" && p.costClass === "varies") return false;
     if (input.goal === "skill" && !["skill", "apprenticeship"].includes(p.category)) return false;
@@ -598,7 +600,8 @@ export type ExamRoute = {
   officialUrl: string;
   levels: QualLevel[];
   ageMin: number;
-  ageMax: number;
+  ageMax: number | null;
+  noCategoryRelaxation?: boolean;
   why: string;
   streams: string[];
 };
@@ -688,7 +691,7 @@ export const EXAM_LADDER: ExamRoute[] = [
     officialUrl: "https://gate2027.iitm.ac.in/",
     levels: ["graduate", "postgrad"],
     ageMin: 18,
-    ageMax: 60,
+    ageMax: null,
     why: "M.Tech admissions plus PSU recruitment; a strong option for engineering and science graduates.",
     streams: ["engineering", "science", "computer"],
   },
@@ -699,7 +702,7 @@ export const EXAM_LADDER: ExamRoute[] = [
     officialUrl: "https://ugcnet.nta.ac.in/",
     levels: ["postgrad"],
     ageMin: 21,
-    ageMax: 60,
+    ageMax: null,
     why: "Assistant Professor eligibility and JRF funding; requires a master's degree.",
     streams: ["any"],
   },
@@ -710,7 +713,7 @@ export const EXAM_LADDER: ExamRoute[] = [
     officialUrl: "https://jeemain.nta.nic.in/",
     levels: ["12th"],
     ageMin: 16,
-    ageMax: 30,
+    ageMax: null,
     why: "The national engineering entrance for NITs, IIITs and GFTIs.",
     streams: ["science"],
   },
@@ -721,12 +724,14 @@ export const EXAM_LADDER: ExamRoute[] = [
     officialUrl: "https://neet.nta.nic.in/",
     levels: ["12th"],
     ageMin: 17,
-    ageMax: 30,
+    ageMax: null,
     why: "The medical entrance for MBBS/BDS and allied health courses.",
     streams: ["science"],
   },
 ];
 
-export function examAgeWindow(route: ExamRoute, relaxation: number): [number, number] {
-  return [route.ageMin, route.ageMax + relaxation];
+export function examAgeWindow(route: ExamRoute, relaxation: number): [number, number | null] {
+  if (route.ageMax === null) return [route.ageMin, null];
+  const relax = route.noCategoryRelaxation ? 0 : relaxation;
+  return [route.ageMin, route.ageMax + relax];
 }

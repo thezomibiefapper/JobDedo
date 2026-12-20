@@ -20,6 +20,7 @@ import {
   vectorFor,
   type Notice,
 } from "../lib/data";
+import { formatIst } from "../lib/live";
 
 export function ExamPage({ id }: { id: string }) {
   const app = useApp();
@@ -65,10 +66,10 @@ export function ExamPage({ id }: { id: string }) {
   const days = activeMilestone ? Math.max(0, daysUntil(activeMilestone.date, curated.todayIso)) : 0;
   const activePaper = papers.find((p) => p.code === paper);
   const watched = app.watched.includes(family.id);
-  const upcoming = notices
-    .flatMap((n) => n.dates.map((d) => ({ n, d })))
-    .filter((x) => daysUntil(x.d.date, curated.todayIso) >= 0)
-    .sort((a, b) => a.d.date.localeCompare(b.d.date));
+  const crossFamilyUpcoming = curated.milestones
+    .filter((m) => m.family !== family.id && daysUntil(m.date, curated.todayIso) >= 0)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, 3);
   const archived = notices.filter(
     (n) => n.dates.length > 0 && n.dates.every((d) => daysUntil(d.date, curated.todayIso) < 0),
   );
@@ -132,7 +133,7 @@ export function ExamPage({ id }: { id: string }) {
               See all sources <Icon name="arrow" size={13} />
             </a>
             <span className="counter-mono">
-              Checked {curated.data.generatedAt ? fmtDate(curated.data.generatedAt.slice(0, 10)) : fmtDate(curated.todayIso)}
+              Checked {curated.data.generatedAt ? formatIst(curated.data.generatedAt) : fmtDate(curated.todayIso)}
             </span>
           </>
         }
@@ -260,7 +261,19 @@ export function ExamPage({ id }: { id: string }) {
                 </button>
               </div>
             ) : (
-              notices.map((n) => (
+              notices.map((n) => {
+                const noticeMilestones = milestones
+                  .filter((m) => m.slug === n.slug)
+                  .sort((a, b) => a.date.localeCompare(b.date));
+                const noticeMilestone =
+                  noticeMilestones.find((m) => daysUntil(m.date, curated.todayIso) >= 0) ||
+                  noticeMilestones[0];
+                const sortedNoticeDates = [...n.dates].sort((a, b) => a.date.localeCompare(b.date));
+                const noticeNextDate =
+                  sortedNoticeDates.find((d) => daysUntil(d.date, curated.todayIso) >= 0) ||
+                  sortedNoticeDates[0];
+                const canRemindNotice = Boolean(noticeMilestone?.date || noticeNextDate?.date);
+                return (
                 <article key={n.slug} className="cycle-block">
                   <h3>
                     <a href={`#/notice/${n.slug}`}>{n.title}</a>
@@ -292,27 +305,40 @@ export function ExamPage({ id }: { id: string }) {
                     <button
                       type="button"
                       className="btn-secondary btn-sm"
-                      onClick={() =>
-                        activeMilestone
-                          ? app.openReminder(activeMilestone)
-                          : app.openReminder({
-                              noticeId: n.slug,
-                              familyId: family.id,
-                              title: n.title,
-                              when: fmtDate(n.dates[0]?.date || ""),
-                              date: n.dates[0]?.date || "",
-                              days: 10,
-                            })
+                      disabled={!canRemindNotice}
+                      title={
+                        canRemindNotice
+                          ? "Set a reminder for this notice"
+                          : "No official date published yet"
                       }
+                      onClick={() => {
+                        if (noticeMilestone && noticeMilestone.date) {
+                          app.openReminder(noticeMilestone);
+                        } else if (noticeNextDate && noticeNextDate.date) {
+                          const daysToNotice = Math.max(
+                            0,
+                            daysUntil(noticeNextDate.date, curated.todayIso),
+                          );
+                          app.openReminder({
+                            noticeId: n.slug,
+                            familyId: family.id,
+                            title: n.title,
+                            when: `${fmtDate(noticeNextDate.date)} (${stageLabel(noticeNextDate.stage)})`,
+                            date: noticeNextDate.date,
+                            days: daysToNotice >= 10 ? 10 : Math.max(1, daysToNotice),
+                          });
+                        }
+                      }}
                     >
-                      <Icon name="bell" size={14} /> Set reminder
+                      <Icon name="bell" size={14} /> {canRemindNotice ? "Set reminder" : "No date yet"}
                     </button>
                     <a className="mini-link" href={`#/notice/${n.slug}`}>
                       Open full notice <Icon name="chevron" size={13} />
                     </a>
                   </div>
                 </article>
-              ))
+                );
+              })
             )}
           </section>
 
@@ -432,8 +458,11 @@ export function ExamPage({ id }: { id: string }) {
                 <div>
                   <span className="counter-mono">Age window</span>
                   <strong>
-                    {spec.eligibility?.minAge ?? 18}–{spec.eligibility?.maxAgeGeneral ?? 32} yrs
-                    (General)
+                    {spec.eligibility?.maxAgeGeneral == null
+                      ? `${spec.eligibility?.minAge ?? 18}+ yrs · No upper limit`
+                      : `${spec.eligibility?.minAge ?? 18}–${spec.eligibility.maxAgeGeneral} yrs (${
+                          spec.eligibility?.noCategoryRelaxation ? "no relaxation" : "General"
+                        })`}
                   </strong>
                   <small>{spec.eligibility?.ageCutoffRule}</small>
                 </div>
@@ -545,13 +574,15 @@ export function ExamPage({ id }: { id: string }) {
               <button
                 type="button"
                 className="btn-cta"
-                onClick={() =>
+                disabled={!activeMilestone}
+                title={
                   activeMilestone
-                    ? app.openReminder(activeMilestone)
-                    : app.openDialog("slip")
+                    ? "Set a reminder for the next milestone"
+                    : "No official date published yet"
                 }
+                onClick={() => activeMilestone && app.openReminder(activeMilestone)}
               >
-                <Icon name="bell" size={15} /> Set reminder
+                <Icon name="bell" size={15} /> {activeMilestone ? "Set reminder" : "No date yet"}
               </button>
               <button
                 type="button"
@@ -619,14 +650,17 @@ export function ExamPage({ id }: { id: string }) {
               <span className="roll-no">Next up across India</span>
             </div>
             <ul className="side-notice-list">
-              {upcoming.slice(1, 4).map((x) => (
-                <li key={`${x.n.slug}-${x.d.date}`}>
-                  <a href={`#/notice/${x.n.slug}`}>
-                    {x.n.org} · {stageLabel(x.d.stage)}
-                  </a>
-                  <span className="counter-mono">{fmtDate(x.d.date)}</span>
+              {crossFamilyUpcoming.map((m) => (
+                <li key={`${m.id}-${m.date}`}>
+                  <a href={`#/notice/${m.slug}`}>{m.displayTitle}</a>
+                  <span className="counter-mono">
+                    {fmtDate(m.date)} · {m.daysLeft === 0 ? "today" : `${m.daysLeft}d left`}
+                  </span>
                 </li>
               ))}
+              {crossFamilyUpcoming.length === 0 && (
+                <li className="empty-state">No other upcoming deadlines on file.</li>
+              )}
             </ul>
             <a className="text-btn" href="#/calendar">
               Open calendar <Icon name="arrow" size={13} />
@@ -642,8 +676,8 @@ export function ExamPage({ id }: { id: string }) {
           </h2>
           <p className="hint">
             {watched
-              ? "You're watching this exam. We'll show new verified notices first."
-              : "Watch this exam and we'll surface the next official notification, plus a 10-day closing reminder."}
+              ? "You're watching this exam in this browser. Export the .ics calendar for deadline alerts."
+              : "Watch this exam to pin it to your Saved desk in this browser, or download the .ics calendar for 10-day alerts."}
           </p>
         </div>
         <div className="watch-form">

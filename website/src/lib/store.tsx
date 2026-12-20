@@ -313,7 +313,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(
     (next: Account) => {
       setAccount(next);
-      setProfile((prev) => (prev ? prev : null));
       showToast(`Welcome, ${next.name.split(" ")[0] || "aspirant"} - your desk is ready`);
       playChime();
     },
@@ -342,26 +341,99 @@ export function AppProvider({ children }: { children: ReactNode }) {
     (code: string) => {
       try {
         const raw = decodeURIComponent(atob(code.trim()));
-        const data = JSON.parse(raw) as {
-          account?: Account | null;
-          profile?: CandidateProfile | null;
-          saved?: string[];
-          reminders?: Reminder[];
-          watched?: string[];
-        };
-        if (!data || typeof data !== "object") return false;
-        if (data.account && typeof data.account === "object") {
-          const pic =
-            typeof data.account.picture === "string" && data.account.picture.startsWith("https://")
-              ? data.account.picture
-              : undefined;
-          const provider = data.account.provider === "google" ? "google" : "device";
-          setAccount({ ...data.account, picture: pic, provider });
+        const parsed = JSON.parse(raw) as unknown;
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
+        const data = parsed as Record<string, unknown>;
+        const isRecord = (v: unknown): v is Record<string, unknown> =>
+          typeof v === "object" && v !== null && !Array.isArray(v);
+        const validCategories = new Set(["general", "ews", "obc", "sc", "st", "sc_st", "pwbd"]);
+        const validChannels = new Set(["email", "telegram", "push"]);
+
+        if (isRecord(data.account)) {
+          const id = typeof data.account.id === "string" ? data.account.id.trim() : "";
+          const name = typeof data.account.name === "string" ? data.account.name.trim() : "";
+          const email = typeof data.account.email === "string" ? data.account.email.trim() : "";
+          if (id && name) {
+            const pic =
+              typeof data.account.picture === "string" && data.account.picture.startsWith("https://")
+                ? data.account.picture
+                : undefined;
+            const provider = data.account.provider === "google" ? "google" : "device";
+            const createdAt =
+              typeof data.account.createdAt === "string" && data.account.createdAt.trim()
+                ? data.account.createdAt
+                : new Date().toISOString();
+            setAccount({ id, name, email, picture: pic, provider, createdAt });
+          }
         }
-        if (data.profile !== undefined) setProfile(data.profile);
-        if (Array.isArray(data.saved)) setSaved(data.saved);
-        if (Array.isArray(data.reminders)) setReminders(data.reminders);
-        if (Array.isArray(data.watched)) setWatched(data.watched);
+        if (data.profile === null) {
+          setProfile(null);
+        } else if (isRecord(data.profile)) {
+          const p = data.profile;
+          if (
+            typeof p.qualification === "string" &&
+            typeof p.age === "number" &&
+            Number.isFinite(p.age) &&
+            typeof p.category === "string" &&
+            validCategories.has(p.category) &&
+            typeof p.state === "string" &&
+            typeof p.targetExam === "string"
+          ) {
+            setProfile({
+              name: typeof p.name === "string" ? p.name : "",
+              qualification: p.qualification,
+              degree: typeof p.degree === "string" ? p.degree : undefined,
+              stream: typeof p.stream === "string" ? p.stream : undefined,
+              dob: typeof p.dob === "string" ? p.dob : undefined,
+              ageCutoff: typeof p.ageCutoff === "string" ? p.ageCutoff : undefined,
+              finalYear: typeof p.finalYear === "boolean" ? p.finalYear : undefined,
+              age: p.age,
+              category: p.category as CandidateProfile["category"],
+              state: p.state,
+              targetExam: p.targetExam,
+            });
+          }
+        }
+        if (Array.isArray(data.saved)) {
+          setSaved(data.saved.filter((id): id is string => typeof id === "string" && id.trim().length > 0));
+        }
+        if (Array.isArray(data.reminders)) {
+          setReminders(
+            data.reminders
+              .filter(
+                (r): r is Record<string, unknown> =>
+                  isRecord(r) &&
+                  typeof r.noticeId === "string" &&
+                  r.noticeId.trim().length > 0 &&
+                  typeof r.familyId === "string" &&
+                  typeof r.title === "string" &&
+                  typeof r.date === "string" &&
+                  /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+                  typeof r.daysBefore === "number" &&
+                  Number.isFinite(r.daysBefore) &&
+                  typeof r.channel === "string" &&
+                  validChannels.has(r.channel) &&
+                  typeof r.contact === "string",
+              )
+              .map((r) => ({
+                noticeId: r.noticeId as string,
+                familyId: r.familyId as string,
+                title: r.title as string,
+                date: r.date as string,
+                daysBefore: Math.min(90, Math.max(1, Math.round(r.daysBefore as number))),
+                channel: r.channel as Reminder["channel"],
+                contact: r.contact as string,
+                notifyNew: Boolean(r.notifyNew),
+                createdAt:
+                  typeof r.createdAt === "string" && r.createdAt.trim()
+                    ? r.createdAt
+                    : new Date().toISOString(),
+              })),
+          );
+        }
+        if (Array.isArray(data.watched)) {
+          setWatched(data.watched.filter((id): id is string => typeof id === "string" && id.trim().length > 0));
+        }
         showToast("Desk restored - saved items, reminders and slip are back");
         playChime();
         return true;

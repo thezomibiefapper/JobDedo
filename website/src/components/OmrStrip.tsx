@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Icon } from "./Icon";
 import { Stamp } from "./Bits";
 import {
@@ -23,17 +23,22 @@ export function OmrStrip({ milestone, dense = false }: { milestone: Milestone; d
     const scaled = [days - 1, Math.max(2, Math.ceil((days - 1) / 2))];
     return Array.from(new Set(scaled)).filter((d) => d >= 2 && d < days).sort((a, b) => b - a);
   }, [milestone.daysLeft]);
-  const [picked, setPicked] = useState<number>(
-    leads[Math.floor((leads.length - 1) / 2)] || leads[0] || 0,
-  );
+  const defaultLead = leads[Math.floor((leads.length - 1) / 2)] || leads[0] || 0;
+  const [picked, setPicked] = useState<number>(defaultLead);
+  useEffect(() => {
+    setPicked((prev) => (leads.includes(prev) ? prev : defaultLead));
+  }, [leads, defaultLead]);
   const saved = app.isSaved(milestone.id);
-  const reminder = app.reminders.find((r) => r.noticeId === milestone.id);
+  const reminder = app.reminders.find(
+    (r) => r.noticeId === milestone.id && r.date === milestone.date,
+  );
   const curated = useCuratedData();
   const family = curated.familyById.get(milestone.family);
 
   const leadDate = () => {
-    const d = new Date(`${milestone.date}T00:00:00+05:30`);
-    d.setDate(d.getDate() - picked);
+    const baseMs = new Date(`${milestone.date}T00:00:00+05:30`).getTime();
+    if (Number.isNaN(baseMs)) return fmtDate(milestone.date);
+    const d = new Date(baseMs - picked * 86_400_000);
     return d.toLocaleDateString("en-IN", {
       day: "numeric",
       month: "short",

@@ -124,7 +124,7 @@ export function AboutPage() {
         <div>
           <strong>Same logo, same paper, same compass.</strong>
           <span className="counter-mono">
-            Launcher + themed icon · six-motion mascot · 27 exact degrees · no paid server
+            Launcher + themed icon · six-motion mascot · 28 exact degrees · no paid server
           </span>
         </div>
       </div>
@@ -164,11 +164,19 @@ export function AboutPage() {
       <h2>Privacy &amp; DPDP Act 2023</h2>
       <ul>
         <li>
-          We collect only your delivery channel (email, Telegram chat, or push endpoint), the exams
-          you watch, and a consent timestamp.
+          Candidate slips, bookmarks, watches and reminders are stored locally in your
+          browser&apos;s <code>localStorage</code>. Live email/Telegram alerts are not active in
+          this build.
         </li>
-        <li>No analytics cookies, no third-party ad pixels, no selling or sharing contact lists.</li>
-        <li>One click on any unsubscribe link disables alerts and deletes your subscription.</li>
+        <li>
+          Optional Google Sign-In records your verified Google name, email and sign-in timestamp in
+          JobDedo&apos;s login sheet. No analytics cookies, no third-party ad pixels, no selling or
+          sharing contact lists.
+        </li>
+        <li>
+          Clearing your desk wipes local data immediately; email us to request erasure of a Google
+          Sign-In row from the login sheet.
+        </li>
       </ul>
       <p>
         Read our full <a href="#/privacy">Privacy Policy</a>, <a href="#/terms">Terms</a>, or{" "}
@@ -208,7 +216,7 @@ export function PrivacyPage() {
             </div>
             <div>
               <dt>Data deletion</dt>
-              <dd>Clear your slip</dd>
+              <dd>Clear locally / email for Sheet</dd>
             </div>
           </dl>
         </div>
@@ -242,15 +250,17 @@ export function PrivacyPage() {
       <p>
         Reminders demonstrated here are stored locally and shown in the interface. A production
         notification would need your explicit channel consent; browser push asks the browser
-        permission prompt. We do not pre-tick marketing consent. Interface sounds are off by
-        default, generated locally with the Web Audio API, and only play if you switch them on.
+        permission prompt. We do not pre-tick marketing consent. Interface sounds are on by
+        default, generated locally with the Web Audio API, and can be muted anytime from the top
+        bar.
       </p>
       <h2>Your rights</h2>
       <p>
-        You can inspect, correct, export or delete your slip at any time from the candidate slip
-        dialog. Since there is no account, deletion is immediate. For a production deployment with
-        email delivery, the operator becomes the data fiduciary under the DPDP Act 2023 and must
-        honour access, correction and erasure requests.
+        You can inspect, correct, export or delete your local slip, bookmarks and reminders at any
+        time from the candidate slip dialog or Clear this device in the account sheet - local
+        deletion is immediate. If you used Continue with Google, write to{" "}
+        <code>hello@jobalert.example</code> to request erasure of your verified name, email and
+        sign-in timestamp row from JobDedo&apos;s login sheet.
       </p>
       <h2>Contact</h2>
       <p>

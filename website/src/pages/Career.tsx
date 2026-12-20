@@ -34,6 +34,7 @@ import {
   emblemForFamily,
   fmtDate,
   profileAge,
+  specForFamily,
   useCuratedData,
 } from "../lib/data";
 import { normalizeProfile } from "../components/ProfileForm";
@@ -51,6 +52,9 @@ const BUDGETS: { code: Budget; label: string }[] = [
   { code: "any", label: "Any official route" },
 ];
 
+const VALID_GOALS: readonly CareerGoal[] = ["govt", "degree", "skill", "private"];
+const clampAge = (n: number) => Math.min(65, Math.max(14, Math.round(n)));
+
 export function CareerPage() {
   const app = useApp();
   const curated = useCuratedData();
@@ -62,24 +66,54 @@ export function CareerPage() {
   const [degree, setDegree] = useState<string>(
     normalized.degree || defaultDegreeForLevel(degreeLevel(normalized.degree)),
   );
-  const [age, setAge] = useState<number>(() => {
-    if (hasProfile) return profileAge(app.profile, curated.todayIso) || 18;
+  const initialAge = (() => {
+    if (hasProfile) return clampAge(profileAge(app.profile, curated.todayIso) || 18);
     const dob = normalized.dob || "2002-07-15";
     const cutoff = normalized.ageCutoff || defaultCutoffIso(curated.todayIso);
-    return ageOnDate(dob, cutoff).years || 18;
-  });
-  const [goal, setGoal] = useState<CareerGoal>(
-    (query.get("goal") as CareerGoal) || "govt",
-  );
+    return clampAge(ageOnDate(dob, cutoff).years || 18);
+  })();
+  const [age, setAge] = useState<number>(initialAge);
+  const [ageInput, setAgeInput] = useState<string>(String(initialAge));
+  const rawGoal = query.get("goal");
+  const initialGoal: CareerGoal = VALID_GOALS.includes(rawGoal as CareerGoal)
+    ? (rawGoal as CareerGoal)
+    : "govt";
+  const [goal, setGoal] = useState<CareerGoal>(initialGoal);
   const [budget, setBudget] = useState<Budget>("low");
   const [mode, setMode] = useState<CareerInput["mode"]>("any");
   const [category, setCategory] = useState<string>(normalized.category || "general");
   const [state, setState] = useState(normalized.state || "");
   const focusPathway = query.get("focus") || "";
+  const rawView = query.get("view");
+  const viewParam = rawView === "degrees" || rawView === "skills" ? rawView : null;
+  const searchQuery = (query.get("q") || "").trim();
 
   const focusedPathway = focusPathway
     ? PATHWAYS.find((p) => p.id === focusPathway) || null
     : null;
+
+  const searchMatches = useMemo(() => {
+    const q = searchQuery.toLowerCase();
+    if (!q) return { pathways: [], exams: [] };
+    return {
+      pathways: PATHWAYS.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.provider.toLowerCase().includes(q) ||
+          p.providerShort.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.why.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q)),
+      ),
+      exams: EXAM_LADDER.filter(
+        (e) =>
+          e.title.toLowerCase().includes(q) ||
+          e.org.toLowerCase().includes(q) ||
+          e.familyId.toLowerCase().includes(q) ||
+          e.why.toLowerCase().includes(q),
+      ),
+    };
+  }, [searchQuery]);
 
   useEffect(() => {
     if (!focusPathway) return;
@@ -95,29 +129,42 @@ export function CareerPage() {
   }, [focusPathway]);
 
   useEffect(() => {
+    if (!viewParam || focusPathway || searchQuery) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(viewParam)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [viewParam, focusPathway, searchQuery]);
+
+  useEffect(() => {
     if (!app.profile) return;
     const p = normalizeProfile(app.profile);
-    setLevel(degreeLevel(p.degree));
-    setDegree(p.degree || defaultDegreeForLevel(degreeLevel(p.degree)));
-    setAge(
+    const nextAge = clampAge(
       profileAge(app.profile, curated.todayIso) ||
         ageOnDate(p.dob || "2002-07-15", p.ageCutoff || defaultCutoffIso(curated.todayIso)).years ||
         18,
     );
+    setLevel(degreeLevel(p.degree));
+    setDegree(p.degree || defaultDegreeForLevel(degreeLevel(p.degree)));
+    setAge(nextAge);
+    setAgeInput(String(nextAge));
     setCategory(p.category);
     setState(p.state || "");
   }, [app.profile, curated.todayIso]);
 
-  const input: CareerInput = {
-    level,
-    stream: degreeStream(degree),
-    age,
-    category,
-    state,
-    goal,
-    budget,
-    mode,
-  };
+  const input = useMemo<CareerInput>(
+    () => ({
+      level,
+      stream: degreeStream(degree),
+      age,
+      category,
+      state,
+      goal,
+      budget,
+      mode,
+    }),
+    [level, degree, age, category, state, goal, budget, mode],
+  );
 
   const scored = useMemo(() => scorePathways(input), [input]);
   const degreeRoutes = scored.filter((s) =>
@@ -128,15 +175,21 @@ export function CareerPage() {
   );
 
   const examMatches = useMemo(() => {
-    const relax = categoryRelaxation(category);
+    const baseRelax = categoryRelaxation(category);
     return EXAM_LADDER.filter((e) => {
       if (!e.levels.includes(level)) return false;
       if (!e.streams.includes("any") && !e.streams.includes(degreeStream(degree))) return false;
+      const family = curated.familyById.get(e.familyId);
+      const spec = specForFamily(e.familyId, family?.sector);
+      const relax = spec.eligibility?.noCategoryRelaxation ? 0 : baseRelax;
       const [, max] = examAgeWindow(e, relax);
-      return age >= e.ageMin && age <= max;
+      if (age < e.ageMin) return false;
+      return max === null || age <= max;
     })
       .map((e) => {
         const family = curated.familyById.get(e.familyId);
+        const spec = specForFamily(e.familyId, family?.sector);
+        const relax = spec.eligibility?.noCategoryRelaxation ? 0 : baseRelax;
         const [min, max] = examAgeWindow(e, relax);
         const milestone = curated.milestones
           .filter((m) => m.family === e.familyId && m.daysLeft >= 0)
@@ -146,15 +199,16 @@ export function CareerPage() {
           ...e,
           family,
           milestone,
-          window: `${min}–${max} yrs`,
+          maxAge: max,
+          window: max === null ? `${min}+ yrs (no upper limit)` : `${min}–${max} yrs`,
           levelGap: levelRank(level) - entryRank,
           levelLabel: e.levels.map((l) => l.replace(/_/g, " ")).join(" / "),
         };
       })
       .sort((a, b) => {
         if (a.levelGap !== b.levelGap) return a.levelGap - b.levelGap;
-        const aMargin = a.ageMax - age;
-        const bMargin = b.ageMax - age;
+        const aMargin = a.maxAge === null ? 99 : a.maxAge - age;
+        const bMargin = b.maxAge === null ? 99 : b.maxAge - age;
         if (Math.abs(aMargin - bMargin) > 3) return bMargin - aMargin;
         return Number(Boolean(b.milestone)) - Number(Boolean(a.milestone));
       });
@@ -255,7 +309,7 @@ export function CareerPage() {
               <Icon name="wallet" size={13} /> ₹0 to start
             </span>
             <span>
-              <Icon name="sparkles" size={13} /> Optional free AI
+              <Icon name="sparkles" size={13} /> Rule-based · free
             </span>
           </div>
         </div>
@@ -346,6 +400,60 @@ export function CareerPage() {
         </section>
       )}
 
+      {!focusedPathway && searchQuery && (
+        <section className="career-search-result" aria-label="Career options matching search">
+          <div className="section-head">
+            <div>
+              <div className="roll-no">From your search</div>
+              <h2>Matches for &ldquo;{searchQuery}&rdquo;</h2>
+            </div>
+            <a className="text-btn" href="#/career">
+              Clear search <Icon name="close" size={13} />
+            </a>
+          </div>
+          {searchMatches.pathways.length === 0 && searchMatches.exams.length === 0 ? (
+            <div className="career-empty">
+              <Icon name="compass" size={22} />
+              <p>
+                No direct route matched &ldquo;{searchQuery}&rdquo;. Use the profile builder below
+                to see degrees, free skills and exams that fit you.
+              </p>
+            </div>
+          ) : (
+            <div className="degree-grid">
+              {searchMatches.pathways.map((p) => (
+                <PathwayCard
+                  key={p.id}
+                  item={{ pathway: p, fit: 88, reasons: ["Matched your search"] }}
+                  compact
+                />
+              ))}
+              {searchMatches.exams.map((e) => (
+                <article className="exam-match-card" key={e.familyId}>
+                  <div className="exam-match-head">
+                    <Emblem src={emblemForFamily(e.familyId)} size={42} />
+                    <div>
+                      <h3>{e.title}</h3>
+                      <div className="counter-mono">{e.org}</div>
+                    </div>
+                    <Stamp tone="verified">Exam</Stamp>
+                  </div>
+                  <p>{e.why}</p>
+                  <div className="exam-match-foot">
+                    <a className="mini-link" href={`#/exam/${e.familyId}`}>
+                      Hub <Icon name="chevron" size={12} />
+                    </a>
+                    <a className="mini-link" href={e.officialUrl} target="_blank" rel="noopener noreferrer">
+                      Official <Icon name="external" size={12} />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
       <section className="career-setup" id="compass-plan" aria-labelledby="setup-h">
         <div className="career-guide-bar" aria-label="How Career Compass works">
           <div className="career-guide-step">
@@ -358,7 +466,7 @@ export function CareerPage() {
           </div>
           <div className="career-guide-step">
             <span>3</span>
-            <strong>Get your roadmap &amp; free AI plan</strong>
+            <strong>Get your roadmap &amp; official links</strong>
           </div>
         </div>
         <div className="career-setup-head">
@@ -415,8 +523,21 @@ export function CareerPage() {
               type="number"
               min={14}
               max={65}
-              value={age}
-              onChange={(e) => setAge(Number(e.target.value) || 18)}
+              value={ageInput}
+              onChange={(e) => {
+                const raw = e.target.value;
+                setAgeInput(raw);
+                const parsed = Number(raw);
+                if (raw !== "" && Number.isFinite(parsed)) {
+                  setAge(clampAge(parsed));
+                }
+              }}
+              onBlur={() => {
+                const parsed = Number(ageInput);
+                const next = ageInput !== "" && Number.isFinite(parsed) ? clampAge(parsed) : age;
+                setAge(next);
+                setAgeInput(String(next));
+              }}
               className="career-number"
             />
           </label>
@@ -501,7 +622,11 @@ export function CareerPage() {
           </h2>
           <p>
             {goal === "govt" && examMatches[0]
-              ? `${examMatches[0].why} Your age fits the ${examMatches[0].window} window (${categoryChip(category)}). Always confirm dates on the official portal.`
+              ? `${examMatches[0].why} ${
+                  examMatches[0].maxAge === null
+                    ? `Your age fits (${examMatches[0].window}).`
+                    : `Your age fits the ${examMatches[0].window} window (${categoryChip(category)}).`
+                } Always confirm dates on the official portal.`
               : nextMove
                 ? nextMove.pathway.why
                 : "Your current combination has no direct verified route - pick a free skill or an open-schooling step to unlock more."}
@@ -550,7 +675,7 @@ export function CareerPage() {
               </a>
             ) : null}
             <a className="btn-secondary" href="#/ask-ai">
-              <Icon name="sparkles" size={15} /> Ask AI
+              <Icon name="sparkles" size={15} /> Ask AI (paused)
             </a>
           </div>
         </div>

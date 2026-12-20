@@ -80,12 +80,19 @@ function Screen() {
 
   return (
     <>
-      <a href="#main" className="skip-link">
+      <a
+        href="#main"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
         Skip to content
       </a>
       <ScrollPencil />
       <Topbar />
-      <main id="main" key={`${app.route.path}?${app.route.query.toString()}`}>
+      <main id="main" tabIndex={-1} key={`${app.route.path}?${app.route.query.toString()}`}>
         {page}
       </main>
       <Footer />

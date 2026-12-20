@@ -488,7 +488,7 @@ export function BoardPage() {
             <strong>Exam + backup</strong>
             <small>Official deadline on radar</small>
           </div>
-          <span className="career-spot-visual-free">FREE AI · OPTIONAL</span>
+          <span className="career-spot-visual-free">FREE · NO LOGIN</span>
         </div>
       </section>
 
@@ -664,8 +664,8 @@ export function BoardPage() {
             <Icon name="bell" size={20} /> Watch an exam
           </h2>
           <p className="hint">
-            We&apos;ll message you once when a verified notification drops - plus remind you 10 days
-            before the closing date. Zero login.
+            Save this exam to your watchlist in this browser. Live alerts are not sent yet - check
+            the board or download .ics calendar reminders.
           </p>
         </div>
         <form className="watch-form" onSubmit={onWatch}>

@@ -10,6 +10,7 @@ import {
   fmtDate,
   icsForMilestones,
   papersForFamily,
+  profileAge,
   provenanceLabel,
   samePrepUnlocks,
   specForFamily,
@@ -17,6 +18,14 @@ import {
   useCuratedData,
   type NoticeDate,
 } from "../lib/data";
+import { formatIst } from "../lib/live";
+
+function fmtTimestamp(ts: string | null | undefined): string {
+  if (!ts) return "-";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(ts)) return fmtDate(ts);
+  if (Number.isNaN(Date.parse(ts))) return ts;
+  return formatIst(ts);
+}
 
 export function NoticePage({ slug }: { slug: string }) {
   const app = useApp();
@@ -51,8 +60,11 @@ export function NoticePage({ slug }: { slug: string }) {
   const next = sortedDates.find((d) => daysUntil(d.date, curated.todayIso) >= 0) || sortedDates[0];
   const days = next ? Math.max(0, daysUntil(next.date, curated.todayIso)) : 0;
   const saved = milestone ? app.isSaved(milestone.id) : false;
-  const reminder = milestone
-    ? app.reminders.find((r) => r.noticeId === milestone.id)
+  const canRemind = Boolean(milestone?.date || next?.date);
+  const reminderTargetId = milestone?.id || notice.slug;
+  const reminderTargetDate = milestone?.date || next?.date;
+  const reminder = reminderTargetDate
+    ? app.reminders.find((r) => r.noticeId === reminderTargetId && r.date === reminderTargetDate)
     : undefined;
   const unlocks = samePrepUnlocks(notice.family);
   const papers = family ? papersForFamily(family) : [];
@@ -146,17 +158,26 @@ export function NoticePage({ slug }: { slug: string }) {
         stamp={revisions.length ? "Revised · Official" : notice.status === "verified" ? "Verified official" : "Reported"}
         actions={
           <>
-            <button type="button" className="btn-cta" onClick={openReminder}>
-              <Icon name="bell" size={15} /> {reminder ? "Edit reminder" : "Set reminder"}
+            <button
+              type="button"
+              className="btn-cta"
+              disabled={!canRemind}
+              title={canRemind ? undefined : "No official date published yet"}
+              onClick={openReminder}
+            >
+              <Icon name="bell" size={15} />{" "}
+              {canRemind ? (reminder ? "Edit reminder" : "Set reminder") : "No date yet"}
             </button>
             <button
               type="button"
               className={`btn-secondary ${saved ? "is-saved" : ""}`}
+              disabled={!milestone}
+              title={!milestone ? "Only active board milestones can be saved" : undefined}
               onClick={() => milestone && app.toggleSaved(milestone.id)}
             >
               <Icon name="bookmark" size={15} /> {saved ? "Saved" : "Save"}
             </button>
-            <button type="button" className="btn-secondary" onClick={onIcs}>
+            <button type="button" className="btn-secondary" disabled={!canRemind} onClick={onIcs}>
               <Icon name="download" size={15} /> Cal (.ics)
             </button>
             <a
@@ -183,7 +204,9 @@ export function NoticePage({ slug }: { slug: string }) {
           </div>
           <div>
             <span className="counter-mono">Time left</span>
-            <strong className="notice-count">{days === 0 ? "TODAY" : `${days} days`}</strong>
+            <strong className="notice-count">
+              {!next ? "-" : days === 0 ? "TODAY" : `${days} days`}
+            </strong>
             <span className="counter-mono">As on {fmtDate(curated.todayIso)}</span>
           </div>
           <div>
@@ -247,7 +270,7 @@ export function NoticePage({ slug }: { slug: string }) {
                     label="Last verified"
                     value={
                       notice.last_verified_at
-                        ? fmtDate(notice.last_verified_at.slice(0, 10))
+                        ? fmtTimestamp(notice.last_verified_at)
                         : "Checks daily"
                     }
                   />
@@ -277,8 +300,11 @@ export function NoticePage({ slug }: { slug: string }) {
               <div>
                 <span className="counter-mono">Age window</span>
                 <strong>
-                  {spec.eligibility?.minAge ?? "18"}–{spec.eligibility?.maxAgeGeneral ?? "32"} yrs
-                  (Gen)
+                  {spec.eligibility?.maxAgeGeneral == null
+                    ? `${spec.eligibility?.minAge ?? 18}+ yrs · No upper limit`
+                    : `${spec.eligibility?.minAge ?? 18}–${spec.eligibility.maxAgeGeneral} yrs (${
+                        spec.eligibility?.noCategoryRelaxation ? "no relaxation" : "Gen"
+                      })`}
                 </strong>
                 <small>{spec.eligibility?.ageCutoffRule}</small>
               </div>
@@ -306,7 +332,7 @@ export function NoticePage({ slug }: { slug: string }) {
                 <FitBadge family={family} profile={app.profile} />
                 <span>
                   Checked against your slip: {app.profile.qualification.replace(/_/g, " ")}, age{" "}
-                  {app.profile.age}. Always confirm on {officialHost}.
+                  {profileAge(app.profile, curated.todayIso)}. Always confirm on {officialHost}.
                 </span>
               </p>
             )}
@@ -354,7 +380,7 @@ export function NoticePage({ slug }: { slug: string }) {
                       <strong>{source?.name || s.source_id}</strong>
                       <div className="counter-mono">
                         Tier {source?.tier || 1} · {source?.parser || "official"} · seen{" "}
-                        {fmtDate(s.seen_at.slice(0, 10))}
+                        {fmtTimestamp(s.seen_at)}
                       </div>
                     </div>
                     <a href={s.url} target="_blank" rel="noopener noreferrer" className="mini-link">
@@ -385,7 +411,7 @@ export function NoticePage({ slug }: { slug: string }) {
                         <td>{r.field}</td>
                         <td>{r.old_val || "-"}</td>
                         <td>{r.new_val}</td>
-                        <td>{r.changed_at ? fmtDate(r.changed_at.slice(0, 10)) : "-"}</td>
+                        <td>{r.changed_at ? fmtTimestamp(r.changed_at) : "-"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -403,17 +429,24 @@ export function NoticePage({ slug }: { slug: string }) {
             </div>
             <h3>{milestone ? milestone.displayTitle : notice.title}</h3>
             <div className="countdown-big">
-              <span className="days-num">{days === 0 ? "NOW" : days}</span>
-              <span className="days-sub">{days === 0 ? "TODAY" : "DAYS LEFT"}</span>
+              <span className="days-num">{!next ? "-" : days === 0 ? "NOW" : days}</span>
+              <span className="days-sub">{!next ? "PENDING" : days === 0 ? "TODAY" : "DAYS LEFT"}</span>
             </div>
             <p className="counter-mono">
               {next ? `${stageLabel(next.stage)} · ${fmtDate(next.date)}` : "Next cycle pending"}
             </p>
             <div className="side-actions">
-              <button type="button" className="btn-cta" onClick={openReminder}>
-                <Icon name="bell" size={15} /> {reminder ? "Edit reminder" : "Remind me"}
+              <button
+                type="button"
+                className="btn-cta"
+                disabled={!canRemind}
+                title={canRemind ? undefined : "No official date published yet"}
+                onClick={openReminder}
+              >
+                <Icon name="bell" size={15} />{" "}
+                {canRemind ? (reminder ? "Edit reminder" : "Remind me") : "No date yet"}
               </button>
-              <button type="button" className="btn-secondary" onClick={onIcs}>
+              <button type="button" className="btn-secondary" disabled={!canRemind} onClick={onIcs}>
                 <Icon name="download" size={15} /> Add to calendar
               </button>
             </div>
@@ -480,7 +513,7 @@ export function NoticePage({ slug }: { slug: string }) {
               <span className="roll-no">Watch this exam</span>
             </div>
             <p className="hint" style={{ marginTop: ".25rem" }}>
-              One quiet message when a verified notice drops. No login required.
+              Pin this exam to your Saved desk in this browser. No login required; alerts are not pushed yet.
             </p>
             <button
               type="button"

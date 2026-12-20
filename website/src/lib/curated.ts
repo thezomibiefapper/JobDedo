@@ -303,6 +303,14 @@ function validDay(v: unknown): v is string {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === v;
 }
 
+const ALLOWED_EMBLEMS = new Set([
+  "/static/img/emblem-officer.jpg",
+  "/static/img/emblem-defence.jpg",
+  "/static/img/emblem-banking.jpg",
+  "/static/img/emblem-engineering.jpg",
+  "/static/img/emblem-academia.jpg",
+]);
+
 function parseMilestone(raw: unknown, todayIso: string): Milestone | null {
   if (!isObj(raw)) return null;
   const slug = str(raw.slug, 120);
@@ -335,7 +343,10 @@ function parseMilestone(raw: unknown, todayIso: string): Milestone | null {
       title,
       slug,
       orgLine: typeof raw.orgLine === "string" ? raw.orgLine.slice(0, 160) : "",
-      emblem: typeof raw.emblem === "string" ? raw.emblem.slice(0, 120) : "/static/img/emblem-officer.jpg",
+      emblem:
+        typeof raw.emblem === "string" && ALLOWED_EMBLEMS.has(raw.emblem.trim())
+          ? raw.emblem.trim()
+          : "/static/img/emblem-officer.jpg",
       daysNum: "",
       daysSub: "",
       tags: Array.isArray(raw.tags)

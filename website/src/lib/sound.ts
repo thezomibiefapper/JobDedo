@@ -1,5 +1,5 @@
 /* Tiny synthesized UI sounds - no audio files, no network, no cost.
-   Sounds are opt-in and only ever play after an explicit user gesture. */
+   Sounds are on by default (muteable) and only ever play after an explicit user gesture. */
 
 const KEY = "jobalert_sound_v1";
 

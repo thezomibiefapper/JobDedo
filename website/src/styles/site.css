@@ -783,11 +783,6 @@ html[data-theme="night"] {
 --shadow: 0 6px 20px rgba(0, 0, 0, .45);
 }
 body { background-size: 18px 18px; }
-.brand-mark {
-background: url('/static/img/jobdedo-mark.png') center/contain no-repeat;
-border-radius: 0;
-border: 0;
-}
 .perforated-sm { display: none; }
 @media (max-width: 820px) {
 .perforated-sm { display: block; border-top: 1.5px dashed var(--rule); margin: .25rem 0; }
