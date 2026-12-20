@@ -23,7 +23,9 @@ export function ReminderDialog() {
 
   useEffect(() => {
     if (app.dialog === "reminder") {
-      const existing = app.reminders.find((r) => r.noticeId === target?.noticeId);
+      const existing = app.reminders.find(
+        (r) => r.noticeId === target?.noticeId && r.date === target?.date,
+      );
       setDays(existing?.daysBefore || target?.days || 10);
       setChannel(existing?.channel || "email");
       setContact(existing?.contact || app.account?.email || "");
@@ -37,8 +39,10 @@ export function ReminderDialog() {
   if (!target) return null;
 
   const reminderDate = (() => {
-    const d = new Date(`${target.date}T00:00:00+05:30`);
-    d.setDate(d.getDate() - (Number.isFinite(days) ? days : 0));
+    const baseMs = new Date(`${target.date}T00:00:00+05:30`).getTime();
+    if (Number.isNaN(baseMs)) return fmtDate(target.date);
+    const offsetDays = Number.isFinite(days) ? days : 0;
+    const d = new Date(baseMs - offsetDays * 86_400_000);
     return d.toLocaleDateString("en-IN", {
       weekday: "short",
       day: "numeric",
@@ -166,7 +170,9 @@ export function ReminderDialog() {
         <div className="reminder-readout">
           <Icon name="clock" size={15} />
           <span>
-            {target.date <= todayIso ? (
+            {target.date < todayIso ? (
+              <>This deadline has passed. It will stay stamped in your reminder sheet - confirm the portal status officially.</>
+            ) : target.date === todayIso ? (
               <>This deadline is today. It will stay stamped in your reminder sheet - confirm the closing time officially.</>
             ) : (
               <>
@@ -191,7 +197,7 @@ export function ReminderDialog() {
             className="signin-inline"
             onClick={() => app.openDialog("account")}
           >
-            <Icon name="refresh" size={13} /> Sign in to restore these reminders on another device
+            <Icon name="refresh" size={13} /> Use a sync code to restore these reminders on another device
           </button>
         )}
 
@@ -263,7 +269,11 @@ export function CandidateSlipDialog() {
       return;
     }
     app.saveProfile({ ...normalizeProfile(form), name: form.name.trim() });
-    window.localStorage.setItem("onboarding_done_v1", "1");
+    try {
+      window.localStorage.setItem("onboarding_done_v1", "1");
+    } catch {
+      /* local-only storage may be unavailable */
+    }
     app.closeDialog();
     app.showToast(`Candidate slip saved - ${eligibleCount}/${total} board families fit you`);
   };
@@ -299,7 +309,7 @@ export function CandidateSlipDialog() {
             className="signin-inline"
             onClick={() => app.openDialog("account")}
           >
-            <Icon name="refresh" size={13} /> Want this on your phone too? Sync it with an account
+            <Icon name="refresh" size={13} /> Want this on your phone too? Use a sync code
           </button>
         )}
         {app.account && (

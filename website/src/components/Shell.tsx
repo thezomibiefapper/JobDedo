@@ -6,12 +6,12 @@ import { playClick, playPaperFlip } from "../lib/sound";
 import { SOURCES, useCuratedData } from "../lib/data";
 import { FreshnessChip } from "./Fresh";
 
-const navItems: { path: string; label: string; icon: IconName }[] = [
+const navItems: { path: string; label: string; icon: IconName; title?: string }[] = [
   { path: "/", label: "Board", icon: "home" },
   { path: "/eligibility", label: "Eligibility", icon: "target" },
   { path: "/calendar", label: "Calendar", icon: "calendar" },
   { path: "/career", label: "Career Compass", icon: "compass" },
-  { path: "/ask-ai", label: "Ask AI", icon: "sparkles" },
+  { path: "/ask-ai", label: "Ask AI", icon: "sparkles", title: "Temporarily under maintenance" },
   { path: "/saved", label: "Saved", icon: "bookmark" },
   { path: "/sources", label: "News Feed", icon: "list" },
 ];
@@ -141,7 +141,7 @@ export function Topbar() {
           >
             {app.account ? (
               <span className="account-avatar" aria-hidden="true">
-                {avatar ? <img src={avatar} alt="" /> : <span>{initials || "ME"}</span>}
+                {avatar ? <img src={avatar} alt="" referrerPolicy="no-referrer" /> : <span>{initials || "ME"}</span>}
                 <i className="account-verified-dot" />
               </span>
             ) : (
@@ -162,6 +162,7 @@ export function Topbar() {
             key={item.path}
             className={`tabbar-link ${item.path === "/career" ? "tabbar-feature" : ""}`}
             href={`#${item.path}`}
+            title={item.title}
             aria-current={isActive(item.path) ? "page" : undefined}
             onClick={() => playPaperFlip()}
           >

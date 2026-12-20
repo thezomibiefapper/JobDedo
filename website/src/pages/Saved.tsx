@@ -33,8 +33,8 @@ export function SavedPage() {
             Everything you <span className="hero-serif">saved</span>, in one quiet place.
           </h1>
           <p className="lede" style={{ marginBottom: 0 }}>
-            Bookmarks, OMR reminders and watchlisted exams. Sign in to keep the desk together across
-            devices with a private sync code - no phone number, no spam.
+            Bookmarks, OMR reminders and watchlisted exams. Stored in this browser - copy your
+            private sync code to move them across devices.
           </p>
         </div>
         <div className="page-head-stats">
@@ -58,7 +58,11 @@ export function SavedPage() {
           {app.account ? (
             <>
               <span className="account-avatar large">
-                {app.account.picture ? <img src={app.account.picture} alt="" /> : app.account.name.slice(0, 2).toUpperCase()}
+                {app.account.picture ? (
+                  <img src={app.account.picture} alt="" referrerPolicy="no-referrer" />
+                ) : (
+                  app.account.name.slice(0, 2).toUpperCase()
+                )}
                 <i className="account-verified-dot" />
               </span>
               <div>
@@ -78,7 +82,7 @@ export function SavedPage() {
               <div>
                 <strong>Your desk is private on this device</strong>
                 <span className="counter-mono">
-                  Sign in to bookmark across devices and restore reminders.
+                  Optional sign-in, or use a sync code to move reminders.
                 </span>
               </div>
               <button type="button" className="btn-cta btn-sm" onClick={() => app.openDialog("account")}>
@@ -151,20 +155,23 @@ export function SavedPage() {
             </EmptyState>
           ) : (
             <ul className="reminder-list">
-              {app.reminders.map((r) => (
+              {app.reminders.map((r) => {
+                const resolvedSlug =
+                  curated.milestones.find((m) => m.id === r.noticeId)?.slug ||
+                  curated.archived.find((m) => m.id === r.noticeId)?.slug ||
+                  (curated.notices[r.noticeId] ? r.noticeId : null);
+                return (
                 <li key={`${r.noticeId}-${r.date}`}>
                   <span className="reminder-date">
                     <strong>{fmtDate(r.date).split(" ")[0]}</strong>
                     <small>{fmtDate(r.date).split(" ").slice(1).join(" ")}</small>
                   </span>
                   <div>
-                    <a
-                      href={`#/notice/${
-                        curated.milestones.find((m) => m.id === r.noticeId)?.slug || r.noticeId
-                      }`}
-                    >
-                      {r.title}
-                    </a>
+                    {resolvedSlug ? (
+                      <a href={`#/notice/${resolvedSlug}`}>{r.title}</a>
+                    ) : (
+                      <strong>{r.title}</strong>
+                    )}
                     <span className="counter-mono">
                       {r.daysBefore} days before · {r.channel} · {r.contact || "this device"}
                     </span>
@@ -178,7 +185,8 @@ export function SavedPage() {
                     <Icon name="close" size={15} />
                   </button>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </section>
@@ -235,7 +243,7 @@ export function SavedPage() {
             <p>
               {app.account
                 ? "Copy your private sync code in the account sheet, then paste it on your phone."
-                : "Create a free account and restore your saved sheet, slip and reminders on your phone with one sync code."}
+                : "Copy a private sync code to move your saved sheet, slip and reminders to your phone."}
             </p>
           </div>
         </div>
@@ -269,8 +277,8 @@ function SavedRow({ milestone }: { milestone: Milestone }) {
             </div>
           </div>
           <div className={`days-count ${milestone.daysLeft <= 10 ? "urgent" : ""}`}>
-            <span className="days-num">{milestone.daysLeft === 0 ? "NOW" : milestone.daysLeft}</span>
-            <span className="days-sub">{milestone.daysLeft === 0 ? "TODAY" : milestone.daysLeft === 1 ? "DAY LEFT" : "DAYS LEFT"}</span>
+            <span className="days-num">{milestone.daysNum}</span>
+            <span className="days-sub">{milestone.daysSub}</span>
           </div>
         </div>
         <div className="row-tags">

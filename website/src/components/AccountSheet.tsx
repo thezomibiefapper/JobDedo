@@ -13,6 +13,7 @@ type GoogleApi = {
         client_id: string;
         scope: string;
         callback: (response: { access_token?: string; error?: string }) => void;
+        error_callback?: (err: { type?: string }) => void;
       }) => { requestAccessToken: () => void };
     };
   };
@@ -95,8 +96,14 @@ export function AccountSheet() {
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SHEETS_WEBHOOK_URL ||
     DEFAULT_SHEETS_WEBHOOK_URL;
   const hasSheetLogging = APPS_SCRIPT_RE.test(sheetsWebhookUrl.trim());
-  const storedId =
-    typeof window !== "undefined" ? window.localStorage.getItem(CLIENT_KEY) || "" : "";
+  const storedId = (() => {
+    if (typeof window === "undefined") return "";
+    try {
+      return window.localStorage.getItem(CLIENT_KEY) || "";
+    } catch {
+      return "";
+    }
+  })();
   const activeClientId = clientId || storedId || envId;
 
   useEffect(() => {
@@ -151,6 +158,10 @@ export function AccountSheet() {
       const client = oauth.initTokenClient({
         client_id: activeClientId,
         scope: "openid email profile",
+        error_callback: () => {
+          setBusy(false);
+          setError("Google sign-in was closed before it finished.");
+        },
         callback: async (response) => {
           if (!response.access_token) {
             setBusy(false);
@@ -203,7 +214,12 @@ export function AccountSheet() {
       setError("Paste the OAuth client ID ending in .apps.googleusercontent.com.");
       return;
     }
-    window.localStorage.setItem(CLIENT_KEY, value);
+    try {
+      window.localStorage.setItem(CLIENT_KEY, value);
+    } catch {
+      setError("Browser storage is unavailable, so the client ID could not be saved.");
+      return;
+    }
     setShowSetup(false);
     setError("");
     app.showToast("Google client ID saved on this device - try Continue with Google now");
@@ -241,7 +257,7 @@ export function AccountSheet() {
                   <GoogleGlyph size={26} />
                 </span>
                 <h4>Save your exam plan</h4>
-                <p>Sync your saved exams, calendar, and reminders across devices.</p>
+                <p>Keep your saved exams, calendar, and reminders in this browser - move them via sync code.</p>
               </>
             ) : (
               <>
@@ -265,7 +281,7 @@ export function AccountSheet() {
             </li>
             <li>
               <Icon name="refresh" size={16} />
-              <span>Sync reminders &amp; profile across devices</span>
+              <span>Move reminders &amp; profile between devices via sync code</span>
             </li>
           </ul>
 
@@ -377,7 +393,7 @@ export function AccountSheet() {
           <div className="account-identity">
             <span className="account-big-avatar">
               {app.account.picture ? (
-                <img src={app.account.picture} alt="" />
+                <img src={app.account.picture} alt="" referrerPolicy="no-referrer" />
               ) : (
                 app.account.name.slice(0, 2).toUpperCase()
               )}
@@ -522,9 +538,9 @@ export function AccountSheet() {
                 <strong>Connect Google to this desk</strong>
               </div>
               <p>
-                Free, optional. It keeps your name and email on this device and enables one-tap
-                recovery in future builds. JobDedo never receives your Google password, and no paid
-                server is involved.
+                {hasSheetLogging
+                  ? "Free, optional. Records your Google name, email & sign-in time in JobDedo's login sheet. Your desk stays in this browser; move it via sync code. Never receives your Google password."
+                  : "Free, optional. Keeps your name and email on this device; move your desk via sync code. Never receives your Google password."}
               </p>
               <button type="button" className="google-btn" onClick={startGoogle} disabled={busy}>
                 {busy ? <span className="tiny-spinner" /> : <GoogleGlyph size={17} />}
@@ -536,7 +552,11 @@ export function AccountSheet() {
                 onClick={() => setShowSetup((v) => !v)}
               >
                 <Icon name="shield" size={13} />
-                {activeClientId ? "Google client ID saved in this browser" : "Set up free Google sign-in"}
+                {storedId
+                  ? "Google client ID saved in this browser"
+                  : activeClientId
+                    ? "Use a custom Google OAuth key"
+                    : "Set up free Google sign-in"}
                 <Icon name="chevron" size={12} />
               </button>
               {showSetup && (

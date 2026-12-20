@@ -123,10 +123,10 @@ export function EligibilityPage() {
               {onlyMatches ? "Show all boards" : "Show eligible only"}
             </button>
             {app.account ? (
-              <Stamp tone="verified">Synced to {app.account.name.split(" ")[0]}</Stamp>
+              <Stamp tone="verified">Local · {app.account.name.split(" ")[0]}</Stamp>
             ) : (
               <button type="button" className="text-btn" onClick={() => app.openDialog("account")}>
-                Sign in to save across devices <Icon name="arrow" size={12} />
+                Move slip across devices <Icon name="arrow" size={12} />
               </button>
             )}
           </div>

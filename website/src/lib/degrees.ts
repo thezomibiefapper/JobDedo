@@ -107,20 +107,37 @@ export function defaultDegreeForLevel(level: QualLevel): string {
 }
 
 /** Precise age as on a cutoff date, in IST calendar terms. */
+function parseIsoParts(iso: string): { y: number; m: number; d: number } | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  const check = new Date(Date.UTC(y, m - 1, d));
+  if (
+    check.getUTCFullYear() !== y ||
+    check.getUTCMonth() !== m - 1 ||
+    check.getUTCDate() !== d
+  ) {
+    return null;
+  }
+  return { y, m, d };
+}
+
 export function ageOnDate(dob: string, cutoff: string): { years: number; months: number; days: number } {
   if (!dob || !cutoff) return { years: 0, months: 0, days: 0 };
-  const a = new Date(`${dob}T00:00:00+05:30`);
-  const b = new Date(`${cutoff}T00:00:00+05:30`);
-  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime()) || a > b) {
+  const a = parseIsoParts(dob);
+  const b = parseIsoParts(cutoff);
+  if (!a || !b) return { years: 0, months: 0, days: 0 };
+  if (Date.UTC(a.y, a.m - 1, a.d) > Date.UTC(b.y, b.m - 1, b.d)) {
     return { years: 0, months: 0, days: 0 };
   }
-  let years = b.getFullYear() - a.getFullYear();
-  let months = b.getMonth() - a.getMonth();
-  let days = b.getDate() - a.getDate();
+  let years = b.y - a.y;
+  let months = b.m - a.m;
+  let days = b.d - a.d;
   if (days < 0) {
     months -= 1;
-    const prevMonth = new Date(b.getFullYear(), b.getMonth(), 0);
-    days += prevMonth.getDate();
+    days += new Date(Date.UTC(b.y, b.m - 1, 0)).getUTCDate();
   }
   if (months < 0) {
     years -= 1;
@@ -139,10 +156,23 @@ export function monthsToCutoff(dob: string, cutoff: string): number {
 }
 
 export function isoAgeCutoff(years: number, from = new Date()): string {
-  const y = from.getFullYear() + years;
-  const m = String(from.getMonth() + 1).padStart(2, "0");
-  const d = String(from.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(from);
+    const y = Number(parts.find((p) => p.type === "year")?.value);
+    const m = parts.find((p) => p.type === "month")?.value;
+    const d = parts.find((p) => p.type === "day")?.value;
+    if (Number.isFinite(y) && m && d) return `${y + years}-${m}-${d}`;
+  } catch {
+    // Fallback if Intl timeZone is unavailable
+  }
+  const ist = new Date(from.getTime() + 5.5 * 3600_000).toISOString();
+  const y = Number(ist.slice(0, 4)) + years;
+  return `${y}-${ist.slice(5, 7)}-${ist.slice(8, 10)}`;
 }
 
 export function categoryRelaxation(category: string): number {
