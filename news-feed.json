@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T19:19:46Z",
-  "lastCheckedIst": "21 Dec 2026, 00:49 IST",
+  "generatedAt": "2026-12-20T23:33:06Z",
+  "lastCheckedIst": "21 Dec 2026, 05:03 IST",
   "contentHash": "ebe404dcf265aff7",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -22,16 +22,16 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 12,
-    "newlyVerified": 4,
-    "carriedForward": 8,
-    "heldUnverified": 26
+    "newlyVerified": 10,
+    "carriedForward": 2,
+    "heldUnverified": 20
   },
   "boardAudit": {
-    "auditedAt": "2026-12-20T14:31:13Z",
+    "auditedAt": "2026-12-20T23:33:06Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 24,
+    "androidCatalogUrlsLive": 25,
     "tlsWarningCount": 1,
     "failedUrls": [
       {
@@ -46,8 +46,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -102,12 +102,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 20:01 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-20T14:31:13Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "carried": false
     },
     {
       "id": "ibps-result-2de87019",
@@ -127,12 +127,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 07:25 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T01:55:14Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-20T01:55:14Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "carried": false
     },
     {
       "id": "ibps-admit-card-89ff8aa3",
@@ -155,12 +155,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 20:01 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-20T14:31:13Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "carried": false
     },
     {
       "id": "ibps-admit-card-594bc237",
@@ -208,11 +208,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 00:49 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T19:19:46Z",
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
       "carried": false
     },
     {
@@ -233,11 +233,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 00:49 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T19:19:46Z",
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
       "carried": false
     },
     {
@@ -258,16 +258,16 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 20:01 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-20T14:31:13Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "carried": false
     },
     {
       "id": "ibps-result-fc278e4e",
-      "title": "IBPS Clerk Prelims Result 2026 OUT @ibps.in; Get Direct Link & Mains Exam on Dec 27",
+      "title": "IBPS Clerk Prelims Result 2026 Out; Mains Exam on December 27, Check Steps to Download Here",
       "category": "Result",
       "kind": "exam",
       "conductingBody": "IBPS",
@@ -275,23 +275,23 @@
       "officialUrl": "https://www.ibps.in",
       "official_url": "https://www.ibps.in",
       "discoveredOn": [
-        "Shiksha.com",
         "Telegraph India",
         "Education Times",
-        "NDTV"
+        "NDTV",
+        "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelims Result 2026 Out; Mains Exam on December 27, Check Steps to Download Here - Telegraph India",
+      "googleEvidenceTitle": "IBPS Clerk prelims result 2026 declared; check Mains exam date - Education Times",
       "officialPortalLive": true,
-      "officialNoticeMatched": true,
+      "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 20:01 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T14:31:13Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "carried": false
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -314,11 +314,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 00:49 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T19:19:46Z",
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
       "carried": false
     },
     {
@@ -341,11 +341,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 00:49 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T19:19:46Z",
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
       "carried": false
     },
     {
@@ -366,12 +366,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 07:25 IST",
+      "checkedAt": "21 Dec 2026, 05:03 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-20T01:55:14Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "carried": false
     }
   ]
 }
