@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T08:07:31Z",
-  "contentHash": "5731472ee5e0b9a6",
+  "generatedAt": "2026-12-20T14:31:13Z",
+  "contentHash": "76c369d9527023b6",
   "items": [
     {
       "item_type": "official_notice",
@@ -2027,15 +2027,15 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:ibps-result-2de87019",
-      "title": "IBPS Clerk Cut Off 2026, Check State and Category Wise Minimum Qualifying Marks",
+      "id": "news:ibps-admit-card-860719a5",
+      "title": "IBPS Clerk Main Admit Card 2026 Out: Check Examination Scheme, Steps To Access",
       "official_url": "https://www.ibps.in",
-      "category": "Result",
-      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
+      "category": "Admit Card",
+      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "IBPS",
-      "checkedAt": "20 Dec 2026, 07:25 IST",
+      "checkedAt": "20 Dec 2026, 20:01 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2049,7 +2049,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "20 Dec 2026, 13:37 IST",
+      "checkedAt": "20 Dec 2026, 20:01 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2063,21 +2063,21 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "20 Dec 2026, 13:37 IST",
+      "checkedAt": "20 Dec 2026, 20:01 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
     {
       "item_type": "verified_news",
       "id": "news:kendriya-vidyalaya-sanga-result-0c2f3ea0",
-      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
+      "title": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps",
       "official_url": "https://kvsangathan.nic.in",
       "category": "Result",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "20 Dec 2026, 13:37 IST",
+      "checkedAt": "20 Dec 2026, 20:01 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2091,7 +2091,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "20 Dec 2026, 13:37 IST",
+      "checkedAt": "20 Dec 2026, 20:01 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
