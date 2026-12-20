@@ -13,7 +13,6 @@ object IstTime {
     val ZONE: ZoneId = ZoneId.of("Asia/Kolkata")
 
     private val humanDateFormatter = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
-    private val headerDateFormatter = DateTimeFormatter.ofPattern("EEE, d MMM · HH:mm", Locale.ENGLISH)
     private val shortTimeFormatter = DateTimeFormatter.ofPattern("HH:mm 'IST'", Locale.ENGLISH)
     private val monthYearFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
 
@@ -22,9 +21,6 @@ object IstTime {
     fun nowIst(): ZonedDateTime = ZonedDateTime.now(ZONE)
 
     fun nowIsoUtc(): String = Instant.now().toString()
-
-    fun formatHeaderClock(now: ZonedDateTime = nowIst()): String =
-        "${now.format(headerDateFormatter)} IST"
 
     fun formatScanTime(now: ZonedDateTime = nowIst()): String =
         now.format(shortTimeFormatter)

@@ -85,9 +85,10 @@ fun ReminderBottomSheet(
     val haptic = LocalHapticFeedback.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    val hasTargetDate = !request.targetDateIso.isNullOrBlank()
+    val targetDateIso = request.targetDateIso?.takeIf { it.isNotBlank() }
+    val hasTargetDate = targetDateIso != null
     var daysBefore by remember(request) {
-        mutableIntStateOf(if (hasTargetDate) request.initialDaysBefore.coerceIn(2, 90) else 0)
+        mutableIntStateOf(if (hasTargetDate) request.initialDaysBefore.coerceIn(1, 90) else 0)
     }
     var notifyNew by remember(request) { mutableStateOf(true) }
     var savedScheduleLabel by remember(request) { mutableStateOf<String?>(null) }
@@ -177,9 +178,9 @@ fun ReminderBottomSheet(
                 color = colors.ink
             )
 
-            if (hasTargetDate && request.targetDateIso != null) {
+            if (targetDateIso != null) {
                 Spacer(Modifier.height(4.dp))
-                val humanTarget = IstTime.formatHumanDate(request.targetDateIso)
+                val humanTarget = IstTime.formatHumanDate(targetDateIso)
                 Text(
                     text = "${request.stageLabel ?: "Deadline"} · $humanTarget",
                     fontFamily = MonoFont,
@@ -194,7 +195,7 @@ fun ReminderBottomSheet(
             Spacer(Modifier.height(14.dp))
 
             if (!isSaved) {
-                if (hasTargetDate && request.targetDateIso != null) {
+                if (targetDateIso != null) {
                     Text(
                         text = "How many days before the deadline?",
                         style = MaterialTheme.typography.labelLarge,
@@ -254,7 +255,7 @@ fun ReminderBottomSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(
-                            onClick = { if (daysBefore > 2) daysBefore-- },
+                            onClick = { if (daysBefore > 1) daysBefore-- },
                             modifier = Modifier.testTag("reminder_days_minus")
                         ) {
                             Icon(Icons.Filled.Remove, contentDescription = "Decrease days", tint = colors.ink)
@@ -268,7 +269,7 @@ fun ReminderBottomSheet(
                                 color = colors.ink
                             )
                             Text(
-                                text = IstTime.reminderDateLabel(request.targetDateIso, daysBefore),
+                                text = IstTime.reminderDateLabel(targetDateIso, daysBefore),
                                 fontFamily = MonoFont,
                                 fontSize = 11.5.sp,
                                 color = colors.inkSoft

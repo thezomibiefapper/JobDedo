@@ -35,6 +35,53 @@ interface JobAlertDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertSources(sources: List<SourceEntity>)
 
+    @Query(
+        """
+        UPDATE sources
+        SET name = :name,
+            homepage = :homepage,
+            feedUrl = :feedUrl,
+            kind = :kind,
+            tier = :tier,
+            parser = :parser,
+            cadence = :cadence,
+            officialDomains = :officialDomains,
+            notes = :notes
+        WHERE id = :id
+        """
+    )
+    suspend fun updateSourceCatalogMetadata(
+        id: String,
+        name: String,
+        homepage: String,
+        feedUrl: String?,
+        kind: String,
+        tier: Int,
+        parser: String,
+        cadence: String,
+        officialDomains: String,
+        notes: String
+    )
+
+    @Transaction
+    suspend fun upsertSourcesPreservingState(sources: List<SourceEntity>) {
+        insertSources(sources)
+        for (s in sources) {
+            updateSourceCatalogMetadata(
+                id = s.id,
+                name = s.name,
+                homepage = s.homepage,
+                feedUrl = s.feedUrl,
+                kind = s.kind,
+                tier = s.tier,
+                parser = s.parser,
+                cadence = s.cadence,
+                officialDomains = s.officialDomains,
+                notes = s.notes
+            )
+        }
+    }
+
     @Query("SELECT COUNT(*) FROM organisations")
     suspend fun countOrganisations(): Int
 
