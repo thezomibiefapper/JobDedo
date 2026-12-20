@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T14:31:13Z",
-  "lastCheckedIst": "20 Dec 2026, 20:01 IST",
+  "generatedAt": "2026-12-20T19:19:46Z",
+  "lastCheckedIst": "21 Dec 2026, 00:49 IST",
   "contentHash": "ebe404dcf265aff7",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -10,21 +10,21 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
-    "VacancyJobAlert (Jobs & Offline Forms) RSS": true
+    "VacancyJobAlert (Jobs & Offline Forms) RSS": false
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 12,
-    "newlyVerified": 8,
-    "carriedForward": 4,
-    "heldUnverified": 22
+    "newlyVerified": 4,
+    "carriedForward": 8,
+    "heldUnverified": 26
   },
   "boardAudit": {
     "auditedAt": "2026-12-20T14:31:13Z",
@@ -56,11 +56,7 @@
       }
     ]
   },
-  "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
-  ],
+  "warnings": [],
   "items": [
     {
       "id": "sidbi-admit-card-5ea5f33b",
@@ -111,7 +107,7 @@
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-20T14:31:13Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-2de87019",
@@ -164,7 +160,7 @@
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-20T14:31:13Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-admit-card-594bc237",
@@ -212,11 +208,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 20:01 IST",
+      "checkedAt": "21 Dec 2026, 00:49 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T14:31:13Z",
+      "lastVerifiedAt": "2026-12-20T19:19:46Z",
       "carried": false
     },
     {
@@ -237,11 +233,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 20:01 IST",
+      "checkedAt": "21 Dec 2026, 00:49 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T14:31:13Z",
+      "lastVerifiedAt": "2026-12-20T19:19:46Z",
       "carried": false
     },
     {
@@ -267,7 +263,7 @@
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
       "lastVerifiedAt": "2026-12-20T14:31:13Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-fc278e4e",
@@ -295,7 +291,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-20T14:31:13Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -318,11 +314,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 20:01 IST",
+      "checkedAt": "21 Dec 2026, 00:49 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T14:31:13Z",
+      "lastVerifiedAt": "2026-12-20T19:19:46Z",
       "carried": false
     },
     {
@@ -345,11 +341,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 20:01 IST",
+      "checkedAt": "21 Dec 2026, 00:49 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T14:31:13Z",
+      "lastVerifiedAt": "2026-12-20T19:19:46Z",
       "carried": false
     },
     {
