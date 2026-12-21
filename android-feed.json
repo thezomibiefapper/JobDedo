@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T05:36:48Z",
-  "contentHash": "76c369d9527023b6",
+  "generatedAt": "2026-12-21T15:14:14Z",
+  "contentHash": "ca54eaa8b196bdd0",
   "items": [
     {
       "item_type": "official_notice",
@@ -2013,6 +2013,20 @@
     },
     {
       "item_type": "verified_news",
+      "id": "news:ibps-admit-card-860719a5",
+      "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
+      "official_url": "https://www.ibps.in",
+      "category": "Admit Card",
+      "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
       "id": "news:sidbi-admit-card-5ea5f33b",
       "title": "SIDBI Grade A and B Admit Card 2026 Out @sidbi.in for Phase 1 and 2, Download Call Letter",
       "official_url": "https://www.sidbi.in",
@@ -2027,20 +2041,6 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:ibps-admit-card-860719a5",
-      "title": "IBPS Clerk Main Admit Card 2026 Out: Check Examination Scheme, Steps To Access",
-      "official_url": "https://www.ibps.in",
-      "category": "Admit Card",
-      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
-      "googleCrossChecked": true,
-      "officialPortalLive": true
-    },
-    {
-      "item_type": "verified_news",
       "id": "news:cbse-ctet-admit-card-26d926cd",
       "title": "CTET December 2026 Admit Card Out Now! Board Releases Alternate Download Links",
       "official_url": "https://ctet.nic.in",
@@ -2049,7 +2049,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "21 Dec 2026, 11:06 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2077,7 +2077,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "21 Dec 2026, 11:06 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2091,7 +2091,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "21 Dec 2026, 11:06 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
