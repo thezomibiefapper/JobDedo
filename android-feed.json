@@ -1,8 +1,34 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:14:14Z",
-  "contentHash": "ca54eaa8b196bdd0",
+  "generatedAt": "2026-12-21T22:38:50Z",
+  "contentHash": "b06628f179bae7a1",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:83af5f9f967f07",
+      "title": "Online Exam Call Letter for Direct Recruitment of Server Administrator, Assistant & Programming Assistant on Regular Basis",
+      "official_url": "https://www.ibps.in/index.php/careers",
+      "category": "Official Notice",
+      "kind": "admit_card",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-21",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:338595053331b1",
+      "title": "NOTICE No. 1680 :- Release of One Tier (General) Exam marks and shortlisting of candidates for Skill test for the post of Stenographer, Grade-l under Post Code 17/26 in DPCC.",
+      "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/docs_0001_3.pdf",
+      "category": "Official Notice",
+      "kind": "other",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-21",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)"
+    },
     {
       "item_type": "official_notice",
       "id": "official:99327ba4573da1",
@@ -2021,7 +2047,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "IBPS",
-      "checkedAt": "21 Dec 2026, 20:44 IST",
+      "checkedAt": "22 Dec 2026, 04:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2042,14 +2068,14 @@
     {
       "item_type": "verified_news",
       "id": "news:cbse-ctet-admit-card-26d926cd",
-      "title": "CTET December 2026 Admit Card Out Now! Board Releases Alternate Download Links",
+      "title": "CTET Admit Card December 2026 released at ctet.nic.in; two download links available, biometric consent sought",
       "official_url": "https://ctet.nic.in",
       "category": "Admit Card",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "21 Dec 2026, 20:44 IST",
+      "checkedAt": "22 Dec 2026, 04:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2063,7 +2089,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "21 Dec 2026, 11:06 IST",
+      "checkedAt": "22 Dec 2026, 04:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2077,7 +2103,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "21 Dec 2026, 20:44 IST",
+      "checkedAt": "22 Dec 2026, 04:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2091,7 +2117,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "21 Dec 2026, 20:44 IST",
+      "checkedAt": "22 Dec 2026, 04:08 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
