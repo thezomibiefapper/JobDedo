@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T23:33:06Z",
-  "lastCheckedIst": "21 Dec 2026, 05:03 IST",
-  "contentHash": "ebe404dcf265aff7",
+  "generatedAt": "2026-12-21T15:14:14Z",
+  "lastCheckedIst": "21 Dec 2026, 20:44 IST",
+  "contentHash": "9b1cfd5ec79f43b7",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -22,12 +22,12 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 12,
-    "newlyVerified": 10,
-    "carriedForward": 2,
-    "heldUnverified": 20
+    "newlyVerified": 9,
+    "carriedForward": 3,
+    "heldUnverified": 21
   },
   "boardAudit": {
-    "auditedAt": "2026-12-20T23:33:06Z",
+    "auditedAt": "2026-12-21T15:14:14Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -59,6 +59,32 @@
   "warnings": [],
   "items": [
     {
+      "id": "ibps-admit-card-860719a5",
+      "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Shiksha.com",
+        "NDTV"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Main Admit Card 2026 Out: Check Examination Scheme, Steps To Access - NDTV",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
+      "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-20T14:31:13Z",
+      "published_at": "2026-12-20",
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
+      "carried": false
+    },
+    {
       "id": "sidbi-admit-card-5ea5f33b",
       "title": "SIDBI Grade A and B Admit Card 2026 Out @sidbi.in for Phase 1 and 2, Download Call Letter",
       "category": "Admit Card",
@@ -85,31 +111,6 @@
       "carried": true
     },
     {
-      "id": "ibps-admit-card-860719a5",
-      "title": "IBPS Clerk Main Admit Card 2026 Out: Check Examination Scheme, Steps To Access",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "NDTV"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Main Admit Card 2026 Out: Check how to download - The Indian Express",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
-      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-20T14:31:13Z",
-      "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
-      "carried": false
-    },
-    {
       "id": "ibps-result-2de87019",
       "title": "IBPS Clerk Cut Off 2026, Check State and Category Wise Minimum Qualifying Marks",
       "category": "Result",
@@ -127,16 +128,16 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T01:55:14Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
       "carried": false
     },
     {
       "id": "ibps-admit-card-89ff8aa3",
-      "title": "IBPS Clerk Mains Admit Card 2026 Out @ibps.in, Download Hall Ticket PDF",
+      "title": "IBPS Clerk Mains Admit Card 2026 Out, Download Call Letter Link for 27 Dec Exam",
       "category": "Admit Card",
       "kind": "exam",
       "conductingBody": "IBPS",
@@ -146,8 +147,8 @@
       "discoveredOn": [
         "Adda247",
         "Jagran Josh",
-        "Education Times",
-        "Careers360"
+        "Telegraph India",
+        "Education Times"
       ],
       "googleCrossChecked": true,
       "googleEvidenceTitle": "(OUT) IBPS Clerk Mains Admit Card 2026 at ibps.in: Download CRP CSA-XVI Call Letter PDF - Link Active - Jagran Josh",
@@ -155,11 +156,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
       "carried": false
     },
     {
@@ -180,12 +181,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 13:37 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T23:05:45Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-20T08:07:31Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
+      "carried": false
     },
     {
       "id": "cbse-ctet-admit-card-26d926cd",
@@ -208,11 +209,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
       "carried": false
     },
     {
@@ -233,12 +234,12 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 11:06 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
-      "carried": false
+      "lastVerifiedAt": "2026-12-21T05:36:48Z",
+      "carried": true
     },
     {
       "id": "ibps-result-fa0a106c",
@@ -258,11 +259,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
       "carried": false
     },
     {
@@ -286,11 +287,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
       "carried": false
     },
     {
@@ -314,11 +315,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
       "carried": false
     },
     {
@@ -341,11 +342,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 20:44 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
+      "lastVerifiedAt": "2026-12-21T15:14:14Z",
       "carried": false
     },
     {
@@ -371,7 +372,7 @@
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
       "lastVerifiedAt": "2026-12-20T23:33:06Z",
-      "carried": false
+      "carried": true
     }
   ]
 }
