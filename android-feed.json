@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T23:33:06Z",
+  "generatedAt": "2026-12-21T05:36:48Z",
   "contentHash": "76c369d9527023b6",
   "items": [
     {
@@ -2049,7 +2049,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 11:06 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2063,7 +2063,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 11:06 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2077,7 +2077,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 11:06 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2091,7 +2091,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "21 Dec 2026, 11:06 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
