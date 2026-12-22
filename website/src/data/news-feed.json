@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T03:55:33Z",
-  "lastCheckedIst": "22 Dec 2026, 09:25 IST",
-  "contentHash": "9b1cfd5ec79f43b7",
+  "generatedAt": "2026-12-22T19:17:44Z",
+  "lastCheckedIst": "23 Dec 2026, 00:47 IST",
+  "contentHash": "120aaab216246b3b",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,13 +21,13 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 12,
-    "newlyVerified": 9,
-    "carriedForward": 3,
-    "heldUnverified": 21
+    "publishedCount": 13,
+    "newlyVerified": 8,
+    "carriedForward": 5,
+    "heldUnverified": 22
   },
   "boardAudit": {
-    "auditedAt": "2026-12-21T22:38:50Z",
+    "auditedAt": "2026-12-22T19:17:44Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
@@ -68,6 +68,31 @@
   ],
   "items": [
     {
+      "id": "aiims-notification-51517b07",
+      "title": "AIIMS Gorakhpur Faculty Recruitment 2026 - Apply Online for 56 Posts | Last Date 24-12-2026",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "AIIMS",
+      "officialDomain": "aiimsexams.ac.in",
+      "officialUrl": "https://www.aiimsexams.ac.in",
+      "official_url": "https://www.aiimsexams.ac.in",
+      "discoveredOn": [
+        "IndGovtJobs"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "AIIMS Gorakhpur Faculty Recruitment 2026 – Apply Online for 56 Professor, Associate Professor and More Posts - FreeJobAl",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
+      "summary": "AIIMS · Notification (Triple Verified). Verify directly on aiimsexams.ac.in.",
+      "firstSeenAt": "2026-12-22T11:34:21Z",
+      "published_at": "2026-12-22",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
+      "carried": false
+    },
+    {
       "id": "ibps-admit-card-860719a5",
       "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
       "category": "Admit Card",
@@ -86,11 +111,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -155,21 +180,21 @@
       "official_url": "https://www.ibps.in",
       "discoveredOn": [
         "Adda247",
-        "Jagran Josh",
         "Telegraph India",
-        "Education Times"
+        "Education Times",
+        "Jagran Josh"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "(OUT) IBPS Clerk Mains Admit Card 2026 at ibps.in: Download CRP CSA-XVI Call Letter PDF - Link Active - Jagran Josh",
+      "googleEvidenceTitle": "IBPS Clerk Mains Admit Card 2026 Released for December 27 Exam; Download Link Here - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -195,7 +220,7 @@
       "firstSeenAt": "2026-12-19T23:05:45Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-22T03:55:33Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "cbse-ctet-admit-card-26d926cd",
@@ -207,22 +232,19 @@
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
       "discoveredOn": [
-        "Adda247",
-        "EdexLive",
-        "Telegraph India",
-        "India Today"
+        "Adda247"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET Admit Card December 2026 released at ctet.nic.in; two download links available, biometric consent sought - EdexLive",
+      "googleEvidenceTitle": "CTET December 2026 Admit Card Out Now! Board Releases Alternate Download Links - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -243,11 +265,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -273,7 +295,7 @@
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
       "lastVerifiedAt": "2026-12-22T03:55:33Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-fc278e4e",
@@ -287,20 +309,20 @@
       "discoveredOn": [
         "Telegraph India",
         "Education Times",
-        "NDTV",
-        "The Times of India"
+        "India Today",
+        "NDTV"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk prelims result 2026 declared; check Mains exam date - Education Times",
+      "googleEvidenceTitle": "IBPS Clerk Prelims Result 2026 OUT @ibps.in; Get Direct Link & Mains Exam on Dec 27 - Education Times",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -314,20 +336,20 @@
       "official_url": "https://kvsangathan.nic.in",
       "discoveredOn": [
         "Telegraph India",
-        "India Today",
-        "The Times of India"
+        "The Times of India",
+        "PW"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here - India",
+      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check Librarian, TGT Sanskrit selection panel PDF and download ste - The Times of",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -350,11 +372,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
