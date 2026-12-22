@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T03:55:33Z",
-  "contentHash": "834f9e453ac4fb09",
+  "generatedAt": "2026-12-22T11:34:21Z",
+  "contentHash": "f90d2cca59cbe6d1",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:11c0406fbc2549",
+      "title": "Display of Final Answer Keys for online computer based examination for various examinations. Date",
+      "official_url": "https://dsssb.delhi.gov.in/dsssb/display-final-answer-keys-online-computer-based-examination-various-examinations-3",
+      "category": "Official Notice",
+      "kind": "answer_key",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-22",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)"
+    },
     {
       "item_type": "official_notice",
       "id": "official:83af5f9f967f07",
@@ -2039,6 +2052,20 @@
     },
     {
       "item_type": "verified_news",
+      "id": "news:aiims-notification-51517b07",
+      "title": "AIIMS Gorakhpur Faculty Recruitment 2026 - Apply Online for 56 Posts | Last Date 24-12-2026",
+      "official_url": "https://www.aiimsexams.ac.in",
+      "category": "Notification",
+      "summary": "AIIMS · Notification (Triple Verified). Verify directly on aiimsexams.ac.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "job",
+      "conductingBody": "AIIMS",
+      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
       "id": "news:ibps-admit-card-860719a5",
       "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
       "official_url": "https://www.ibps.in",
@@ -2047,7 +2074,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "IBPS",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "22 Dec 2026, 17:04 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2075,7 +2102,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "22 Dec 2026, 17:04 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2089,7 +2116,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "22 Dec 2026, 17:04 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2103,7 +2130,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "22 Dec 2026, 17:04 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2117,7 +2144,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
+      "checkedAt": "22 Dec 2026, 17:04 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
