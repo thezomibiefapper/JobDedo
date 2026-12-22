@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T11:34:21Z",
-  "lastChangeAt": "2026-12-22T11:34:21Z",
-  "contentHash": "a50ac5dade5b74fb",
+  "generatedAt": "2026-12-22T19:17:44Z",
+  "lastChangeAt": "2026-12-22T19:17:44Z",
+  "contentHash": "e7683799d9c3f238",
   "stats": {
-    "noticesCount": 149,
+    "noticesCount": 153,
     "boardCount": 34,
     "eventsCount": 34,
     "recentCount": 24,
     "unclassifiedCount": 12,
     "archivedCount": 3,
-    "officialCount": 133,
+    "officialCount": 137,
     "curatedCount": 16,
     "staleOverridesCount": 0
   },
@@ -751,6 +751,154 @@
       "provenance": "curated",
       "history": []
     },
+    "opsc-calendar-month-recruitment-calendar-view-recrui-569efa": {
+      "slug": "opsc-calendar-month-recruitment-calendar-view-recrui-569efa",
+      "title": "calendar_month Recruitment Calendar View recruitment schedule chevron_right",
+      "family": "opsc",
+      "org": "OPSC",
+      "sector": "state",
+      "state_code": "OD",
+      "vacancies": null,
+      "qualification": "Graduate",
+      "advt_no": null,
+      "location": "OD",
+      "application_mode": "Online",
+      "salary_hint": null,
+      "age_limit_hint": null,
+      "kind": "notification",
+      "status": "verified",
+      "official_url": "https://opsc.gov.in/recruitment_calendar",
+      "pdf_url": null,
+      "last_verified_at": "2026-12-22T19:17:44Z",
+      "is_sample": false,
+      "dates": [],
+      "sources": [
+        {
+          "notice_id": "da4f0ee6330cc7",
+          "source_id": "opsc",
+          "url": "https://opsc.gov.in/recruitment_calendar",
+          "seen_at": "2026-12-22T19:17:44Z"
+        }
+      ],
+      "revisions": [],
+      "history": [],
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-22T19:17:44Z",
+      "sourceId": "opsc",
+      "sourceName": "OPSC (Odisha)",
+      "relaxedTls": false
+    },
+    "opsc-person-cancel-rejection-notice-cd4020": {
+      "slug": "opsc-person-cancel-rejection-notice-cd4020",
+      "title": "person_cancel Rejection Notice",
+      "family": "opsc",
+      "org": "OPSC",
+      "sector": "state",
+      "state_code": "OD",
+      "vacancies": null,
+      "qualification": "Graduate",
+      "advt_no": null,
+      "location": "OD",
+      "application_mode": "Online",
+      "salary_hint": null,
+      "age_limit_hint": null,
+      "kind": "other",
+      "status": "verified",
+      "official_url": "https://opsc.gov.in/rejection_notice",
+      "pdf_url": null,
+      "last_verified_at": "2026-12-22T19:17:44Z",
+      "is_sample": false,
+      "dates": [],
+      "sources": [
+        {
+          "notice_id": "92547399e8e3fa",
+          "source_id": "opsc",
+          "url": "https://opsc.gov.in/rejection_notice",
+          "seen_at": "2026-12-22T19:17:44Z"
+        }
+      ],
+      "revisions": [],
+      "history": [],
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-22T19:17:44Z",
+      "sourceId": "opsc",
+      "sourceName": "OPSC (Odisha)",
+      "relaxedTls": false
+    },
+    "opsc-campaign-advertisement-check-advertisement-chev-e19b95": {
+      "slug": "opsc-campaign-advertisement-check-advertisement-chev-e19b95",
+      "title": "campaign Advertisement Check Advertisement chevron_right",
+      "family": "opsc",
+      "org": "OPSC",
+      "sector": "state",
+      "state_code": "OD",
+      "vacancies": null,
+      "qualification": "Graduate",
+      "advt_no": "tice",
+      "location": "OD",
+      "application_mode": "Online",
+      "salary_hint": null,
+      "age_limit_hint": null,
+      "kind": "notification",
+      "status": "verified",
+      "official_url": "https://opsc.gov.in/advertisement",
+      "pdf_url": null,
+      "last_verified_at": "2026-12-22T19:17:44Z",
+      "is_sample": false,
+      "dates": [],
+      "sources": [
+        {
+          "notice_id": "40d352980de91e",
+          "source_id": "opsc",
+          "url": "https://opsc.gov.in/advertisement",
+          "seen_at": "2026-12-22T19:17:44Z"
+        }
+      ],
+      "revisions": [],
+      "history": [],
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-22T19:17:44Z",
+      "sourceId": "opsc",
+      "sourceName": "OPSC (Odisha)",
+      "relaxedTls": false
+    },
+    "opsc-assignment-results-view-examination-results-che-c9d386": {
+      "slug": "opsc-assignment-results-view-examination-results-che-c9d386",
+      "title": "assignment Results View examination results chevron_right",
+      "family": "opsc",
+      "org": "OPSC",
+      "sector": "state",
+      "state_code": "OD",
+      "vacancies": null,
+      "qualification": "Graduate",
+      "advt_no": null,
+      "location": "OD",
+      "application_mode": "Online",
+      "salary_hint": null,
+      "age_limit_hint": null,
+      "kind": "result",
+      "status": "verified",
+      "official_url": "https://opsc.gov.in/results",
+      "pdf_url": null,
+      "last_verified_at": "2026-12-22T19:17:44Z",
+      "is_sample": false,
+      "dates": [],
+      "sources": [
+        {
+          "notice_id": "13dbf2e809355c",
+          "source_id": "opsc",
+          "url": "https://opsc.gov.in/results",
+          "seen_at": "2026-12-22T19:17:44Z"
+        }
+      ],
+      "revisions": [],
+      "history": [],
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": null,
+      "sourceId": "opsc",
+      "sourceName": "OPSC (Odisha)",
+      "relaxedTls": false
+    },
     "dsssb-display-of-final-answer-keys-for-online-comput-926e27": {
       "slug": "dsssb-display-of-final-answer-keys-for-online-comput-926e27",
       "title": "Display of Final Answer Keys for online computer based examination for various examinations. Date",
@@ -1176,7 +1324,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
-      "last_verified_at": "2026-12-22T03:55:33Z",
+      "last_verified_at": "2026-12-22T19:17:44Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1184,7 +1332,7 @@
           "notice_id": "ed751736cab759",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -1258,7 +1406,7 @@
           "notice_id": "e254bace758807",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202526and27-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -1295,7 +1443,7 @@
           "notice_id": "d7135f2b307dde",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-extension-of-dates-for-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -1702,7 +1850,7 @@
           "notice_id": "9e7307908b0dae",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-opening-of-the-online-portal-for-submission-of-online-application-form-for-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -1887,7 +2035,7 @@
           "notice_id": "8f7f30ae73cac4",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202528-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -1961,7 +2109,7 @@
           "notice_id": "89a30f819ec1bc",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -2138,7 +2286,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
-      "last_verified_at": "2026-12-22T03:55:33Z",
+      "last_verified_at": "2026-12-22T19:17:44Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2146,7 +2294,7 @@
           "notice_id": "5c0a2977200772",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -2183,7 +2331,7 @@
           "notice_id": "5bdae378aa3d10",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -2479,7 +2627,7 @@
           "notice_id": "2f5cfe705554f5",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -2508,7 +2656,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/AnswerKey_june2025.html",
       "pdf_url": null,
-      "last_verified_at": "2026-12-22T03:55:33Z",
+      "last_verified_at": "2026-12-22T19:17:44Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2516,7 +2664,7 @@
           "notice_id": "2dc18751aa99e0",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/AnswerKey_june2025.html",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -2619,7 +2767,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
-      "last_verified_at": "2026-12-22T03:55:33Z",
+      "last_verified_at": "2026-12-22T19:17:44Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2627,7 +2775,7 @@
           "notice_id": "25f4af83ba6e73",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -2656,7 +2804,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
-      "last_verified_at": "2026-12-22T03:55:33Z",
+      "last_verified_at": "2026-12-22T19:17:44Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2664,7 +2812,7 @@
           "notice_id": "1290cbe859e5f4",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -2738,7 +2886,7 @@
           "notice_id": "0fa5638492df8f",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -2804,7 +2952,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
-      "last_verified_at": "2026-12-22T03:55:33Z",
+      "last_verified_at": "2026-12-22T19:17:44Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2812,7 +2960,7 @@
           "notice_id": "0313779b8abbe2",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
-          "seen_at": "2026-12-22T03:55:33Z"
+          "seen_at": "2026-12-22T19:17:44Z"
         }
       ],
       "revisions": [],
@@ -7118,6 +7266,34 @@
   ],
   "recent": [
     {
+      "slug": "opsc-calendar-month-recruitment-calendar-view-recrui-569efa",
+      "title": "calendar_month Recruitment Calendar View recruitment schedule chevron_right",
+      "sub": "OPSC · OPSC OAS & Odisha Gazetted Exams · State",
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-22T19:17:44Z"
+    },
+    {
+      "slug": "opsc-person-cancel-rejection-notice-cd4020",
+      "title": "person_cancel Rejection Notice",
+      "sub": "OPSC · OPSC OAS & Odisha Gazetted Exams · State",
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-22T19:17:44Z"
+    },
+    {
+      "slug": "opsc-campaign-advertisement-check-advertisement-chev-e19b95",
+      "title": "campaign Advertisement Check Advertisement chevron_right",
+      "sub": "OPSC · OPSC OAS & Odisha Gazetted Exams · State",
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-22T19:17:44Z"
+    },
+    {
+      "slug": "opsc-assignment-results-view-examination-results-che-c9d386",
+      "title": "assignment Results View examination results chevron_right",
+      "sub": "OPSC · OPSC OAS & Odisha Gazetted Exams · State",
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": null
+    },
+    {
       "slug": "dsssb-display-of-final-answer-keys-for-online-comput-926e27",
       "title": "Display of Final Answer Keys for online computer based examination for various examinations. Date",
       "sub": "DSSSB · DSSSB Delhi & Delhi Police Recruitments · State",
@@ -7256,34 +7432,6 @@
       "sub": "UPPSC · UPPSC PCS, RO/ARO & State Exams · State",
       "provenance": "official_notice_nodates",
       "docCheckedAt": "2026-12-18T16:21:59Z"
-    },
-    {
-      "slug": "lic-insurance-recruitment-of-aao-generalists-special-786bfc",
-      "title": "Recruitment of AAO Generalists Specialists Assistant Engineers 2025",
-      "sub": "LIC / NIACL · LIC AAO / ADO & NIACL Insurance · Banking",
-      "provenance": "official_notice_nodates",
-      "docCheckedAt": "2026-12-18T16:12:57Z"
-    },
-    {
-      "slug": "uppsc-19-dec-2026-notice-regarding-district-informat-4a79ee",
-      "title": "19 Dec 2026 NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) (SCREENING) .....",
-      "sub": "UPPSC · UPPSC PCS, RO/ARO & State Exams · State",
-      "provenance": "official_notice_nodates",
-      "docCheckedAt": null
-    },
-    {
-      "slug": "uppsc-list-of-provisionally-selected-candidates-in-a-d2c51b",
-      "title": "LIST OF PROVISIONALLY SELECTED CANDIDATES IN ADVT. NO. A-5/E-1/2025, ASSISTANT TEACHER TRAINED GRADUATE (M./F.) EXAM 2025, SUBJECT-MUSIC",
-      "sub": "UPPSC · UPPSC PCS, RO/ARO & State Exams · State",
-      "provenance": "official_notice_nodates",
-      "docCheckedAt": null
-    },
-    {
-      "slug": "uppsc-result-of-advt-no-d-1-e-1-2026-medical-educati-633552",
-      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONARY MEDICINE (T.B. AND CHEST), S-08/117...",
-      "sub": "UPPSC · UPPSC PCS, RO/ARO & State Exams · State",
-      "provenance": "official_notice_nodates",
-      "docCheckedAt": null
     }
   ],
   "unclassified": [

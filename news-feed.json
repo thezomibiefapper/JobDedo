@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T11:34:21Z",
-  "lastCheckedIst": "22 Dec 2026, 17:04 IST",
+  "generatedAt": "2026-12-22T19:17:44Z",
+  "lastCheckedIst": "23 Dec 2026, 00:47 IST",
   "contentHash": "120aaab216246b3b",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -27,11 +27,11 @@
     "heldUnverified": 22
   },
   "boardAudit": {
-    "auditedAt": "2026-12-22T11:34:21Z",
+    "auditedAt": "2026-12-22T19:17:44Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 3,
+    "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 24,
+    "androidCatalogUrlsLive": 23,
     "tlsWarningCount": 1,
     "failedUrls": [
       {
@@ -40,14 +40,19 @@
         "error": "HTTP 403"
       },
       {
+        "url": "https://www.ibps.in/",
+        "status": null,
+        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
+      },
+      {
         "url": "https://sbi.bank.in/web/careers/current-openings",
         "status": 404,
         "error": "HTTP 404"
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": 403,
-        "error": "HTTP 403"
+        "status": null,
+        "error": "timed out"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -80,11 +85,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "AIIMS · Notification (Triple Verified). Verify directly on aiimsexams.ac.in.",
       "firstSeenAt": "2026-12-22T11:34:21Z",
       "published_at": "2026-12-22",
-      "lastVerifiedAt": "2026-12-22T11:34:21Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -106,11 +111,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-22T11:34:21Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -175,21 +180,21 @@
       "official_url": "https://www.ibps.in",
       "discoveredOn": [
         "Adda247",
-        "Jagran Josh",
         "Telegraph India",
-        "Education Times"
+        "Education Times",
+        "Jagran Josh"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "(OUT) IBPS Clerk Mains Admit Card 2026 at ibps.in: Download CRP CSA-XVI Call Letter PDF - Link Active - Jagran Josh",
+      "googleEvidenceTitle": "IBPS Clerk Mains Admit Card 2026 Released for December 27 Exam; Download Link Here - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-22T11:34:21Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -227,10 +232,7 @@
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
       "discoveredOn": [
-        "Adda247",
-        "Telegraph India",
-        "The CSR Journal",
-        "India Today"
+        "Adda247"
       ],
       "googleCrossChecked": true,
       "googleEvidenceTitle": "CTET December 2026 Admit Card Out Now! Board Releases Alternate Download Links - Telegraph India",
@@ -238,11 +240,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T11:34:21Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -263,11 +265,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T11:34:21Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -316,11 +318,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T11:34:21Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -334,20 +336,20 @@
       "official_url": "https://kvsangathan.nic.in",
       "discoveredOn": [
         "Telegraph India",
-        "India Today",
-        "The Times of India"
+        "The Times of India",
+        "PW"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here - India",
+      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check Librarian, TGT Sanskrit selection panel PDF and download ste - The Times of",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T11:34:21Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {
@@ -370,11 +372,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-22T11:34:21Z",
+      "lastVerifiedAt": "2026-12-22T19:17:44Z",
       "carried": false
     },
     {

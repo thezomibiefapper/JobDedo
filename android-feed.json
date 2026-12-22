@@ -1,8 +1,61 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T11:34:21Z",
-  "contentHash": "f90d2cca59cbe6d1",
+  "generatedAt": "2026-12-22T19:17:44Z",
+  "contentHash": "e810d053d88a9b42",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:da4f0ee6330cc7",
+      "title": "calendar_month Recruitment Calendar View recruitment schedule chevron_right",
+      "official_url": "https://opsc.gov.in/recruitment_calendar",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from OPSC (Odisha). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-22",
+      "source_id": "opsc",
+      "source_name": "OPSC (Odisha)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:92547399e8e3fa",
+      "title": "person_cancel Rejection Notice",
+      "official_url": "https://opsc.gov.in/rejection_notice",
+      "category": "Official Notice",
+      "kind": "other",
+      "summary": "Official notice from OPSC (Odisha). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-22",
+      "source_id": "opsc",
+      "source_name": "OPSC (Odisha)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:40d352980de91e",
+      "title": "campaign Advertisement Check Advertisement chevron_right",
+      "official_url": "https://opsc.gov.in/advertisement",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from OPSC (Odisha). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-22",
+      "source_id": "opsc",
+      "source_name": "OPSC (Odisha)",
+      "advt_no": "tice"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:13dbf2e809355c",
+      "title": "assignment Results View examination results chevron_right",
+      "official_url": "https://opsc.gov.in/results",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from OPSC (Odisha). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-22",
+      "source_id": "opsc",
+      "source_name": "OPSC (Odisha)"
+    },
     {
       "item_type": "official_notice",
       "id": "official:11c0406fbc2549",
@@ -2060,7 +2113,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "AIIMS",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2074,7 +2127,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "IBPS",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2102,7 +2155,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2116,7 +2169,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2130,7 +2183,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2144,7 +2197,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "22 Dec 2026, 17:04 IST",
+      "checkedAt": "23 Dec 2026, 00:47 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
