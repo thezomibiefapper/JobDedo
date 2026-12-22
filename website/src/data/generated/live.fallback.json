@@ -1,19 +1,53 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:14:14Z",
-  "lastChangeAt": "2026-12-21T15:14:14Z",
-  "contentHash": "0d881551c6d4095c",
+  "generatedAt": "2026-12-22T03:55:33Z",
+  "lastChangeAt": "2026-12-21T22:38:50Z",
+  "contentHash": "21c74c62f53d3c3c",
   "stats": {
     "sourcesTotal": 46,
     "sourcesOk": 20,
     "sourcesFailing": 0,
     "sourcesDegraded": 26,
     "sourcesPending": 0,
-    "noticesTotal": 142,
-    "newLast24h": 0,
+    "noticesTotal": 144,
+    "newLast24h": 2,
     "newsItems": 12
   },
   "notices": [
+    {
+      "id": "83af5f9f967f07",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Online Exam Call Letter for Direct Recruitment of Server Administrator, Assistant & Programming Assistant on Regular Basis",
+      "url": "https://www.ibps.in/index.php/careers",
+      "linkKind": "notice",
+      "kind": "admit_card",
+      "publishedOn": "2026-12-21",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-21T22:38:50Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
+      "backfill": false
+    },
+    {
+      "id": "338595053331b1",
+      "sourceId": "dsssb",
+      "sourceName": "DSSSB (Delhi)",
+      "title": "NOTICE No. 1680 :- Release of One Tier (General) Exam marks and shortlisting of candidates for Skill test for the post of Stenographer, Grade-l under Post Code 17/26 in DPCC.",
+      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/docs_0001_3.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": "2026-12-21",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-21T22:38:50Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-21T22:38:50Z",
+      "docVersion": 3,
+      "docDates": []
+    },
     {
       "id": "99327ba4573da1",
       "sourceId": "uppsc",
@@ -79,7 +113,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-19T23:05:45Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": false
     },
     {
@@ -155,7 +189,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T22:52:29Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-18T22:52:29Z",
@@ -183,7 +217,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -210,7 +244,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 2,
       "docChecked": "2026-12-18T22:52:29Z",
@@ -314,7 +348,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -392,7 +426,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -432,7 +466,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -472,7 +506,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -562,7 +596,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true
     },
     {
@@ -597,7 +631,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -615,7 +649,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -675,7 +709,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -752,7 +786,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -775,7 +809,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -834,7 +868,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -849,7 +883,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -864,7 +898,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -882,7 +916,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -905,7 +939,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -928,7 +962,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -947,7 +981,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -970,7 +1004,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -989,7 +1023,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1008,7 +1042,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1027,7 +1061,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -1042,7 +1076,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1119,7 +1153,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true
     },
     {
@@ -1134,7 +1168,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1153,7 +1187,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -1176,7 +1210,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -1214,7 +1248,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1241,7 +1275,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -1264,7 +1298,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -1306,7 +1340,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     },
     {
@@ -1321,7 +1355,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:27:31Z",
@@ -1340,7 +1374,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-22T03:55:33Z",
       "backfill": true
     },
     {
@@ -1355,52 +1389,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T05:36:48Z",
-      "backfill": true
-    },
-    {
-      "id": "26d940d8db6ff2",
-      "sourceId": "tnpsc",
-      "sourceName": "TNPSC (Tamil Nadu)",
-      "title": "MAINS-01.12.2025 AND 08.12.2025 TO 10.12.2025-COMBINED CIVIL SERVICES EXAMINATION - IA (GROUP IA SERVICE) (Results)",
-      "url": "https://www.tnpsc.gov.in/english/latest_results.aspx",
-      "linkKind": "notice",
-      "kind": "result",
-      "publishedOn": null,
-      "dates": [
-        {
-          "start": "2025-12-08",
-          "end": null,
-          "month": null,
-          "precision": "day",
-          "tentative": false
-        },
-        {
-          "start": "2025-12-10",
-          "end": null,
-          "month": null,
-          "precision": "day",
-          "tentative": false
-        }
-      ],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-18T16:12:57Z",
-      "backfill": true
-    },
-    {
-      "id": "25f4af83ba6e73",
-      "sourceId": "ugcnet",
-      "sourceName": "UGC NET (NTA)",
-      "title": "Release of Admit Card for UGC – NET June 2025 – reg.",
-      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
-      "linkKind": "notice",
-      "kind": "admit_card",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-21T15:14:14Z",
+      "lastSeenAt": "2026-12-21T22:38:50Z",
       "backfill": true
     }
   ],
@@ -1408,249 +1397,249 @@
     {
       "id": "upsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 9,
-      "itemsSeen": 0
-    },
-    {
-      "id": "ssc",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
       "consecutiveFailures": 11,
       "itemsSeen": 0
     },
     {
+      "id": "ssc",
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 12,
+      "itemsSeen": 0
+    },
+    {
       "id": "ibps",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 9
     },
     {
       "id": "nta-exams",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ugcnet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
-      "lastSuccessAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
+      "lastSuccessAt": "2026-12-22T03:55:33Z",
       "consecutiveFailures": 0,
       "itemsSeen": 14
     },
     {
       "id": "csirnet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 9
     },
     {
       "id": "gate",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "rrb",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "cuet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "neet",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "nbe",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ctet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
     {
       "id": "aiims",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
-      "lastSuccessAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "sbi",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "rbi",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
-      "lastSuccessAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
+      "lastSuccessAt": "2026-12-22T03:55:33Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "isro",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "drdo",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "indian-army",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "indian-navy",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "indian-airforce",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "coast-guard",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "uppsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 16
     },
     {
       "id": "mppsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "rpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "gpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "tnpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": "2026-12-18T16:12:57Z",
-      "consecutiveFailures": 8,
+      "consecutiveFailures": 9,
       "itemsSeen": 7
     },
     {
       "id": "appsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 12,
+      "consecutiveFailures": 13,
       "itemsSeen": 0
     },
     {
       "id": "keralapsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
     {
       "id": "hpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "jpsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 28
     },
     {
       "id": "ukpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
@@ -1744,33 +1733,33 @@
     {
       "id": "ongc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
     {
       "id": "bhel",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 10,
+      "consecutiveFailures": 11,
       "itemsSeen": 0
     },
     {
       "id": "pgcil",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "hal",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
@@ -1800,16 +1789,16 @@
     {
       "id": "sebi",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "lic",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
@@ -1824,25 +1813,25 @@
     {
       "id": "kvs",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "sci",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "esic",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
@@ -1856,40 +1845,40 @@
     {
       "id": "opsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "mpsc-mh",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-22T03:55:33Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "cgpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "itemsSeen": 0
     },
     {
       "id": "apsc-assam",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 12,
+      "consecutiveFailures": 13,
       "itemsSeen": 0
     },
     {
       "id": "dsssb",
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T05:36:48Z",
-      "lastSuccessAt": "2026-12-21T05:36:48Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
+      "lastSuccessAt": "2026-12-21T22:38:50Z",
       "consecutiveFailures": 0,
       "itemsSeen": 30
     },
@@ -1960,9 +1949,9 @@
     {
       "id": "apprenticeshipindia",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-21T15:14:14Z",
+      "lastAttemptAt": "2026-12-21T22:38:50Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 12,
+      "consecutiveFailures": 13,
       "itemsSeen": 0
     },
     {
