@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T22:38:50Z",
-  "contentHash": "b06628f179bae7a1",
+  "generatedAt": "2026-12-22T03:55:33Z",
+  "contentHash": "834f9e453ac4fb09",
   "items": [
     {
       "item_type": "official_notice",
@@ -2047,7 +2047,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "IBPS",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2068,14 +2068,14 @@
     {
       "item_type": "verified_news",
       "id": "news:cbse-ctet-admit-card-26d926cd",
-      "title": "CTET Admit Card December 2026 released at ctet.nic.in; two download links available, biometric consent sought",
+      "title": "CTET Admit Card 2026 OUT @ctet.nic.in , Download December Hall Ticket PDF",
       "official_url": "https://ctet.nic.in",
       "category": "Admit Card",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2089,7 +2089,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2103,7 +2103,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2117,7 +2117,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }

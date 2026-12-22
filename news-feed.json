@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T22:38:50Z",
-  "lastCheckedIst": "22 Dec 2026, 04:08 IST",
+  "generatedAt": "2026-12-22T03:55:33Z",
+  "lastCheckedIst": "22 Dec 2026, 09:25 IST",
   "contentHash": "9b1cfd5ec79f43b7",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -86,11 +86,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
@@ -165,11 +165,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
@@ -190,16 +190,16 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T23:05:45Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
       "id": "cbse-ctet-admit-card-26d926cd",
-      "title": "CTET Admit Card December 2026 released at ctet.nic.in; two download links available, biometric consent sought",
+      "title": "CTET Admit Card 2026 OUT @ctet.nic.in , Download December Hall Ticket PDF",
       "category": "Admit Card",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
@@ -207,22 +207,22 @@
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
       "discoveredOn": [
+        "Adda247",
         "EdexLive",
-        "Jagran Josh",
-        "The Times of India",
-        "Telegraph India"
+        "Telegraph India",
+        "India Today"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET Admit Card 2026 (OUT): Download December 12 and 13 Exam Hall Ticket PDF at ctet.nic.in - Jagran Josh",
+      "googleEvidenceTitle": "CTET Admit Card December 2026 released at ctet.nic.in; two download links available, biometric consent sought - EdexLive",
       "officialPortalLive": true,
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
@@ -243,11 +243,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
@@ -268,11 +268,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
@@ -296,11 +296,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
@@ -315,8 +315,7 @@
       "discoveredOn": [
         "Telegraph India",
         "India Today",
-        "The Times of India",
-        "PW"
+        "The Times of India"
       ],
       "googleCrossChecked": true,
       "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here - India",
@@ -324,11 +323,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
@@ -351,11 +350,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 04:08 IST",
+      "checkedAt": "22 Dec 2026, 09:25 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-21T22:38:50Z",
+      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": false
     },
     {
