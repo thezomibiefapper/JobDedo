@@ -1,8 +1,205 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:13:44Z",
-  "contentHash": "b8c8d42b5d415d29",
+  "generatedAt": "2026-12-23T14:54:00Z",
+  "contentHash": "a36ad960248d7ec4",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:f88c6fb577fec8",
+      "title": "Notice for release of marks and calling of e-dossiers for the post of Programmer under Post Code 29/25 in Delhi Urban Shelter Improvement Board.",
+      "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result231226.pdf",
+      "category": "Official Notice",
+      "kind": "other",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)",
+      "dates": [
+        {
+          "stage": "exam",
+          "date": "2026-07-15",
+          "confidence": "official",
+          "note": "From the notice text: “...y 239 candidates who appeared in online examination held on 15.07.2026 have been”"
+        }
+      ],
+      "vacancies": "02 Posts",
+      "advt_no": "02/25"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:a99d6f362c770c",
+      "title": "NABARD Recruitment to the post of Assistant Manager Registration From 23-Dec-26",
+      "official_url": "https://ibpsreg.ibps.in/nabrdamdec26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-23",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 23/12/2026 C”"
+        }
+      ]
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:a894ee5d644000",
+      "title": "RCF Recruitment of Operator (Chemical) Trainee Registration From 23-Dec-26",
+      "official_url": "https://ibpsreg.ibps.in/rcflocedec26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-23",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 23/12/2026 08:00 AM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-21",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 21/01/2027 O”"
+        }
+      ]
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:8d09f5fda60c1d",
+      "title": "IPPBL Recruitment of Junior Associate (No Scale) and Assistant Manager (Scale-I) Registration From 21-Dec-26",
+      "official_url": "https://ibpsreg.ibps.in/ippblmay26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:89aa5849630e99",
+      "title": "NOTICE REGARDING EXTENSION OF THE LAST DATE FOR ADVT. NO. A-6/E-1/2026: U.P. JUDICIAL SERVICE CIVIL JUDGE (JUNIOR DIVISION) EXAMINATION-2026",
+      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdXqjKI7cUxzE=",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "uppsc",
+      "source_name": "UPPSC (Uttar Pradesh)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:7a2e73cce5ff5b",
+      "title": "BOM Recruitment of Generalist Officers in Scale II Registration From 16-Dec-26",
+      "official_url": "https://ibpsreg.ibps.in/bomgeooct26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-16",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 16/12/2026 C”"
+        }
+      ]
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:6ed65712255e75",
+      "title": "RCF Recruitment of Various Posts Registration From 19-Dec-26",
+      "official_url": "https://ibpsreg.ibps.in/rcflvapdec26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-19",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 19/12/2026 08:00 AM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-17",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 17/01/2027 05:00 PM”"
+        }
+      ]
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:379d8492cbb2e7",
+      "title": "Updated Vacancies as on 23.12.2026 for Common Recruitment Process for CRP-CSA-XVI",
+      "official_url": "https://www.ibps.in/wp-content/uploads/Annexure_Corrigendum_23.12.2026.pdf",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:2a496b1cc15ac7",
+      "title": "Corrigendum dated 23.12.2026 in connection with CRP-CSA-XVI",
+      "official_url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-CSA_XVI_23.12.2026.pdf",
+      "category": "Official Notice",
+      "kind": "corrigendum",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:0ba888a68b3201",
+      "title": "08 Jan 2027 NOTICE REGARDING EXTENSION OF THE LAST DATE FOR ADVT. NO. A-6/E-1/2026: U.P. JUDICIAL SERVICE CIVIL JUDGE (JUNIOR DIVISION) EXAMINATION-2026",
+      "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYded7A36E6G0R=",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "uppsc",
+      "source_name": "UPPSC (Uttar Pradesh)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:13b24c55e08acd",
+      "title": "Scores of Online Preliminary Examination for CRP-CSA-XVI",
+      "official_url": "https://www.ibps.in/index.php/clerical-cadre-xvi",
+      "category": "Official Notice",
+      "kind": "other",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-23",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)"
+    },
     {
       "item_type": "official_notice",
       "id": "official:da4f0ee6330cc7",
@@ -133,19 +330,6 @@
       "published_at": "2026-12-20",
       "source_id": "uppsc",
       "source_name": "UPPSC (Uttar Pradesh)"
-    },
-    {
-      "item_type": "official_notice",
-      "id": "official:13b24c55e08acd",
-      "title": "Online Main Exam Call Letter for CRP-CSA-XVI",
-      "official_url": "https://www.ibps.in/index.php/clerical-cadre-xvi",
-      "category": "Official Notice",
-      "kind": "admit_card",
-      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
-      "verificationStatus": "OFFICIAL_SOURCE",
-      "published_at": "2026-12-19",
-      "source_id": "ibps",
-      "source_name": "IBPS (Institute of Banking Personnel Selection)"
     },
     {
       "item_type": "official_notice",
@@ -2155,7 +2339,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "23 Dec 2026, 12:43 IST",
+      "checkedAt": "23 Dec 2026, 20:24 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2169,21 +2353,21 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "23 Dec 2026, 12:43 IST",
+      "checkedAt": "23 Dec 2026, 20:24 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
     {
       "item_type": "verified_news",
       "id": "news:kendriya-vidyalaya-sanga-result-0c2f3ea0",
-      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
+      "title": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps",
       "official_url": "https://kvsangathan.nic.in",
       "category": "Result",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "23 Dec 2026, 12:43 IST",
+      "checkedAt": "23 Dec 2026, 20:24 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2197,7 +2381,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "23 Dec 2026, 12:43 IST",
+      "checkedAt": "23 Dec 2026, 20:24 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
