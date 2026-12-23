@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T00:28:28Z",
-  "lastCheckedIst": "23 Dec 2026, 05:58 IST",
-  "contentHash": "120aaab216246b3b",
+  "generatedAt": "2026-12-23T07:13:44Z",
+  "lastCheckedIst": "23 Dec 2026, 12:43 IST",
+  "contentHash": "c3f220918864fe45",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -10,28 +10,28 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
     "VacancyJobAlert (Jobs & Offline Forms) RSS": true
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 13,
-    "newlyVerified": 8,
-    "carriedForward": 5,
-    "heldUnverified": 22
+    "publishedCount": 14,
+    "newlyVerified": 10,
+    "carriedForward": 4,
+    "heldUnverified": 20
   },
   "boardAudit": {
-    "auditedAt": "2026-12-22T19:17:44Z",
+    "auditedAt": "2026-12-23T07:13:44Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 23,
+    "androidCatalogUrlsLive": 24,
     "tlsWarningCount": 1,
     "failedUrls": [
       {
@@ -51,8 +51,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -61,12 +61,33 @@
       }
     ]
   },
-  "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
-  ],
+  "warnings": [],
   "items": [
+    {
+      "id": "ibps-result-1aeb8578",
+      "title": "IBPS Clerk Mains Score Card 2026, Check Mains Marks, Cut Off and Download Link",
+      "category": "Result",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk prelims result 2026 declared; check Mains exam date - Education Times",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
+      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-23T07:13:44Z",
+      "published_at": "2026-12-23",
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
+      "carried": false
+    },
     {
       "id": "aiims-notification-51517b07",
       "title": "AIIMS Gorakhpur Faculty Recruitment 2026 - Apply Online for 56 Posts | Last Date 24-12-2026",
@@ -90,7 +111,7 @@
       "firstSeenAt": "2026-12-22T11:34:21Z",
       "published_at": "2026-12-22",
       "lastVerifiedAt": "2026-12-23T00:28:28Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-admit-card-860719a5",
@@ -111,11 +132,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": false
     },
     {
@@ -162,12 +183,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 20:44 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T01:55:14Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-21T15:14:14Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
+      "carried": false
     },
     {
       "id": "ibps-admit-card-89ff8aa3",
@@ -190,11 +211,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": false
     },
     {
@@ -232,19 +253,20 @@
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
       "discoveredOn": [
-        "Adda247"
+        "Adda247",
+        "Deccan Herald"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET December 2026 Admit Card Out Now! Board Releases Alternate Download Links - Telegraph India",
+      "googleEvidenceTitle": "CTET December 2026 admit card released; check exam day guidelines - Deccan Herald",
       "officialPortalLive": true,
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": false
     },
     {
@@ -265,11 +287,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": false
     },
     {
@@ -309,8 +331,8 @@
       "discoveredOn": [
         "Telegraph India",
         "Education Times",
-        "India Today",
-        "NDTV"
+        "NDTV",
+        "The Times of India"
       ],
       "googleCrossChecked": true,
       "googleEvidenceTitle": "IBPS Clerk Prelims Result 2026 OUT @ibps.in; Get Direct Link & Mains Exam on Dec 27 - Education Times",
@@ -318,16 +340,16 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": false
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
-      "title": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps",
+      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
       "category": "Result",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
@@ -335,21 +357,21 @@
       "officialUrl": "https://kvsangathan.nic.in",
       "official_url": "https://kvsangathan.nic.in",
       "discoveredOn": [
+        "India Today",
         "Telegraph India",
-        "The Times of India",
-        "PW"
+        "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check Librarian, TGT Sanskrit selection panel PDF and download ste - The Times of",
+      "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": false
     },
     {
@@ -372,11 +394,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": false
     },
     {
@@ -392,17 +414,17 @@
         "Adda247"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS SO Mains Cut Off 2026 OUT, Check Post-Wise and Category-Wise Qualifying Marks - Bankersadda",
+      "googleEvidenceTitle": "IBPS SO Mains Result 2026 Out at ibps.in, Specialist Officer Result Link - Career Power",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "21 Dec 2026, 05:03 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T22:52:29Z",
       "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-20T23:33:06Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-23T07:13:44Z",
+      "carried": false
     }
   ]
 }

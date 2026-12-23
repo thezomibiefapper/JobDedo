@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T00:28:28Z",
-  "contentHash": "e810d053d88a9b42",
+  "generatedAt": "2026-12-23T07:13:44Z",
+  "contentHash": "b8c8d42b5d415d29",
   "items": [
     {
       "item_type": "official_notice",
@@ -2105,6 +2105,20 @@
     },
     {
       "item_type": "verified_news",
+      "id": "news:ibps-result-1aeb8578",
+      "title": "IBPS Clerk Mains Score Card 2026, Check Mains Marks, Cut Off and Download Link",
+      "official_url": "https://www.ibps.in",
+      "category": "Result",
+      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
       "id": "news:aiims-notification-51517b07",
       "title": "AIIMS Gorakhpur Faculty Recruitment 2026 - Apply Online for 56 Posts | Last Date 24-12-2026",
       "official_url": "https://www.aiimsexams.ac.in",
@@ -2113,20 +2127,6 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "AIIMS",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
-      "googleCrossChecked": true,
-      "officialPortalLive": true
-    },
-    {
-      "item_type": "verified_news",
-      "id": "news:ibps-admit-card-860719a5",
-      "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
-      "official_url": "https://www.ibps.in",
-      "category": "Admit Card",
-      "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "kind": "exam",
-      "conductingBody": "IBPS",
       "checkedAt": "23 Dec 2026, 05:58 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
@@ -2155,7 +2155,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2169,21 +2169,21 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
     {
       "item_type": "verified_news",
       "id": "news:kendriya-vidyalaya-sanga-result-0c2f3ea0",
-      "title": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps",
+      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
       "official_url": "https://kvsangathan.nic.in",
       "category": "Result",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2197,7 +2197,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
+      "checkedAt": "23 Dec 2026, 12:43 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
