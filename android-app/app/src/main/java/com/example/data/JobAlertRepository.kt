@@ -83,10 +83,16 @@ class JobAlertRepository(context: Context) {
         seedMutex.withLock {
             runCatching { SeedData.seedIfEmpty(appContext, dao) }
             val prefs = appContext.getSharedPreferences("jobdedo_seed", Context.MODE_PRIVATE)
-            if (!prefs.getBoolean("bundled_feed_seeded_v1", false)) {
+            val bundledVersion = runCatching {
+                appContext.assets.open("android_feed.json").bufferedReader().use { r ->
+                    val root = org.json.JSONObject(r.readText())
+                    root.optString("contentHash").ifBlank { root.optString("generatedAt") }
+                }
+            }.getOrNull()?.takeIf { it.isNotBlank() } ?: "v1"
+            if (prefs.getString("bundled_feed_version", null) != bundledVersion) {
                 val res = runCatching { ingestor.ingestBundledNewsFeed(appContext) }
                 if (res.isSuccess) {
-                    prefs.edit().putBoolean("bundled_feed_seeded_v1", true).apply()
+                    prefs.edit().putString("bundled_feed_version", bundledVersion).apply()
                 }
             }
             runCatching { ingestor.purgeNonJobDiscoveryNotices() }

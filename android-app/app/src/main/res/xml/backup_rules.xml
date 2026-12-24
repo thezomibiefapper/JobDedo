@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude transient sync caches and seed version flags so fresh restores re-seed and re-sync cleanly. -->
+    <exclude domain="sharedpref" path="jobdedo_seed.xml" />
+    <exclude domain="sharedpref" path="FirebaseHeartBeatW0RFRkFVTFRd+MTowMDAwMDAwMDAwMDA6YW5kcm9pZDowMDAwMDAwMDAwMDAwMDAwMDAwMDAw.xml" />
+    <exclude domain="file" path="datastore/jobalert_prefs.preferences_pb" />
+</full-backup-content>
