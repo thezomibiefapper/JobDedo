@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T20:40:12Z",
-  "lastCheckedIst": "24 Dec 2026, 02:10 IST",
+  "generatedAt": "2026-12-24T01:28:41Z",
+  "lastCheckedIst": "24 Dec 2026, 06:58 IST",
   "contentHash": "c3f220918864fe45",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -10,34 +10,39 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
-    "VacancyJobAlert (Jobs & Offline Forms) RSS": true
+    "VacancyJobAlert (Jobs & Offline Forms) RSS": false
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 14,
-    "newlyVerified": 7,
-    "carriedForward": 7,
-    "heldUnverified": 23
+    "newlyVerified": 4,
+    "carriedForward": 10,
+    "heldUnverified": 26
   },
   "boardAudit": {
-    "auditedAt": "2026-12-23T14:54:00Z",
+    "auditedAt": "2026-12-24T01:28:41Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 3,
+    "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 24,
+    "androidCatalogUrlsLive": 23,
     "tlsWarningCount": 1,
     "failedUrls": [
       {
         "url": "https://ugcnet.nta.nic.in/",
         "status": 403,
         "error": "HTTP 403"
+      },
+      {
+        "url": "https://www.ibps.in/",
+        "status": null,
+        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
       },
       {
         "url": "https://sbi.bank.in/web/careers/current-openings",
@@ -56,11 +61,7 @@
       }
     ]
   },
-  "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
-  ],
+  "warnings": [],
   "items": [
     {
       "id": "ibps-result-1aeb8578",
@@ -136,7 +137,7 @@
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-23T20:40:12Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "sidbi-admit-card-5ea5f33b",
@@ -215,7 +216,7 @@
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-23T20:40:12Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-admit-card-594bc237",
@@ -252,19 +253,20 @@
       "officialUrl": "https://ctet.nic.in",
       "official_url": "https://ctet.nic.in",
       "discoveredOn": [
-        "Adda247"
+        "Adda247",
+        "DNA India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "CTET December 2026 admit card released; check exam day guidelines - Deccan Herald",
+      "googleEvidenceTitle": "CBSE CTET 2026: December admit card out at ctet.nic.in; Check exam date, step-by-step guidelines to download hall ticket",
       "officialPortalLive": true,
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 02:10 IST",
+      "checkedAt": "24 Dec 2026, 06:58 IST",
       "summary": "CBSE CTET · Admit Card (Triple Verified). Verify directly on ctet.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T20:40:12Z",
+      "lastVerifiedAt": "2026-12-24T01:28:41Z",
       "carried": false
     },
     {
@@ -285,11 +287,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 02:10 IST",
+      "checkedAt": "24 Dec 2026, 06:58 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T20:40:12Z",
+      "lastVerifiedAt": "2026-12-24T01:28:41Z",
       "carried": false
     },
     {
@@ -343,7 +345,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-23T20:40:12Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -364,11 +366,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 02:10 IST",
+      "checkedAt": "24 Dec 2026, 06:58 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T20:40:12Z",
+      "lastVerifiedAt": "2026-12-24T01:28:41Z",
       "carried": false
     },
     {
@@ -391,11 +393,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 02:10 IST",
+      "checkedAt": "24 Dec 2026, 06:58 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-23T20:40:12Z",
+      "lastVerifiedAt": "2026-12-24T01:28:41Z",
       "carried": false
     },
     {
