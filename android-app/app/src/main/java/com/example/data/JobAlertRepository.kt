@@ -439,12 +439,13 @@ class JobAlertRepository(context: Context) {
                 lastDirectMs
             }
             val directAgeMs = if (effectiveLastDirectMs > 0L) nowMs - effectiveLastDirectMs else Long.MAX_VALUE
-            val shouldRunDirect = allowDirectFallback && (
-                (remoteSummary == null && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
-                    (forceDirect && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
-                    (remoteStale && directAgeMs >= DIRECT_SCAN_STALE_INTERVAL_MS) ||
-                    directAgeMs >= DIRECT_SCAN_INTERVAL_MS
-                )
+            val shouldRunDirect = shouldRunDirectScan(
+                allowDirectFallback = allowDirectFallback,
+                remoteAvailable = remoteSummary != null,
+                remoteStale = remoteStale,
+                forceDirect = forceDirect,
+                directAgeMs = directAgeMs
+            )
 
             if (shouldRunDirect) {
                 onProgress("Checking official govt portals directly…")
@@ -493,11 +494,8 @@ class JobAlertRepository(context: Context) {
         }
     }
 
-    private fun isRemoteFeedStale(generatedAt: String?): Boolean {
-        if (generatedAt.isNullOrBlank()) return true
-        val parsed = runCatching { Instant.parse(generatedAt.trim()) }.getOrNull() ?: return true
-        return Duration.between(parsed, Instant.now()).toMinutes() > REMOTE_STALE_MINUTES
-    }
+    private fun isRemoteFeedStale(generatedAt: String?): Boolean =
+        isRemoteTimestampStale(generatedAt, Instant.now())
 
     // --- Watches & Hybrid Cloud Sync ---
     suspend fun saveWatch(
@@ -810,11 +808,30 @@ class JobAlertRepository(context: Context) {
     companion object {
         private val seedMutex = Mutex()
         private val remoteSyncMutex = Mutex()
-        private const val REMOTE_STALE_MINUTES = 45L
-        private const val DIRECT_SCAN_INTERVAL_MS = 60L * 60L * 1000L
-        private const val DIRECT_SCAN_STALE_INTERVAL_MS = 15L * 60L * 1000L
-        private const val DIRECT_SCAN_MANUAL_INTERVAL_MS = 10L * 60L * 1000L
+        internal const val REMOTE_STALE_MINUTES = 45L
+        internal const val DIRECT_SCAN_INTERVAL_MS = 60L * 60L * 1000L
+        internal const val DIRECT_SCAN_STALE_INTERVAL_MS = 15L * 60L * 1000L
+        internal const val DIRECT_SCAN_MANUAL_INTERVAL_MS = 10L * 60L * 1000L
         private const val BACKGROUND_DIRECT_BUDGET_MS = 60_000L
         private const val MANUAL_DIRECT_BUDGET_MS = 90_000L
+
+        internal fun isRemoteTimestampStale(generatedAt: String?, now: Instant): Boolean {
+            if (generatedAt.isNullOrBlank()) return true
+            val parsed = runCatching { Instant.parse(generatedAt.trim()) }.getOrNull() ?: return true
+            return Duration.between(parsed, now).toMinutes() > REMOTE_STALE_MINUTES
+        }
+
+        internal fun shouldRunDirectScan(
+            allowDirectFallback: Boolean,
+            remoteAvailable: Boolean,
+            remoteStale: Boolean,
+            forceDirect: Boolean,
+            directAgeMs: Long
+        ): Boolean = allowDirectFallback && (
+            (!remoteAvailable && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
+                (forceDirect && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
+                (remoteStale && directAgeMs >= DIRECT_SCAN_STALE_INTERVAL_MS) ||
+                directAgeMs >= DIRECT_SCAN_INTERVAL_MS
+            )
     }
 }

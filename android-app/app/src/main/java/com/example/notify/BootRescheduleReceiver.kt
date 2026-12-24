@@ -30,7 +30,7 @@ class BootRescheduleReceiver : BroadcastReceiver() {
             try {
                 val scheduler = IstReminderScheduler(appContext)
                 val watches = JobAlertDatabase.getInstance(appContext).dao().getAllWatchesOnce()
-                watches.filter { it.active && it.daysBefore in 1..90 && !it.targetDateIso.isNullOrBlank() }
+                watches.filter { it.active && it.daysBefore in 0..90 && !it.targetDateIso.isNullOrBlank() }
                     .forEach { scheduler.scheduleForWatch(it) }
                 FeedSyncScheduler.schedulePeriodicSync(appContext)
             } catch (e: CancellationException) {
