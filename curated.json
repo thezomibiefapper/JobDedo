@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T01:28:41Z",
+  "generatedAt": "2026-12-24T08:49:51Z",
   "lastChangeAt": "2026-12-23T14:54:00Z",
   "contentHash": "3eb47e70b02bdf57",
   "stats": {
@@ -969,7 +969,7 @@
           "notice_id": "da4f0ee6330cc7",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/recruitment_calendar",
-          "seen_at": "2026-12-23T20:40:12Z"
+          "seen_at": "2026-12-24T08:49:51Z"
         }
       ],
       "revisions": [],
@@ -1006,7 +1006,7 @@
           "notice_id": "92547399e8e3fa",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/rejection_notice",
-          "seen_at": "2026-12-23T20:40:12Z"
+          "seen_at": "2026-12-24T08:49:51Z"
         }
       ],
       "revisions": [],
@@ -1043,7 +1043,7 @@
           "notice_id": "40d352980de91e",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/advertisement",
-          "seen_at": "2026-12-23T20:40:12Z"
+          "seen_at": "2026-12-24T08:49:51Z"
         }
       ],
       "revisions": [],
@@ -1072,7 +1072,7 @@
       "status": "verified",
       "official_url": "https://opsc.gov.in/results",
       "pdf_url": null,
-      "last_verified_at": "2026-12-23T20:40:12Z",
+      "last_verified_at": "2026-12-24T08:49:51Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1080,7 +1080,7 @@
           "notice_id": "13dbf2e809355c",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/results",
-          "seen_at": "2026-12-23T20:40:12Z"
+          "seen_at": "2026-12-24T08:49:51Z"
         }
       ],
       "revisions": [],

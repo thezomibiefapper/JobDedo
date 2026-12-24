@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T01:28:41Z",
-  "contentHash": "a36ad960248d7ec4",
+  "generatedAt": "2026-12-24T08:49:51Z",
+  "contentHash": "f94d899e516c9658",
   "items": [
     {
       "item_type": "official_notice",
@@ -2289,15 +2289,15 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:ibps-result-1aeb8578",
-      "title": "IBPS Clerk Mains Score Card 2026, Check Mains Marks, Cut Off and Download Link",
+      "id": "news:ibps-notification-acc43699",
+      "title": "IBPS Clerk Vacancy 2026 Increased to 14,353: Check State-Wise Vacancy List",
       "official_url": "https://www.ibps.in",
-      "category": "Result",
-      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
+      "category": "Notification",
+      "summary": "IBPS · Notification (Double Verified). Verify directly on ibps.in.",
       "verificationStatus": "DOUBLE_VERIFIED",
-      "kind": "exam",
+      "kind": "job",
       "conductingBody": "IBPS",
-      "checkedAt": "23 Dec 2026, 12:43 IST",
+      "checkedAt": "24 Dec 2026, 14:19 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2339,7 +2339,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "CBSE CTET",
-      "checkedAt": "24 Dec 2026, 06:58 IST",
+      "checkedAt": "24 Dec 2026, 14:19 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2353,7 +2353,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "24 Dec 2026, 06:58 IST",
+      "checkedAt": "24 Dec 2026, 14:19 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2367,7 +2367,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "24 Dec 2026, 06:58 IST",
+      "checkedAt": "24 Dec 2026, 14:19 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2381,7 +2381,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "24 Dec 2026, 06:58 IST",
+      "checkedAt": "24 Dec 2026, 14:19 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
