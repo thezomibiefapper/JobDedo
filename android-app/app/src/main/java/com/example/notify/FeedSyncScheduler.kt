@@ -19,6 +19,8 @@ import java.util.concurrent.TimeUnit
  */
 object FeedSyncScheduler {
     const val WORK_NAME = "jobdedo-feed-sync-v1"
+    const val REPEAT_INTERVAL_MINUTES = 15L
+    const val FLEX_INTERVAL_MINUTES = 5L
     private const val LEGACY_JOB_ID = 7401
 
     fun schedulePeriodicSync(context: Context) {
@@ -28,13 +30,19 @@ object FeedSyncScheduler {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
-        val request = PeriodicWorkRequestBuilder<FeedSyncWorker>(15, TimeUnit.MINUTES, 5, TimeUnit.MINUTES)
+        val request = PeriodicWorkRequestBuilder<FeedSyncWorker>(
+            REPEAT_INTERVAL_MINUTES,
+            TimeUnit.MINUTES,
+            FLEX_INTERVAL_MINUTES,
+            TimeUnit.MINUTES
+        )
             .setConstraints(constraints)
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
             .build()
+        // KEEP preserves the existing 15m countdown across Activity recreations / rotations.
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
             WORK_NAME,
-            ExistingPeriodicWorkPolicy.UPDATE,
+            ExistingPeriodicWorkPolicy.KEEP,
             request
         )
     }

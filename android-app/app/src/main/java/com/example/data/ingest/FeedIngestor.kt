@@ -287,8 +287,8 @@ class FeedIngestor(private val dao: JobAlertDao) {
 
         val rssSources = dao.getEnabledRssSources()
         val htmlPriorityIds = listOf(
-            "gate", "ugcnet", "ibps", "rrb", "uppsc",
-            "ongc", "bhel", "pgcil", "hal", "sebi", "lic",
+            "gate", "ugcnet", "csirnet", "cuet", "ctet", "ibps", "rrb", "uppsc",
+            "ongc", "pgcil", "hal", "sebi", "lic", "rbi", "isro", "indian-army",
             "kvs", "sci", "esic", "opsc", "mpsc-mh", "dsssb", "apprenticeshipindia",
             "drdo", "tnpsc", "ukpsc"
         )
