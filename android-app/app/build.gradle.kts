@@ -16,7 +16,6 @@ fun escapeBuildConfig(value: String): String =
     value.replace("\\", "\\\\").replace("\"", "\\\"")
 
 val feedUrl = propOrEnv("JOBDEDO_FEED_URL")
-    .ifBlank { "https://REPLACE_ME.workers.dev/v1/android-feed" }
 val fallbackFeedUrl = propOrEnv("JOBDEDO_FEED_FALLBACK_URL")
     .ifBlank { "https://thezomibiefapper.github.io/JobDedo/android-feed.json" }
 
@@ -91,11 +90,13 @@ android {
 val verifyReleaseConfig = tasks.register("verifyReleaseConfig") {
     doLast {
         val problems = mutableListOf<String>()
-        if (!feedUrl.startsWith("https://") ||
-            feedUrl.contains("REPLACE_ME", ignoreCase = true) ||
-            feedUrl.contains("YOUR_WORKER", ignoreCase = true)
+        if (feedUrl.isNotBlank() && (
+                !feedUrl.startsWith("https://") ||
+                    feedUrl.contains("REPLACE_ME", ignoreCase = true) ||
+                    feedUrl.contains("YOUR_WORKER", ignoreCase = true)
+                )
         ) {
-            problems += "JOBDEDO_FEED_URL must be a real https:// Worker URL (got '$feedUrl')"
+            problems += "JOBDEDO_FEED_URL must be empty (standalone direct-on-device mode) or a real https:// feed URL (got '$feedUrl')"
         }
         if (!fallbackFeedUrl.startsWith("https://") ||
             fallbackFeedUrl.contains("REPLACE_ME", ignoreCase = true) ||

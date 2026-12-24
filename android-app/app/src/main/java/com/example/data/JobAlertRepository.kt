@@ -377,89 +377,85 @@ class JobAlertRepository(context: Context) {
             .map { n -> ReviewNoticeItemUi(n, (datesByNotice[n.id] ?: emptyList()).sortedBy { it.eventDate }) }
     }
 
-    // --- Hybrid internal sync (direct on-device official portal/RSS sync >= every 1h + optional read-only feed cache) ---
+    // --- Independent Android sync ---
+    // 1. Dedicated Android Feed Worker (when JOBDEDO_FEED_URL or custom Sources Desk URL is set)
+    // 2. Direct on-device sync: 7 live RSS + 26 official govt portals (5m foreground, 15m WorkManager background)
+    // 3. Optional secondary fallback mirror (only if 1 & 2 are unavailable or stale)
     suspend fun runRemoteFeedSync(
         onProgress: (String) -> Unit = {},
         allowDirectFallback: Boolean = true,
-        forceDirect: Boolean = false
+        forceDirect: Boolean = false,
+        foregroundPulse: Boolean = false
     ): ScanSummary {
         ensureSeeded()
         return remoteSyncMutex.withLock {
-            val primary = themePreferences.getRemoteCatalogUrlOnce().trim()
-            val fallback = ThemePreferences.DEFAULT_FALLBACK_CATALOG_URL.trim()
-            val urls = listOf(primary, fallback)
-                .filter {
-                    it.startsWith("https://") &&
-                        it.isNotBlank() &&
-                        !it.contains("REPLACE_ME", ignoreCase = true) &&
-                        !it.contains("YOUR_WORKER", ignoreCase = true)
-                }
-                .distinct()
+            val primary = themePreferences.getRemoteCatalogUrlOnce().trim().takeIf {
+                it.startsWith("https://") &&
+                    !it.contains("REPLACE_ME", ignoreCase = true) &&
+                    !it.contains("YOUR_WORKER", ignoreCase = true)
+            }
+            val fallback = ThemePreferences.DEFAULT_FALLBACK_CATALOG_URL.trim().takeIf {
+                it.startsWith("https://") &&
+                    !it.contains("REPLACE_ME", ignoreCase = true) &&
+                    !it.contains("YOUR_WORKER", ignoreCase = true) &&
+                    it != primary
+            }
             var lastError: Exception? = null
             var remoteSummary: ScanSummary? = null
             var remoteRespondedFresh = false
             var remoteGeneratedAt: String? = themePreferences.getLastRemoteGeneratedAt()
 
-            for (url in urls) {
-                onProgress(if (url == urls.first()) "Syncing live feed…" else "Trying backup feed…")
-                val (etag, _) = themePreferences.getFeedCache(url)
+            // Try Android's own dedicated edge feed first if configured.
+            if (primary != null) {
+                onProgress("Syncing Android edge feed…")
+                val (etag, _) = themePreferences.getFeedCache(primary)
                 try {
-                    when (val res = ingestor.syncRemoteCatalog(url, etag)) {
+                    when (val res = ingestor.syncRemoteCatalog(primary, etag)) {
                         is CatalogSyncResult.NotModified -> {
-                            themePreferences.putFeedCache(url, res.etag ?: etag, res.checkedAt)
+                            themePreferences.putFeedCache(primary, res.etag ?: etag, res.checkedAt)
                             remoteRespondedFresh = true
                             remoteSummary = ScanSummary(1, 1, 0, 0, IstTime.formatScanTime())
-                            break
                         }
                         is CatalogSyncResult.Updated -> {
-                            themePreferences.putFeedCache(url, res.etag, res.checkedAt)
+                            themePreferences.putFeedCache(primary, res.etag, res.checkedAt)
                             if (!res.generatedAt.isNullOrBlank()) {
                                 remoteGeneratedAt = res.generatedAt
                                 themePreferences.setLastRemoteGeneratedAt(res.generatedAt)
                             }
                             remoteRespondedFresh = true
                             remoteSummary = ScanSummary(1, 1, res.seen, res.added, IstTime.formatScanTime())
-                            break
                         }
                     }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Log.w("JobAlertRepository", "Remote feed sync failed for endpoint: ${e.message?.take(120)}")
+                    Log.w("JobAlertRepository", "Dedicated Android edge feed failed: ${e.message?.take(120)}")
                     lastError = e
                 }
             }
 
+            val directFirst = primary == null || remoteSummary == null
             val nowMs = System.currentTimeMillis()
             val lastDirectMs = themePreferences.getLastDirectScanMillis()
-            val remoteStale = isRemoteFeedStale(remoteGeneratedAt)
-            val effectiveLastDirectMs = if (
-                lastDirectMs == 0L &&
-                remoteRespondedFresh &&
-                !remoteStale &&
-                (remoteSummary?.itemsSeen ?: 0) > 0
-            ) {
-                themePreferences.setLastDirectScanMillis(nowMs)
-                nowMs
-            } else {
-                lastDirectMs
-            }
-            val directAgeMs = if (effectiveLastDirectMs > 0L) nowMs - effectiveLastDirectMs else Long.MAX_VALUE
+            val remoteStale = primary != null && isRemoteFeedStale(remoteGeneratedAt)
+            val directAgeMs = if (lastDirectMs > 0L) nowMs - lastDirectMs else Long.MAX_VALUE
             val shouldRunDirect = shouldRunDirectScan(
                 allowDirectFallback = allowDirectFallback,
                 remoteAvailable = remoteSummary != null,
                 remoteStale = remoteStale,
                 forceDirect = forceDirect,
-                directAgeMs = directAgeMs
+                directAgeMs = directAgeMs,
+                directFirst = directFirst,
+                foregroundPulse = foregroundPulse
             )
 
+            var directSucceeded = false
             if (shouldRunDirect) {
-                onProgress("Checking official govt portals directly…")
-                // Record attempt timestamp upfront so total outages respect cooldown instead of hammering 28 portals every 15m.
+                onProgress("Checking official govt portals & RSS directly…")
                 themePreferences.setLastDirectScanMillis(System.currentTimeMillis())
                 val directResult = try {
                     ingestor.scanEnabledFeeds(
-                        budgetMillis = if (forceDirect) MANUAL_DIRECT_BUDGET_MS else BACKGROUND_DIRECT_BUDGET_MS,
+                        budgetMillis = if (forceDirect || foregroundPulse) MANUAL_DIRECT_BUDGET_MS else BACKGROUND_DIRECT_BUDGET_MS,
                         onProgress = onProgress
                     )
                 } catch (e: CancellationException) {
@@ -470,30 +466,65 @@ class JobAlertRepository(context: Context) {
                     null
                 }
                 if (directResult != null && directResult.sourcesSucceeded > 0) {
-                    val combined = ScanSummary(
+                    directSucceeded = true
+                    remoteSummary = ScanSummary(
                         sourcesChecked = (remoteSummary?.sourcesChecked ?: 0) + directResult.sourcesChecked,
                         sourcesSucceeded = (remoteSummary?.sourcesSucceeded ?: 0) + directResult.sourcesSucceeded,
                         itemsSeen = (remoteSummary?.itemsSeen ?: 0) + directResult.itemsSeen,
                         itemsNew = (remoteSummary?.itemsNew ?: 0) + directResult.itemsNew,
                         completedAtIst = IstTime.formatScanTime()
                     )
-                    val labelPrefix = if (remoteSummary == null) "Direct sync" else "Live"
-                    themePreferences.setLastScanLabel("$labelPrefix · ${combined.completedAtIst}")
-                    runCatching { dao.pruneScanRuns(); dao.pruneRevisions() }
-                    return@withLock combined
+                }
+            }
+
+            // Secondary mirror only when no dedicated Android feed is active AND direct sync did not run/succeed
+            // (or fallback cache is stale/unfetched for TLS/DNS-blocked portals).
+            val fallbackAgeStale = isRemoteFeedStale(remoteGeneratedAt)
+            if (fallback != null && (!remoteRespondedFresh && (!directSucceeded || fallbackAgeStale))) {
+                onProgress("Checking backup mirror…")
+                val (etag, _) = themePreferences.getFeedCache(fallback)
+                try {
+                    when (val res = ingestor.syncRemoteCatalog(fallback, etag)) {
+                        is CatalogSyncResult.NotModified -> {
+                            themePreferences.putFeedCache(fallback, res.etag ?: etag, res.checkedAt)
+                            if (remoteSummary == null) {
+                                remoteSummary = ScanSummary(1, 1, 0, 0, IstTime.formatScanTime())
+                            }
+                        }
+                        is CatalogSyncResult.Updated -> {
+                            themePreferences.putFeedCache(fallback, res.etag, res.checkedAt)
+                            if (!res.generatedAt.isNullOrBlank()) {
+                                remoteGeneratedAt = res.generatedAt
+                                themePreferences.setLastRemoteGeneratedAt(res.generatedAt)
+                            }
+                            remoteSummary = ScanSummary(
+                                sourcesChecked = (remoteSummary?.sourcesChecked ?: 0) + 1,
+                                sourcesSucceeded = (remoteSummary?.sourcesSucceeded ?: 0) + 1,
+                                itemsSeen = (remoteSummary?.itemsSeen ?: 0) + res.seen,
+                                itemsNew = (remoteSummary?.itemsNew ?: 0) + res.added,
+                                completedAtIst = IstTime.formatScanTime()
+                            )
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w("JobAlertRepository", "Backup mirror sync failed: ${e.message?.take(120)}")
+                    lastError = lastError ?: e
                 }
             }
 
             runCatching { dao.pruneScanRuns(); dao.pruneRevisions() }
-            val finalRemote = remoteSummary
-            if (finalRemote != null) {
-                val label = if (finalRemote.itemsSeen == 0 && finalRemote.itemsNew == 0) {
-                    "Up to date · ${finalRemote.completedAtIst}"
-                } else {
-                    "Synced · ${finalRemote.completedAtIst}"
+            val finalSummary = remoteSummary
+            if (finalSummary != null) {
+                val label = when {
+                    directSucceeded && primary == null -> "Direct sync · ${finalSummary.completedAtIst}"
+                    directSucceeded -> "Live · ${finalSummary.completedAtIst}"
+                    finalSummary.itemsSeen == 0 && finalSummary.itemsNew == 0 -> "Up to date · ${finalSummary.completedAtIst}"
+                    else -> "Synced · ${finalSummary.completedAtIst}"
                 }
                 themePreferences.setLastScanLabel(label)
-                return@withLock finalRemote
+                return@withLock finalSummary
             }
 
             throw lastError ?: IOException("No feed URL configured and direct scan unavailable")
@@ -815,6 +846,7 @@ class JobAlertRepository(context: Context) {
         private val seedMutex = Mutex()
         private val remoteSyncMutex = Mutex()
         internal const val REMOTE_STALE_MINUTES = 45L
+        internal const val DIRECT_SCAN_FOREGROUND_INTERVAL_MS = 5L * 60L * 1000L
         internal const val DIRECT_SCAN_INTERVAL_MS = 60L * 60L * 1000L
         internal const val DIRECT_SCAN_STALE_INTERVAL_MS = 15L * 60L * 1000L
         internal const val DIRECT_SCAN_MANUAL_INTERVAL_MS = 10L * 60L * 1000L
@@ -832,10 +864,14 @@ class JobAlertRepository(context: Context) {
             remoteAvailable: Boolean,
             remoteStale: Boolean,
             forceDirect: Boolean,
-            directAgeMs: Long
+            directAgeMs: Long,
+            directFirst: Boolean = false,
+            foregroundPulse: Boolean = false
         ): Boolean = allowDirectFallback && (
-            (!remoteAvailable && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
-                (forceDirect && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
+            (directFirst && foregroundPulse && directAgeMs >= DIRECT_SCAN_FOREGROUND_INTERVAL_MS) ||
+                (directFirst && directAgeMs >= DIRECT_SCAN_STALE_INTERVAL_MS) ||
+                (!remoteAvailable && directAgeMs >= DIRECT_SCAN_MANUAL_INTERVAL_MS) ||
+                (forceDirect && directAgeMs >= DIRECT_SCAN_FOREGROUND_INTERVAL_MS) ||
                 (remoteStale && directAgeMs >= DIRECT_SCAN_STALE_INTERVAL_MS) ||
                 directAgeMs >= DIRECT_SCAN_INTERVAL_MS
             )

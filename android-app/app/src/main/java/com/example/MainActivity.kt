@@ -62,7 +62,14 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         if (::viewModel.isInitialized) {
-            viewModel.refreshRemoteFeedOnForeground()
+            viewModel.startForegroundSyncPulse()
         }
+    }
+
+    override fun onStop() {
+        if (::viewModel.isInitialized) {
+            viewModel.stopForegroundSyncPulse()
+        }
+        super.onStop()
     }
 }

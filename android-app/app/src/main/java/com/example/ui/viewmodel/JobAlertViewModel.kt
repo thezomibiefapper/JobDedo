@@ -203,21 +203,40 @@ class JobAlertViewModel(
     val isTestingSheet: StateFlow<Boolean> = _isTestingSheet.asStateFlow()
 
     private var cloudObserverJob: Job? = null
+    private var foregroundPulseJob: Job? = null
     @Volatile
     private var lastRemoteSyncAttemptMs: Long = 0L
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
             repository.ensureSeeded()
-            refreshRemoteFeedOnForeground()
         }
     }
 
     /**
-     * Quiet immediate remote-feed sync triggered on app open / return to foreground.
+     * Runs an independent 5-minute direct sync pulse while the app is visible in the foreground.
+     * Stopped immediately on onStop() so background work stays solely in OS-managed WorkManager (15m floor).
+     */
+    fun startForegroundSyncPulse() {
+        if (foregroundPulseJob?.isActive == true) return
+        foregroundPulseJob = viewModelScope.launch(Dispatchers.IO) {
+            while (true) {
+                refreshRemoteFeedOnForeground(foregroundPulse = true)
+                kotlinx.coroutines.delay(FOREGROUND_PULSE_INTERVAL_MS)
+            }
+        }
+    }
+
+    fun stopForegroundSyncPulse() {
+        foregroundPulseJob?.cancel()
+        foregroundPulseJob = null
+    }
+
+    /**
+     * Quiet immediate sync triggered on app open / foreground pulse.
      * Debounced to avoid duplicate calls within 30 seconds and never overlaps manual sync.
      */
-    fun refreshRemoteFeedOnForeground() {
+    fun refreshRemoteFeedOnForeground(foregroundPulse: Boolean = false) {
         if (_isScanning.value) return
         val nowMs = System.currentTimeMillis()
         if (lastRemoteSyncAttemptMs > 0L && nowMs - lastRemoteSyncAttemptMs < FOREGROUND_SYNC_DEBOUNCE_MS) {
@@ -227,7 +246,7 @@ class JobAlertViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             if (_isScanning.value) return@launch
             try {
-                repository.runRemoteFeedSync()
+                repository.runRemoteFeedSync(foregroundPulse = foregroundPulse)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -1092,5 +1111,6 @@ class JobAlertViewModel(
 
     companion object {
         private const val FOREGROUND_SYNC_DEBOUNCE_MS = 30_000L
+        private const val FOREGROUND_PULSE_INTERVAL_MS = 5L * 60L * 1000L
     }
 }

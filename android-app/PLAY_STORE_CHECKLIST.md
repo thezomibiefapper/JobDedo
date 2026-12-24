@@ -8,10 +8,10 @@ Everything in code is verified and green (`testDebugUnitTest`, `assembleDebug`, 
 - Download the real `google-services.json` and place it at `android-app/app/google-services.json` (gitignored; never commit it).
 - Verify `recaptcha_site_key` in `android-app/app/src/main/res/values/firebase_applet_config.xml` is authorized for the final package name.
 
-## 2. Production Feed Endpoint & Worker (Optional Speed Upgrade)
-- Default live fallback is already working: `https://thezomibiefapper.github.io/JobDedo/android-feed.json`, backed by 15m/60m direct on-device RSS + official portal fetching.
-- For sub-15m edge delivery, deploy `cloudflare-worker/` (replace `<D1_DATABASE_ID>` and `<GITHUB_OWNER>/<GITHUB_REPO>` in `wrangler.jsonc`, apply D1 migrations, set `INGEST_SECRET` and `GITHUB_DISPATCH_TOKEN`), and set GitHub repo vars/secrets (`JOBDEDO_WORKER_URL`, `JOBDEDO_INGEST_SECRET`, `GITHUB_DISPATCH_TOKEN_EXPIRES_AT`).
-- Pass `-PJOBDEDO_FEED_URL=https://<your-worker>/v1/android-feed` (or set it to the GitHub Pages `android-feed.json` URL if launching without a Worker) to satisfy `verifyReleaseConfig`.
+## 2. Independent 5-Minute Android Feed Worker (Optional Edge Cache)
+- Android now runs **direct-first & standalone** out of the box (`JOBDEDO_FEED_URL` defaults to empty `""`): it polls 7 live HTTP 200 RSS feeds + 26 official govt portals **every 5 minutes while open** and **every 15 minutes in background via WorkManager** (Android OS hard minimum).
+- For a dedicated 24/7 **5-minute edge feed** independent of GitHub Actions and the website, deploy `android-app/feed-worker/` (see `android-app/feed-worker/README.md`) and pass `-PJOBDEDO_FEED_URL=https://<your-android-feed-worker>.workers.dev/v1/android-feed`.
+- The website can later pull directly from that Android-owned feed endpoint.
 
 ## 3. Release Signing & Build
 Set environment variables or Gradle properties (never commit keys):

@@ -112,4 +112,53 @@ class FeedSyncPolicyTest {
             )
         )
     }
+
+    @Test
+    fun directFirstRunsEveryFiveMinutesInForegroundAndFifteenInBackground() {
+        val min = 60L * 1000L
+        assertFalse(
+            JobAlertRepository.shouldRunDirectScan(
+                allowDirectFallback = true,
+                remoteAvailable = true,
+                remoteStale = false,
+                forceDirect = false,
+                directAgeMs = 4L * min,
+                directFirst = true,
+                foregroundPulse = true
+            )
+        )
+        assertTrue(
+            JobAlertRepository.shouldRunDirectScan(
+                allowDirectFallback = true,
+                remoteAvailable = true,
+                remoteStale = false,
+                forceDirect = false,
+                directAgeMs = 5L * min,
+                directFirst = true,
+                foregroundPulse = true
+            )
+        )
+        assertFalse(
+            JobAlertRepository.shouldRunDirectScan(
+                allowDirectFallback = true,
+                remoteAvailable = true,
+                remoteStale = false,
+                forceDirect = false,
+                directAgeMs = 14L * min,
+                directFirst = true,
+                foregroundPulse = false
+            )
+        )
+        assertTrue(
+            JobAlertRepository.shouldRunDirectScan(
+                allowDirectFallback = true,
+                remoteAvailable = true,
+                remoteStale = false,
+                forceDirect = false,
+                directAgeMs = 15L * min,
+                directFirst = true,
+                foregroundPulse = false
+            )
+        )
+    }
 }

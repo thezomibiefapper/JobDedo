@@ -1,0 +1,15 @@
+{
+  "name": "jobdedo-android-feed",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    {
+      "binding": "ANDROID_FEED_KV",
+      "id": "<KV_NAMESPACE_ID>"
+    }
+  ],
+  "triggers": {
+    // Runs every 5 minutes independently on Cloudflare Workers — zero GitHub Actions or website dependency.
+    "crons": ["*/5 * * * *"]
+  }
+}
