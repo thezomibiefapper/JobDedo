@@ -262,6 +262,21 @@ export function PrivacyPage() {
         <code>hello@jobalert.example</code> to request erasure of your verified name, email and
         sign-in timestamp row from JobDedo&apos;s login sheet.
       </p>
+      <h2>Android app data &amp; account deletion</h2>
+      <p>
+        The JobDedo Android app works without sign-in and stores exam notices, reminders and your
+        eligibility profile locally on your device. If you choose optional Google Sign-In on
+        Android, your name, email, Google user ID, saved exam watches and synced profile details
+        are stored in Firebase Auth/Firestore for cross-device sync, and your verified name, email
+        and sign-in timestamp are logged in JobDedo&apos;s sign-in sheet. JobDedo is an independent
+        student utility and is not affiliated with any government agency.
+      </p>
+      <p>
+        To permanently delete your Android account and Firestore cloud data, open the app, tap the
+        account icon in the top bar, and select <strong>Delete account &amp; cloud data</strong>.
+        Deletion of your Firebase Auth account and synced Firestore records is immediate. To also
+        erase your row from the sign-in log sheet, write to <code>hello@jobalert.example</code>.
+      </p>
       <h2>Contact</h2>
       <p>
         Privacy questions: <code>hello@jobalert.example</code>. We respond to erasure requests

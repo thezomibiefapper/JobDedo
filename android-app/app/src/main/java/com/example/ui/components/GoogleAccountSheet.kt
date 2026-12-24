@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -956,6 +958,37 @@ fun GoogleAccountBottomSheet(
                                 }
                             }
                         }
+                    }
+                }
+
+                HorizontalDivider(color = colors.rule)
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = "Independent student utility · not affiliated with any government body.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.inkMuted
+                    )
+                    TextButton(
+                        onClick = {
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://jobdedo.pages.dev/#/privacy"))
+                                )
+                            }.onFailure {
+                                onToast("Could not open browser for Privacy Policy")
+                            }
+                        },
+                        modifier = Modifier.testTag("account_sheet_privacy_policy_btn")
+                    ) {
+                        Text(
+                            text = "Privacy Policy & Data Deletion",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colors.iris
+                        )
                     }
                 }
             }
