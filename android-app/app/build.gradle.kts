@@ -33,7 +33,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.aistudio.jobalert.xmqkvr"
+        applicationId = "in.jobdedo.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 2
