@@ -252,7 +252,7 @@ fun SourcesDeskScreen(
                     contentPadding = PaddingValues(16.dp)
                 ) {
                     Text(
-                        text = "LIVE FEED SYNC (TIER-0)",
+                        text = "ANDROID INDEPENDENT FEED",
                         fontFamily = MonoFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
@@ -260,7 +260,7 @@ fun SourcesDeskScreen(
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "Connect a JobDedo schemaVersion: 1 android-feed.json endpoint for instant structured dates & metadata.",
+                        text = "Primary sync runs directly on-device against 7 live RSS feeds & 26 official portals every 5 min while open and 15 min in background (Android OS floor). Optional: connect your dedicated 5-min android-app/feed-worker endpoint.",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.inkSoft
                     )
