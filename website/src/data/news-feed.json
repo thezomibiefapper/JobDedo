@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T08:49:51Z",
-  "lastCheckedIst": "24 Dec 2026, 14:19 IST",
-  "contentHash": "6a383f650f690609",
+  "generatedAt": "2026-12-24T21:58:37Z",
+  "lastCheckedIst": "25 Dec 2026, 03:28 IST",
+  "contentHash": "c2942cfff973346b",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,13 +21,13 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 15,
-    "newlyVerified": 8,
-    "carriedForward": 7,
-    "heldUnverified": 22
+    "publishedCount": 17,
+    "newlyVerified": 6,
+    "carriedForward": 11,
+    "heldUnverified": 24
   },
   "boardAudit": {
-    "auditedAt": "2026-12-24T08:49:51Z",
+    "auditedAt": "2026-12-24T16:29:16Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -46,8 +46,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -62,6 +62,31 @@
     "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
   ],
   "items": [
+    {
+      "id": "aiims-notification-5929df2d",
+      "title": "AIIMS Awantipora Senior Resident Recruitment 2026 - Apply Online for 31 Posts | Last Date 25-12-2026",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "AIIMS",
+      "officialDomain": "aiimsexams.ac.in",
+      "officialUrl": "https://www.aiimsexams.ac.in",
+      "official_url": "https://www.aiimsexams.ac.in",
+      "discoveredOn": [
+        "IndGovtJobs"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "AIIMS Awantipora Recruitment 2026 – Apply Online for 31 Senior Resident / Senior Demonstrator Posts - FreeJobAlert.Com",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "25 Dec 2026, 03:28 IST",
+      "summary": "AIIMS · Notification (Double Verified). Verify directly on aiimsexams.ac.in.",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "published_at": "2026-12-24",
+      "lastVerifiedAt": "2026-12-24T21:58:37Z",
+      "carried": false
+    },
     {
       "id": "ibps-notification-acc43699",
       "title": "IBPS Clerk Vacancy 2026 Increased to 14,353: Check State-Wise Vacancy List",
@@ -85,7 +110,32 @@
       "firstSeenAt": "2026-12-24T08:49:51Z",
       "published_at": "2026-12-24",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
+      "carried": true
+    },
+    {
+      "id": "jkssb-notification-04511b98",
+      "title": "JKSSB Warder Recruitment 2026-27 Notification Out For 288 Vacancies, Apply Online From 22nd January",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "JKSSB",
+      "officialDomain": "jkssb.nic.in",
+      "officialUrl": "https://jkssb.nic.in",
+      "official_url": "https://jkssb.nic.in",
+      "discoveredOn": [
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "JKSSB Warder Recruitment 2026: Apply Online Reopened for 288 Posts, Check Eligibility, Vacancy & Direct Link - Jagran Jo",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "24 Dec 2026, 21:59 IST",
+      "summary": "JKSSB · Notification (Double Verified). Verify directly on jkssb.nic.in.",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "published_at": "2026-12-24",
+      "lastVerifiedAt": "2026-12-24T16:29:16Z",
+      "carried": true
     },
     {
       "id": "ibps-result-1aeb8578",
@@ -138,32 +188,6 @@
       "carried": true
     },
     {
-      "id": "ibps-admit-card-860719a5",
-      "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Shiksha.com",
-        "NDTV"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Main Admit Card 2026 Out: Check Examination Scheme, Steps To Access - NDTV",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 14:19 IST",
-      "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-20T14:31:13Z",
-      "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
-    },
-    {
       "id": "sidbi-admit-card-5ea5f33b",
       "title": "SIDBI Grade A and B Admit Card 2026 Out @sidbi.in for Phase 1 and 2, Download Call Letter",
       "category": "Admit Card",
@@ -188,6 +212,31 @@
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-20T01:55:14Z",
       "carried": true
+    },
+    {
+      "id": "ibps-admit-card-860719a5",
+      "title": "IBPS Clerk Main Admit Card 2026 Out: Check Examination Scheme, Steps To Access",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "NDTV"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Main Admit Card 2026 Out: Check how to download - The Indian Express",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "25 Dec 2026, 03:28 IST",
+      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-20T14:31:13Z",
+      "published_at": "2026-12-20",
+      "lastVerifiedAt": "2026-12-24T21:58:37Z",
+      "carried": false
     },
     {
       "id": "ibps-result-2de87019",
@@ -225,21 +274,21 @@
       "official_url": "https://www.ibps.in",
       "discoveredOn": [
         "Adda247",
-        "Jagran Josh",
         "Telegraph India",
+        "Jagran Josh",
         "Education Times"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "(OUT) IBPS Clerk Mains Admit Card 2026 at ibps.in: Download CRP CSA-XVI Call Letter PDF - Link Active - Jagran Josh",
+      "googleEvidenceTitle": "IBPS Clerk Mains Admit Card 2026 Released for December 27 Exam; Download Link Here - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 14:19 IST",
+      "checkedAt": "25 Dec 2026, 03:28 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-24T08:49:51Z",
+      "lastVerifiedAt": "2026-12-24T21:58:37Z",
       "carried": false
     },
     {
@@ -290,7 +339,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "dsssb-notification-0fdc25ec",
@@ -315,7 +364,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-fa0a106c",
@@ -344,7 +393,7 @@
     },
     {
       "id": "ibps-result-fc278e4e",
-      "title": "IBPS Clerk Prelims Result 2026 Out; Mains Exam on December 27, Check Steps to Download Here",
+      "title": "IBPS Clerk Prelims Cut Off 2026 Out: Check State-Wise and Category-Wise Cut Off Marks",
       "category": "Result",
       "kind": "exam",
       "conductingBody": "IBPS",
@@ -352,27 +401,27 @@
       "officialUrl": "https://www.ibps.in",
       "official_url": "https://www.ibps.in",
       "discoveredOn": [
-        "Telegraph India",
         "Jagran Josh",
         "NDTV",
-        "Education Times"
+        "Education Times",
+        "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelims Score Card 2026 (Out): Download Marks PDF at ibps.in - Link Active - Jagran Josh",
+      "googleEvidenceTitle": "IBPS Clerk Prelims Result 2026 Out: Check Qualifying Status, Main Exam On December 27 - NDTV",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 14:19 IST",
+      "checkedAt": "25 Dec 2026, 03:28 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-24T08:49:51Z",
+      "lastVerifiedAt": "2026-12-24T21:58:37Z",
       "carried": false
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
-      "title": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps",
+      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
       "category": "Result",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
@@ -380,20 +429,22 @@
       "officialUrl": "https://kvsangathan.nic.in",
       "official_url": "https://kvsangathan.nic.in",
       "discoveredOn": [
+        "India Today",
         "Telegraph India",
-        "The Times of India"
+        "The Times of India",
+        "FlipItMoney"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check Librarian, TGT Sanskrit selection panel PDF and download ste - The Times of",
+      "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 14:19 IST",
+      "checkedAt": "25 Dec 2026, 03:28 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-24T08:49:51Z",
+      "lastVerifiedAt": "2026-12-24T21:58:37Z",
       "carried": false
     },
     {
@@ -407,20 +458,20 @@
       "official_url": "https://uppsc.up.nic.in",
       "discoveredOn": [
         "The Indian Express",
-        "Telegraph India",
-        "LawChakra"
+        "LawChakra",
+        "Telegraph India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "UPPSC PCS Prelims 2026: Check Allahabad HC’s Order on Result Release Amid Recruitment Row - Telegraph India",
+      "googleEvidenceTitle": "PCS 2026 Prelims Result Barred For Now By Allahabad HC, UPPSC Assurance Order Recalled - LawChakra",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 14:19 IST",
+      "checkedAt": "25 Dec 2026, 03:28 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-24T08:49:51Z",
+      "lastVerifiedAt": "2026-12-24T21:58:37Z",
       "carried": false
     },
     {

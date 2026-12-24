@@ -1,19 +1,285 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:49:51Z",
-  "lastChangeAt": "2026-12-24T08:49:51Z",
-  "contentHash": "10caa82dcabe2906",
+  "generatedAt": "2026-12-24T21:58:37Z",
+  "lastChangeAt": "2026-12-24T21:58:37Z",
+  "contentHash": "c446d5020c337758",
   "stats": {
     "sourcesTotal": 46,
-    "sourcesOk": 20,
-    "sourcesFailing": 1,
+    "sourcesOk": 21,
+    "sourcesFailing": 0,
     "sourcesDegraded": 25,
     "sourcesPending": 0,
-    "noticesTotal": 159,
-    "newLast24h": 10,
-    "newsItems": 15
+    "noticesTotal": 168,
+    "newLast24h": 9,
+    "newsItems": 17
   },
   "notices": [
+    {
+      "id": "ef1a12c06aacd5",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Corrigendum dated 24.12.2026 in connection with CRP-PO/MTs-XVI",
+      "url": "https://www.ibps.in/index.php/management-trainees-xvi",
+      "linkKind": "notice",
+      "kind": "corrigendum",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-24",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-24T16:29:16Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "e5b750fa01ba61",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "24 Jan 2027 RESULT OF ADVT. NO. D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY), ASSISTANT PROFESSOR ANESTHESIOLOGY, S-08/45",
+      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdVM8EvZkNeAb=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2027-01-24",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false
+    },
+    {
+      "id": "a132bf8b86a1a2",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "24 December 2026: List of shortlisted candidates for document verification – NATS (Advt. No. ONGC/APPR/1/2026 Dated 29.10.2026) - ONGC Dehradun",
+      "url": "https://ongcindia.com/documents/77751/2660534/NATS-Dehradun241226.pdf/127549f3-5330-29ad-e577-b7c9f6b65aaa",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-24",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        },
+        {
+          "start": "2026-10-29",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-24T16:29:16Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "advtNo": "ONGC/APPR/1/2026"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "81312a88971820",
+      "sourceId": "dsssb",
+      "sourceName": "DSSSB (Delhi)",
+      "title": "Declaration of Result of skill Test (Shorthand & Typing) and shortlisting of candidates for calling of e-dossiers in respect of post Code 802/23 under Combined Examination Scheme.",
+      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/802-23.pdf",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": "2026-12-24",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false
+    },
+    {
+      "id": "62076fec1be79c",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Corrigendum dated 24.12.2026 in connection with CRP-SPL-XVI",
+      "url": "https://www.ibps.in/index.php/specialist-officers-xvi",
+      "linkKind": "notice",
+      "kind": "corrigendum",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-24",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-24T16:29:16Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "revision": true
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "5cdfca88cced0b",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "RCF Recruitment for the post of Officer (Finance) E1 Grade Registration From 24-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/rcffodec26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-24",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-24T16:29:16Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-24",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 24/12/2026 08:00 AM”"
+        },
+        {
+          "stage": "application_end",
+          "date": "2027-01-24",
+          "confidence": "official",
+          "note": "From the notice text: “...05:00 PM Last date for printing your application 24/01/2027 05:00 PM”"
+        }
+      ]
+    },
+    {
+      "id": "1af9b1ec1c9443",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Canara Bank Engagement to the posts of Internal Ombudsman and Chief Digital Officer on Contract Basis Registration From 24-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/cabocdonov26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-24",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-24T16:29:16Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-24",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 24/12/2026 C”"
+        }
+      ],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "1733cf1199b963",
+      "sourceId": "uppsc",
+      "sourceName": "UPPSC (Uttar Pradesh)",
+      "title": "RESULT OF ADVT. NO. D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY), ASSISTANT PROFESSOR ANESTHESIOLOGY, S-08/45",
+      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdXvQeR%2FEqPVi=",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false
+    },
+    {
+      "id": "07bf86b6fc5084",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "24 December 2026: List of shortlisted candidates for document verification – NAPS (Advt. No. ONGC/APPR/1/2026 Dated 29.10.2026) - ONGC Dehradun",
+      "url": "https://ongcindia.com/documents/77751/2660534/NAPS-Dehradun241226.pdf/0a5a39d9-c8b5-af49-7e78-16b0573160e4",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-24",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        },
+        {
+          "start": "2026-10-29",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-24T16:29:16Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "advtNo": "ONGC/APPR/1/2026"
+      },
+      "docAmbiguous": 1
+    },
     {
       "id": "f88c6fb577fec8",
       "sourceId": "dsssb",
@@ -26,7 +292,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -56,7 +322,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -83,7 +349,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -115,7 +381,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 3,
       "docError": "http_5xx",
@@ -134,7 +400,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -157,7 +423,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -184,7 +450,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -251,7 +517,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -281,7 +547,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -327,7 +593,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-22T19:17:44Z",
-      "lastSeenAt": "2026-12-24T08:49:51Z",
+      "lastSeenAt": "2026-12-24T21:58:37Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-22T19:17:44Z",
@@ -347,7 +613,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-22T19:17:44Z",
-      "lastSeenAt": "2026-12-24T08:49:51Z",
+      "lastSeenAt": "2026-12-24T21:58:37Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-22T19:17:44Z",
@@ -367,7 +633,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-22T19:17:44Z",
-      "lastSeenAt": "2026-12-24T08:49:51Z",
+      "lastSeenAt": "2026-12-24T21:58:37Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-22T19:17:44Z",
@@ -391,7 +657,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-22T19:17:44Z",
-      "lastSeenAt": "2026-12-24T08:49:51Z",
+      "lastSeenAt": "2026-12-24T21:58:37Z",
       "backfill": true
     },
     {
@@ -406,7 +672,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-22T11:34:21Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false
     },
     {
@@ -436,7 +702,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-21T22:38:50Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-21T22:38:50Z",
@@ -569,7 +835,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T22:52:29Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-18T22:52:29Z",
@@ -597,7 +863,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -655,7 +921,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -728,7 +994,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -846,7 +1112,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -886,7 +1152,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T18:59:51Z",
-      "lastSeenAt": "2026-12-23T14:54:00Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T18:59:51Z",
@@ -976,7 +1242,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T21:58:37Z",
       "backfill": true
     },
     {
@@ -1011,7 +1277,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T21:58:37Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -1029,7 +1295,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T21:58:37Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -1089,7 +1355,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1166,7 +1432,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:21:59Z",
@@ -1189,7 +1455,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
@@ -1248,7 +1514,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true
     },
     {
@@ -1263,7 +1529,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T16:29:16Z",
       "backfill": true
     },
     {
@@ -1278,443 +1544,260 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
+      "lastSeenAt": "2026-12-24T21:58:37Z",
       "backfill": true,
       "docAttempts": 1,
       "docChecked": "2026-12-18T16:12:57Z",
       "docError": "no readable text"
-    },
-    {
-      "id": "9cff3441f69dec",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/31...",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rls+BbDBzicW=",
-      "linkKind": "notice",
-      "kind": "result",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true
-    },
-    {
-      "id": "957b29e57c2e2e",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "15 Jan 2027 NOTICE REGARDING EMAIL-ID OF UPPSC...",
-      "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdfIF8nH3Lczl=",
-      "linkKind": "notice",
-      "kind": "other",
-      "publishedOn": null,
-      "dates": [
-        {
-          "start": "2027-01-15",
-          "end": null,
-          "month": null,
-          "precision": "day",
-          "tentative": false
-        }
-      ],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:21:59Z",
-      "docVersion": 2,
-      "docDates": [],
-      "docInfo": {
-        "revision": true
-      },
-      "docAmbiguous": 1
-    },
-    {
-      "id": "9446c4cf30c220",
-      "sourceId": "pgcil",
-      "sourceName": "Power Grid Corporation (POWERGRID)",
-      "title": "Empanelment of Inquiry Officers",
-      "url": "https://www.powergrid.in/hi/job-opportunities/pauuchataacha-adhaikaaraiyaon-kaa-empanelment",
-      "linkKind": "notice",
-      "kind": "notification",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:21:59Z",
-      "docVersion": 2,
-      "docDates": []
-    },
-    {
-      "id": "901a2777618a81",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, MEDICAL HEALTH AND FAMILY WELFARE DEPARTMENT UTTAR PRADESH, DENTAL SURGEON S-8/02",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagkIY3nIrO0zxJUy3AgqZ4Ub=",
-      "linkKind": "notice",
-      "kind": "notification",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:21:59Z",
-      "docVersion": 2,
-      "docDates": [],
-      "docInfo": {
-        "revision": true
-      },
-      "docAmbiguous": 1
-    },
-    {
-      "id": "8f7f30ae73cac4",
-      "sourceId": "ugcnet",
-      "sourceName": "UGC NET (NTA)",
-      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC – NET June 2025 – reg.",
-      "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202528-june-2025.pdf",
-      "linkKind": "notice",
-      "kind": "other",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:21:59Z",
-      "docVersion": 2,
-      "docDates": []
-    },
-    {
-      "id": "8bb8948830a6f4",
-      "sourceId": "lic",
-      "sourceName": "LIC of India Careers",
-      "title": "Engagement of Chief Financial Officer- on contract basis",
-      "url": "https://licindia.in/engagement-of-chief-financial-officer-on-contract-basis",
-      "linkKind": "notice",
-      "kind": "notification",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:21:59Z",
-      "docVersion": 2,
-      "docDates": []
-    },
-    {
-      "id": "89a30f819ec1bc",
-      "sourceId": "ugcnet",
-      "sourceName": "UGC NET (NTA)",
-      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC NET June 2025 - Reg.",
-      "url": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
-      "linkKind": "notice",
-      "kind": "other",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:27:31Z",
-      "docVersion": 3,
-      "docError": "no readable text"
-    },
-    {
-      "id": "6e8bef20efd42b",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "RESULT OF ADVT. NO. D-1/E-1/2026,MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY)/ASSISTANT PROFESSOR EMERGENCY MEDICINE, S-08/43",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq47NrLLiwkPi=",
-      "linkKind": "notice",
-      "kind": "result",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true
-    },
-    {
-      "id": "6e3e5bff3f6c2c",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING EMAIL-ID OF UPPSC...",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdd+9RnmGGZHK=",
-      "linkKind": "notice",
-      "kind": "other",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-24T01:28:41Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:27:31Z",
-      "docVersion": 3,
-      "docDates": [],
-      "docInfo": {
-        "revision": true
-      },
-      "docAmbiguous": 1
     }
   ],
   "sources": [
     {
       "id": "upsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 16,
+      "consecutiveFailures": 18,
       "itemsSeen": 0
     },
     {
       "id": "ssc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 17,
+      "consecutiveFailures": 19,
       "itemsSeen": 0
     },
     {
       "id": "ibps",
-      "status": "failing",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-23T14:54:00Z",
-      "consecutiveFailures": 1,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
+      "consecutiveFailures": 0,
       "itemsSeen": 15
     },
     {
       "id": "nta-exams",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ugcnet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
+      "lastSuccessAt": "2026-12-24T21:58:37Z",
       "consecutiveFailures": 0,
       "itemsSeen": 14
     },
     {
       "id": "csirnet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 9
     },
     {
       "id": "gate",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "rrb",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
       "id": "cuet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "neet",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
       "id": "nbe",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ctet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
     {
       "id": "aiims",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
-      "lastSuccessAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "sbi",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
       "id": "rbi",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
-      "lastSuccessAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
+      "lastSuccessAt": "2026-12-24T21:58:37Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "isro",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "drdo",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 14,
-      "itemsSeen": 0
-    },
-    {
-      "id": "indian-army",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 14,
-      "itemsSeen": 0
-    },
-    {
-      "id": "indian-navy",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 14,
-      "itemsSeen": 0
-    },
-    {
-      "id": "indian-airforce",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 14,
-      "itemsSeen": 0
-    },
-    {
-      "id": "coast-guard",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
       "lastSuccessAt": null,
       "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
+      "id": "indian-army",
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 15,
+      "itemsSeen": 0
+    },
+    {
+      "id": "indian-navy",
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 15,
+      "itemsSeen": 0
+    },
+    {
+      "id": "indian-airforce",
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 15,
+      "itemsSeen": 0
+    },
+    {
+      "id": "coast-guard",
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 16,
+      "itemsSeen": 0
+    },
+    {
       "id": "uppsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 18
+      "itemsSeen": 19
     },
     {
       "id": "mppsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
       "id": "rpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
       "id": "gpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
       "id": "tnpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": "2026-12-18T16:12:57Z",
-      "consecutiveFailures": 13,
+      "consecutiveFailures": 14,
       "itemsSeen": 7
     },
     {
       "id": "appsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 19,
+      "consecutiveFailures": 20,
       "itemsSeen": 0
     },
     {
       "id": "keralapsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "hpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
       "id": "jpsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 28
     },
     {
       "id": "ukpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
@@ -1808,33 +1891,33 @@
     {
       "id": "ongc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 2
+      "itemsSeen": 4
     },
     {
       "id": "bhel",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 16,
+      "consecutiveFailures": 17,
       "itemsSeen": 0
     },
     {
       "id": "pgcil",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "hal",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
@@ -1864,16 +1947,16 @@
     {
       "id": "sebi",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "lic",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
@@ -1888,25 +1971,25 @@
     {
       "id": "kvs",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "sci",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
       "id": "esic",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
@@ -1920,40 +2003,40 @@
     {
       "id": "opsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
-      "lastSuccessAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
+      "lastSuccessAt": "2026-12-24T21:58:37Z",
       "consecutiveFailures": 0,
       "itemsSeen": 4
     },
     {
       "id": "mpsc-mh",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 14,
-      "itemsSeen": 0
-    },
-    {
-      "id": "cgpsc",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
       "lastSuccessAt": null,
       "consecutiveFailures": 15,
       "itemsSeen": 0
     },
     {
+      "id": "cgpsc",
+      "status": "degraded",
+      "lastAttemptAt": "2026-12-24T21:58:37Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 16,
+      "itemsSeen": 0
+    },
+    {
       "id": "apsc-assam",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 19,
+      "consecutiveFailures": 20,
       "itemsSeen": 0
     },
     {
       "id": "dsssb",
       "status": "ok",
-      "lastAttemptAt": "2026-12-24T01:28:41Z",
-      "lastSuccessAt": "2026-12-24T01:28:41Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
+      "lastSuccessAt": "2026-12-24T16:29:16Z",
       "consecutiveFailures": 0,
       "itemsSeen": 30
     },
@@ -2024,9 +2107,9 @@
     {
       "id": "apprenticeshipindia",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-24T08:49:51Z",
+      "lastAttemptAt": "2026-12-24T16:29:16Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 19,
+      "consecutiveFailures": 20,
       "itemsSeen": 0
     },
     {
