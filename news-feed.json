@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T08:49:51Z",
-  "lastCheckedIst": "24 Dec 2026, 14:19 IST",
-  "contentHash": "6a383f650f690609",
+  "generatedAt": "2026-12-24T16:29:16Z",
+  "lastCheckedIst": "24 Dec 2026, 21:59 IST",
+  "contentHash": "f362ec3a57b3c1e1",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,13 +21,13 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 15,
-    "newlyVerified": 8,
-    "carriedForward": 7,
-    "heldUnverified": 22
+    "publishedCount": 17,
+    "newlyVerified": 4,
+    "carriedForward": 13,
+    "heldUnverified": 26
   },
   "boardAudit": {
-    "auditedAt": "2026-12-24T08:49:51Z",
+    "auditedAt": "2026-12-24T16:29:16Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -46,8 +46,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -62,6 +62,31 @@
     "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
   ],
   "items": [
+    {
+      "id": "aiims-notification-5929df2d",
+      "title": "AIIMS Awantipora Senior Resident Recruitment 2026 - Apply Online for 31 Posts | Last Date 25-12-2026",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "AIIMS",
+      "officialDomain": "aiimsexams.ac.in",
+      "officialUrl": "https://www.aiimsexams.ac.in",
+      "official_url": "https://www.aiimsexams.ac.in",
+      "discoveredOn": [
+        "IndGovtJobs"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "AIIMS Awantipora Recruitment 2026 – Apply Online for 31 Senior Resident / Senior Demonstrator Posts - FreeJobAlert.Com",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "24 Dec 2026, 21:59 IST",
+      "summary": "AIIMS · Notification (Double Verified). Verify directly on aiimsexams.ac.in.",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "published_at": "2026-12-24",
+      "lastVerifiedAt": "2026-12-24T16:29:16Z",
+      "carried": false
+    },
     {
       "id": "ibps-notification-acc43699",
       "title": "IBPS Clerk Vacancy 2026 Increased to 14,353: Check State-Wise Vacancy List",
@@ -85,6 +110,31 @@
       "firstSeenAt": "2026-12-24T08:49:51Z",
       "published_at": "2026-12-24",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
+      "carried": true
+    },
+    {
+      "id": "jkssb-notification-04511b98",
+      "title": "JKSSB Warder Recruitment 2026-27 Notification Out For 288 Vacancies, Apply Online From 22nd January",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "JKSSB",
+      "officialDomain": "jkssb.nic.in",
+      "officialUrl": "https://jkssb.nic.in",
+      "official_url": "https://jkssb.nic.in",
+      "discoveredOn": [
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "JKSSB Warder Recruitment 2026: Apply Online Reopened for 288 Posts, Check Eligibility, Vacancy & Direct Link - Jagran Jo",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "24 Dec 2026, 21:59 IST",
+      "summary": "JKSSB · Notification (Double Verified). Verify directly on jkssb.nic.in.",
+      "firstSeenAt": "2026-12-24T16:29:16Z",
+      "published_at": "2026-12-24",
+      "lastVerifiedAt": "2026-12-24T16:29:16Z",
       "carried": false
     },
     {
@@ -161,7 +211,7 @@
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "sidbi-admit-card-5ea5f33b",
@@ -240,7 +290,7 @@
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-admit-card-594bc237",
@@ -290,7 +340,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "dsssb-notification-0fdc25ec",
@@ -315,7 +365,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-fa0a106c",
@@ -368,11 +418,11 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
-      "title": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps",
+      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
       "category": "Result",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
@@ -380,20 +430,22 @@
       "officialUrl": "https://kvsangathan.nic.in",
       "official_url": "https://kvsangathan.nic.in",
       "discoveredOn": [
+        "India Today",
         "Telegraph India",
-        "The Times of India"
+        "The Times of India",
+        "FlipItMoney"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check Librarian, TGT Sanskrit selection panel PDF and download ste - The Times of",
+      "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 14:19 IST",
+      "checkedAt": "24 Dec 2026, 21:59 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-24T08:49:51Z",
+      "lastVerifiedAt": "2026-12-24T16:29:16Z",
       "carried": false
     },
     {
@@ -407,20 +459,20 @@
       "official_url": "https://uppsc.up.nic.in",
       "discoveredOn": [
         "The Indian Express",
-        "Telegraph India",
-        "LawChakra"
+        "LawChakra",
+        "Telegraph India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "UPPSC PCS Prelims 2026: Check Allahabad HC’s Order on Result Release Amid Recruitment Row - Telegraph India",
+      "googleEvidenceTitle": "PCS 2026 Prelims Result Barred For Now By Allahabad HC, UPPSC Assurance Order Recalled - LawChakra",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 14:19 IST",
+      "checkedAt": "24 Dec 2026, 21:59 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-24T08:49:51Z",
+      "lastVerifiedAt": "2026-12-24T16:29:16Z",
       "carried": false
     },
     {
