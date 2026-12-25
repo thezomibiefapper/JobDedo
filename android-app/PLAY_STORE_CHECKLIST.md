@@ -28,7 +28,7 @@ cd android-app
 - Optional hardening: flip `isMinifyEnabled = true` and `isShrinkResources = true` in `android-app/app/build.gradle.kts` (`proguard-rules.pro` already keeps Firestore and `kotlinx.serialization` models), then smoke-test the signed release build on a physical device before rolling out.
 
 ## 4. Play Console Policy & Store Listing
-- **Privacy Policy URL:** `https://jobdedo.pages.dev/#/privacy` (also replace `hello@jobalert.example` in `website/src/pages/Info.tsx` with your real support email first).
+- **Privacy Policy URL:** `https://jobdedo.pages.dev/#/privacy` (contact email set to `albertgomez601@gmail.com`).
 - **Account Deletion URL:** `https://jobdedo.pages.dev/#/privacy` (documents the in-app **Delete account & cloud data** control and Sheet erasure contact).
 - **Data Safety Form:** Declare optional Google Sign-In collecting name, email, and user ID (stored in Firebase Auth/Firestore + login log Sheet), plus synced watches/eligibility profile saved when signed in; no ads, no location, no contacts, no selling of data.
 - **Government Disclaimer:** Clearly state JobDedo is an independent student utility not affiliated with any government entity, linking to official portals.

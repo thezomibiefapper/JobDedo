@@ -158,7 +158,7 @@ export function AboutPage() {
       <p>
         We aim for WCAG 2.2 AA contrast, full keyboard operability, semantic tables and timelines,
         and no critical function that depends on colour alone. If something blocks you, write to{" "}
-        <code>hello@jobalert.example</code>.
+        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>.
       </p>
 
       <h2>Privacy &amp; DPDP Act 2023</h2>
@@ -259,7 +259,7 @@ export function PrivacyPage() {
         You can inspect, correct, export or delete your local slip, bookmarks and reminders at any
         time from the candidate slip dialog or Clear this device in the account sheet - local
         deletion is immediate. If you used Continue with Google, write to{" "}
-        <code>hello@jobalert.example</code> to request erasure of your verified name, email and
+        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a> to request erasure of your verified name, email and
         sign-in timestamp row from JobDedo&apos;s login sheet.
       </p>
       <h2>Android app data &amp; account deletion</h2>
@@ -275,11 +275,11 @@ export function PrivacyPage() {
         To permanently delete your Android account and Firestore cloud data, open the app, tap the
         account icon in the top bar, and select <strong>Delete account &amp; cloud data</strong>.
         Deletion of your Firebase Auth account and synced Firestore records is immediate. To also
-        erase your row from the sign-in log sheet, write to <code>hello@jobalert.example</code>.
+        erase your row from the sign-in log sheet, write to <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>.
       </p>
       <h2>Contact</h2>
       <p>
-        Privacy questions: <code>hello@jobalert.example</code>. We respond to erasure requests
+        Privacy questions: <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>. We respond to erasure requests
         within the timeline required by applicable law.
       </p>
     </InfoShell>

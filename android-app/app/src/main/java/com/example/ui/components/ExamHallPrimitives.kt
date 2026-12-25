@@ -371,7 +371,7 @@ fun PencilScrollProgress(
 }
 
 /**
- * Pure black-and-white line-art outline emblem of the suited JobDedo mascot beside the masthead.
+ * Original JobDedo editorial emblem: minimalist notice clipboard with alert bell & checkmark stamp.
  */
 @Composable
 fun BrandMarkDot(
@@ -382,181 +382,67 @@ fun BrandMarkDot(
     Canvas(
         modifier = modifier
             .size(size)
-            .semantics { contentDescription = "JobDedo mascot mark" }
+            .semantics { contentDescription = "JobDedo emblem" }
     ) {
         val w = this.size.width
         val h = this.size.height
-        val lineCol = colors.ink
-        val fillPaper = colors.paperElevated
-        val strokeMain = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-        val strokeFine = Stroke(width = 1.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-        val strokeMicro = Stroke(width = 0.95.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val inkCol = if (colors.isNight) colors.ink else Color(0xFF184E3A)
+        val goldCol = Color(0xFFE0A82E)
+        val paperCol = colors.paperElevated
+        val strokeMain = Stroke(width = 2.0.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val strokeLine = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
 
-        // Pure monochrome head silhouette matching the twin overlapping brow domes & wide cheeks
-        val headOutline = Path().apply {
-            moveTo(w * 0.16f, h * 0.37f)
-            // Left brow dome rising to peak, sloping slightly to center bridge
-            cubicTo(w * 0.17f, h * 0.22f, w * 0.35f, h * 0.16f, w * 0.45f, h * 0.24f)
-            // Right brow dome tucked slightly higher/behind
-            cubicTo(w * 0.54f, h * 0.14f, w * 0.74f, h * 0.16f, w * 0.78f, h * 0.31f)
-            // Right temple & eye edge
-            cubicTo(w * 0.85f, h * 0.38f, w * 0.85f, h * 0.56f, w * 0.75f, h * 0.66f)
-            // Wide chin/jawline sweep
-            cubicTo(w * 0.60f, h * 0.72f, w * 0.34f, h * 0.73f, w * 0.17f, h * 0.67f)
-            // Wide rounded left frog cheek
-            cubicTo(w * 0.06f, h * 0.61f, w * 0.06f, h * 0.46f, w * 0.13f, h * 0.41f)
-            quadraticTo(w * 0.13f, h * 0.38f, w * 0.16f, h * 0.37f)
+        // Clipboard body
+        val board = Path().apply {
+            moveTo(w * 0.34f, h * 0.22f)
+            lineTo(w * 0.22f, h * 0.22f)
+            quadraticTo(w * 0.16f, h * 0.22f, w * 0.16f, h * 0.29f)
+            lineTo(w * 0.16f, h * 0.80f)
+            quadraticTo(w * 0.16f, h * 0.87f, w * 0.23f, h * 0.87f)
+            lineTo(w * 0.68f, h * 0.87f)
+            quadraticTo(w * 0.75f, h * 0.87f, w * 0.75f, h * 0.80f)
+            lineTo(w * 0.75f, h * 0.45f)
+        }
+        drawPath(board, color = inkCol, style = strokeMain)
+
+        // Clip clasp
+        val clasp = Path().apply {
+            moveTo(w * 0.32f, h * 0.18f)
+            lineTo(w * 0.41f, h * 0.18f)
+            quadraticTo(w * 0.455f, h * 0.10f, w * 0.50f, h * 0.18f)
+            lineTo(w * 0.59f, h * 0.18f)
+            lineTo(w * 0.59f, h * 0.27f)
+            lineTo(w * 0.32f, h * 0.27f)
             close()
         }
-        drawPath(path = headOutline, color = fillPaper)
-        drawPath(path = headOutline, color = lineCol, style = strokeMain)
+        drawPath(clasp, color = paperCol)
+        drawPath(clasp, color = inkCol, style = strokeLine)
 
-        // Subtle inner brow dome bridge & hooded brow ridge over the right eye
-        drawPath(
-            path = Path().apply {
-                moveTo(w * 0.43f, h * 0.24f)
-                quadraticTo(w * 0.47f, h * 0.26f, w * 0.50f, h * 0.29f)
-            },
-            color = lineCol,
-            style = strokeMicro
-        )
-        drawPath(
-            path = Path().apply {
-                moveTo(w * 0.45f, h * 0.33f)
-                quadraticTo(w * 0.63f, h * 0.29f, w * 0.80f, h * 0.33f)
-            },
-            color = lineCol,
-            style = strokeFine
-        )
+        // Notice lines
+        drawLine(inkCol, Offset(w * 0.29f, h * 0.40f), Offset(w * 0.54f, h * 0.40f), strokeWidth = 1.6.dp.toPx(), cap = StrokeCap.Round)
+        drawLine(inkCol, Offset(w * 0.29f, h * 0.49f), Offset(w * 0.49f, h * 0.49f), strokeWidth = 1.6.dp.toPx(), cap = StrokeCap.Round)
 
-        // Left eye: wide horizontal shape with pointed outer tip
-        val leftEye = Path().apply {
-            moveTo(w * 0.19f, h * 0.42f)
-            cubicTo(w * 0.30f, h * 0.35f, w * 0.44f, h * 0.36f, w * 0.52f, h * 0.43f)
-            cubicTo(w * 0.44f, h * 0.49f, w * 0.29f, h * 0.48f, w * 0.19f, h * 0.42f)
+        // Gold verified checkmark stamp
+        val stampCenter = Offset(w * 0.455f, h * 0.68f)
+        drawCircle(color = goldCol, radius = w * 0.135f, center = stampCenter)
+        val check = Path().apply {
+            moveTo(w * 0.395f, h * 0.68f)
+            lineTo(w * 0.44f, h * 0.725f)
+            lineTo(w * 0.52f, h * 0.635f)
+        }
+        drawPath(check, color = Color.White, style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+
+        // Top-right alert bell
+        val bell = Path().apply {
+            moveTo(w * 0.76f, h * 0.16f)
+            cubicTo(w * 0.65f, h * 0.16f, w * 0.64f, h * 0.28f, w * 0.64f, h * 0.31f)
+            lineTo(w * 0.60f, h * 0.36f)
+            lineTo(w * 0.92f, h * 0.36f)
+            lineTo(w * 0.88f, h * 0.31f)
+            cubicTo(w * 0.88f, h * 0.28f, w * 0.87f, h * 0.16f, w * 0.76f, h * 0.16f)
             close()
         }
-        drawPath(leftEye, color = fillPaper)
-        drawPath(leftEye, color = lineCol, style = strokeFine)
-
-        // Right eye: heavy straighter upper lid + rounded lower lid
-        val rightEye = Path().apply {
-            moveTo(w * 0.51f, h * 0.39f)
-            cubicTo(w * 0.62f, h * 0.36f, w * 0.74f, h * 0.36f, w * 0.82f, h * 0.38f)
-            cubicTo(w * 0.84f, h * 0.44f, w * 0.77f, h * 0.50f, w * 0.66f, h * 0.50f)
-            cubicTo(w * 0.57f, h * 0.50f, w * 0.51f, h * 0.46f, w * 0.51f, h * 0.39f)
-            close()
-        }
-        drawPath(rightEye, color = fillPaper)
-        drawPath(rightEye, color = lineCol, style = strokeFine)
-
-        // Large bold side-eyeing black pupils + crisp white highlight glints
-        val leftPupil = Offset(w * 0.415f, h * 0.425f)
-        val rightPupil = Offset(w * 0.695f, h * 0.430f)
-        drawOval(
-            color = lineCol,
-            topLeft = Offset(leftPupil.x - w * 0.068f, leftPupil.y - h * 0.056f),
-            size = androidx.compose.ui.geometry.Size(w * 0.136f, h * 0.112f)
-        )
-        drawOval(
-            color = lineCol,
-            topLeft = Offset(rightPupil.x - w * 0.068f, rightPupil.y - h * 0.056f),
-            size = androidx.compose.ui.geometry.Size(w * 0.136f, h * 0.112f)
-        )
-        // Primary & secondary catchlights matching the illustration
-        drawCircle(
-            color = fillPaper,
-            radius = w * 0.021f,
-            center = Offset(leftPupil.x - w * 0.022f, leftPupil.y - h * 0.016f)
-        )
-        drawCircle(
-            color = fillPaper,
-            radius = w * 0.010f,
-            center = Offset(leftPupil.x + w * 0.018f, leftPupil.y + h * 0.018f)
-        )
-        drawCircle(
-            color = fillPaper,
-            radius = w * 0.021f,
-            center = Offset(rightPupil.x - w * 0.022f, rightPupil.y - h * 0.016f)
-        )
-        drawCircle(
-            color = fillPaper,
-            radius = w * 0.010f,
-            center = Offset(rightPupil.x + w * 0.018f, rightPupil.y + h * 0.018f)
-        )
-
-        // Short under-eye bag / crease lines
-        drawPath(
-            path = Path().apply {
-                moveTo(w * 0.34f, h * 0.515f)
-                quadraticTo(w * 0.43f, h * 0.51f, w * 0.50f, h * 0.50f)
-            },
-            color = lineCol,
-            style = strokeMicro
-        )
-        drawPath(
-            path = Path().apply {
-                moveTo(w * 0.53f, h * 0.515f)
-                quadraticTo(w * 0.61f, h * 0.525f, w * 0.68f, h * 0.515f)
-            },
-            color = lineCol,
-            style = strokeMicro
-        )
-
-        // Signature wide wavy closed lip loop + horizontal parting wave
-        val lipLoop = Path().apply {
-            moveTo(w * 0.28f, h * 0.615f)
-            cubicTo(w * 0.36f, h * 0.56f, w * 0.54f, h * 0.555f, w * 0.77f, h * 0.575f)
-            cubicTo(w * 0.80f, h * 0.585f, w * 0.79f, h * 0.615f, w * 0.74f, h * 0.625f)
-            cubicTo(w * 0.55f, h * 0.645f, w * 0.38f, h * 0.655f, w * 0.29f, h * 0.645f)
-            cubicTo(w * 0.26f, h * 0.640f, w * 0.26f, h * 0.625f, w * 0.28f, h * 0.615f)
-            close()
-        }
-        drawPath(lipLoop, color = fillPaper)
-        drawPath(lipLoop, color = lineCol, style = strokeFine)
-        drawPath(
-            path = Path().apply {
-                moveTo(w * 0.33f, h * 0.62f)
-                cubicTo(w * 0.46f, h * 0.61f, w * 0.58f, h * 0.585f, w * 0.75f, h * 0.595f)
-            },
-            color = lineCol,
-            style = strokeMicro
-        )
-
-        // Open shirt collar V + solid monochrome tie in pure black & white
-        val collarFill = Path().apply {
-            moveTo(w * 0.14f, h * 0.72f)
-            lineTo(w * 0.46f, h * 0.72f)
-            lineTo(w * 0.37f, h * 0.85f)
-            close()
-        }
-        val rightCollarFill = Path().apply {
-            moveTo(w * 0.54f, h * 0.72f)
-            lineTo(w * 0.74f, h * 0.72f)
-            lineTo(w * 0.62f, h * 0.83f)
-            close()
-        }
-        drawPath(collarFill, color = fillPaper)
-        drawPath(collarFill, color = lineCol, style = strokeFine)
-        drawPath(rightCollarFill, color = fillPaper)
-        drawPath(rightCollarFill, color = lineCol, style = strokeFine)
-
-        val tieKnot = Path().apply {
-            moveTo(w * 0.45f, h * 0.73f)
-            lineTo(w * 0.55f, h * 0.73f)
-            lineTo(w * 0.525f, h * 0.82f)
-            lineTo(w * 0.475f, h * 0.82f)
-            close()
-        }
-        val tieBlade = Path().apply {
-            moveTo(w * 0.475f, h * 0.82f)
-            lineTo(w * 0.525f, h * 0.82f)
-            lineTo(w * 0.555f, h * 0.96f)
-            lineTo(w * 0.50f, h * 0.99f)
-            lineTo(w * 0.445f, h * 0.96f)
-            close()
-        }
-        drawPath(tieKnot, color = lineCol)
-        drawPath(tieBlade, color = lineCol)
+        drawPath(bell, color = inkCol)
+        drawCircle(color = inkCol, radius = w * 0.036f, center = Offset(w * 0.76f, h * 0.39f))
     }
 }

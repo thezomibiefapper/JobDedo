@@ -1,21 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <rect width="100" height="100" rx="22" fill="#fcfbf8"/>
-  <path d="M16 37 C17 22 35 16 45 24 C54 14 74 16 78 31 C85 38 85 56 75 66 C60 72 34 73 17 67 C6 61 6 46 13 41 Q13 38 16 37 Z" fill="#fcfbf8" stroke="#1a1b24" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M43 24 Q47 26 50 29" stroke="#1a1b24" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M45 33 Q63 29 80 33" stroke="#1a1b24" stroke-width="3.3" stroke-linecap="round"/>
-  <path d="M19 42 C30 35 44 36 52 43 C44 49 29 48 19 42 Z" fill="#fcfbf8" stroke="#1a1b24" stroke-width="3.3" stroke-linejoin="round"/>
-  <path d="M51 39 C62 36 74 36 82 38 C84 44 77 50 66 50 C57 50 51 46 51 39 Z" fill="#fcfbf8" stroke="#1a1b24" stroke-width="3.3" stroke-linejoin="round"/>
-  <ellipse cx="41.5" cy="42.5" rx="6.8" ry="5.6" fill="#1a1b24"/>
-  <ellipse cx="69.5" cy="43" rx="6.8" ry="5.6" fill="#1a1b24"/>
-  <circle cx="39.3" cy="40.9" r="2.1" fill="#fcfbf8"/>
-  <circle cx="43.3" cy="44.3" r="1.0" fill="#fcfbf8"/>
-  <circle cx="67.3" cy="41.4" r="2.1" fill="#fcfbf8"/>
-  <circle cx="71.3" cy="44.8" r="1.0" fill="#fcfbf8"/>
-  <path d="M34 51.5 Q43 51 50 50 M53 51.5 Q61 52.5 68 51.5" stroke="#1a1b24" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M28 61.5 C36 56 54 55.5 77 57.5 C80 58.5 79 61.5 74 62.5 C55 64.5 38 65.5 29 64.5 C26 64 26 62.5 28 61.5 Z" fill="#fcfbf8" stroke="#1a1b24" stroke-width="3.3" stroke-linejoin="round"/>
-  <path d="M33 62 C46 61 58 58.5 75 59.5" stroke="#1a1b24" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M14 72 L46 72 L37 85 Z" fill="#fcfbf8" stroke="#1a1b24" stroke-width="3.3" stroke-linejoin="round"/>
-  <path d="M54 72 L74 72 L62 83 Z" fill="#fcfbf8" stroke="#1a1b24" stroke-width="3.3" stroke-linejoin="round"/>
-  <path d="M45 73 L55 73 L52.5 82 L47.5 82 Z" fill="#1a1b24"/>
-  <path d="M47.5 82 L52.5 82 L55.5 96 L50 99 L44.5 96 Z" fill="#1a1b24"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="JobDedo">
+  <rect width="64" height="64" rx="14" fill="#F6F2EA"/>
+  <!-- Notice clipboard -->
+  <path d="M22 14h-5a4 4 0 0 0-4 4v32a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4V30" fill="none" stroke="#184E3A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Clip clasp -->
+  <path d="M22 11h5a3 3 0 0 1 6 0h5v6H22z" fill="#F6F2EA" stroke="#184E3A" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Notice lines -->
+  <path d="M20 26h16M20 32h11" stroke="#184E3A" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Gold verified checkmark stamp -->
+  <circle cx="30" cy="43" r="8" fill="#E0A82E"/>
+  <path d="M26.5 43l2.4 2.4L34 40.3" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Alert bell -->
+  <path d="M47 10a1.8 1.8 0 0 0-1.8 1.8v.8a6 6 0 0 0-4.7 5.9v4.2l-2 2.4h17l-2-2.4v-4.2a6 6 0 0 0-4.7-5.9v-.8A1.8 1.8 0 0 0 47 10z" fill="#184E3A"/>
+  <path d="M44.5 26.2a2.5 2.5 0 0 0 5 0z" fill="#184E3A"/>
 </svg>

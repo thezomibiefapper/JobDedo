@@ -1,14 +1,5 @@
-/* The JobDedo frog portrait.
-   The supplied PNG is rendered exactly once - never duplicated or masked -
-   so the face can never ghost into a "third eye". Motion comes from six
-   independent, very slow layers around the single portrait:
-     1. idle bob + breath
-     2. lazy left/right sway
-     3. head-tilt lean (follows the pointer on desktop, subtle on mobile)
-     4. eyelid blink (an ink line drawn over the eye, aligned to the art)
-     5. incoming-call rings + status dot
-     6. orbiting stationery marks (spark, deadline dot, mini stamp)
-   All of it respects prefers-reduced-motion. */
+/* Original JobDedo brand emblem with subtle ambient motion.
+   Respects prefers-reduced-motion. */
 
 import { useEffect, useRef, useState } from "react";
 

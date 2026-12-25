@@ -1,6 +1,5 @@
 package com.example.ui.components
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -22,18 +21,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -49,20 +45,13 @@ import com.example.R
 import com.example.ui.theme.LocalExamHallColors
 import com.example.ui.theme.MonoFont
 import android.provider.Settings
-import kotlinx.coroutines.delay
 import kotlin.math.sin
-import kotlin.random.Random
 
 /**
- * JobDedo office frog - six slow, independent motions on ONE portrait.
- *
- * The supplied artwork is rendered exactly once (never duplicated or masked),
- * so the face can never ghost into a "third eye". The life comes from:
- *  1. idle bob       2. lazy sway        3. breathing shoulders
- *  4. uneven blink   5. ringing phone    6. orbiting stationery + sparks
+ * JobDedo brand emblem portrait with gentle ambient motion (bob, sway, ring pulse, orbiting stamp).
  *
  * Set [animate] to false (e.g. when the system prefers reduced motion) and the
- * portrait stands completely still while keeping every visual layer intact.
+ * emblem stands completely still while keeping every visual layer intact.
  */
 @Composable
 fun LivelyMascotPortrait(
@@ -135,23 +124,6 @@ fun LivelyMascotPortrait(
         label = "mascotSpark"
     )
 
-    // Deliberately uneven blink rhythm: one blink, a long rest, occasionally a
-    // quick double blink. Never a metronome.
-    val lid = remember { Animatable(0f) }
-    LaunchedEffect(animate) {
-        if (!animate) return@LaunchedEffect
-        while (true) {
-            delay(2400L + Random.nextLong(0L, 3600L))
-            lid.animateTo(1f, tween(90, easing = FastOutSlowInEasing))
-            lid.animateTo(0f, tween(120, easing = FastOutSlowInEasing))
-            if (Random.nextInt(100) > 72) {
-                delay(150)
-                lid.animateTo(1f, tween(80))
-                lid.animateTo(0f, tween(100))
-            }
-        }
-    }
-
     Box(
         modifier = modifier
             .width(width)
@@ -197,49 +169,16 @@ fun LivelyMascotPortrait(
                     transformOrigin = TransformOrigin(0.5f, 0.94f)
                 }
         ) {
-            // THE single portrait. No duplicate, no mask.
+            // Original JobDedo emblem artwork.
             Image(
                 painter = painterResource(id = R.drawable.img_jobdedo_mascot),
-                contentDescription = "JobDedo mascot on a call",
+                contentDescription = "JobDedo verified exam alerts emblem",
                 contentScale = ContentScale.Fit,
-                alignment = Alignment.BottomCenter,
-                modifier = Modifier.fillMaxSize()
+                alignment = Alignment.Center,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(14.dp)
             )
-
-            // Motion 4: both eyelids + subtle eye glint glance aligned to the artwork.
-            Canvas(Modifier.fillMaxSize()) {
-                val eyes = listOf(0.262f, 0.642f)
-                val eyeY = size.height * 0.248f
-                val eyeRadius = size.width * 0.072f
-                if (animate) {
-                    val glintOffset = sway * size.width * 0.012f
-                    eyes.forEach { ex ->
-                        drawCircle(
-                            color = Color.White.copy(alpha = 0.85f),
-                            radius = size.width * 0.011f,
-                            center = Offset(size.width * ex + glintOffset, eyeY - size.height * 0.008f)
-                        )
-                    }
-                }
-                if (lid.value > 0.01f) {
-                    val lidHeight = size.height * 0.029f * lid.value
-                    eyes.forEach { ex ->
-                        val eyeX = size.width * ex
-                        drawOval(
-                            color = colors.verified,
-                            topLeft = Offset(eyeX - eyeRadius, eyeY - lidHeight),
-                            size = Size(eyeRadius * 2f, lidHeight * 2f)
-                        )
-                        drawLine(
-                            color = colors.ink,
-                            start = Offset(eyeX - eyeRadius, eyeY + lidHeight),
-                            end = Offset(eyeX + eyeRadius, eyeY + lidHeight),
-                            strokeWidth = 2f,
-                            cap = StrokeCap.Round
-                        )
-                    }
-                }
-            }
         }
 
         // Motion 5: incoming-call rings and a live status dot around the phone.

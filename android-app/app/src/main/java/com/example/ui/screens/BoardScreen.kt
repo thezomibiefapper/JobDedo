@@ -727,8 +727,7 @@ fun BoardScreen(
 }
 
 /**
- * JobDedo suited office mascot framed cleanly inside a warm-blush editorial arch portrait
- * so his suit & briefcase anchor to the frame edge with zero floating cutout appearance.
+ * JobDedo original brand emblem framed cleanly inside an editorial arch portrait.
  */
 @Composable
 private fun HeroOfficeFrogIllustration(modifier: Modifier = Modifier) {
@@ -739,7 +738,7 @@ private fun HeroOfficeFrogIllustration(modifier: Modifier = Modifier) {
         bottomStart = 20.dp,
         bottomEnd = 20.dp
     )
-    val infiniteTransition = rememberInfiniteTransition(label = "pepe_living")
+    val infiniteTransition = rememberInfiniteTransition(label = "emblem_living")
     val swayX by infiniteTransition.animateFloat(
         initialValue = -1.5f,
         targetValue = 2.0f,
@@ -747,7 +746,7 @@ private fun HeroOfficeFrogIllustration(modifier: Modifier = Modifier) {
             animation = tween(durationMillis = 4800, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
-        label = "pepe_sway_x"
+        label = "emblem_sway_x"
     )
     val bobY by infiniteTransition.animateFloat(
         initialValue = 0f,
@@ -756,10 +755,10 @@ private fun HeroOfficeFrogIllustration(modifier: Modifier = Modifier) {
             animation = tween(durationMillis = 3600, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
-        label = "pepe_bob_y"
+        label = "emblem_bob_y"
     )
     Box(
-        contentAlignment = Alignment.BottomCenter,
+        contentAlignment = Alignment.Center,
         modifier = modifier
             .clip(archShape)
             .background(
@@ -771,13 +770,13 @@ private fun HeroOfficeFrogIllustration(modifier: Modifier = Modifier) {
                 )
             )
             .border(1.dp, colors.ruleStrong, archShape)
-            .padding(start = 6.dp, end = 6.dp, top = 8.dp)
+            .padding(10.dp)
     ) {
         Image(
             painter = painterResource(id = R.drawable.img_jobdedo_mascot),
-            contentDescription = "JobDedo suited office mascot",
+            contentDescription = "JobDedo verified exam alerts emblem",
             contentScale = ContentScale.Fit,
-            alignment = Alignment.BottomCenter,
+            alignment = Alignment.Center,
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
