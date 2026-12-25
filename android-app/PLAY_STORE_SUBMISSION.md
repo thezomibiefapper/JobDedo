@@ -12,7 +12,7 @@ All code, Firebase setup, release signing, Privacy Policy, and Data Safety align
 - **Category:** Education (or News & Magazines)
 - **Contact Email:** `albertgomez601@gmail.com`
 - **Privacy Policy URL:** `https://jobdedo.pages.dev/#/privacy`
-- **Account Deletion URL:** `https://jobdedo.pages.dev/#/privacy`
+- **Account Deletion URL:** `https://jobdedo.pages.dev/#/delete-account`
 - **After upload:** Copy the **Play App Signing SHA-1 & SHA-256** from Play Console → *App integrity* and add them to Firebase Console → Project `jobdedo-79d5c` → *Project Settings → Your apps → `in.jobdedo.app`*.
 
 ---
@@ -83,7 +83,7 @@ OFFICIAL SOURCES REFERENCED
 |---|---|
 | Does your app collect or share any required user data types? | **Yes** (collected **optionally** only when user chooses Google Sign-In) |
 | Is all user data encrypted in transit? | **Yes** (HTTPS/TLS enforced; `usesCleartextTraffic="false"`) |
-| Do you provide a way for users to request that their data be deleted? | **Yes** — in-app (**Account → Delete account & cloud data**) + web URL `https://jobdedo.pages.dev/#/privacy` |
+| Do you provide a way for users to request that their data be deleted? | **Yes** — in-app (**Account → Delete account & cloud data**) + dedicated web URL `https://jobdedo.pages.dev/#/delete-account` |
 | Does your app contain ads? | **No** |
 | Do you share user data with third parties for advertising/selling? | **No** |
 

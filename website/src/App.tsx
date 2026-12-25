@@ -14,6 +14,7 @@ import { EligibilityPage } from "./pages/Eligibility";
 import { SearchPage } from "./pages/Search";
 import {
   AboutPage,
+  DeleteAccountPage,
   NotFoundPage,
   OptOutPage,
   PrivacyPage,
@@ -64,6 +65,9 @@ function Screen() {
       break;
     case "privacy":
       page = <PrivacyPage />;
+      break;
+    case "delete-account":
+      page = <DeleteAccountPage />;
       break;
     case "terms":
       page = <TermsPage />;

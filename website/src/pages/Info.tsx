@@ -169,13 +169,15 @@ export function AboutPage() {
           this build.
         </li>
         <li>
-          Optional Google Sign-In records your verified Google name, email and sign-in timestamp in
-          JobDedo&apos;s login sheet. No analytics cookies, no third-party ad pixels, no selling or
+          Optional Google Sign-In uses Firebase Authentication, Cloud Firestore (cross-device watch
+          &amp; profile sync on Android) and JobDedo&apos;s Google Sheet sign-in log (verified name,
+          email and timestamp). No analytics cookies, no third-party ad pixels, no selling or
           sharing contact lists.
         </li>
         <li>
-          Clearing your desk wipes local data immediately; email us to request erasure of a Google
-          Sign-In row from the login sheet.
+          Android users can delete their account and Firestore data immediately inside the app; see{" "}
+          <a href="#/delete-account">Account &amp; Data Deletion</a> for full instructions and
+          Google Sheet row erasure requests.
         </li>
       </ul>
       <p>
@@ -189,9 +191,9 @@ export function AboutPage() {
 export function PrivacyPage() {
   return (
     <InfoShell
-      kicker="Privacy · DPDP Act 2023 aligned"
-      title="Your slip is yours."
-      lede="Short version: we cannot sell what we never collect. The candidate slip, saved notices and reminders are localStorage objects in your browser."
+      kicker="Privacy Policy · Web &amp; Android (in.jobdedo.app) · Updated 25 Dec 2026"
+      title="Clear about every byte."
+      lede="JobDedo works without an account on both web and Android. When you opt into Google Sign-In or Ask AI, here is exactly what is processed, where it lives, and how to delete it."
       aside={
         <div className="side-card">
           <div className="side-card-head">
@@ -200,90 +202,281 @@ export function PrivacyPage() {
           <dl className="micro-facts">
             <div>
               <dt>Account required</dt>
-              <dd>No</dd>
+              <dd>No (optional Google Sign-In)</dd>
             </div>
             <div>
               <dt>Analytics cookies</dt>
               <dd>None</dd>
             </div>
             <div>
-              <dt>Ad pixels</dt>
+              <dt>Ads / tracking pixels</dt>
               <dd>None</dd>
             </div>
             <div>
               <dt>Server-side storage</dt>
-              <dd>Optional Google sign-in log only</dd>
+              <dd>Firebase Auth, Firestore &amp; sign-in Sheet (when signed in)</dd>
+            </div>
+            <div>
+              <dt>AI feature (Android)</dt>
+              <dd>Firebase AI Logic (Gemini), on tap only</dd>
             </div>
             <div>
               <dt>Data deletion</dt>
-              <dd>Clear locally / email for Sheet</dd>
+              <dd>
+                In-app + <a href="#/delete-account">web request page</a>
+              </dd>
             </div>
           </dl>
         </div>
       }
     >
-      <h2>What we store</h2>
+      <h2>Who operates JobDedo</h2>
       <p>
-        In this preview build, everything is client-side: your candidate slip (qualification,
-        exact degree, date of birth, cut-off date, category, state, target exam), bookmarks,
-        watches, source pauses, reminders and - if you choose to create one - your device account
-        name and optional email. These live under <code>jobalert_*_v1</code> keys in{" "}
-        <code>localStorage</code>.
+        JobDedo (web app at <code>https://jobdedo.pages.dev</code> and Android app{" "}
+        <code>in.jobdedo.app</code>) is an independent student utility operated by Albert Gomez (
+        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>). JobDedo is{" "}
+        <strong>not affiliated with, endorsed by, or connected to any government agency</strong> or
+        examination body.
       </p>
-      <h2>Account and cross-device sync</h2>
+
+      <h2>What is stored locally on your device</h2>
       <p>
-        An account is optional. The <strong>device</strong> option needs only a name and stores
-        everything in this browser. If you choose <strong>Continue with Google</strong>, JobDedo
-        requests your name, email and profile photo (never your password) and records your
-        verified Google name, email and sign-in timestamp in JobDedo&apos;s login sheet. Cross-device
-        restore works through a private sync code that you copy yourself - it is encoded locally and
-        is not uploaded to a JobDedo server. Anyone with the code can read the contained slip and
-        saved items, so treat it like a password.
+        Without signing in, your candidate/eligibility profile (qualification, degree, date of
+        birth, category, home state, target exam), saved bookmarks, exam watches, reminders, source
+        settings and theme preferences stay on your device — in browser <code>localStorage</code>{" "}
+        (<code>jobalert_*_v1</code>) on web, and in local Room/DataStore storage on Android.
       </p>
-      <h2>What we never store</h2>
+
+      <h2>Server-side data when you sign in with Google (optional)</h2>
+      <p>
+        If you choose <strong>Continue with Google</strong> / <strong>Sign in with Google</strong>,
+        JobDedo collects and stores the following strictly for authentication, cross-device sync,
+        and sign-in audit logging (never your password, never sold, never used for ads):
+      </p>
       <ul>
-        <li>Phone numbers, OTPs, Aadhaar or any identity document.</li>
-        <li>Precise location, browsing history or device fingerprints.</li>
-        <li>Coaching purchase history or financial information.</li>
+        <li>
+          <strong>Firebase Authentication (Google Cloud project <code>jobdedo-79d5c</code>):</strong>{" "}
+          Google user ID (Firebase UID), verified email address, display name, and optional profile
+          photo URL.
+        </li>
+        <li>
+          <strong>Cloud Firestore (Android cross-device sync):</strong> your synced eligibility
+          profile fields (qualification, category, home state, date of birth), sign-in count and
+          timestamps, and your saved/watched exams (<code>familyId</code>, notice title, target
+          date, reminder offset, active state). Protected by owner-only Firestore Security Rules.
+        </li>
+        <li>
+          <strong>Google Sheet sign-in log (Google Apps Script):</strong> when you sign in on web or
+          Android, your verified Google name, email, Google user ID, sign-in count, source app
+          (Web or Android), and IST timestamp are appended/updated in JobDedo&apos;s private owner
+          Google Sheet.
+        </li>
       </ul>
-      <h2>Notifications and sounds</h2>
+
+      <h2>AI features, App Check, and live feed requests</h2>
+      <ul>
+        <li>
+          <strong>Firebase AI Logic (Gemini API on Android):</strong> when you explicitly tap{" "}
+          <strong>Ask AI</strong>, <strong>AI Exam Strategist</strong>, or{" "}
+          <strong>Exam Cycle Forecast / Predict Next Date</strong>, the request is sent over HTTPS
+          to Google&apos;s Gemini model via Firebase AI Logic. The{" "}
+          <strong>Exam Cycle Forecast</strong> sends exam metadata only (no personal details). The
+          personalized <strong>AI Exam Strategist</strong> may send your date of birth,
+          qualification, reservation category and home state (never your name or email) to
+          calculate age-relaxation and preparation advice. Generated responses are cached locally
+          on your device; no account is required, and prompts are not stored in JobDedo&apos;s
+          Firestore database.
+        </li>
+        <li>
+          <strong>Firebase App Check &amp; Google Play Integrity (Android):</strong> release builds
+          use Google Play Integrity attestation to verify requests originate from the genuine app
+          and protect Firebase APIs from abuse.
+        </li>
+        <li>
+          <strong>Public exam feed Worker (Cloudflare Workers):</strong> the Android app fetches
+          public, read-only exam and job notices over HTTPS from{" "}
+          <code>jobdedo-android-feed.albertgomez601.workers.dev</code> (and directly from official
+          government portals/RSS feeds if the edge cache is unavailable). No account or personal
+          profile data is sent to the feed Worker. Standard edge network logs (such as IP address
+          and HTTP headers) are handled by Cloudflare under Cloudflare&apos;s privacy policy.
+        </li>
+      </ul>
+
+      <h2>What we never collect</h2>
+      <ul>
+        <li>Phone numbers, OTPs, Aadhaar, PAN, or government identity documents.</li>
+        <li>Precise GPS location, contacts, SMS/call logs, camera/microphone, or photo library.</li>
+        <li>Financial/payment data or advertising IDs.</li>
+      </ul>
+
+      <h2>Notifications and encryption in transit</h2>
       <p>
-        Reminders demonstrated here are stored locally and shown in the interface. A production
-        notification would need your explicit channel consent; browser push asks the browser
-        permission prompt. We do not pre-tick marketing consent. Interface sounds are on by
-        default, generated locally with the Web Audio API, and can be muted anytime from the top
-        bar.
+        All network communication with Firebase, Google Apps Script, Gemini, the Cloudflare feed
+        Worker, and official HTTPS portals is encrypted in transit (<code>usesCleartextTraffic=false</code>{" "}
+        on Android). Reminders use local device scheduling and notification permissions requested
+        explicitly; JobDedo sends no marketing push notifications.
       </p>
-      <h2>Your rights</h2>
+
+      <h2>Data retention, your rights &amp; account deletion</h2>
       <p>
-        You can inspect, correct, export or delete your local slip, bookmarks and reminders at any
-        time from the candidate slip dialog or Clear this device in the account sheet - local
-        deletion is immediate. If you used Continue with Google, write to{" "}
-        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a> to request erasure of your verified name, email and
-        sign-in timestamp row from JobDedo&apos;s login sheet.
+        You may inspect, export, update, or delete your data at any time. Full step-by-step
+        instructions and the public deletion request process are available on our dedicated{" "}
+        <a href="#/delete-account">Account &amp; Data Deletion page</a>:
       </p>
-      <h2>Android app data &amp; account deletion</h2>
+      <ul>
+        <li>
+          <strong>In-app (Android — immediate):</strong> open JobDedo → tap the{" "}
+          <strong>Account</strong> icon in the top bar →{" "}
+          <strong>Delete account &amp; cloud data</strong> → <strong>Delete permanently</strong>.
+          This immediately deletes your Firebase Auth account, Firestore user profile, and synced
+          exam watches. (If your session is older than a few minutes, the app will ask you to sign
+          out and sign back in first so deletion completes atomically.)
+        </li>
+        <li>
+          <strong>Google Sheet sign-in row (within 7 days):</strong> email{" "}
+          <a href="mailto:albertgomez601@gmail.com?subject=JobDedo%20Account%20%26%20Data%20Deletion%20Request">
+            albertgomez601@gmail.com
+          </a>{" "}
+          from the Google email address you used to sign in, and we will erase your row from the
+          login Sheet (and delete any remaining Firebase records if you already uninstalled the app)
+          within 7 days.
+        </li>
+        <li>
+          <strong>Local device data (immediate):</strong> clear browser storage / &ldquo;Clear this
+          device&rdquo; on web, or clear app storage / uninstall JobDedo on Android.
+        </li>
+      </ul>
+
+      <h2>Children&apos;s privacy</h2>
       <p>
-        The JobDedo Android app works without sign-in and stores exam notices, reminders and your
-        eligibility profile locally on your device. If you choose optional Google Sign-In on
-        Android, your name, email, Google user ID, saved exam watches and synced profile details
-        are stored in Firebase Auth/Firestore for cross-device sync, and your verified name, email
-        and sign-in timestamp are logged in JobDedo&apos;s sign-in sheet. JobDedo is an independent
-        student utility and is not affiliated with any government agency.
+        JobDedo is intended for competitive examination aspirants aged 16 and older and does not
+        knowingly collect personal data from children under 13.
       </p>
-      <p>
-        <strong>Optional AI features (Gemini via Firebase AI):</strong> When you use the AI Exam Strategist or Exam Cycle Forecast, the app sends your query to Google&apos;s Gemini model through Firebase AI. The Exam Cycle Forecast sends exam metadata only (no personal details). The personalized Exam Strategist may send your date of birth, qualification, reservation category and home state (never your name or email) to calculate age-relaxation and preparation advice.
-      </p>
-      <p>
-        To permanently delete your Android account and Firestore cloud data, open the app, tap the
-        account icon in the top bar, and select <strong>Delete account &amp; cloud data</strong>.
-        Deletion of your Firebase Auth account and synced Firestore records is immediate. To also
-        erase your row from the sign-in log sheet, write to <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>.
-      </p>
+
       <h2>Contact</h2>
       <p>
-        Privacy questions: <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>. We respond to erasure requests
-        within the timeline required by applicable law.
+        Privacy, DPDP Act 2023, and erasure requests:{" "}
+        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>. We acknowledge
+        requests promptly and complete verified deletions within 7 days (and within timelines
+        required by applicable law).
+      </p>
+    </InfoShell>
+  );
+}
+
+export function DeleteAccountPage() {
+  return (
+    <InfoShell
+      kicker="Account &amp; Data Deletion · JobDedo (in.jobdedo.app)"
+      title="Delete your account &amp; data."
+      lede="You can delete your JobDedo account and synced cloud data immediately inside the Android app, or request full erasure below if you have already uninstalled the app."
+      aside={
+        <div className="side-card">
+          <div className="side-card-head">
+            <span className="roll-no">Deletion summary</span>
+          </div>
+          <dl className="micro-facts">
+            <div>
+              <dt>App &amp; package</dt>
+              <dd>JobDedo (in.jobdedo.app)</dd>
+            </div>
+            <div>
+              <dt>In-app deletion</dt>
+              <dd>Immediate</dd>
+            </div>
+            <div>
+              <dt>Email / Sheet erasure</dt>
+              <dd>Within 7 days</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd>
+                <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      }
+    >
+      <h2>Option 1: Delete immediately inside the Android app</h2>
+      <ol>
+        <li>Open <strong>JobDedo</strong> on your Android device while signed in.</li>
+        <li>Tap the <strong>Account</strong> button in the top bar.</li>
+        <li>Scroll to the bottom of your signed-in card and tap <strong>Delete account &amp; cloud data</strong>.</li>
+        <li>Confirm <strong>Delete permanently</strong>.</li>
+      </ol>
+      <p>
+        Your <strong>Firebase Authentication</strong> account, <strong>Cloud Firestore</strong>{" "}
+        profile document, and all synced <strong>exam watches</strong> are deleted immediately. (If
+        you signed in more than a few minutes ago, the app asks you to sign out and sign back in
+        with Google first so Firebase allows atomic deletion without leaving an orphaned account.)
+      </p>
+
+      <h2>Option 2: Request deletion via email (uninstalled app or Sheet log)</h2>
+      <p>
+        If you no longer have the Android app installed, used Google Sign-In on the website, or
+        want your sign-in row erased from JobDedo&apos;s Google Sheet log, send a request from the
+        same Google email address you used to sign in:
+      </p>
+      <p>
+        <a
+          className="btn-cta"
+          href="mailto:albertgomez601@gmail.com?subject=JobDedo%20Account%20%26%20Data%20Deletion%20Request&body=Please%20permanently%20delete%20my%20JobDedo%20account%20and%20all%20associated%20data%20(Firebase%20Auth%2C%20Firestore%20profile%2Fwatches%2C%20and%20Google%20Sheet%20login%20log%20row)%20for%20this%20email%20address."
+        >
+          Email deletion request
+        </a>
+      </p>
+      <p>
+        To verify ownership, email us at{" "}
+        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a> from the registered
+        account address with the subject{" "}
+        <code>JobDedo Account &amp; Data Deletion Request</code>. We delete all matching Firebase
+        Auth, Cloud Firestore, and Google Sheet records within <strong>7 days</strong> and reply to
+        confirm completion.
+      </p>
+
+      <h2>What is deleted vs. retained</h2>
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Data type</th>
+              <th>Where it lives</th>
+              <th>Deletion timeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google UID, name, email, photo URL</td>
+              <td>Firebase Authentication (<code>jobdedo-79d5c</code>)</td>
+              <td>Immediate (in-app) or within 7 days (email)</td>
+            </tr>
+            <tr>
+              <td>Synced eligibility profile &amp; saved watches</td>
+              <td>Cloud Firestore (<code>users/&#123;uid&#125;</code>)</td>
+              <td>Immediate (in-app) or within 7 days (email)</td>
+            </tr>
+            <tr>
+              <td>Sign-in timestamp, name, email, count &amp; UID row</td>
+              <td>Owner Google Sheet login log</td>
+              <td>Within 7 days of email request</td>
+            </tr>
+            <tr>
+              <td>Local exam database, reminders, cached AI briefs</td>
+              <td>On your device only (Room / DataStore / localStorage)</td>
+              <td>Cleared anytime via device/app storage or uninstall</td>
+            </tr>
+            <tr>
+              <td>Security / edge request logs</td>
+              <td>Google Cloud / Cloudflare infrastructure</td>
+              <td>Rotated automatically per provider retention policy; no JobDedo profile retained</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Read the full <a href="#/privacy">Privacy Policy</a> for details on Firebase AI Logic
+        (Gemini), Play Integrity, and public feed fetching.
       </p>
     </InfoShell>
   );

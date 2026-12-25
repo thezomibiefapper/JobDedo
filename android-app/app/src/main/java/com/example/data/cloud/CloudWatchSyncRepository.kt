@@ -7,6 +7,8 @@ import com.example.data.model.StudentProfile
 import com.example.data.model.WatchEntity
 import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
+import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.DocumentId
 import com.google.firebase.firestore.DocumentSnapshot
@@ -241,11 +243,27 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
     /**
      * Deletes the signed-in user's watches subcollection, Firestore profile doc, and Firebase Auth account
      * to satisfy Google Play's in-app Account & Data Deletion requirement.
+     * Guards against partial deletion (orphaned Auth account) when Firebase's session is too old.
      */
     suspend fun deleteUserAccountAndData(): Result<Unit> {
         val user = auth.currentUser ?: return Result.failure(IllegalStateException("Not signed in"))
         val uid = user.uid
         return try {
+            val cachedGoogleToken = lastGoogleIdToken
+            var reauthed = false
+            if (!cachedGoogleToken.isNullOrBlank()) {
+                reauthed = runCatching {
+                    user.reauthenticate(GoogleAuthProvider.getCredential(cachedGoogleToken, null)).await()
+                }.isSuccess
+            }
+            val lastSignInMs = user.metadata?.lastSignInTimestamp ?: 0L
+            val sessionAgeMs = System.currentTimeMillis() - lastSignInMs
+            if (!reauthed && (lastSignInMs == 0L || sessionAgeMs > 4 * 60 * 1000L)) {
+                return Result.failure(
+                    IllegalStateException("For security, please sign out and sign in again with Google, then tap Delete account & cloud data.")
+                )
+            }
+
             val watchesSnap = db.collection("users").document(uid).collection("watches").get().await()
             for (doc in watchesSnap.documents) {
                 doc.reference.delete().await()
@@ -253,6 +271,10 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
             db.collection("users").document(uid).delete().await()
             user.delete().await()
             Result.success(Unit)
+        } catch (e: FirebaseAuthRecentLoginRequiredException) {
+            Result.failure(
+                IllegalStateException("For security, please sign out and sign in again with Google, then tap Delete account & cloud data.")
+            )
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

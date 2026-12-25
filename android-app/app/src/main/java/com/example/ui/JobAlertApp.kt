@@ -116,6 +116,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable data object BoardRoute
@@ -772,7 +773,20 @@ fun JobAlertApp(
                         null
                     },
                     onSignOutGoogle = ::launchGoogleSignOut,
-                    onDeleteAccount = { viewModel.deleteCloudAccountAndData() },
+                    onDeleteAccount = {
+                        viewModel.deleteCloudAccountAndData { deleted ->
+                            if (deleted) {
+                                scope.launch {
+                                    runCatching {
+                                        credentialManager.clearCredentialState(
+                                            androidx.credentials.ClearCredentialStateRequest()
+                                        )
+                                    }
+                                    currentUser = null
+                                }
+                            }
+                        }
+                    },
                     onSyncWatchesNow = { viewModel.syncCloudNow() },
                     onRefreshOwnerUsers = { viewModel.refreshOwnerUsersAndSheetConfig() },
                     onSaveAndTestSheetWebhook = { url -> viewModel.saveAndTestSheetWebhook(url) },

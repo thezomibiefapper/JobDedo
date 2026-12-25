@@ -29,9 +29,9 @@ cd android-app
 - Optional hardening: flip `isMinifyEnabled = true` and `isShrinkResources = true` in `android-app/app/build.gradle.kts` (`proguard-rules.pro` already keeps Firestore and `kotlinx.serialization` models), then smoke-test the signed release build on a physical device before rolling out.
 
 ## 4. Play Console Policy & Store Listing
-- **Privacy Policy URL:** `https://jobdedo.pages.dev/#/privacy` (contact email set to `albertgomez601@gmail.com`).
-- **Account Deletion URL:** `https://jobdedo.pages.dev/#/privacy` (documents the in-app **Delete account & cloud data** control and Sheet erasure contact).
-- **Data Safety Form:** Declare optional Google Sign-In collecting name, email, and user ID (stored in Firebase Auth/Firestore + login log Sheet), plus synced watches/eligibility profile saved when signed in; no ads, no location, no contacts, no selling of data.
+- **Privacy Policy URL:** `https://jobdedo.pages.dev/#/privacy` (updated for Firebase Auth, Firestore, Google Sheet, Firebase AI Logic Gemini, Play Integrity, Cloudflare feed Worker, contact email `albertgomez601@gmail.com`).
+- **Account Deletion URL:** `https://jobdedo.pages.dev/#/delete-account` (standalone public page documenting immediate in-app deletion + email request path for uninstalled apps / Sheet row erasure within 7 days).
+- **Data Safety Form:** Declare optional Google Sign-In collecting name, email, and user ID (stored in Firebase Auth/Firestore + login log Sheet), synced watches/eligibility profile when signed in, and optional on-tap Gemini AI prompts (exam metadata + optional eligibility profile via Firebase AI Logic); no ads, no location, no contacts, no selling of data.
 - **Government Disclaimer:** Clearly state JobDedo is an independent student utility not affiliated with any government entity, linking to official portals.
 - **Background Sync Note:** WorkManager runs at 15m/5m-flex (best effort under Doze/App Standby/OEM battery savers); no exact-alarm or foreground-service permissions are declared.
 

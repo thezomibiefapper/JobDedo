@@ -697,7 +697,7 @@ fun GoogleAccountBottomSheet(
                         onDismissRequest = { showDeleteConfirm = false },
                         title = { Text("Delete account & cloud data?") },
                         text = {
-                            Text("This permanently deletes your JobDedo account and synced watches from Firestore. Local exam data on this device stays unaffected.")
+                            Text("This permanently deletes your JobDedo Firebase account, profile, and synced watches from Firestore. To also erase your row from the sign-in log sheet, use the web request page or email albertgomez601@gmail.com. Local exam data on this device stays unaffected.")
                         },
                         confirmButton = {
                             TextButton(
@@ -972,23 +972,46 @@ fun GoogleAccountBottomSheet(
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.inkMuted
                     )
-                    TextButton(
-                        onClick = {
-                            runCatching {
-                                context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://jobdedo.pages.dev/#/privacy"))
-                                )
-                            }.onFailure {
-                                onToast("Could not open browser for Privacy Policy")
-                            }
-                        },
-                        modifier = Modifier.testTag("account_sheet_privacy_policy_btn")
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = "Privacy Policy & Data Deletion",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = colors.iris
-                        )
+                        TextButton(
+                            onClick = {
+                                runCatching {
+                                    context.startActivity(
+                                        Intent(Intent.ACTION_VIEW, Uri.parse("https://jobdedo.pages.dev/#/privacy"))
+                                    )
+                                }.onFailure {
+                                    onToast("Could not open browser for Privacy Policy")
+                                }
+                            },
+                            modifier = Modifier.testTag("account_sheet_privacy_policy_btn")
+                        ) {
+                            Text(
+                                text = "Privacy Policy",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = colors.iris
+                            )
+                        }
+                        TextButton(
+                            onClick = {
+                                runCatching {
+                                    context.startActivity(
+                                        Intent(Intent.ACTION_VIEW, Uri.parse("https://jobdedo.pages.dev/#/delete-account"))
+                                    )
+                                }.onFailure {
+                                    onToast("Could not open browser for Account Deletion page")
+                                }
+                            },
+                            modifier = Modifier.testTag("account_sheet_delete_page_btn")
+                        ) {
+                            Text(
+                                text = "Delete account",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = colors.stampRed
+                            )
+                        }
                     }
                 }
             }
