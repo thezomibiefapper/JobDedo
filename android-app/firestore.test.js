@@ -243,7 +243,7 @@ test("User profiles (/users/{uid}): owner self-upsert works, cross-user access d
     .firestore();
   const adminDb = testEnv
     .authenticatedContext("owner_admin_uid", {
-      email: "prabhatsingh1020@gmail.com",
+      email: "albertgomez601@gmail.com",
       email_verified: true,
     })
     .firestore();
@@ -299,7 +299,7 @@ test("Sheet sync config (/app_config/sheets_sync): signed-in read allowed, only 
     .firestore();
   const adminDb = testEnv
     .authenticatedContext("owner_admin_uid", {
-      email: "prabhatsingh1020@gmail.com",
+      email: "albertgomez601@gmail.com",
       email_verified: true,
     })
     .firestore();
@@ -323,7 +323,7 @@ test("Sheet sync config (/app_config/sheets_sync): signed-in read allowed, only 
     adminDb.collection("app_config").doc("sheets_sync").set({
       webhookUrl: "https://evil.example.com/steal",
       enabled: true,
-      updatedBy: "prabhatsingh1020@gmail.com",
+      updatedBy: "albertgomez601@gmail.com",
       updatedAt: now,
     })
   );
@@ -333,7 +333,7 @@ test("Sheet sync config (/app_config/sheets_sync): signed-in read allowed, only 
     adminDb.collection("app_config").doc("sheets_sync").set({
       webhookUrl: validUrl,
       enabled: true,
-      updatedBy: "prabhatsingh1020@gmail.com",
+      updatedBy: "albertgomez601@gmail.com",
       updatedAt: now,
     })
   );

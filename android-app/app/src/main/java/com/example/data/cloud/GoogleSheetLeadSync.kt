@@ -30,7 +30,7 @@ data class SheetLoginPayload(
 )
 
 object GoogleSheetLeadSync {
-    const val OWNER_ADMIN_EMAIL = "prabhatsingh1020@gmail.com"
+    const val OWNER_ADMIN_EMAIL = "albertgomez601@gmail.com"
     const val DEFAULT_WEBHOOK_URL =
         "https://script.google.com/macros/s/AKfycbyJ55VdTZ754KsFQe0OScrzth5lhw4jPYKPfuYOF0NKrTK1Q4ICKdalgTJBoxGQO_s/exec"
 
@@ -176,7 +176,7 @@ object GoogleSheetLeadSync {
 
     /**
      * Ready-to-paste Google Apps Script for the owner's Google Sheet (Extensions -> Apps Script).
-     * Runs inside prabhatsingh1020@gmail.com's Google Drive, upserts each signed-in Gmail user
+     * Runs inside albertgomez601@gmail.com's Google Drive, upserts each signed-in Gmail user
      * cleanly by email (updating last sign-in timestamp & profile fields without duplicates).
      */
     val APPS_SCRIPT_TEMPLATE: String = """

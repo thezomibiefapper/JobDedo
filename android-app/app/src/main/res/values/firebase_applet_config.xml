@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources>
-    <string name="firestore_database_id" translatable="false">ai-studio-android-jobalert-7d4d7f0f-c2c3-4c83-bcdf-f0801b60ec00</string>
+    <string name="firestore_database_id" translatable="false">(default)</string>
     <string name="recaptcha_site_key" translatable="false">6LdwjUYuAAAAAEWabsmRrjDjq-6nr1hsIIHk9W_u</string>
 </resources>

@@ -718,7 +718,7 @@ fun GoogleAccountBottomSheet(
                     )
                 }
 
-                // Owner-Only Google Sheet Lead Sync Panel (prabhatsingh1020@gmail.com)
+                // Owner-Only Google Sheet Lead Sync Panel (albertgomez601@gmail.com)
                 if (isOwner) {
                     Surface(
                         shape = RoundedCornerShape(16.dp),
