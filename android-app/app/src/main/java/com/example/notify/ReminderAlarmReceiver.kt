@@ -64,18 +64,16 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         const val EXTRA_FAMILY_ID = "family_id"
 
         fun ensureChannel(context: Context) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                if (manager.getNotificationChannel(CHANNEL_ID) == null) {
-                    val channel = NotificationChannel(
-                        CHANNEL_ID,
-                        context.getString(R.string.reminder_channel_name),
-                        NotificationManager.IMPORTANCE_DEFAULT
-                    ).apply {
-                        description = context.getString(R.string.reminder_channel_desc)
-                    }
-                    manager.createNotificationChannel(channel)
+            val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            if (manager.getNotificationChannel(CHANNEL_ID) == null) {
+                val channel = NotificationChannel(
+                    CHANNEL_ID,
+                    context.getString(R.string.reminder_channel_name),
+                    NotificationManager.IMPORTANCE_DEFAULT
+                ).apply {
+                    description = context.getString(R.string.reminder_channel_desc)
                 }
+                manager.createNotificationChannel(channel)
             }
         }
     }

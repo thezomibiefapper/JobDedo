@@ -2,6 +2,6 @@
 <full-backup-content>
     <!-- Exclude transient sync caches and seed version flags so fresh restores re-seed and re-sync cleanly. -->
     <exclude domain="sharedpref" path="jobdedo_seed.xml" />
-    <exclude domain="sharedpref" path="FirebaseHeartBeatW0RFRkFVTFRd+MTowMDAwMDAwMDAwMDA6YW5kcm9pZDowMDAwMDAwMDAwMDAwMDAwMDAwMDAw.xml" />
+    <exclude domain="sharedpref" path="FirebaseHeartBeatW0RFRkFVTFRd+MTo5ODg1NDE1MDUzMTM6YW5kcm9pZDpjYTRjYmZhMDcyYWMxY2UxOTQzODYw.xml" />
     <exclude domain="file" path="datastore/jobalert_prefs.preferences_pb" />
 </full-backup-content>

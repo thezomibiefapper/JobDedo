@@ -2,10 +2,12 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="jobdedo_seed.xml" />
+        <exclude domain="sharedpref" path="FirebaseHeartBeatW0RFRkFVTFRd+MTo5ODg1NDE1MDUzMTM6YW5kcm9pZDpjYTRjYmZhMDcyYWMxY2UxOTQzODYw.xml" />
         <exclude domain="file" path="datastore/jobalert_prefs.preferences_pb" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="jobdedo_seed.xml" />
+        <exclude domain="sharedpref" path="FirebaseHeartBeatW0RFRkFVTFRd+MTo5ODg1NDE1MDUzMTM6YW5kcm9pZDpjYTRjYmZhMDcyYWMxY2UxOTQzODYw.xml" />
         <exclude domain="file" path="datastore/jobalert_prefs.preferences_pb" />
     </device-transfer>
 </data-extraction-rules>

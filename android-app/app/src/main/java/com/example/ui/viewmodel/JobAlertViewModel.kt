@@ -860,7 +860,7 @@ class JobAlertViewModel(
             }.getOrDefault("")
             val googleIdToken = com.example.data.cloud.lastGoogleIdToken
             if (googleIdToken.isNullOrBlank()) {
-                Log.w(VM_AI_TAG, "Skipping Google Sheet sync for ${savedDoc.uid}: missing Google ID token on returning session")
+                Log.w(VM_AI_TAG, "Skipping Google Sheet sync: missing Google ID token on returning session")
             } else if (idToken.isNotBlank()) {
                 val nowIst = "${IstTime.today()} ${IstTime.formatScanTime()}"
                 val savedTitles = buildList {

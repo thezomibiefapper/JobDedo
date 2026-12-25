@@ -67,7 +67,7 @@ export const ANDROID_FEED_SOURCES: FeedSource[] = [
   { id: "cuet", name: "CUET", url: "https://cuet.nta.nic.in/", kind: "html", official: true, officialDomains: ["nta.nic.in", "nta.ac.in"] },
   { id: "ctet", name: "CTET", url: "https://ctet.nic.in/", kind: "html", official: true, officialDomains: ["ctet.nic.in"] },
   { id: "pgcil", name: "POWERGRID", url: "https://www.powergrid.in/job-opportunities", kind: "html", official: true, officialDomains: ["powergrid.in"] },
-  { id: "esic", name: "ESIC", url: "https://www.esic.gov.in/recruitments", kind: "html", official: true, officialDomains: ["esic.gov.in"] },
+  { id: "esic", name: "ESIC", url: "https://esic.gov.in/recruitments", kind: "html", official: true, officialDomains: ["esic.gov.in"] },
   { id: "dsssb", name: "DSSSB", url: "https://dsssb.delhi.gov.in/", kind: "html", official: true, officialDomains: ["delhi.gov.in"] },
   { id: "opsc", name: "OPSC", url: "https://www.opsc.gov.in/", kind: "html", official: true, officialDomains: ["opsc.gov.in"] },
   { id: "ukpsc", name: "UKPSC", url: "https://psc.uk.gov.in/", kind: "html", official: true, officialDomains: ["uk.gov.in"] },
@@ -191,7 +191,13 @@ export function parseOfficialHtmlItems(source: FeedSource, html: string, maxItem
     if (!EXAM_KW.some((k) => lower.includes(k))) continue;
     let resolved = "";
     try {
-      resolved = new URL(rawHref, source.url).toString();
+      const base = new URL(source.url);
+      const u = new URL(rawHref, source.url);
+      // Upgrade same-host http:// links to https:// when the official source itself uses HTTPS.
+      if (base.protocol === "https:" && u.protocol === "http:" && u.hostname === base.hostname) {
+        u.protocol = "https:";
+      }
+      resolved = u.toString();
     } catch {
       continue;
     }

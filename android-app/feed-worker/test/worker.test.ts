@@ -49,11 +49,13 @@ test("parseRssItems extracts valid items and blocks non-exam noise on discovery 
   assert.equal(aggItems[0].item_type, "verified_news");
 });
 
-test("parseOfficialHtmlItems strips nav boilerplate, resolves relative URLs, and rejects javascript:", () => {
+test("parseOfficialHtmlItems strips nav boilerplate, resolves relative URLs, upgrades same-host http, and rejects javascript:", () => {
   const src: FeedSource = { id: "gate", name: "GATE", url: "https://gate2027.iitm.ac.in/", kind: "html", official: true };
-  const items = parseOfficialHtmlItems(src, HTML_SAMPLE);
-  assert.equal(items.length, 1);
+  const sample = `${HTML_SAMPLE}<a href="http://gate2027.iitm.ac.in/corrigendum.pdf">GATE 2027 Official Corrigendum Notice</a>`;
+  const items = parseOfficialHtmlItems(src, sample);
+  assert.equal(items.length, 2);
   assert.equal(items[0].official_url, "https://gate2027.iitm.ac.in/notices/gate-2027-schedule.pdf");
+  assert.equal(items[1].official_url, "https://gate2027.iitm.ac.in/corrigendum.pdf");
 });
 
 test("buildAndroidFeedPayload dedupes, puts official first, and conforms to schemaVersion 1", () => {
