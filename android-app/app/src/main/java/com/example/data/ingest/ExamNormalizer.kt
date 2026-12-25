@@ -542,7 +542,10 @@ object ExamNormalizer {
             listOf("rbi assistant") to "rbi-assistant",
             listOf("nabard") to "nabard",
             listOf("sebi ", "exim bank", "sidbi", "ifsca") to "sebi-rbi-reg",
-            listOf("lic aao", "lic ado", "lic assistant", "niacl", "uiic", "oicl") to "lic-insurance",
+            listOf("lic aao", "lic ado", "lic assistant", "niacl", "uiic", "oicl", "nicl", "united india", "new india assurance", "oriental insurance") to "lic-insurance",
+            listOf("crp-csa", "crp csa", "ibps clerk", "ibps csa") to "ibps-clerk",
+            listOf("ibps ") to "ibps-po",
+            listOf("state bank of india", "sbi ") to "sbi-so",
             listOf("bank of baroda", "punjab national bank", "union bank", "indian bank", "canara bank", "central bank of india") to "bank-so-local",
             listOf("hdfc bank", "icici bank", "axis bank", "federal bank", "idbi bank", "saraswat bank") to "private-banks",
             // Railways & Metro
@@ -578,10 +581,10 @@ object ExamNormalizer {
             // Teaching, Medical & Law
             listOf("kvs ", "nvs ", "navodaya", "kendriya vidyalaya", "emrs") to "kvs-nvs-emrs",
             listOf("iit ", "nit ", "iiit ", "assistant professor", "associate professor", "professor", "university", "srf", "jrf") to "iit-nit-faculty",
-            listOf("upessc", "uptet", "reet ", "htet", "stet", "super tet", "tntet", "otet", "ktet", "maha tet") to "state-tet",
+            listOf("upessc", "up tgt", "up pgt", "uptet", "reet ", "htet", "stet", "super tet", "tntet", "otet", "ktet", "maha tet") to "state-tet",
             listOf("aiims", "norcet", "ini-cet", "inicet") to "aiims",
             listOf("jipmer", "nimhans", "icmr", "nhm ", "dhs ", "ilbs") to "nhm-esic-jipmer",
-            listOf("high court", "supreme court", "district judge", "civil judge", "pcs-j", "clat") to "high-court-jobs",
+            listOf("district court", "high court", "supreme court", "court attendant", "court assistant", "district judge", "civil judge", "pcs-j", "clat") to "high-court-jobs",
             listOf("anganwadi", "wcd ") to "anganwadi",
             listOf("forest department", "forest guard", "range forest") to "forest-dept",
             // Private, Campus & Apprenticeships
@@ -667,6 +670,10 @@ object ExamNormalizer {
             "sci" -> "high-court-jobs"
             "kvs" -> "kvs-nvs-emrs"
             "jipmer", "esic" -> "nhm-esic-jipmer"
+            "rbi" -> "rbi-grade-b"
+            "indian-army" -> "agniveer-army"
+            "indian-navy" -> "agniveer-navy"
+            "indian-airforce" -> "agniveer-airforce"
             "uppsc" -> "uppsc"
             "upsssc" -> "upsssc"
             "mppsc" -> "mppsc"
@@ -697,6 +704,72 @@ object ExamNormalizer {
             else -> "unmatched"
         }
         return fallback to null
+    }
+
+    private val barePortalNoiseTitles = setOf(
+        "union public service commission",
+        "recruitment related announcements",
+        "notifications",
+        "results",
+        "recruitment calendar",
+        "recruitment notifications",
+        "view examination results",
+        "view recruitment schedule",
+        "latest notifications"
+    )
+    private val materialLigatureNoiseRe = Regex(
+        """\b(assignment|calendar_month|notifications_active|chevron_right|arrow_forward|open_in_new)\b""",
+        RegexOption.IGNORE_CASE
+    )
+    private val titleNoiseSubstrings = listOf(
+        "portal unavailable", "under maintenance", "axiom-4", "undocking",
+        "hackathon", "latest government jobs on", "all india vacancies open now",
+        "latest railway jobs 20", "latest apprentice govt jobs",
+        "class 1 admission", "bihar board 10th", "bihar board 12th",
+        "bihar board matric", "matric model paper"
+    )
+
+    fun isNoisePortalTitle(rawTitle: String): Boolean {
+        val cleaned = materialLigatureNoiseRe.replace(rawTitle, " ")
+            .lowercase(Locale.ROOT)
+            .replace(Regex("""\bview (examination results|recruitment schedule)\b"""), " ")
+            .replace(nonAlnumRe, " ")
+            .replace(multiSpaceRe, " ")
+            .trim()
+        if (cleaned.length < 10) return true
+        if (cleaned in barePortalNoiseTitles) return true
+        val lower = rawTitle.lowercase(Locale.ROOT)
+        return titleNoiseSubstrings.any { it in lower }
+    }
+
+    /**
+     * Never display vague labels like "Other Central & State Notices" or "Other Central PSUs".
+     * Extracts the specific exam / recruiting body directly from the notice title when unmatched.
+     */
+    fun specificExamDisplayName(
+        familyId: String,
+        familyName: String,
+        title: String,
+        orgAbbr: String = ""
+    ): String {
+        val isGeneric = familyId == "unmatched" ||
+            familyId == "psu-recruitments" ||
+            familyName.isBlank() ||
+            familyName.equals(familyId, ignoreCase = true) ||
+            familyName.startsWith("Other ", ignoreCase = true) ||
+            familyName.equals("Direct Dept. & State Recruitment", ignoreCase = true)
+        if (!isGeneric) return familyName
+
+        val stripped = materialLigatureNoiseRe.replace(title, " ")
+            .replace(Regex("""\s*[-–|:]\s*(apply online|apply offline|walk-in|download pdf|check details|out now|link active).*$""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""\bfor\s+\d[\d,+]*\s*(posts?|vacancies?|seats?)\b.*$""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""\s+"""), " ")
+            .trim()
+        if (stripped.length >= 6) {
+            return if (stripped.length > 52) stripped.take(51).substringBeforeLast(' ').ifBlank { stripped.take(51) } + "…" else stripped
+        }
+        return orgAbbr.takeIf { it.isNotBlank() && !it.equals("NCS", ignoreCase = true) && !it.equals("ANDROID-FEED", ignoreCase = true) }
+            ?: "Government Recruitment"
     }
 
     private fun parseMonth(raw: String): Int? = when {

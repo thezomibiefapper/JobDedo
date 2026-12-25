@@ -131,7 +131,13 @@ private fun conciseDisplayName(row: DeadlineRowUi): String {
         t.contains("GATE 2027", ignoreCase = true) -> "GATE 2027 (IITM)"
         t.contains("JEE (Main)", ignoreCase = true) -> "JEE Main 2027"
         else -> {
-            val cleanFamily = row.familyName
+            val specific = ExamNormalizer.specificExamDisplayName(
+                familyId = row.familyId,
+                familyName = row.familyName,
+                title = row.title,
+                orgAbbr = row.orgAbbr
+            )
+            val cleanFamily = specific
                 .replace(Regex("\\s*\\([^)]*\\)"), "")
                 .replace("Recruitment", "", ignoreCase = true)
                 .replace("Examination", "", ignoreCase = true)
@@ -186,6 +192,8 @@ fun BoardScreen(
     onRunLiveScan: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenTools: () -> Unit,
+    onOpenAskAi: () -> Unit = {},
+    onOpenNewsFeed: () -> Unit = {},
     onOpenFamily: (String) -> Unit,
     onOpenNotice: (String) -> Unit,
     onOpenReminderSheet: (ReminderSheetRequest) -> Unit,
@@ -432,6 +440,46 @@ fun BoardScreen(
                                 fontWeight = FontWeight.Medium,
                                 fontSize = 13.sp,
                                 color = if (activeFilterCount > 0) colors.highlighterInk else colors.ink
+                            )
+                        }
+
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .defaultMinSize(minHeight = 38.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(colors.iris.copy(alpha = 0.14f))
+                                .border(1.dp, colors.iris, RoundedCornerShape(999.dp))
+                                .clickable { onOpenAskAi() }
+                                .testTag("board_open_ask_ai")
+                                .padding(horizontal = 14.dp, vertical = 7.dp)
+                        ) {
+                            Text(
+                                text = "Ask AI",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp,
+                                color = colors.iris
+                            )
+                        }
+
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .defaultMinSize(minHeight = 38.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(colors.paperElevated)
+                                .border(1.dp, colors.ruleStrong, RoundedCornerShape(999.dp))
+                                .clickable { onOpenNewsFeed() }
+                                .testTag("board_open_news_feed")
+                                .padding(horizontal = 14.dp, vertical = 7.dp)
+                        ) {
+                            Text(
+                                text = "News Feed",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Medium,
+                                fontSize = 13.sp,
+                                color = colors.ink
                             )
                         }
                     }

@@ -109,12 +109,13 @@ class FeedIngestor(private val dao: JobAlertDao) {
     suspend fun purgeNonJobDiscoveryNotices() {
         val reported = dao.getReportedNotices()
         val noisyIds = reported.filter { notice ->
-            !ExamNormalizer.isRelevantJobOrExam(
-                title = notice.title,
-                summary = notice.summary,
-                categories = emptyList(),
-                classifiedKind = notice.kind
-            )
+            ExamNormalizer.isNoisePortalTitle(notice.title) ||
+                !ExamNormalizer.isRelevantJobOrExam(
+                    title = notice.title,
+                    summary = notice.summary,
+                    categories = emptyList(),
+                    classifiedKind = notice.kind
+                )
         }.map { it.id }
         if (noisyIds.isNotEmpty()) {
             noisyIds.chunked(200).forEach { batch ->
@@ -742,6 +743,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
     ): Boolean {
         val cleanTitle = ExamNormalizer.cleanText(candidate.title, 180)
         if (cleanTitle.length < 6 || candidate.url.isBlank()) return false
+        if (ExamNormalizer.isNoisePortalTitle(cleanTitle)) return false
 
         val rawFullHtml = buildString {
             append(candidate.summary)

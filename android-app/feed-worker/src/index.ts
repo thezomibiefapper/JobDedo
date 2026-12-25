@@ -27,6 +27,9 @@ export interface AndroidFeedItem {
   id: string;
   item_type: "official_notice" | "verified_news";
   source_id: string;
+  family_id?: string | null;
+  kind?: "job" | "exam" | "admit_card" | "result" | "answer_key" | "corrigendum";
+  category?: string;
   title: string;
   official_url: string;
   summary: string;
@@ -90,7 +93,195 @@ const BLOCKED_TEXT = [
 const BLOCKED_RSS_NOISE = [
   "yojana", "e-kyc", "pm kisan", "ration card", "scholarship", "pension",
   "ayushman", "ladli", "abua awas", "aadhaar update", "pan card",
+  "class 1 admission", "class 6 admission", "class 9 admission", "class 11 admission",
+  "model paper", "bihar board 10th", "bihar board 12th", "bihar board matric",
+  "cbse class 10", "cbse class 12", "up board 10th", "up board 12th",
+  "latest government jobs on", "all india vacancies open now",
+  "latest railway jobs 20", "latest apprentice govt jobs",
+  "portal unavailable", "under maintenance", "axiom-4", "undocking",
+  "hackathon", "webinar", "workshop",
 ];
+const MATERIAL_ICON_TOKENS_RE = /\b(assignment|calendar_month|notifications_active|chevron_right|arrow_forward|open_in_new)\b/gi;
+const BARE_PORTAL_TITLES = new Set([
+  "union public service commission",
+  "recruitment related announcements",
+  "notifications",
+  "results",
+  "recruitment calendar",
+  "recruitment notifications",
+  "view examination results",
+  "view recruitment schedule",
+  "latest notifications",
+]);
+
+function cleanFeedTitle(raw: string, maxLen = 180): string {
+  return stripTags(raw, maxLen)
+    .replace(MATERIAL_ICON_TOKENS_RE, " ")
+    .replace(/\bview examination results\b/gi, " ")
+    .replace(/\bview recruitment schedule\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function isNoiseFeedTitle(title: string, official: boolean): boolean {
+  const lower = title.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  if (lower.length < 10) return true;
+  if (BARE_PORTAL_TITLES.has(lower)) return true;
+  if (BLOCKED_RSS_NOISE.some((w) => title.toLowerCase().includes(w))) return true;
+  if (!official && /\b(class\s+[1-9]|matric|10th|12th)\b/i.test(title) && /\b(admission|board|model paper)\b/i.test(title)) {
+    return true;
+  }
+  return false;
+}
+
+export function classifyItem(
+  source: FeedSource,
+  title: string,
+): { family_id: string | null; kind: NonNullable<AndroidFeedItem["kind"]>; category: string } {
+  const lower = title.toLowerCase();
+  const kind: NonNullable<AndroidFeedItem["kind"]> =
+    /\b(answer\s*key|response\s*sheet)\b/i.test(title) ? "answer_key"
+    : /\b(admit\s*card|hall\s*ticket|call\s*letter|city\s*intimation)\b/i.test(title) ? "admit_card"
+    : /\b(results?|scorecards?|score\s*card|merit\s*list|cut\s*off|shortlisted)\b/i.test(title) ? "result"
+    : /\bcorrigendum\b/i.test(title) ? "corrigendum"
+    : /\b(recruitment|vacanc|online\s*form|apply\s*(online|offline)|walk-in|apprentice|conductor|pharmacist|medical\s*officer|librarian|registrar|constable|clerk|engineer|teacher|tgt|pgt)\b/i.test(title) ? "job"
+    : "exam";
+
+  const category =
+    kind === "admit_card" ? "Admit Card"
+    : kind === "result" ? "Result"
+    : kind === "answer_key" ? "Answer Key"
+    : kind === "corrigendum" ? "Corrigendum"
+    : kind === "job" ? "Notification"
+    : "Exam Update";
+
+  const rules: Array<[string[], string]> = [
+    [["gate 20", "gate cs", "gate xh", "graduate aptitude test"], "gate"],
+    [["ugc net", "ugc-net", "ugcnet"], "ugc-net"],
+    [["csir net", "csir-net", "csir ugc", "csirnet"], "csir-net"],
+    [["cuet ug", "cuet-ug", "cuet (ug)", "common university entrance test (ug)"], "cuet-ug"],
+    [["cuet pg", "cuet-pg", "cuet (pg)"], "cuet-pg"],
+    [["neet ug", "neet-ug", "neet (ug)"], "neet-ug"],
+    [["neet pg", "neet-pg", "nbems", "fmge"], "neet-pg"],
+    [["jee main", "jee-main"], "jee-main"],
+    [["ctet"], "ctet"],
+    [["upsc cse", "civil services", "ias prelims", "ias mains", "upsc prelims"], "upsc-cse"],
+    [["upsc cds", "combined defence"], "upsc-cds"],
+    [["upsc nda", "nda & na", "nda exam"], "upsc-nda"],
+    [["upsc capf", "capf (ac)"], "upsc-capf"],
+    [["upsc ese", "engineering services"], "upsc-ese"],
+    [["epfo"], "epfo"],
+    [["ssc cgl", "combined graduate level"], "ssc-cgl"],
+    [["ssc chsl", "combined higher secondary"], "ssc-chsl"],
+    [["ssc mts", "multi tasking"], "ssc-mts"],
+    [["ssc gd", "gd constable"], "ssc-gd"],
+    [["ssc cpo", "sub inspector in delhi police"], "ssc-cpo"],
+    [["ssc je", "ssc junior engineer"], "ssc-je"],
+    [["ssc steno", "ssc selection post"], "ssc-steno"],
+    [["india post", "gramin dak sevak", "gds "], "india-post-gds"],
+    [["food corporation", "fci "], "fci"],
+    [["esic", "employees state insurance"], "esic"],
+    [["nielit", "cdac", "c-dac"], "nielit-cdac"],
+    [["ibps po", "probationary officer"], "ibps-po"],
+    [["ibps clerk", "ibps csa", "crp-csa"], "ibps-clerk"],
+    [["ibps rrb"], "ibps-rrb"],
+    [["ibps so", "ibps specialist"], "ibps-so"],
+    [["sbi po"], "sbi-po"],
+    [["sbi clerk", "junior associate"], "sbi-clerk"],
+    [["sbi so", "sbi sco", "sbi cbo"], "sbi-so"],
+    [["rbi grade b", "rbi officer"], "rbi-grade-b"],
+    [["rbi assistant"], "rbi-assistant"],
+    [["nabard"], "nabard"],
+    [["sebi", "exim bank", "sidbi", "ifsca"], "sebi-rbi-reg"],
+    [["lic aao", "lic ado", "lic assistant", "niacl", "uiic", "oicl", "nicl", "united india", "new india assurance", "oriental insurance"], "lic-insurance"],
+    [["rrb ntpc"], "rrb-ntpc"],
+    [["rrb group d", "rrc group d", "railway level 1"], "rrb-group-d"],
+    [["rrb alp", "assistant loco pilot"], "rrb-alp"],
+    [["rrb je", "rrb junior engineer", "rrb technician"], "rrb-je"],
+    [["rpf ", "railway protection force"], "rpf"],
+    [["dmrc", "upmrc", "metro rail", "irctc", "rites", "konkan railway"], "metro-rail"],
+    [["ongc"], "ongc"],
+    [["iocl", "indian oil"], "iocl"],
+    [["ntpc "], "ntpc"],
+    [["bhel"], "bhel"],
+    [["pgcil", "power grid", "powergrid"], "pgcil"],
+    [["bel ", "bharat electronics"], "bel"],
+    [["hal ", "hindustan aeronautics"], "hal"],
+    [["hpcl", "bpcl", "gail"], "hpcl-bpcl"],
+    [["coal india", "ncl ", "secl", "ccl ", "mcl ", "bccl"], "coal-india"],
+    [["sail ", "nmdc"], "sail-nmdc"],
+    [["nhpc", "sjvn", "nlc "], "nhpc-nlc"],
+    [["barc ", "npcil"], "barc-npcil"],
+    [["isro"], "isro"],
+    [["drdo"], "drdo"],
+    [["afcat"], "afcat"],
+    [["indian navy", "navy ssc", "navy ssr", "navy mr"], "agniveer-navy"],
+    [["indian air force", "agniveervayu", "airforce"], "agniveer-airforce"],
+    [["agniveer", "indian army", "join indian army"], "agniveer-army"],
+    [["coast guard", "navik", "yantrik"], "coast-guard"],
+    [["crpf", "bsf", "cisf", "itbp", "ssb ", "assam rifles"], "capf-paramilitary"],
+    [["kvs ", "nvs ", "navodaya", "kendriya vidyalaya", "emrs"], "kvs-nvs-emrs"],
+    [["upessc", "up tgt", "up pgt", "uptet", "reet ", "htet", "stet", "super tet", "tntet", "otet", "ktet", "maha tet"], "state-tet"],
+    [["aiims", "norcet", "ini-cet", "inicet"], "aiims"],
+    [["jipmer", "nimhans", "icmr", "nhm "], "nhm-esic-jipmer"],
+    [["district court", "high court", "supreme court", "court attendant", "court assistant", "district judge", "civil judge", "pcs-j", "clat"], "high-court-jobs"],
+    [["uppsc", "uppcs"], "uppsc"],
+    [["upsssc"], "upsssc"],
+    [["up police", "upprpb"], "up-police"],
+    [["mppsc"], "mppsc"],
+    [["mpesb", "mp vyapam"], "mpesb"],
+    [["rpsc", "ras "], "rpsc"],
+    [["rssb", "rsmssb"], "rssb"],
+    [["gpsc"], "gpsc"],
+    [["gsssb", "gpssb"], "gsssb"],
+    [["tnpsc"], "tnpsc"],
+    [["appsc", "apslprb"], "appsc"],
+    [["tgpsc", "tspsc", "tslprb"], "tgpsc"],
+    [["kerala psc", "keralapsc"], "keralapsc"],
+    [["kpsc", "kea karnataka"], "kpsc-ka"],
+    [["mpsc maharashtra", "mahabharti"], "mpsc-mh"],
+    [["opsc", "odisha psc"], "opsc"],
+    [["wbpsc", "wbcs", "pscwb"], "wbpsc"],
+    [["ppsc"], "ppsc"],
+    [["hpsc"], "hpsc"],
+    [["hppsc"], "hppsc"],
+    [["jpsc", "jssc"], "jpsc"],
+    [["ukpsc", "uksssc"], "ukpsc"],
+    [["bpsc"], "bpsc"],
+    [["bssc", "csbc", "bihar police"], "bssc"],
+    [["cgpsc", "cg vyapam"], "cgpsc"],
+    [["assam psc", "apsc "], "apsc-assam"],
+    [["dsssb", "delhi police"], "dsssb"],
+    [["jkpsc", "jkssb"], "jkssb"],
+    [["iit ", "iiit ", "nit ", "university", "assistant professor", "associate professor", "registrar", "assistant librarian", "junior research fellow", "jrf", "csir-"], "iit-nit-faculty"],
+    [["apprentice", "naps ", "nats "], "apprentice-india"],
+  ];
+
+  for (const [patterns, fam] of rules) {
+    if (patterns.some((p) => lower.includes(p))) {
+      return { family_id: fam, kind, category };
+    }
+  }
+
+  const fallbackMap: Record<string, string> = {
+    upsc: "upsc-cse",
+    gate: "gate",
+    ugcnet: "ugc-net",
+    csirnet: "csir-net",
+    cuet: "cuet-ug",
+    ctet: "ctet",
+    pgcil: "pgcil",
+    esic: "esic",
+    dsssb: "dsssb",
+    opsc: "opsc",
+    ukpsc: "ukpsc",
+    sci: "high-court-jobs",
+    rbi: "rbi-grade-b",
+    isro: "isro",
+    "indian-army": "agniveer-army",
+  };
+  return { family_id: fallbackMap[source.id] ?? null, kind, category };
+}
 
 function nowIsoZ(date: Date = new Date()): string {
   return date.toISOString().replace(/\.\d{3}Z$/, "Z");
@@ -156,17 +347,20 @@ export function parseRssItems(source: FeedSource, xml: string, maxItems = 20): A
   const out: AndroidFeedItem[] = [];
   for (const block of blocks) {
     if (out.length >= maxItems) break;
-    const title = stripTags(extractTag(block, ["title"]), 180);
+    const title = cleanFeedTitle(extractTag(block, ["title"]), 180);
     const link = extractLink(block);
     if (title.length < 8 || !isSafeHttpUrl(link)) continue;
-    const lower = title.toLowerCase();
-    if (!source.official && BLOCKED_RSS_NOISE.some((w) => lower.includes(w))) continue;
+    if (isNoiseFeedTitle(title, source.official)) continue;
     const summary = stripTags(extractTag(block, ["description", "summary", "content:encoded", "content"]), 240);
     const pubRaw = extractTag(block, ["pubDate", "published", "updated", "dc:date"]);
+    const cls = classifyItem(source, title);
     out.push({
       id: `${source.id}-${fnvHex(`${link}|${title}`)}`,
       item_type: source.official ? "official_notice" : "verified_news",
       source_id: source.id,
+      family_id: cls.family_id,
+      kind: cls.kind,
+      category: cls.category,
       title,
       official_url: link,
       summary: summary || `${source.name} update. Confirm on official portal.`,
@@ -184,10 +378,11 @@ export function parseOfficialHtmlItems(source: FeedSource, html: string, maxItem
   for (const m of cleaned.matchAll(ANCHOR_RE)) {
     if (out.length >= maxItems) break;
     const rawHref = decodeXmlEntities(m[1]).trim();
-    const title = stripTags(m[2], 160);
+    const title = cleanFeedTitle(m[2], 160);
     if (title.length < 18) continue;
     const lower = title.toLowerCase();
     if (BLOCKED_TEXT.some((b) => lower.includes(b))) continue;
+    if (isNoiseFeedTitle(title, source.official)) continue;
     if (!EXAM_KW.some((k) => lower.includes(k))) continue;
     let resolved = "";
     try {
@@ -205,10 +400,14 @@ export function parseOfficialHtmlItems(source: FeedSource, html: string, maxItem
     const dedup = `${resolved}|${lower}`;
     if (seen.has(dedup)) continue;
     seen.add(dedup);
+    const cls = classifyItem(source, title);
     out.push({
       id: `${source.id}-${fnvHex(dedup)}`,
       item_type: "official_notice",
       source_id: source.id,
+      family_id: cls.family_id,
+      kind: cls.kind,
+      category: cls.category,
       title,
       official_url: resolved,
       summary: `Detected directly on ${source.name} official portal.`,

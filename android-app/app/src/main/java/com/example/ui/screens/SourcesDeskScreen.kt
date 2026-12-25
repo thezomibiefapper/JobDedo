@@ -1,8 +1,11 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +30,8 @@ import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.RssFeed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -98,6 +103,8 @@ fun SourcesDeskScreen(
     var activeTab by remember(initialTab, showOperatorTab) {
         mutableIntStateOf(if (showOperatorTab) initialTab.coerceIn(0, 1) else 0)
     }
+    var newsCategory by remember { mutableStateOf("all") }
+    var healthExpanded by remember { mutableStateOf(false) }
 
     // Manual notice form state
     var showManualForm by remember { mutableStateOf(false) }
@@ -120,6 +127,18 @@ fun SourcesDeskScreen(
     val discoveryCount = sources.count { it.tier == 2 }
     val degradedCount = sources.count { it.failureCount > 0 }
     val conflictQueue = remember(reviewQueue) { reviewQueue.filter { it.notice.dateConflict } }
+    val filteredNews = remember(recentNotices, newsCategory) {
+        recentNotices.filter { n ->
+            when (newsCategory) {
+                "official" -> n.status == "official"
+                "jobs" -> n.kind == "job" || n.kind == "exam"
+                "admit_card" -> n.kind == "admit_card"
+                "result" -> n.kind == "result"
+                "answer_key" -> n.kind == "answer_key"
+                else -> true
+            }
+        }.take(80)
+    }
 
     LazyColumn(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 92.dp),
@@ -142,7 +161,7 @@ fun SourcesDeskScreen(
                     color = colors.omr
                 )
                 Text(
-                    text = if (activeTab == 0) "Feed Directory & Health" else "Verification Desk",
+                    text = if (activeTab == 0) "Exam News Feed" else "Verification Desk",
                     style = MaterialTheme.typography.displayMedium,
                     color = colors.ink
                 )
@@ -174,7 +193,171 @@ fun SourcesDeskScreen(
         }
 
         if (activeTab == 0) {
-            // --- TAB 0: SOURCES & HEALTH ---
+            // --- TAB 0: LIVE NEWS FEED + COLLAPSIBLE SOURCES & HEALTH ---
+            item(key = "news_filters") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .widthIn(max = 760.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        listOf(
+                            "all" to "All (${recentNotices.size})",
+                            "official" to "Official",
+                            "jobs" to "Jobs & Exams",
+                            "admit_card" to "Admit Card",
+                            "result" to "Result",
+                            "answer_key" to "Answer Key"
+                        ).forEach { (key, label) ->
+                            FilterPaperTab(
+                                label = label,
+                                selected = newsCategory == key,
+                                onClick = { newsCategory = key },
+                                modifier = Modifier.testTag("news_filter_$key")
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "${filteredNews.size} live notices · $lastScanLabel",
+                            fontFamily = MonoFont,
+                            fontSize = 11.sp,
+                            color = colors.inkSoft
+                        )
+                        TextButton(
+                            onClick = onRunLiveScan,
+                            enabled = !isScanning,
+                            modifier = Modifier.testTag("news_refresh_btn")
+                        ) {
+                            Icon(Icons.Filled.RssFeed, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text(if (isScanning) "Syncing…" else "Refresh", fontFamily = MonoFont, fontSize = 11.sp)
+                        }
+                    }
+                }
+            }
+
+            if (filteredNews.isEmpty()) {
+                item(key = "news_empty") {
+                    PaperCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 760.dp),
+                        contentPadding = PaddingValues(16.dp)
+                    ) {
+                        Text(
+                            text = "No notices in this category yet. Tap Refresh to pull the latest 5-minute edge feed.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.inkSoft
+                        )
+                    }
+                }
+            } else {
+                items(filteredNews, key = { "news_${it.noticeId}" }) { item ->
+                    PaperCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 760.dp)
+                            .testTag("news_item_${item.noticeId}"),
+                        shadowOffset = 2.dp,
+                        contentPadding = PaddingValues(14.dp),
+                        onClick = { onOpenNotice(item.slug) }
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "${item.familyName} · ${item.kindLabel}".uppercase(),
+                                fontFamily = MonoFont,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 10.sp,
+                                color = colors.omr,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            RubberStamp(
+                                text = if (item.status == "official") "OFFICIAL" else "REPORTED",
+                                variant = if (item.status == "official") StampVariant.VERIFIED else StampVariant.REPORTED
+                            )
+                        }
+                        Spacer(Modifier.height(5.dp))
+                        Text(
+                            text = item.title,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.ink,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = buildString {
+                                append(item.sourceDomain)
+                                if (!item.publishedAt.isNullOrBlank()) {
+                                    append(" · ")
+                                    append(item.publishedAt.take(10))
+                                }
+                            },
+                            fontFamily = MonoFont,
+                            fontSize = 10.5.sp,
+                            color = colors.inkSoft,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+
+            item(key = "health_toggle") {
+                PaperCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .widthIn(max = 760.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    onClick = { healthExpanded = !healthExpanded }
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Sources & Live Sync Health",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = colors.ink
+                            )
+                            Text(
+                                text = "$enabledCount enabled · $officialCount official portals · $discoveryCount discovery feeds",
+                                fontFamily = MonoFont,
+                                fontSize = 10.5.sp,
+                                color = colors.inkSoft
+                            )
+                        }
+                        Icon(
+                            imageVector = if (healthExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                            contentDescription = "Toggle source health",
+                            tint = colors.ink
+                        )
+                    }
+                }
+            }
+
+            if (healthExpanded) {
             item(key = "health_summary") {
                 PaperCard(
                     modifier = Modifier
@@ -361,6 +544,7 @@ fun SourcesDeskScreen(
                         )
                     }
                 }
+            }
             }
         } else {
             // --- TAB 1: VERIFICATION DESK ---

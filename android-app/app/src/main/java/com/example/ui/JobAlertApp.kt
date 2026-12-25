@@ -29,11 +29,13 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.RssFeed
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Balance
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.RssFeed
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.HorizontalDivider
@@ -86,6 +88,7 @@ import com.example.data.cloud.onGoogleSignInClicked
 import com.example.data.cloud.signOutGoogle
 import com.example.notify.IcsExporter
 import com.example.ui.components.AiStrategistSheet
+import com.example.ui.components.AskAiPickerSheet
 import com.example.ui.components.BrandMarkDot
 import com.example.ui.components.CommandSearchSheet
 import com.example.ui.components.EligibilitySheet
@@ -261,6 +264,7 @@ fun JobAlertApp(
     }
 
     val navController = rememberNavController()
+    var askAiPickerOpen by remember { mutableStateOf(false) }
 
     // Deep-link from notification tap to Exam Hub
     LaunchedEffect(initialFamilyId) {
@@ -275,8 +279,9 @@ fun JobAlertApp(
     val tabs = remember {
         listOf(
             TopLevelTab("Home", Icons.Filled.Home, Icons.Outlined.Home, "nav_tab_board", BoardRoute),
+            TopLevelTab("News", Icons.Filled.RssFeed, Icons.Outlined.RssFeed, "nav_tab_news", SourcesRoute(initialTab = 0)),
             TopLevelTab("Calendar", Icons.Filled.CalendarMonth, Icons.Outlined.CalendarMonth, "nav_tab_calendar", CalendarRoute),
-            TopLevelTab("Eligibility", Icons.Filled.Balance, Icons.Outlined.Balance, "nav_tab_tools", ToolsRoute),
+            TopLevelTab("Tools", Icons.Filled.Balance, Icons.Outlined.Balance, "nav_tab_tools", ToolsRoute),
             TopLevelTab("Saved", Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder, "nav_tab_watches", WatchesRoute)
         )
     }
@@ -358,6 +363,7 @@ fun JobAlertApp(
                                 tabs.forEach { tab ->
                                     val selected = when (tab.route) {
                                         is BoardRoute -> currentDestination?.hasRoute<BoardRoute>() == true
+                                        is SourcesRoute -> currentDestination?.hasRoute<SourcesRoute>() == true
                                         is CalendarRoute -> currentDestination?.hasRoute<CalendarRoute>() == true
                                         is ToolsRoute -> currentDestination?.hasRoute<ToolsRoute>() == true
                                         is WatchesRoute -> currentDestination?.hasRoute<WatchesRoute>() == true
@@ -438,6 +444,7 @@ fun JobAlertApp(
                             tabs.forEach { tab ->
                                 val selected = when (tab.route) {
                                     is BoardRoute -> currentDestination?.hasRoute<BoardRoute>() == true
+                                    is SourcesRoute -> currentDestination?.hasRoute<SourcesRoute>() == true
                                     is CalendarRoute -> currentDestination?.hasRoute<CalendarRoute>() == true
                                     is ToolsRoute -> currentDestination?.hasRoute<ToolsRoute>() == true
                                     is WatchesRoute -> currentDestination?.hasRoute<WatchesRoute>() == true
@@ -498,6 +505,8 @@ fun JobAlertApp(
                                     onToggleEligibleOnly = { viewModel.toggleEligibleOnly() },
                                     onToggleBookmark = { row -> viewModel.toggleBookmark(row) },
                                     onOpenTools = { navigateTopTab(ToolsRoute) },
+                                    onOpenAskAi = { askAiPickerOpen = true },
+                                    onOpenNewsFeed = { navigateTopTab(SourcesRoute(initialTab = 0)) },
                                     onRunLiveScan = { viewModel.runLiveFeedScan() },
                                     onOpenSearch = { viewModel.openSearch() },
                                     onOpenFamily = { famId -> navController.navigate(ExamHubRoute(famId)) },
@@ -540,7 +549,8 @@ fun JobAlertApp(
                                     onOpenNotice = { slug -> navController.navigate(NoticeDetailRoute(slug)) },
                                     onToggleBookmark = { req -> viewModel.toggleBookmark(req) },
                                     onOpenReminderSheet = { req -> viewModel.openReminderSheet(req) },
-                                    onSaveProfile = { viewModel.saveStudentProfile(it) }
+                                    onSaveProfile = { viewModel.saveStudentProfile(it) },
+                                    onOpenAskAi = { askAiPickerOpen = true }
                                 )
                             }
 
@@ -682,6 +692,17 @@ fun JobAlertApp(
                         viewModel.openEligibilitySheet(target)
                     },
                     onDismiss = { viewModel.dismissSyllabusSheet() }
+                )
+            }
+
+            // Global Ask AI Exam Picker Sheet (1-tap Gemini Strategist & Cycle Forecast)
+            if (askAiPickerOpen) {
+                AskAiPickerSheet(
+                    families = families,
+                    deadlines = deadlines,
+                    onRunStrategist = { req -> viewModel.openAiStrategist(req) },
+                    onRunCycleForecast = { req -> viewModel.openCycleForecast(req) },
+                    onDismiss = { askAiPickerOpen = false }
                 )
             }
 

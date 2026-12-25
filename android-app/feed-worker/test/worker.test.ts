@@ -34,19 +34,23 @@ const HTML_SAMPLE = `
   </main>
 </body></html>`;
 
-test("parseRssItems extracts valid items and blocks non-exam noise on discovery sources", () => {
+test("parseRssItems extracts valid items, classifies family/kind, and blocks non-exam noise", () => {
   const officialSrc: FeedSource = { id: "upsc", name: "UPSC", url: "https://upsc.gov.in/rss-feed/", kind: "rss", official: true };
   const aggSrc: FeedSource = { id: "freejobalert", name: "FreeJobAlert", url: "https://www.freejobalert.com/feed/", kind: "rss", official: false };
 
-  const offItems = parseRssItems(officialSrc, RSS_SAMPLE);
-  assert.equal(offItems.length, 2);
+  const noisyXml = `${RSS_SAMPLE.replace("</channel></rss>", "")}<item><title>Union Public Service Commission</title><link>https://upsc.gov.in/</link></item></channel></rss>`;
+  const offItems = parseRssItems(officialSrc, noisyXml);
+  assert.equal(offItems.length, 1);
   assert.equal(offItems[0].item_type, "official_notice");
+  assert.equal(offItems[0].family_id, "upsc-cse");
+  assert.equal(offItems[0].kind, "exam");
   assert.equal(offItems[0].verificationStatus, "OFFICIAL_SOURCE");
   assert.equal(offItems[0].published_at, "2026-12-24");
 
   const aggItems = parseRssItems(aggSrc, RSS_SAMPLE);
   assert.equal(aggItems.length, 1);
   assert.equal(aggItems[0].item_type, "verified_news");
+  assert.equal(aggItems[0].family_id, "upsc-cse");
 });
 
 test("parseOfficialHtmlItems strips nav boilerplate, resolves relative URLs, upgrades same-host http, and rejects javascript:", () => {
@@ -63,7 +67,7 @@ test("buildAndroidFeedPayload dedupes, puts official first, and conforms to sche
   const items = parseRssItems(officialSrc, RSS_SAMPLE);
   const payload = buildAndroidFeedPayload([...items, items[0]], 2, 2, "2026-12-24T15:00:00Z");
   assert.equal(payload.schemaVersion, 1);
-  assert.equal(payload.items.length, 2);
+  assert.equal(payload.items.length, 1);
   assert.equal(payload.contentHash.length, 16);
 });
 
@@ -132,5 +136,5 @@ test("collectFeed survives partial failures", async () => {
   const payload = await collectFeed(sources, mockFetch);
   assert.equal(payload.sourcesChecked, 2);
   assert.equal(payload.sourcesSucceeded, 1);
-  assert.equal(payload.items.length, 2);
+  assert.equal(payload.items.length, 1);
 });

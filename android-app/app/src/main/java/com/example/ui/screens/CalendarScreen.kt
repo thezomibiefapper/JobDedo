@@ -543,7 +543,7 @@ fun CalendarScreen(
                     LegendDotItem(color = colors.omr, label = "Last Date")
                     LegendDotItem(color = colors.cobalt, label = "Exam Date")
                     if (includeOtherStages) {
-                        LegendDotItem(color = colors.amber, label = "Other")
+                        LegendDotItem(color = colors.amber, label = "Notice / Result")
                     }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,

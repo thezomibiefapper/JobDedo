@@ -175,7 +175,12 @@ class JobAlertRepository(context: Context) {
                 noticeId = notice.id,
                 slug = notice.slug,
                 familyId = notice.familyId,
-                familyName = family?.name ?: notice.familyId,
+                familyName = ExamNormalizer.specificExamDisplayName(
+                    familyId = notice.familyId,
+                    familyName = family?.name ?: notice.familyId,
+                    title = notice.title,
+                    orgAbbr = org?.abbreviation ?: notice.sourceId.uppercase()
+                ),
                 title = notice.title,
                 orgAbbr = org?.abbreviation ?: notice.sourceId.uppercase(),
                 sector = resolvedSector,
@@ -218,7 +223,12 @@ class JobAlertRepository(context: Context) {
                 noticeId = n.id,
                 slug = n.slug,
                 familyId = n.familyId,
-                familyName = family?.name ?: n.familyId,
+                familyName = ExamNormalizer.specificExamDisplayName(
+                    familyId = n.familyId,
+                    familyName = family?.name ?: n.familyId,
+                    title = n.title,
+                    orgAbbr = org?.abbreviation ?: n.sourceId.uppercase()
+                ),
                 title = n.title,
                 orgAbbr = org?.abbreviation ?: n.sourceId.uppercase(),
                 sector = n.sector ?: family?.sector ?: org?.sector ?: "central",

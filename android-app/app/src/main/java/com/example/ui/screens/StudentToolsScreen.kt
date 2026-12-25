@@ -22,7 +22,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Calculate
@@ -115,9 +118,12 @@ fun StudentToolsScreen(
     onToggleBookmark: (ReminderSheetRequest) -> Unit,
     onOpenReminderSheet: (ReminderSheetRequest) -> Unit,
     onSaveProfile: (StudentProfile) -> Unit,
+    onOpenAskAi: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val colors = LocalExamHallColors.current
+    val toolsListState = rememberLazyListState()
+    val toolsScope = rememberCoroutineScope()
     val resolvedTargetFamily = remember(primaryTargetFamilyId, profile, deadlines) {
         primaryTargetFamilyId?.takeIf { it.isNotBlank() }
             ?: ExamOverlapEngine.suggestDefaultTarget(profile, deadlines)
@@ -180,6 +186,7 @@ fun StudentToolsScreen(
     val eligibleCount = remember(eligibilityMatrix) { eligibilityMatrix.count { it.isEligible } }
 
     LazyColumn(
+        state = toolsListState,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -193,7 +200,7 @@ fun StudentToolsScreen(
                     .widthIn(max = 760.dp)
             ) {
                 Text(
-                    text = "ELIGIBILITY & SYLLABUS RADAR",
+                    text = "ELIGIBILITY, CAREER & AI TOOLS",
                     fontFamily = MonoFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
@@ -202,16 +209,73 @@ fun StudentToolsScreen(
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "Eligibility & Overlap",
+                    text = "Exam Tools",
                     style = MaterialTheme.typography.displayMedium,
                     color = colors.ink
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "Check your DoPT age margin across exams, select what you are studying, and calculate exact syllabus readiness.",
+                    text = "Eligibility & age margin, Career Compass, syllabus overlap, CBT score calculator, and Gemini Ask AI.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.inkSoft
                 )
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    FilterPaperTab(
+                        label = "Eligibility",
+                        selected = true,
+                        onClick = { toolsScope.launch { toolsListState.animateScrollToItem(1) } },
+                        modifier = Modifier.testTag("tools_jump_eligibility")
+                    )
+                    FilterPaperTab(
+                        label = "Overlap Radar",
+                        selected = false,
+                        onClick = { toolsScope.launch { toolsListState.animateScrollToItem(2) } },
+                        modifier = Modifier.testTag("tools_jump_overlap")
+                    )
+                    FilterPaperTab(
+                        label = "Score Calc",
+                        selected = false,
+                        onClick = {
+                            scoreCalcExpanded = true
+                            toolsScope.launch { toolsListState.animateScrollToItem(3) }
+                        },
+                        modifier = Modifier.testTag("tools_jump_score")
+                    )
+                    FilterPaperTab(
+                        label = "Career Compass",
+                        selected = false,
+                        onClick = {
+                            counselorExpanded = true
+                            toolsScope.launch { toolsListState.animateScrollToItem(4) }
+                        },
+                        modifier = Modifier.testTag("tools_jump_career")
+                    )
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 36.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(colors.iris.copy(alpha = 0.14f))
+                            .border(1.dp, colors.iris, RoundedCornerShape(999.dp))
+                            .clickable { onOpenAskAi() }
+                            .testTag("tools_open_ask_ai")
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            text = "Ask AI",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.5.sp,
+                            color = colors.iris
+                        )
+                    }
+                }
             }
         }
 
