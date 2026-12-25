@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T10:27:49Z",
-  "lastCheckedIst": "25 Dec 2026, 15:57 IST",
+  "generatedAt": "2026-12-25T17:43:40Z",
+  "lastCheckedIst": "25 Dec 2026, 23:13 IST",
   "contentHash": "f362ec3a57b3c1e1",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -22,12 +22,12 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 17,
-    "newlyVerified": 6,
-    "carriedForward": 11,
-    "heldUnverified": 24
+    "newlyVerified": 3,
+    "carriedForward": 14,
+    "heldUnverified": 27
   },
   "boardAudit": {
-    "auditedAt": "2026-12-25T10:27:49Z",
+    "auditedAt": "2026-12-25T17:43:40Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -46,8 +46,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -80,11 +80,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 15:57 IST",
+      "checkedAt": "25 Dec 2026, 23:13 IST",
       "summary": "AIIMS · Notification (Double Verified). Verify directly on aiimsexams.ac.in.",
       "firstSeenAt": "2026-12-24T16:29:16Z",
       "published_at": "2026-12-24",
-      "lastVerifiedAt": "2026-12-25T10:27:49Z",
+      "lastVerifiedAt": "2026-12-25T17:43:40Z",
       "carried": false
     },
     {
@@ -211,7 +211,7 @@
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-25T10:27:49Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "sidbi-admit-card-5ea5f33b",
@@ -290,7 +290,7 @@
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-25T10:27:49Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-admit-card-594bc237",
@@ -418,7 +418,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-25T10:27:49Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -432,8 +432,7 @@
       "discoveredOn": [
         "India Today",
         "Telegraph India",
-        "The Times of India",
-        "FlipItMoney"
+        "The Times of India"
       ],
       "googleCrossChecked": true,
       "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
@@ -441,11 +440,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 15:57 IST",
+      "checkedAt": "25 Dec 2026, 23:13 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-25T10:27:49Z",
+      "lastVerifiedAt": "2026-12-25T17:43:40Z",
       "carried": false
     },
     {
@@ -463,16 +462,16 @@
         "Telegraph India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "PCS 2026 Prelims Result Barred For Now By Allahabad HC, UPPSC Assurance Order Recalled - LawChakra",
+      "googleEvidenceTitle": "Allahabad HC Bars UPPSC PCS 2026 Prelims Result, Recalls Assurance Order - LawChakra",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 15:57 IST",
+      "checkedAt": "25 Dec 2026, 23:13 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-25T10:27:49Z",
+      "lastVerifiedAt": "2026-12-25T17:43:40Z",
       "carried": false
     },
     {
