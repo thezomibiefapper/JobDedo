@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T02:33:59Z",
+  "generatedAt": "2026-12-25T10:27:49Z",
   "contentHash": "d80dc80da3bafd66",
   "items": [
     {
@@ -2438,7 +2438,7 @@
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "job",
       "conductingBody": "AIIMS",
-      "checkedAt": "25 Dec 2026, 08:03 IST",
+      "checkedAt": "25 Dec 2026, 15:57 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2522,7 +2522,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "25 Dec 2026, 08:03 IST",
+      "checkedAt": "25 Dec 2026, 15:57 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2536,7 +2536,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "25 Dec 2026, 08:03 IST",
+      "checkedAt": "25 Dec 2026, 15:57 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
