@@ -272,6 +272,9 @@ export function PrivacyPage() {
         student utility and is not affiliated with any government agency.
       </p>
       <p>
+        <strong>Optional AI features (Gemini via Firebase AI):</strong> When you use the AI Exam Strategist or Exam Cycle Forecast, the app sends your query to Google&apos;s Gemini model through Firebase AI. The Exam Cycle Forecast sends exam metadata only (no personal details). The personalized Exam Strategist may send your date of birth, qualification, reservation category and home state (never your name or email) to calculate age-relaxation and preparation advice.
+      </p>
+      <p>
         To permanently delete your Android account and Firestore cloud data, open the app, tap the
         account icon in the top bar, and select <strong>Delete account &amp; cloud data</strong>.
         Deletion of your Firebase Auth account and synced Firestore records is immediate. To also
