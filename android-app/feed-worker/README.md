@@ -26,6 +26,14 @@ cd ..
 ./gradlew bundleRelease -PJOBDEDO_FEED_URL=https://<your-worker>.workers.dev/v1/android-feed
 ```
 
+## Live Deployment
+- **Worker URL:** `https://jobdedo-android-feed.albertgomez601.workers.dev`
+- **Feed endpoint:** `https://jobdedo-android-feed.albertgomez601.workers.dev/v1/android-feed` (alias `/android-feed.json`)
+- **Health endpoint:** `https://jobdedo-android-feed.albertgomez601.workers.dev/health`
+- **KV namespace:** `ANDROID_FEED_KV` (`e56305da69464b1299e62c0586ad5c0b`)
+- **Cron schedule:** `*/5 * * * *` (independent of GitHub Actions and the website's Cloudflare account)
+- Wired as the default `JOBDEDO_FEED_URL` in `android-app/app/build.gradle.kts` (override with `-PJOBDEDO_FEED_URL=...`).
+
 ## Notes
-- Android already works **100% standalone without deploying this Worker**: it runs direct on-device fetching of 7 live RSS feeds + 26 official portals **every 5 minutes while open** and **every 15 minutes in the background via WorkManager** (Android's OS-enforced minimum periodic interval).
-- Deploying this Worker upgrades freshness to a true 24/7 **5-minute edge feed** with tiny `304` responses to save battery and mobile data.
+- Android also retains **direct on-device fallback** if the Worker is unreachable or stale: 7 live RSS feeds + 26 official portals **every 5 minutes while open** and **every 15 minutes in the background via WorkManager** (Android's OS-enforced minimum periodic interval).
+- This Worker delivers a true 24/7 **5-minute edge feed** with tiny `304` responses to save battery and mobile data.

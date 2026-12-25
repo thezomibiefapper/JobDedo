@@ -5,7 +5,7 @@
   "kv_namespaces": [
     {
       "binding": "ANDROID_FEED_KV",
-      "id": "<KV_NAMESPACE_ID>"
+      "id": "e56305da69464b1299e62c0586ad5c0b"
     }
   ],
   "triggers": {

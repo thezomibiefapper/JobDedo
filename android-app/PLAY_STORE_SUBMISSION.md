@@ -29,7 +29,7 @@ Independent Indian exam & job deadline alerts from official portals. No ads.
 JobDedo is an independent student utility that tracks Indian government exam calendars, recruitment notifications, and application deadlines in one calm, ad-free notice board.
 
 KEY FEATURES
-• Direct-first updates: checks official recruitment portals and feeds directly on-device (every 5 minutes while open; every 15 minutes in background via Android WorkManager, subject to device battery/Doze policies).
+• Fast 5-minute updates: fetches a dedicated 5-minute edge feed (with ETag caching to save battery and data) and automatically falls back to direct on-device checks of official portals and feeds (every 5 minutes while open; every 15 minutes in background via Android WorkManager, subject to device battery/Doze policies).
 • Official source links: every deadline links straight to the conducting body's website so you can always verify dates directly.
 • Eligibility Checker: instant age-limit, category relaxation, and qualification screening across major central and state exams.
 • Syllabus Overlap Radar: spot exams sharing common prep subjects so one study plan unlocks multiple doors.

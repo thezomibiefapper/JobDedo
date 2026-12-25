@@ -16,6 +16,7 @@ fun escapeBuildConfig(value: String): String =
     value.replace("\\", "\\\\").replace("\"", "\\\"")
 
 val feedUrl = propOrEnv("JOBDEDO_FEED_URL")
+    .ifBlank { "https://jobdedo-android-feed.albertgomez601.workers.dev/v1/android-feed" }
 val fallbackFeedUrl = propOrEnv("JOBDEDO_FEED_FALLBACK_URL")
     .ifBlank { "https://thezomibiefapper.github.io/JobDedo/android-feed.json" }
 

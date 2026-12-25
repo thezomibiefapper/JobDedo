@@ -8,9 +8,10 @@ Everything in code is verified and green (`testDebugUnitTest`, `assembleDebug`, 
 - Download the real `google-services.json` and place it at `android-app/app/google-services.json` (gitignored; never commit it).
 - Verify `recaptcha_site_key` in `android-app/app/src/main/res/values/firebase_applet_config.xml` is authorized for the final package name.
 
-## 2. Independent 5-Minute Android Feed Worker (Optional Edge Cache)
-- Android now runs **direct-first & standalone** out of the box (`JOBDEDO_FEED_URL` defaults to empty `""`): it polls 7 live HTTP 200 RSS feeds + 26 official govt portals **every 5 minutes while open** and **every 15 minutes in background via WorkManager** (Android OS hard minimum).
-- For a dedicated 24/7 **5-minute edge feed** independent of GitHub Actions and the website, deploy `android-app/feed-worker/` (see `android-app/feed-worker/README.md`) and pass `-PJOBDEDO_FEED_URL=https://<your-android-feed-worker>.workers.dev/v1/android-feed`.
+## 2. Independent 5-Minute Android Feed Worker (Deployed)
+- Deployed on a dedicated Cloudflare account (separate from the website and GitHub Actions) at `https://jobdedo-android-feed.albertgomez601.workers.dev` (`*/5 * * * *` cron, KV `ANDROID_FEED_KV` = `e56305da69464b1299e62c0586ad5c0b`).
+- Wired as the default `JOBDEDO_FEED_URL` (`https://jobdedo-android-feed.albertgomez601.workers.dev/v1/android-feed`) in `android-app/app/build.gradle.kts` with `ETag`/`304 Not Modified` caching.
+- If the Worker is unreachable or stale, Android automatically falls back to direct on-device polling of 7 live HTTP 200 RSS feeds + 26 official govt portals (**every 5 minutes while open** and **every 15 minutes in background via WorkManager**).
 - The website can later pull directly from that Android-owned feed endpoint.
 
 ## 3. Release Signing & Build
