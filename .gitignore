@@ -25,3 +25,6 @@ android-app/app/build/
 *.keystore
 *.jks
 local.properties
+**/google-services.json
+.idea/
+android-app/.idea/

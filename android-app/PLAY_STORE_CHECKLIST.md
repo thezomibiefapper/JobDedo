@@ -3,8 +3,8 @@
 Everything in code is verified and green (`testDebugUnitTest`, `assembleDebug`, emulator smoke test on API 37, and GitHub Actions CI). Complete the owner-only items below before uploading an AAB to Google Play Console.
 
 ## 1. Finalize App Identity (Irreversible After First Upload)
-- Confirm or replace `applicationId = "com.aistudio.jobalert.xmqkvr"` in `android-app/app/build.gradle.kts`.
-- Register that exact package name in Firebase Console and add the **upload key** + **Play App Signing** SHA-1 and SHA-256 fingerprints.
+- Package name is set to `applicationId = "in.jobdedo.app"` in `android-app/app/build.gradle.kts`.
+- In Firebase Console (**Project Settings → Your apps → Add app → Android**), register `in.jobdedo.app` and add the **upload key** + **Play App Signing** SHA-1 and SHA-256 fingerprints. (Existing Android app package names cannot be edited in Firebase; adding a new Android app inside the same Firebase project preserves your Firestore database, Auth users, and `recaptcha_site_key`.)
 - Download the real `google-services.json` and place it at `android-app/app/google-services.json` (gitignored; never commit it).
 - Verify `recaptcha_site_key` in `android-app/app/src/main/res/values/firebase_applet_config.xml` is authorized for the final package name.
 

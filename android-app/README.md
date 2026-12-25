@@ -55,5 +55,5 @@ cd android-app
 3. Blocking primary falls back to GitHub Pages `android-feed.json` with its own ETag; blocking both leaves Room intact and retries cleanly.
 4. Malformed feed payload leaves existing Room data and persisted ETag untouched.
 5. Foreground refresh is debounced within 30 s and does not run concurrently with manual refresh.
-6. Upgrade from `1.0.0` cancels legacy JobScheduler job `7401` and schedules WorkManager (`adb shell dumpsys jobscheduler | grep -i -A8 "com.aistudio.jobalert.xmqkvr"`, `adb logcat -s FeedSyncWorker`).
+6. Upgrade from `1.0.0` cancels legacy JobScheduler job `7401` and schedules WorkManager (`adb shell dumpsys jobscheduler | grep -i -A8 "in.jobdedo.app"`, `adb logcat -s FeedSyncWorker`).
 7. Verify zero RSS/HTML requests are made during periodic or foreground sync.
