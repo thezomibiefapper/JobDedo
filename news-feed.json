@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T17:43:40Z",
-  "lastCheckedIst": "25 Dec 2026, 23:13 IST",
+  "generatedAt": "2026-12-25T22:52:16Z",
+  "lastCheckedIst": "26 Dec 2026, 04:22 IST",
   "contentHash": "f362ec3a57b3c1e1",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -10,11 +10,11 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
     "VacancyJobAlert (Jobs & Offline Forms) RSS": true
@@ -22,9 +22,9 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 17,
-    "newlyVerified": 3,
-    "carriedForward": 14,
-    "heldUnverified": 27
+    "newlyVerified": 6,
+    "carriedForward": 11,
+    "heldUnverified": 24
   },
   "boardAudit": {
     "auditedAt": "2026-12-25T17:43:40Z",
@@ -56,11 +56,7 @@
       }
     ]
   },
-  "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
-  ],
+  "warnings": [],
   "items": [
     {
       "id": "aiims-notification-5929df2d",
@@ -80,11 +76,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 23:13 IST",
+      "checkedAt": "26 Dec 2026, 04:22 IST",
       "summary": "AIIMS · Notification (Double Verified). Verify directly on aiimsexams.ac.in.",
       "firstSeenAt": "2026-12-24T16:29:16Z",
       "published_at": "2026-12-24",
-      "lastVerifiedAt": "2026-12-25T17:43:40Z",
+      "lastVerifiedAt": "2026-12-25T22:52:16Z",
       "carried": false
     },
     {
@@ -206,12 +202,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 15:57 IST",
+      "checkedAt": "26 Dec 2026, 04:22 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-25T10:27:49Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-25T22:52:16Z",
+      "carried": false
     },
     {
       "id": "sidbi-admit-card-5ea5f33b",
@@ -285,12 +281,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 15:57 IST",
+      "checkedAt": "26 Dec 2026, 04:22 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-25T10:27:49Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-25T22:52:16Z",
+      "carried": false
     },
     {
       "id": "ibps-admit-card-594bc237",
@@ -394,7 +390,7 @@
     },
     {
       "id": "ibps-result-fc278e4e",
-      "title": "IBPS Clerk Prelims Result 2026 OUT @ibps.in; Get Direct Link & Mains Exam on Dec 27",
+      "title": "IBPS Clerk Prelims Score Card 2026 (Out): Download Marks PDF at ibps.in - Link Active",
       "category": "Result",
       "kind": "exam",
       "conductingBody": "IBPS",
@@ -402,23 +398,23 @@
       "officialUrl": "https://www.ibps.in",
       "official_url": "https://www.ibps.in",
       "discoveredOn": [
-        "Shiksha.com",
         "Jagran Josh",
-        "NDTV",
-        "Education Times"
+        "The Times of India",
+        "Hindustan Times",
+        "Adda247"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelims Score Card 2026 (Out): Download Marks PDF at ibps.in - Link Active - Jagran Josh",
+      "googleEvidenceTitle": "IBPS Clerk Prelims Result 2026 released at ibps.in; check result status and download details - The Times of India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 15:57 IST",
+      "checkedAt": "26 Dec 2026, 04:22 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-25T10:27:49Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-25T22:52:16Z",
+      "carried": false
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -432,7 +428,8 @@
       "discoveredOn": [
         "India Today",
         "Telegraph India",
-        "The Times of India"
+        "The Times of India",
+        "FlipItMoney"
       ],
       "googleCrossChecked": true,
       "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
@@ -440,11 +437,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 23:13 IST",
+      "checkedAt": "26 Dec 2026, 04:22 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-25T17:43:40Z",
+      "lastVerifiedAt": "2026-12-25T22:52:16Z",
       "carried": false
     },
     {
@@ -467,11 +464,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "25 Dec 2026, 23:13 IST",
+      "checkedAt": "26 Dec 2026, 04:22 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-25T17:43:40Z",
+      "lastVerifiedAt": "2026-12-25T22:52:16Z",
       "carried": false
     },
     {
