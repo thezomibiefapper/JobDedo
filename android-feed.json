@@ -1,8 +1,60 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T21:58:37Z",
-  "contentHash": "21d002f4925cbc88",
+  "generatedAt": "2026-12-25T02:33:59Z",
+  "contentHash": "d80dc80da3bafd66",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:a300051297ad16",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONARY MEDICINE (T.B. AND CHEST), S-08/117...",
+      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rj8AIVJYBxN7=",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "uppsc",
+      "source_name": "UPPSC (Uttar Pradesh)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:9ec9887a6b4149",
+      "title": "RESULT OF ADVT. NO:-D-5/E-1/2025, PLANNING DEPARTMENT UTTAR PRADESH / JOINT DIRECTOR (EVALUATION), S-02/06...",
+      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+RivHh9oXvtP+=",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "uppsc",
+      "source_name": "UPPSC (Uttar Pradesh)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:9cff3441f69dec",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/31...",
+      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rls+BbDBzicW=",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "uppsc",
+      "source_name": "UPPSC (Uttar Pradesh)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:592619b2805189",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE/PULMONARY MEDICINE (TB AND CHEST), S-08/12...",
+      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+RunOQcqYfW9K=",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "uppsc",
+      "source_name": "UPPSC (Uttar Pradesh)"
+    },
     {
       "item_type": "official_notice",
       "id": "official:ef1a12c06aacd5",
@@ -926,32 +978,6 @@
     },
     {
       "item_type": "official_notice",
-      "id": "official:a300051297ad16",
-      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONARY MEDICINE (T.B. AND CHEST), S-08/117...",
-      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rj8AIVJYBxN7=",
-      "category": "Official Notice",
-      "kind": "result",
-      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
-      "verificationStatus": "OFFICIAL_SOURCE",
-      "published_at": "2026-12-18",
-      "source_id": "uppsc",
-      "source_name": "UPPSC (Uttar Pradesh)"
-    },
-    {
-      "item_type": "official_notice",
-      "id": "official:9ec9887a6b4149",
-      "title": "RESULT OF ADVT. NO:-D-5/E-1/2025, PLANNING DEPARTMENT UTTAR PRADESH / JOINT DIRECTOR (EVALUATION), S-02/06...",
-      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+RivHh9oXvtP+=",
-      "category": "Official Notice",
-      "kind": "result",
-      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
-      "verificationStatus": "OFFICIAL_SOURCE",
-      "published_at": "2026-12-18",
-      "source_id": "uppsc",
-      "source_name": "UPPSC (Uttar Pradesh)"
-    },
-    {
-      "item_type": "official_notice",
       "id": "official:9e7307908b0dae",
       "title": "Opening of the online portal for submission of Online Application Form for UGC-NET June 2025 - reg.",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-opening-of-the-online-portal-for-submission-of-online-application-form-for-ugc-net-june-2025.pdf",
@@ -962,19 +988,6 @@
       "published_at": "2026-12-18",
       "source_id": "ugcnet",
       "source_name": "UGC NET (NTA)"
-    },
-    {
-      "item_type": "official_notice",
-      "id": "official:9cff3441f69dec",
-      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/31...",
-      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rls+BbDBzicW=",
-      "category": "Official Notice",
-      "kind": "result",
-      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
-      "verificationStatus": "OFFICIAL_SOURCE",
-      "published_at": "2026-12-18",
-      "source_id": "uppsc",
-      "source_name": "UPPSC (Uttar Pradesh)"
     },
     {
       "item_type": "official_notice",
@@ -1131,19 +1144,6 @@
       "published_at": "2026-12-18",
       "source_id": "ugcnet",
       "source_name": "UGC NET (NTA)"
-    },
-    {
-      "item_type": "official_notice",
-      "id": "official:592619b2805189",
-      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE/PULMONARY MEDICINE (TB AND CHEST), S-08/12...",
-      "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+RunOQcqYfW9K=",
-      "category": "Official Notice",
-      "kind": "result",
-      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
-      "verificationStatus": "OFFICIAL_SOURCE",
-      "published_at": "2026-12-18",
-      "source_id": "uppsc",
-      "source_name": "UPPSC (Uttar Pradesh)"
     },
     {
       "item_type": "official_notice",
@@ -2438,7 +2438,7 @@
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "job",
       "conductingBody": "AIIMS",
-      "checkedAt": "25 Dec 2026, 03:28 IST",
+      "checkedAt": "25 Dec 2026, 08:03 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2522,7 +2522,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "25 Dec 2026, 03:28 IST",
+      "checkedAt": "25 Dec 2026, 08:03 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2536,7 +2536,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "25 Dec 2026, 03:28 IST",
+      "checkedAt": "25 Dec 2026, 08:03 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
