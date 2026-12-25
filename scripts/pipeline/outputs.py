@@ -151,7 +151,7 @@ def check_gates(new: dict, previous: dict | None, registry_domains: dict[str, se
         if not same_site(n["url"], domains):
             failures.append(f"url: {n['url']} is not on {sorted(domains)}")
         published = n.get("publishedOn")
-        if published and _valid_day(published) and dt.date.fromisoformat(published) > today + dt.timedelta(days=1):
+        if published and _valid_day(published) and dt.date.fromisoformat(published) > today:
             failures.append(f"date: {n['id']} is published in the future ({published})")
     prev_notices = len((previous or {}).get("notices", []))
     if prev_notices >= 20 and not cold_start:

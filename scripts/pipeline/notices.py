@@ -45,6 +45,10 @@ _GENERIC_ANCHOR_RE = re.compile(
 _YEAR_RE = re.compile(r"\b(20\d{2})\b")
 _NOISE_SUFFIX_RE = re.compile(r"\s*[\[(]\s*(?:pdf|new|hot|size)[^\])]*[\])]\s*$|\s*\b(?:new|hot)\s*!*\s*$", re.I)
 _NOISE_PREFIX_RE = re.compile(r"^\s*[\[(]?\s*(?:new|hot)\s*[\])!:\-]*\s+", re.I)
+_LEADING_DATE_PREFIX_RE = re.compile(
+    r"^\s*\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+20\d{2}\s*[-–—:|]?\s*",
+    re.I,
+)
 _TRACKING_PARAMS = {"fbclid", "gclid", "mc_cid", "mc_eid", "igshid", "ref", "ref_src", "source"}
 
 
@@ -57,6 +61,9 @@ def clean_title(raw: str) -> str:
         text = _NOISE_PREFIX_RE.sub("", text)
         if text == before:
             break
+    stripped = _LEADING_DATE_PREFIX_RE.sub("", text).strip(" -–—|:·•")
+    if len(stripped) >= 14:
+        text = stripped
     return text[:220].strip()
 
 

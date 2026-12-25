@@ -94,6 +94,7 @@ const BLOCKED_RSS_NOISE = [
   "yojana", "e-kyc", "pm kisan", "ration card", "scholarship", "pension",
   "ayushman", "ladli", "abua awas", "aadhaar update", "pan card",
   "class 1 admission", "class 6 admission", "class 9 admission", "class 11 admission",
+  "school admission", "kiitee admission", "entrance exam online form",
   "model paper", "bihar board 10th", "bihar board 12th", "bihar board matric",
   "cbse class 10", "cbse class 12", "up board 10th", "up board 12th",
   "latest government jobs on", "all india vacancies open now",
@@ -114,11 +115,19 @@ const BARE_PORTAL_TITLES = new Set([
   "latest notifications",
 ]);
 
+const LEADING_DATE_PREFIX_RE = /^\s*\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+20\d{2}\s*[-–—:|]?\s*/i;
+
+function todayIstIso(date: Date = new Date()): string {
+  const ist = new Date(date.getTime() + 330 * 60 * 1000);
+  return ist.toISOString().slice(0, 10);
+}
+
 function cleanFeedTitle(raw: string, maxLen = 180): string {
   return stripTags(raw, maxLen)
     .replace(MATERIAL_ICON_TOKENS_RE, " ")
     .replace(/\bview examination results\b/gi, " ")
     .replace(/\bview recruitment schedule\b/gi, " ")
+    .replace(LEADING_DATE_PREFIX_RE, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -317,13 +326,21 @@ export function isSafeHttpUrl(raw: string): boolean {
   }
 }
 
-export function parseDateIso(raw: string): string | null {
+export function parseDateIso(raw: string, todayIso: string = todayIstIso()): string | null {
   const clean = stripTags(raw, 80);
   if (!clean) return null;
-  if (/^\d{4}-\d{2}-\d{2}/.test(clean)) return clean.slice(0, 10);
-  const ms = Date.parse(clean);
-  if (Number.isNaN(ms)) return null;
-  return new Date(ms).toISOString().slice(0, 10);
+  let iso: string | null = null;
+  if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
+    iso = clean.slice(0, 10);
+  } else {
+    const ms = Date.parse(clean);
+    if (!Number.isNaN(ms)) {
+      iso = new Date(ms + 330 * 60 * 1000).toISOString().slice(0, 10);
+    }
+  }
+  // Never emit a future publication date (e.g. expiry/"Visible upto" scraped as pubDate).
+  if (iso && iso > todayIso) return null;
+  return iso;
 }
 
 function extractTag(block: string, names: string[]): string {
@@ -347,11 +364,16 @@ export function parseRssItems(source: FeedSource, xml: string, maxItems = 20): A
   const out: AndroidFeedItem[] = [];
   for (const block of blocks) {
     if (out.length >= maxItems) break;
-    const title = cleanFeedTitle(extractTag(block, ["title"]), 180);
+    const rawTitle = cleanFeedTitle(extractTag(block, ["title"]), 180);
+    const rawDesc = stripTags(extractTag(block, ["description", "summary", "content:encoded", "content"]), 240);
+    // UPSC-style RSS feeds put the org name in <title> and the real notice title in <description>.
+    const title = BARE_PORTAL_TITLES.has(rawTitle.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim()) && rawDesc.length >= 12
+      ? cleanFeedTitle(rawDesc, 180)
+      : rawTitle;
     const link = extractLink(block);
     if (title.length < 8 || !isSafeHttpUrl(link)) continue;
     if (isNoiseFeedTitle(title, source.official)) continue;
-    const summary = stripTags(extractTag(block, ["description", "summary", "content:encoded", "content"]), 240);
+    const summary = rawDesc;
     const pubRaw = extractTag(block, ["pubDate", "published", "updated", "dc:date"]);
     const cls = classifyItem(source, title);
     out.push({

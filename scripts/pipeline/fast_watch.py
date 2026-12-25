@@ -106,7 +106,7 @@ def _validate_fast_live(live: dict[str, Any], registry_domains: dict[str, set[st
         published = n.get("publishedOn")
         if published:
             try:
-                if dt.date.fromisoformat(published) > today + dt.timedelta(days=1):
+                if dt.date.fromisoformat(published) > today:
                     problems.append(f"future publishedOn: {n['id']} ({published})")
             except ValueError:
                 problems.append(f"invalid publishedOn: {n['id']} ({published})")

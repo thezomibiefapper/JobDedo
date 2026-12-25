@@ -34,18 +34,20 @@ const HTML_SAMPLE = `
   </main>
 </body></html>`;
 
-test("parseRssItems extracts valid items, classifies family/kind, and blocks non-exam noise", () => {
+test("parseRssItems extracts valid items, classifies family/kind, clamps future pubDates, and blocks noise", () => {
   const officialSrc: FeedSource = { id: "upsc", name: "UPSC", url: "https://upsc.gov.in/rss-feed/", kind: "rss", official: true };
   const aggSrc: FeedSource = { id: "freejobalert", name: "FreeJobAlert", url: "https://www.freejobalert.com/feed/", kind: "rss", official: false };
 
-  const noisyXml = `${RSS_SAMPLE.replace("</channel></rss>", "")}<item><title>Union Public Service Commission</title><link>https://upsc.gov.in/</link></item></channel></rss>`;
+  const noisyXml = `${RSS_SAMPLE.replace("</channel></rss>", "")}<item><title>Union Public Service Commission</title><link>https://upsc.gov.in/notice1</link><description>26 Dec 2099 Combined Medical Services Notification 2027</description><pubDate>Sat, 26 Dec 2099 08:30:00 GMT</pubDate></item></channel></rss>`;
   const offItems = parseRssItems(officialSrc, noisyXml);
-  assert.equal(offItems.length, 1);
+  assert.equal(offItems.length, 2);
   assert.equal(offItems[0].item_type, "official_notice");
   assert.equal(offItems[0].family_id, "upsc-cse");
   assert.equal(offItems[0].kind, "exam");
   assert.equal(offItems[0].verificationStatus, "OFFICIAL_SOURCE");
   assert.equal(offItems[0].published_at, "2026-12-24");
+  assert.equal(offItems[1].title, "Combined Medical Services Notification 2027");
+  assert.equal(offItems[1].published_at, null);
 
   const aggItems = parseRssItems(aggSrc, RSS_SAMPLE);
   assert.equal(aggItems.length, 1);

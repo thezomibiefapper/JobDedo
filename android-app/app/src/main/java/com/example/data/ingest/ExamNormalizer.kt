@@ -729,6 +729,19 @@ object ExamNormalizer {
         "bihar board matric", "matric model paper"
     )
 
+    private val leadingDatePrefixRe = Regex(
+        """^\s*\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+20\d{2}\s*[-–—:|]?\s*""",
+        RegexOption.IGNORE_CASE
+    )
+
+    /**
+     * Strips leading portal expiry/listing date prefixes such as UPPSC's "26 Dec 2026 RESULT OF...".
+     */
+    fun stripLeadingDatePrefix(rawTitle: String): String {
+        val stripped = leadingDatePrefixRe.replace(rawTitle, "").trim()
+        return if (stripped.length >= 10) stripped else rawTitle.trim()
+    }
+
     fun isNoisePortalTitle(rawTitle: String): Boolean {
         val cleaned = materialLigatureNoiseRe.replace(rawTitle, " ")
             .lowercase(Locale.ROOT)

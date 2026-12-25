@@ -244,6 +244,12 @@ def scan_source(src: Source, fetcher: Fetcher, prev: dict | None, now: dt.dateti
     return ScanOutcome(src, status, notices, report)
 
 
+_EXPIRY_DATE_CTX_RE = re.compile(
+    r"(?:visible\s+up\s*to|valid\s+up\s*to|up\s*to|expires?(?:\s+on)?|last\s+date(?:\s+to\s+apply)?|closing(?:\s+date)?|deadline|available\s+till)\s*[:\-]?\s*$",
+    re.I,
+)
+
+
 def _to_notice(src: Source, item: RawItem, now: dt.datetime, today: dt.date, tls_relaxed: bool) -> dict:
     title_dates = [d for d in extract_dates(item.title) if in_window(d, today)][:3]
     published_on = None
@@ -252,11 +258,13 @@ def _to_notice(src: Source, item: RawItem, now: dt.datetime, today: dt.date, tls
     else:
         title_starts = {d.start for d in title_dates}
         for found in extract_dates(item.context):
+            if _EXPIRY_DATE_CTX_RE.search(item.context[:found.position]):
+                continue
             if found.start and found.precision == "day" and found.start not in title_starts and in_window(found, today) \
-                    and found.start <= today + dt.timedelta(days=1):
+                    and found.start <= today:
                 published_on = found.start
                 break
-    if published_on and published_on > today + dt.timedelta(days=1):
+    if published_on and published_on > today:
         published_on = None
     return {
         "id": notice_id(src.id, item.url, item.title, item.link_kind),

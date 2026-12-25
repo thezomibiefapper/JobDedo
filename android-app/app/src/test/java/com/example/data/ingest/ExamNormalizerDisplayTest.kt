@@ -47,4 +47,16 @@ class ExamNormalizerDisplayTest {
         assertEquals("lic-insurance", ExamNormalizer.identifyFamilyAndPaper("United India UIIC AO Mains Result 2026", "rojgarresult").first)
         assertEquals("state-tet", ExamNormalizer.identifyFamilyAndPaper("UP TGT Admit Card 2026 Out", "vacancyjobalert").first)
     }
+
+    @Test
+    fun stripLeadingDatePrefix_removesUppscExpiryDatePrefix() {
+        assertEquals(
+            "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION",
+            ExamNormalizer.stripLeadingDatePrefix("26 Dec 2026 RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION")
+        )
+        assertEquals(
+            "GATE 2027 Paper Schedule",
+            ExamNormalizer.stripLeadingDatePrefix("GATE 2027 Paper Schedule")
+        )
+    }
 }

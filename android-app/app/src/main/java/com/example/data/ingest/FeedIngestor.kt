@@ -123,6 +123,17 @@ class FeedIngestor(private val dao: JobAlertDao) {
             }
         }
         dao.deleteUnverifiedNotificationDates()
+        // Scrub any previously stored future publishedAt or UPPSC-style leading expiry-date title prefixes.
+        val today = IstTime.today()
+        val allNotices = dao.getAllNoticesOnce()
+        for (notice in allNotices) {
+            val cleanedTitle = ExamNormalizer.stripLeadingDatePrefix(notice.title)
+            val parsedPub = notice.publishedAt?.let { runCatching { LocalDate.parse(it.take(10)) }.getOrNull() }
+            val safePub = if (parsedPub != null && parsedPub.isAfter(today)) null else notice.publishedAt
+            if (cleanedTitle != notice.title || safePub != notice.publishedAt) {
+                dao.updateNoticeTitleAndPublishedAt(notice.id, cleanedTitle, safePub)
+            }
+        }
     }
 
     /**
@@ -741,7 +752,7 @@ class FeedIngestor(private val dao: JobAlertDao) {
         candidate: FeedCandidate,
         validFamilies: Set<String>? = null
     ): Boolean {
-        val cleanTitle = ExamNormalizer.cleanText(candidate.title, 180)
+        val cleanTitle = ExamNormalizer.stripLeadingDatePrefix(ExamNormalizer.cleanText(candidate.title, 180))
         if (cleanTitle.length < 6 || candidate.url.isBlank()) return false
         if (ExamNormalizer.isNoisePortalTitle(cleanTitle)) return false
 
@@ -1067,13 +1078,15 @@ class FeedIngestor(private val dao: JobAlertDao) {
     private fun parseFeedDate(raw: String): LocalDate? {
         val trimmed = raw.trim()
         if (trimmed.isEmpty()) return null
-        return runCatching { ZonedDateTime.parse(trimmed, DateTimeFormatter.RFC_1123_DATE_TIME).toLocalDate() }.getOrNull()
+        val parsed = runCatching { ZonedDateTime.parse(trimmed, DateTimeFormatter.RFC_1123_DATE_TIME).toLocalDate() }.getOrNull()
             ?: runCatching { ZonedDateTime.parse(trimmed, DateTimeFormatter.ISO_DATE_TIME).toLocalDate() }.getOrNull()
             ?: runCatching { LocalDate.parse(trimmed.take(10)) }.getOrNull()
             ?: runCatching {
                 val datePart = trimmed.substringBefore(",").trim()
                 LocalDate.parse(datePart, IST_HUMAN_DATE_FMT)
             }.getOrNull()
+        // Never accept a future publication date (e.g. expiry/"Visible upto" misread as release date).
+        return parsed?.takeIf { !it.isAfter(IstTime.today()) }
     }
 
     private fun isShallowPortalUrl(canonicalUrl: String): Boolean = runCatching {

@@ -72,6 +72,20 @@ def test_dates_inside_titles_become_event_dates_not_publish_dates():
     assert n["dates"][0]["start"] == "2026-12-20" and n["dates"][0]["precision"] == "day"
 
 
+def test_visible_upto_expiry_date_never_becomes_published_on():
+    s = src()
+    page = (
+        "<html><body><ul>"
+        "<li><a href='/p/r1.pdf'>16 Dec 2026 RESULT OF ADVT. NO. D-1/E-1/2026 MEDICAL EDUCATION</a> Visible upto : 15/12/2026</li>"
+        "<li><a href='/p/r2.pdf'>16 Dec 2026 RESULT OF ADVT. NO. D-2/E-1/2026 PLANNING DEPT</a> Visible upto : 16/12/2026</li>"
+        "</ul></body></html>"
+    )
+    out = run(s, FakeFetcher({s.url: ok_page(s.url, page)}))
+    assert len(out.notices) == 2
+    assert all(n["publishedOn"] is None for n in out.notices)
+    assert all(not n["title"].startswith("16 Dec 2026") for n in out.notices)
+
+
 def test_relaxed_tls_is_labelled():
     s = src()
     out = run(s, FakeFetcher({s.url: ok_page(s.url, TABLE, tls_relaxed=True)}))

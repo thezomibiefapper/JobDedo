@@ -164,6 +164,12 @@ interface JobAlertDao {
     @Query("SELECT * FROM notices WHERE status = 'reported'")
     suspend fun getReportedNotices(): List<NoticeEntity>
 
+    @Query("SELECT * FROM notices")
+    suspend fun getAllNoticesOnce(): List<NoticeEntity>
+
+    @Query("UPDATE notices SET title = :title, publishedAt = :publishedAt WHERE id = :id")
+    suspend fun updateNoticeTitleAndPublishedAt(id: String, title: String, publishedAt: String?)
+
     @Query("DELETE FROM notices WHERE id IN (:ids)")
     suspend fun deleteNoticesByIds(ids: List<String>)
 
