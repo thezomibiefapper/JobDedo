@@ -1,6 +1,6 @@
 # Google Play Console Submission Guide — JobDedo (`in.jobdedo.app`)
 
-All code, Firebase setup, release signing, original brand artwork, Privacy Policy, and Data Safety alignment are complete. Paste the values below directly into **Google Play Console**.
+All code, Firebase setup, release signing, Privacy Policy, and Data Safety alignment are complete. Paste the values below directly into **Google Play Console**. (Store icon artwork is left untouched for the frontend owner to supply.)
 
 ---
 
@@ -8,7 +8,7 @@ All code, Firebase setup, release signing, original brand artwork, Privacy Polic
 - **Package Name (`applicationId`):** `in.jobdedo.app`
 - **App Name:** `JobDedo`
 - **Signed Release Bundle:** `android-app/app/build/outputs/bundle/release/app-release.aab`
-- **Play Store App Icon (512×512 PNG):** `android-app/play-store-assets/icon-512.png`
+- **Play Store App Icon (512×512 PNG):** *(use `website/public/static/img/icon-512.png` or frontend team's approved 512×512 export)*
 - **Category:** Education (or News & Magazines)
 - **Contact Email:** `albertgomez601@gmail.com`
 - **Privacy Policy URL:** `https://jobdedo.pages.dev/#/privacy`
