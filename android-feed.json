@@ -1,8 +1,34 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T22:52:16Z",
-  "contentHash": "4718dba57f0f9057",
+  "generatedAt": "2026-12-26T02:58:26Z",
+  "contentHash": "fc2624052504a225",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:58074a0b451f8e",
+      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONAR.....",
+      "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+Rl+QyhCPiGTx=",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "uppsc",
+      "source_name": "UPPSC (Uttar Pradesh)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:3abb1631ecc2fc",
+      "title": "RESULT OF ADVT. NO:-D-5/E-1/2025, PLANNING DEPARTMENT UTTAR PRADESH / JOINT DIRECTOR (EVALUATION), S-02/06...",
+      "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+RtDGhuRgiyAL=",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "uppsc",
+      "source_name": "UPPSC (Uttar Pradesh)"
+    },
     {
       "item_type": "official_notice",
       "id": "official:400002a3b21417",
@@ -1173,19 +1199,6 @@
     },
     {
       "item_type": "official_notice",
-      "id": "official:58074a0b451f8e",
-      "title": "RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / ASSISTANT PROFESSOR TUBERCULOSIS AND RESPIRATORY MEDICINE /PULMONAR.....",
-      "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+Rl+QyhCPiGTx=",
-      "category": "Official Notice",
-      "kind": "result",
-      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
-      "verificationStatus": "OFFICIAL_SOURCE",
-      "published_at": "2026-12-18",
-      "source_id": "uppsc",
-      "source_name": "UPPSC (Uttar Pradesh)"
-    },
-    {
-      "item_type": "official_notice",
       "id": "official:4f30af64639677",
       "title": "CORRIGENDUM NOTICE REGARDING ADVT.NO.D-6/E-1/2025, DIRECTORATE OF UNANI UTTAR PRADESH / CHIKITSA ADHIKARI (UNANI), S-11/30",
       "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagkz0o52o77EYadVpmKbwEUn=",
@@ -1215,19 +1228,6 @@
       "id": "official:3c12fd4dae544e",
       "title": "26 Dec 2026 RESULT OF ADVT. NO:-D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR ANESTHESIOLOGY, S-08/31...",
       "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+RiaMqghqkqTy=",
-      "category": "Official Notice",
-      "kind": "result",
-      "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
-      "verificationStatus": "OFFICIAL_SOURCE",
-      "published_at": "2026-12-18",
-      "source_id": "uppsc",
-      "source_name": "UPPSC (Uttar Pradesh)"
-    },
-    {
-      "item_type": "official_notice",
-      "id": "official:3abb1631ecc2fc",
-      "title": "RESULT OF ADVT. NO:-D-5/E-1/2025, PLANNING DEPARTMENT UTTAR PRADESH / JOINT DIRECTOR (EVALUATION), S-02/06...",
-      "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+RtDGhuRgiyAL=",
       "category": "Official Notice",
       "kind": "result",
       "summary": "Official notice from UPPSC (Uttar Pradesh). Verify directly on the official website.",
@@ -2464,7 +2464,7 @@
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "job",
       "conductingBody": "AIIMS",
-      "checkedAt": "26 Dec 2026, 04:22 IST",
+      "checkedAt": "26 Dec 2026, 08:28 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2548,7 +2548,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "26 Dec 2026, 04:22 IST",
+      "checkedAt": "26 Dec 2026, 08:28 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2562,7 +2562,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "26 Dec 2026, 04:22 IST",
+      "checkedAt": "26 Dec 2026, 08:28 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
