@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T16:22:25Z",
-  "lastCheckedIst": "26 Dec 2026, 21:52 IST",
-  "contentHash": "6e5d884e6c90b9c4",
+  "generatedAt": "2026-12-26T20:52:10Z",
+  "lastCheckedIst": "27 Dec 2026, 02:22 IST",
+  "contentHash": "9e9fdb11f832ceaf",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,10 +21,10 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 18,
-    "newlyVerified": 6,
+    "publishedCount": 19,
+    "newlyVerified": 7,
     "carriedForward": 12,
-    "heldUnverified": 24
+    "heldUnverified": 23
   },
   "boardAudit": {
     "auditedAt": "2026-12-26T16:22:25Z",
@@ -80,11 +80,36 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "summary": "LIC India · Notification (Triple Verified). Verify directly on licindia.in.",
       "firstSeenAt": "2026-12-26T16:22:25Z",
       "published_at": "2026-12-26",
-      "lastVerifiedAt": "2026-12-26T16:22:25Z",
+      "lastVerifiedAt": "2026-12-26T20:52:10Z",
+      "carried": false
+    },
+    {
+      "id": "jkssb-notification-04581bb5",
+      "title": "JKSSB SI Recruitment 2026 Notification Out, 274 Vacancies, Apply Link @jkssb.nic.in",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "JKSSB",
+      "officialDomain": "jkssb.nic.in",
+      "officialUrl": "https://jkssb.nic.in",
+      "official_url": "https://jkssb.nic.in",
+      "discoveredOn": [
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "JKSSB Opens Recruitment for 274 Sub-Inspector Posts - Kashmir Life",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "summary": "JKSSB · Notification (Double Verified). Verify directly on jkssb.nic.in.",
+      "firstSeenAt": "2026-12-26T20:52:10Z",
+      "published_at": "2026-12-27",
+      "lastVerifiedAt": "2026-12-26T20:52:10Z",
       "carried": false
     },
     {
@@ -231,11 +256,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-26T16:22:25Z",
+      "lastVerifiedAt": "2026-12-26T20:52:10Z",
       "carried": false
     },
     {
@@ -310,11 +335,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-26T16:22:25Z",
+      "lastVerifiedAt": "2026-12-26T20:52:10Z",
       "carried": false
     },
     {
@@ -436,11 +461,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-26T16:22:25Z",
+      "lastVerifiedAt": "2026-12-26T20:52:10Z",
       "carried": false
     },
     {
@@ -464,11 +489,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-26T16:22:25Z",
+      "lastVerifiedAt": "2026-12-26T20:52:10Z",
       "carried": false
     },
     {
@@ -491,11 +516,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-26T16:22:25Z",
+      "lastVerifiedAt": "2026-12-26T20:52:10Z",
       "carried": false
     },
     {

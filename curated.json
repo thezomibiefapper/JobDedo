@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T16:22:25Z",
+  "generatedAt": "2026-12-26T20:52:10Z",
   "lastChangeAt": "2026-12-26T16:22:25Z",
   "contentHash": "1ae4f246850b2e09",
   "stats": {
@@ -1361,7 +1361,7 @@
           "notice_id": "da4f0ee6330cc7",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/recruitment_calendar",
-          "seen_at": "2026-12-26T09:54:50Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -1398,7 +1398,7 @@
           "notice_id": "92547399e8e3fa",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/rejection_notice",
-          "seen_at": "2026-12-26T09:54:50Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -1435,7 +1435,7 @@
           "notice_id": "40d352980de91e",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/advertisement",
-          "seen_at": "2026-12-26T09:54:50Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -1464,7 +1464,7 @@
       "status": "verified",
       "official_url": "https://opsc.gov.in/results",
       "pdf_url": null,
-      "last_verified_at": "2026-12-26T09:54:50Z",
+      "last_verified_at": "2026-12-26T20:52:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1472,7 +1472,7 @@
           "notice_id": "13dbf2e809355c",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/results",
-          "seen_at": "2026-12-26T09:54:50Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -1871,7 +1871,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
-      "last_verified_at": "2026-12-26T16:22:25Z",
+      "last_verified_at": "2026-12-26T20:52:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1879,7 +1879,7 @@
           "notice_id": "ed751736cab759",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -1953,7 +1953,7 @@
           "notice_id": "e254bace758807",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202526and27-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -1990,7 +1990,7 @@
           "notice_id": "d7135f2b307dde",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-extension-of-dates-for-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -2397,7 +2397,7 @@
           "notice_id": "9e7307908b0dae",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-opening-of-the-online-portal-for-submission-of-online-application-form-for-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -2582,7 +2582,7 @@
           "notice_id": "8f7f30ae73cac4",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202528-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -2656,7 +2656,7 @@
           "notice_id": "89a30f819ec1bc",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -2833,7 +2833,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
-      "last_verified_at": "2026-12-26T16:22:25Z",
+      "last_verified_at": "2026-12-26T20:52:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2841,7 +2841,7 @@
           "notice_id": "5c0a2977200772",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -2878,7 +2878,7 @@
           "notice_id": "5bdae378aa3d10",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -3100,7 +3100,7 @@
           "notice_id": "2f5cfe705554f5",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -3129,7 +3129,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/AnswerKey_june2025.html",
       "pdf_url": null,
-      "last_verified_at": "2026-12-26T16:22:25Z",
+      "last_verified_at": "2026-12-26T20:52:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3137,7 +3137,7 @@
           "notice_id": "2dc18751aa99e0",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/AnswerKey_june2025.html",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -3240,7 +3240,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
-      "last_verified_at": "2026-12-26T16:22:25Z",
+      "last_verified_at": "2026-12-26T20:52:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3248,7 +3248,7 @@
           "notice_id": "25f4af83ba6e73",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -3277,7 +3277,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
-      "last_verified_at": "2026-12-26T16:22:25Z",
+      "last_verified_at": "2026-12-26T20:52:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3285,7 +3285,7 @@
           "notice_id": "1290cbe859e5f4",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -3359,7 +3359,7 @@
           "notice_id": "0fa5638492df8f",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],
@@ -3425,7 +3425,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
-      "last_verified_at": "2026-12-26T16:22:25Z",
+      "last_verified_at": "2026-12-26T20:52:10Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3433,7 +3433,7 @@
           "notice_id": "0313779b8abbe2",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
-          "seen_at": "2026-12-26T16:22:25Z"
+          "seen_at": "2026-12-26T20:52:10Z"
         }
       ],
       "revisions": [],

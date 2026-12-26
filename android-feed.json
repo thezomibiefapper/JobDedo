@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T16:22:25Z",
-  "contentHash": "7737a6e9988b2ac9",
+  "generatedAt": "2026-12-26T20:52:10Z",
+  "contentHash": "e76d87c1ba6a36da",
   "items": [
     {
       "item_type": "official_notice",
@@ -2520,7 +2520,21 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "LIC India",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
+      "id": "news:jkssb-notification-04581bb5",
+      "title": "JKSSB SI Recruitment 2026 Notification Out, 274 Vacancies, Apply Link @jkssb.nic.in",
+      "official_url": "https://jkssb.nic.in",
+      "category": "Notification",
+      "summary": "JKSSB · Notification (Double Verified). Verify directly on jkssb.nic.in.",
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "kind": "job",
+      "conductingBody": "JKSSB",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2549,20 +2563,6 @@
       "kind": "job",
       "conductingBody": "IBPS",
       "checkedAt": "24 Dec 2026, 14:19 IST",
-      "googleCrossChecked": true,
-      "officialPortalLive": true
-    },
-    {
-      "item_type": "verified_news",
-      "id": "news:jkssb-notification-04511b98",
-      "title": "JKSSB Warder Recruitment 2026-27 Notification Out For 288 Vacancies, Apply Online From 22nd January",
-      "official_url": "https://jkssb.nic.in",
-      "category": "Notification",
-      "summary": "JKSSB · Notification (Double Verified). Verify directly on jkssb.nic.in.",
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "kind": "job",
-      "conductingBody": "JKSSB",
-      "checkedAt": "24 Dec 2026, 21:59 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2618,7 +2618,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2632,7 +2632,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "checkedAt": "27 Dec 2026, 02:22 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
