@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T02:58:26Z",
-  "lastCheckedIst": "26 Dec 2026, 08:28 IST",
+  "generatedAt": "2026-12-26T09:54:50Z",
+  "lastCheckedIst": "26 Dec 2026, 15:24 IST",
   "contentHash": "f362ec3a57b3c1e1",
-  "preservedPreviousFeed": false,
+  "preservedPreviousFeed": true,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
   "discoveryHealth": {
     "SSC Official API": false,
     "UPSC Official RSS": false,
-    "Google News India RSS": true,
+    "Google News India RSS": false,
     "Adda247": false,
     "Testbook": false,
     "Testbook News RSS": true,
@@ -20,18 +20,18 @@
     "VacancyJobAlert (Jobs & Offline Forms) RSS": true
   },
   "verificationStats": {
-    "candidatesEvaluated": 30,
+    "candidatesEvaluated": 10,
     "publishedCount": 17,
-    "newlyVerified": 3,
-    "carriedForward": 14,
-    "heldUnverified": 27
+    "newlyVerified": 0,
+    "carriedForward": 17,
+    "heldUnverified": 10
   },
   "boardAudit": {
-    "auditedAt": "2026-12-26T02:58:26Z",
+    "auditedAt": "2026-12-26T09:54:50Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 2,
+    "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 23,
+    "androidCatalogUrlsLive": 24,
     "tlsWarningCount": 1,
     "failedUrls": [
       {
@@ -40,19 +40,14 @@
         "error": "HTTP 403"
       },
       {
-        "url": "https://www.ibps.in/",
-        "status": null,
-        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
-      },
-      {
         "url": "https://sbi.bank.in/web/careers/current-openings",
         "status": 404,
         "error": "HTTP 404"
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -64,7 +59,8 @@
   "warnings": [
     "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
     "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
+    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403",
+    "No story passed strict verification this run; showing previously verified stories."
   ],
   "items": [
     {
@@ -90,7 +86,7 @@
       "firstSeenAt": "2026-12-24T16:29:16Z",
       "published_at": "2026-12-24",
       "lastVerifiedAt": "2026-12-26T02:58:26Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-notification-acc43699",
@@ -451,7 +447,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-26T02:58:26Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "uppsc-result-ca028bd8",
@@ -478,7 +474,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-26T02:58:26Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-befa0465",
