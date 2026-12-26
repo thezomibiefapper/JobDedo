@@ -1,8 +1,64 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T09:54:50Z",
-  "contentHash": "fc2624052504a225",
+  "generatedAt": "2026-12-26T16:22:25Z",
+  "contentHash": "7737a6e9988b2ac9",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:f5e2f28593cc1b",
+      "title": "List of shortlisted candidates for document verification – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 Dated 29.10.2026) - ONGC Bokaro",
+      "official_url": "https://ongcindia.com/documents/77751/2660534/bokaro261226.pdf/ef180c36-ddbc-bb74-d9a2-f06a95403035",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers",
+      "advt_no": "ONGC/APPR/1/2026"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:ccd609809f2ae9",
+      "title": "List of shortlisted candidates for Apprenticeship Training – NAPS (Advt. No. ONGC/APPR/1/2026 Dated: 29.11.2026) - ONGC Uran Plant",
+      "official_url": "https://ongcindia.com/documents/77751/2660534/uran261226.pdf/0ae4d555-e6d2-5565-c113-794034ea5374",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers",
+      "advt_no": "ONGC/APPR/1/2026"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:65c86813d983b1",
+      "title": "Corrigendum regarding vacancies for Northern Region-Dehradun work centre for Apprenticeship engagement",
+      "official_url": "https://ongcindia.com/documents/77751/2660534/Apprentics261226.pdf/3188bfbd-920b-c0d8-f25e-e1b8e365843d",
+      "category": "Official Notice",
+      "kind": "corrigendum",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers",
+      "advt_no": "ONGC/APPR/1/2026"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:04367aee912a78",
+      "title": "List of shortlisted candidates for document verification – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 dated 29.10.2026) - ONGC Jorhat",
+      "official_url": "https://ongcindia.com/documents/77751/2660534/jorhat261226.pdf/29c0c59f-f070-2cf9-06de-4f7e6b9f98bd",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-26",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers",
+      "advt_no": "ONGC/APPR/1/2026"
+    },
     {
       "item_type": "official_notice",
       "id": "official:58074a0b451f8e",
@@ -2456,6 +2512,20 @@
     },
     {
       "item_type": "verified_news",
+      "id": "news:lic-india-notification-71b06964",
+      "title": "LIC HFL Junior Assistant Notification 2026 Out, 16 Vacancies, Apply Online Link @lichousing.com",
+      "official_url": "https://licindia.in/careers",
+      "category": "Notification",
+      "summary": "LIC India · Notification (Triple Verified). Verify directly on licindia.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "job",
+      "conductingBody": "LIC India",
+      "checkedAt": "26 Dec 2026, 21:52 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
       "id": "news:aiims-notification-5929df2d",
       "title": "AIIMS Awantipora Senior Resident Recruitment 2026 - Apply Online for 31 Posts | Last Date 25-12-2026",
       "official_url": "https://www.aiimsexams.ac.in",
@@ -2548,7 +2618,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "26 Dec 2026, 08:28 IST",
+      "checkedAt": "26 Dec 2026, 21:52 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2562,7 +2632,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "26 Dec 2026, 08:28 IST",
+      "checkedAt": "26 Dec 2026, 21:52 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
