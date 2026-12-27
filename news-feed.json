@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T19:45:04Z",
-  "lastCheckedIst": "28 Dec 2026, 01:15 IST",
-  "contentHash": "4c66e1e2154673a7",
+  "generatedAt": "2026-12-27T23:50:32Z",
+  "lastCheckedIst": "28 Dec 2026, 05:20 IST",
+  "contentHash": "747e1ce117c93836",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -22,22 +22,27 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 20,
-    "newlyVerified": 2,
-    "carriedForward": 18,
-    "heldUnverified": 28
+    "newlyVerified": 5,
+    "carriedForward": 15,
+    "heldUnverified": 25
   },
   "boardAudit": {
-    "auditedAt": "2026-12-27T14:33:09Z",
+    "auditedAt": "2026-12-27T23:50:32Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 3,
+    "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 24,
+    "androidCatalogUrlsLive": 23,
     "tlsWarningCount": 1,
     "failedUrls": [
       {
         "url": "https://ugcnet.nta.nic.in/",
         "status": 403,
         "error": "HTTP 403"
+      },
+      {
+        "url": "https://www.ibps.in/",
+        "status": null,
+        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
       },
       {
         "url": "https://sbi.bank.in/web/careers/current-openings",
@@ -281,12 +286,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 20:03 IST",
+      "checkedAt": "28 Dec 2026, 05:20 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-27T14:33:09Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-27T23:50:32Z",
+      "carried": false
     },
     {
       "id": "sidbi-admit-card-5ea5f33b",
@@ -360,12 +365,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 20:03 IST",
+      "checkedAt": "28 Dec 2026, 05:20 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-27T14:33:09Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-27T23:50:32Z",
+      "carried": false
     },
     {
       "id": "ibps-admit-card-594bc237",
@@ -468,32 +473,6 @@
       "carried": true
     },
     {
-      "id": "ibps-result-fc278e4e",
-      "title": "IBPS Clerk Prelims Cut Off 2026 Out: Check State-Wise and Category-Wise Cut Off Marks",
-      "category": "Result",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Jagran Josh",
-        "The Times of India"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelims Result 2026 released at ibps.in; check result status and download details - The Times of India",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 20:03 IST",
-      "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-18T16:06:19Z",
-      "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T14:33:09Z",
-      "carried": true
-    },
-    {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
       "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
       "category": "Result",
@@ -514,11 +493,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 01:15 IST",
+      "checkedAt": "28 Dec 2026, 05:20 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T19:45:04Z",
+      "lastVerifiedAt": "2026-12-27T23:50:32Z",
       "carried": false
     },
     {
@@ -542,11 +521,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 01:15 IST",
+      "checkedAt": "28 Dec 2026, 05:20 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T19:45:04Z",
+      "lastVerifiedAt": "2026-12-27T23:50:32Z",
       "carried": false
     },
     {
@@ -573,6 +552,31 @@
       "published_at": "2026-12-19",
       "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": true
+    },
+    {
+      "id": "ibps-result-fc278e4e",
+      "title": "IBPS Clerk Prelims Cut Off 2026 Out: Check State-Wise and Category-Wise Cut Off Marks",
+      "category": "Result",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Jagran Josh"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Cut Off 2026 Out, Check State-Wise and Category-Wise Prelims Cut Off - Adda247",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "28 Dec 2026, 05:20 IST",
+      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-18T16:06:19Z",
+      "published_at": "2026-12-18",
+      "lastVerifiedAt": "2026-12-27T23:50:32Z",
+      "carried": false
     }
   ]
 }

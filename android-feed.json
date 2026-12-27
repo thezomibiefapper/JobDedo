@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T19:45:04Z",
+  "generatedAt": "2026-12-27T23:50:32Z",
   "contentHash": "b7da9a1f41fdef17",
   "items": [
     {
@@ -2645,7 +2645,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "28 Dec 2026, 01:15 IST",
+      "checkedAt": "28 Dec 2026, 05:20 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2659,7 +2659,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "UPPSC",
-      "checkedAt": "28 Dec 2026, 01:15 IST",
+      "checkedAt": "28 Dec 2026, 05:20 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     }
