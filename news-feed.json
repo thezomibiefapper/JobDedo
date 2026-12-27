@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T14:33:09Z",
-  "lastCheckedIst": "27 Dec 2026, 20:03 IST",
+  "generatedAt": "2026-12-27T19:45:04Z",
+  "lastCheckedIst": "28 Dec 2026, 01:15 IST",
   "contentHash": "4c66e1e2154673a7",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -22,9 +22,9 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 20,
-    "newlyVerified": 6,
-    "carriedForward": 14,
-    "heldUnverified": 24
+    "newlyVerified": 2,
+    "carriedForward": 18,
+    "heldUnverified": 28
   },
   "boardAudit": {
     "auditedAt": "2026-12-27T14:33:09Z",
@@ -85,7 +85,7 @@
       "firstSeenAt": "2026-12-27T14:33:09Z",
       "published_at": "2026-12-27",
       "lastVerifiedAt": "2026-12-27T14:33:09Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "lic-india-notification-71b06964",
@@ -286,7 +286,7 @@
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-27T14:33:09Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "sidbi-admit-card-5ea5f33b",
@@ -365,7 +365,7 @@
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-27T14:33:09Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-admit-card-594bc237",
@@ -491,7 +491,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-27T14:33:09Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -514,11 +514,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 20:03 IST",
+      "checkedAt": "28 Dec 2026, 01:15 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T14:33:09Z",
+      "lastVerifiedAt": "2026-12-27T19:45:04Z",
       "carried": false
     },
     {
@@ -532,21 +532,21 @@
       "official_url": "https://uppsc.up.nic.in",
       "discoveredOn": [
         "The Indian Express",
-        "Telegraph India",
         "LawChakra",
+        "Telegraph India",
         "News18"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "UPPSC PCS Prelims 2026: Check Allahabad HC’s Order on Result Release Amid Recruitment Row - Telegraph India",
+      "googleEvidenceTitle": "Allahabad HC Bars UPPSC PCS 2026 Prelims Result, Recalls Assurance Order - LawChakra",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 20:03 IST",
+      "checkedAt": "28 Dec 2026, 01:15 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T14:33:09Z",
+      "lastVerifiedAt": "2026-12-27T19:45:04Z",
       "carried": false
     },
     {
