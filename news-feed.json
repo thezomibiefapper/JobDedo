@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T20:52:10Z",
-  "lastCheckedIst": "27 Dec 2026, 02:22 IST",
+  "generatedAt": "2026-12-27T00:45:12Z",
+  "lastCheckedIst": "27 Dec 2026, 06:15 IST",
   "contentHash": "9e9fdb11f832ceaf",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -27,7 +27,7 @@
     "heldUnverified": 23
   },
   "boardAudit": {
-    "auditedAt": "2026-12-26T16:22:25Z",
+    "auditedAt": "2026-12-27T00:45:12Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -46,8 +46,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -80,11 +80,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "checkedAt": "27 Dec 2026, 06:15 IST",
       "summary": "LIC India · Notification (Triple Verified). Verify directly on licindia.in.",
       "firstSeenAt": "2026-12-26T16:22:25Z",
       "published_at": "2026-12-26",
-      "lastVerifiedAt": "2026-12-26T20:52:10Z",
+      "lastVerifiedAt": "2026-12-27T00:45:12Z",
       "carried": false
     },
     {
@@ -105,11 +105,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": true,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "checkedAt": "27 Dec 2026, 06:15 IST",
       "summary": "JKSSB · Notification (Double Verified). Verify directly on jkssb.nic.in.",
       "firstSeenAt": "2026-12-26T20:52:10Z",
       "published_at": "2026-12-27",
-      "lastVerifiedAt": "2026-12-26T20:52:10Z",
+      "lastVerifiedAt": "2026-12-27T00:45:12Z",
       "carried": false
     },
     {
@@ -256,11 +256,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "checkedAt": "27 Dec 2026, 06:15 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-26T20:52:10Z",
+      "lastVerifiedAt": "2026-12-27T00:45:12Z",
       "carried": false
     },
     {
@@ -335,11 +335,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "checkedAt": "27 Dec 2026, 06:15 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-26T20:52:10Z",
+      "lastVerifiedAt": "2026-12-27T00:45:12Z",
       "carried": false
     },
     {
@@ -461,11 +461,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "checkedAt": "27 Dec 2026, 06:15 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-26T20:52:10Z",
+      "lastVerifiedAt": "2026-12-27T00:45:12Z",
       "carried": false
     },
     {
@@ -489,11 +489,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "checkedAt": "27 Dec 2026, 06:15 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-26T20:52:10Z",
+      "lastVerifiedAt": "2026-12-27T00:45:12Z",
       "carried": false
     },
     {
@@ -508,7 +508,8 @@
       "discoveredOn": [
         "The Indian Express",
         "LawChakra",
-        "Telegraph India"
+        "Telegraph India",
+        "News18"
       ],
       "googleCrossChecked": true,
       "googleEvidenceTitle": "Allahabad HC Bars UPPSC PCS 2026 Prelims Result, Recalls Assurance Order - LawChakra",
@@ -516,11 +517,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 02:22 IST",
+      "checkedAt": "27 Dec 2026, 06:15 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-26T20:52:10Z",
+      "lastVerifiedAt": "2026-12-27T00:45:12Z",
       "carried": false
     },
     {
