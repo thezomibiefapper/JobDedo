@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T07:11:56Z",
-  "lastCheckedIst": "27 Dec 2026, 12:41 IST",
-  "contentHash": "9e9fdb11f832ceaf",
+  "generatedAt": "2026-12-27T14:33:09Z",
+  "lastCheckedIst": "27 Dec 2026, 20:03 IST",
+  "contentHash": "4c66e1e2154673a7",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,13 +21,13 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 19,
+    "publishedCount": 20,
     "newlyVerified": 6,
-    "carriedForward": 13,
+    "carriedForward": 14,
     "heldUnverified": 24
   },
   "boardAudit": {
-    "auditedAt": "2026-12-27T07:11:56Z",
+    "auditedAt": "2026-12-27T14:33:09Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -62,6 +62,31 @@
     "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
   ],
   "items": [
+    {
+      "id": "isro-answer-key-22e96fe3",
+      "title": "ISRO Scientist Engineer Final Answer Key 2026 Out, Check Selected Candidates Lists PDF Here",
+      "category": "Answer Key",
+      "kind": "exam",
+      "conductingBody": "ISRO",
+      "officialDomain": "isro.gov.in",
+      "officialUrl": "https://www.isro.gov.in/Careers.html",
+      "official_url": "https://www.isro.gov.in/Careers.html",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "ISRO Scientist Engineer Final Answer Key 2026 OUT: Download Revised Response Sheet PDF at isro.gov.in - Jagran Josh",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "27 Dec 2026, 20:03 IST",
+      "summary": "ISRO · Answer Key (Triple Verified). Verify directly on isro.gov.in.",
+      "firstSeenAt": "2026-12-27T14:33:09Z",
+      "published_at": "2026-12-27",
+      "lastVerifiedAt": "2026-12-27T14:33:09Z",
+      "carried": false
+    },
     {
       "id": "lic-india-notification-71b06964",
       "title": "LIC HFL Junior Assistant Notification 2026 Out, 16 Vacancies, Apply Online Link @lichousing.com",
@@ -110,7 +135,7 @@
       "firstSeenAt": "2026-12-26T20:52:10Z",
       "published_at": "2026-12-27",
       "lastVerifiedAt": "2026-12-27T07:11:56Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "aiims-notification-5929df2d",
@@ -256,11 +281,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 12:41 IST",
+      "checkedAt": "27 Dec 2026, 20:03 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-27T07:11:56Z",
+      "lastVerifiedAt": "2026-12-27T14:33:09Z",
       "carried": false
     },
     {
@@ -335,11 +360,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 12:41 IST",
+      "checkedAt": "27 Dec 2026, 20:03 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-27T07:11:56Z",
+      "lastVerifiedAt": "2026-12-27T14:33:09Z",
       "carried": false
     },
     {
@@ -461,11 +486,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 12:41 IST",
+      "checkedAt": "27 Dec 2026, 20:03 IST",
       "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T07:11:56Z",
+      "lastVerifiedAt": "2026-12-27T14:33:09Z",
       "carried": false
     },
     {
@@ -489,11 +514,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 12:41 IST",
+      "checkedAt": "27 Dec 2026, 20:03 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T07:11:56Z",
+      "lastVerifiedAt": "2026-12-27T14:33:09Z",
       "carried": false
     },
     {
@@ -507,21 +532,21 @@
       "official_url": "https://uppsc.up.nic.in",
       "discoveredOn": [
         "The Indian Express",
-        "LawChakra",
         "Telegraph India",
+        "LawChakra",
         "News18"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "Allahabad HC Bars UPPSC PCS 2026 Prelims Result, Recalls Assurance Order - LawChakra",
+      "googleEvidenceTitle": "UPPSC PCS Prelims 2026: Check Allahabad HC’s Order on Result Release Amid Recruitment Row - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 12:41 IST",
+      "checkedAt": "27 Dec 2026, 20:03 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T07:11:56Z",
+      "lastVerifiedAt": "2026-12-27T14:33:09Z",
       "carried": false
     },
     {
