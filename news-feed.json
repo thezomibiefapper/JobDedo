@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T23:50:32Z",
-  "lastCheckedIst": "28 Dec 2026, 05:20 IST",
+  "generatedAt": "2026-12-28T06:25:30Z",
+  "lastCheckedIst": "28 Dec 2026, 11:55 IST",
   "contentHash": "747e1ce117c93836",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -22,27 +22,22 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 20,
-    "newlyVerified": 5,
-    "carriedForward": 15,
-    "heldUnverified": 25
+    "newlyVerified": 6,
+    "carriedForward": 14,
+    "heldUnverified": 24
   },
   "boardAudit": {
-    "auditedAt": "2026-12-27T23:50:32Z",
+    "auditedAt": "2026-12-28T06:25:30Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 2,
+    "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 23,
+    "androidCatalogUrlsLive": 24,
     "tlsWarningCount": 1,
     "failedUrls": [
       {
         "url": "https://ugcnet.nta.nic.in/",
         "status": 403,
         "error": "HTTP 403"
-      },
-      {
-        "url": "https://www.ibps.in/",
-        "status": null,
-        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
       },
       {
         "url": "https://sbi.bank.in/web/careers/current-openings",
@@ -85,12 +80,12 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "27 Dec 2026, 20:03 IST",
+      "checkedAt": "28 Dec 2026, 11:55 IST",
       "summary": "ISRO · Answer Key (Triple Verified). Verify directly on isro.gov.in.",
       "firstSeenAt": "2026-12-27T14:33:09Z",
       "published_at": "2026-12-27",
-      "lastVerifiedAt": "2026-12-27T14:33:09Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-28T06:25:30Z",
+      "carried": false
     },
     {
       "id": "lic-india-notification-71b06964",
@@ -286,11 +281,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 05:20 IST",
+      "checkedAt": "28 Dec 2026, 11:55 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-27T23:50:32Z",
+      "lastVerifiedAt": "2026-12-28T06:25:30Z",
       "carried": false
     },
     {
@@ -346,7 +341,7 @@
     },
     {
       "id": "ibps-admit-card-89ff8aa3",
-      "title": "IBPS Clerk Mains Admit Card 2026 Out, Download Call Letter Link for 27 Dec Exam",
+      "title": "IBPS Clerk Mains Admit Card 2026 Released for December 27 Exam; Download Link Here",
       "category": "Admit Card",
       "kind": "exam",
       "conductingBody": "IBPS",
@@ -354,22 +349,21 @@
       "officialUrl": "https://www.ibps.in",
       "official_url": "https://www.ibps.in",
       "discoveredOn": [
-        "Adda247",
         "Telegraph India",
         "Jagran Josh",
         "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Mains Admit Card 2026 Released for December 27 Exam; Download Link Here - Telegraph India",
+      "googleEvidenceTitle": "(OUT) IBPS Clerk Mains Admit Card 2026 at ibps.in: Download CRP CSA-XVI Call Letter PDF - Link Active - Jagran Josh",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 05:20 IST",
+      "checkedAt": "28 Dec 2026, 11:55 IST",
       "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-27T23:50:32Z",
+      "lastVerifiedAt": "2026-12-28T06:25:30Z",
       "carried": false
     },
     {
@@ -493,11 +487,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 05:20 IST",
+      "checkedAt": "28 Dec 2026, 11:55 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T23:50:32Z",
+      "lastVerifiedAt": "2026-12-28T06:25:30Z",
       "carried": false
     },
     {
@@ -521,11 +515,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 05:20 IST",
+      "checkedAt": "28 Dec 2026, 11:55 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T23:50:32Z",
+      "lastVerifiedAt": "2026-12-28T06:25:30Z",
       "carried": false
     },
     {
@@ -571,11 +565,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 05:20 IST",
+      "checkedAt": "28 Dec 2026, 11:55 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-27T23:50:32Z",
+      "lastVerifiedAt": "2026-12-28T06:25:30Z",
       "carried": false
     }
   ]
