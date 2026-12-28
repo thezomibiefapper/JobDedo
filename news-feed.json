@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T06:25:30Z",
-  "lastCheckedIst": "28 Dec 2026, 11:55 IST",
-  "contentHash": "747e1ce117c93836",
+  "generatedAt": "2026-12-28T17:46:03Z",
+  "lastCheckedIst": "28 Dec 2026, 23:16 IST",
+  "contentHash": "93e09aba3793427f",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,23 +21,28 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 20,
-    "newlyVerified": 6,
+    "publishedCount": 22,
+    "newlyVerified": 8,
     "carriedForward": 14,
-    "heldUnverified": 24
+    "heldUnverified": 22
   },
   "boardAudit": {
-    "auditedAt": "2026-12-28T06:25:30Z",
+    "auditedAt": "2026-12-28T17:46:03Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 3,
+    "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 24,
-    "tlsWarningCount": 1,
+    "androidCatalogUrlsLive": 23,
+    "tlsWarningCount": 0,
     "failedUrls": [
       {
         "url": "https://ugcnet.nta.nic.in/",
         "status": 403,
         "error": "HTTP 403"
+      },
+      {
+        "url": "https://www.ibps.in/",
+        "status": null,
+        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
       },
       {
         "url": "https://sbi.bank.in/web/careers/current-openings",
@@ -63,6 +68,56 @@
   ],
   "items": [
     {
+      "id": "isro-admit-card-8178306c",
+      "title": "ISRO URSC Admit Card 2026 Out, Download Hall Ticket For 61 Technician-B & Driver Posts",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "ISRO",
+      "officialDomain": "isro.gov.in",
+      "officialUrl": "https://www.isro.gov.in/Careers.html",
+      "official_url": "https://www.isro.gov.in/Careers.html",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "ISRO URSC Technician-B, Driver & SCD Admit Card 2026 Out - Download Hall Ticket at isro.gov.in - FreeJobAlert.Com",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "28 Dec 2026, 23:16 IST",
+      "summary": "ISRO · Admit Card (Triple Verified). Verify directly on isro.gov.in.",
+      "firstSeenAt": "2026-12-28T17:46:03Z",
+      "published_at": "2026-12-28",
+      "lastVerifiedAt": "2026-12-28T17:46:03Z",
+      "carried": false
+    },
+    {
+      "id": "jkssb-notification-ee047a1a",
+      "title": "JKSSB Junior Engineer Civil Recruitment 2026 - Apply Online for 458 Posts | Last Date 29-12-2026",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "JKSSB",
+      "officialDomain": "jkssb.nic.in",
+      "officialUrl": "https://jkssb.nic.in",
+      "official_url": "https://jkssb.nic.in",
+      "discoveredOn": [
+        "IndGovtJobs"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "JKSSB JE Recruitment 2026: Apply Online Begins for 458 Civil Posts; Check Eligibility & Direct Link Here - Jagran Josh",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": true,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "28 Dec 2026, 23:16 IST",
+      "summary": "JKSSB · Notification (Double Verified). Verify directly on jkssb.nic.in.",
+      "firstSeenAt": "2026-12-28T17:46:03Z",
+      "published_at": "2026-12-28",
+      "lastVerifiedAt": "2026-12-28T17:46:03Z",
+      "carried": false
+    },
+    {
       "id": "isro-answer-key-22e96fe3",
       "title": "ISRO Scientist Engineer Final Answer Key 2026 Out, Check Selected Candidates Lists PDF Here",
       "category": "Answer Key",
@@ -85,7 +140,7 @@
       "firstSeenAt": "2026-12-27T14:33:09Z",
       "published_at": "2026-12-27",
       "lastVerifiedAt": "2026-12-28T06:25:30Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "lic-india-notification-71b06964",
@@ -263,32 +318,6 @@
       "carried": true
     },
     {
-      "id": "ibps-admit-card-860719a5",
-      "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Shiksha.com",
-        "NDTV"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Main Admit Card 2026 Out: Check Examination Scheme, Steps To Access - NDTV",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 11:55 IST",
-      "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-20T14:31:13Z",
-      "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-28T06:25:30Z",
-      "carried": false
-    },
-    {
       "id": "sidbi-admit-card-5ea5f33b",
       "title": "SIDBI Grade A and B Admit Card 2026 Out @sidbi.in for Phase 1 and 2, Download Call Letter",
       "category": "Admit Card",
@@ -313,6 +342,31 @@
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-20T01:55:14Z",
       "carried": true
+    },
+    {
+      "id": "ibps-admit-card-860719a5",
+      "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Shiksha.com"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Mains Admit Card 2026 Out, Download Call Letter Link for 27 Dec Exam - Adda247",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "28 Dec 2026, 23:16 IST",
+      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-20T14:31:13Z",
+      "published_at": "2026-12-20",
+      "lastVerifiedAt": "2026-12-28T17:46:03Z",
+      "carried": false
     },
     {
       "id": "ibps-result-2de87019",
@@ -340,33 +394,6 @@
       "carried": true
     },
     {
-      "id": "ibps-admit-card-89ff8aa3",
-      "title": "IBPS Clerk Mains Admit Card 2026 Released for December 27 Exam; Download Link Here",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Telegraph India",
-        "Jagran Josh",
-        "The Times of India"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "(OUT) IBPS Clerk Mains Admit Card 2026 at ibps.in: Download CRP CSA-XVI Call Letter PDF - Link Active - Jagran Josh",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 11:55 IST",
-      "summary": "IBPS · Admit Card (Triple Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-19T20:38:04Z",
-      "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-28T06:25:30Z",
-      "carried": false
-    },
-    {
       "id": "ibps-admit-card-594bc237",
       "title": "IBPS SO Interview Admit Card 2026 OUT: Direct Link to Download Call Letter PDF at ibps.in",
       "category": "Admit Card",
@@ -390,6 +417,31 @@
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": true
+    },
+    {
+      "id": "ibps-admit-card-89ff8aa3",
+      "title": "IBPS Clerk Mains Admit Card 2026 Released for December 27 Exam; Download Link Here",
+      "category": "Admit Card",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Telegraph India"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "(OUT) IBPS Clerk Mains Admit Card 2026 at ibps.in: Download CRP CSA-XVI Call Letter PDF - Link Active - Jagran Josh",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "28 Dec 2026, 23:16 IST",
+      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-19T20:38:04Z",
+      "published_at": "2026-12-20",
+      "lastVerifiedAt": "2026-12-28T17:46:03Z",
+      "carried": false
     },
     {
       "id": "cbse-ctet-admit-card-26d926cd",
@@ -418,7 +470,7 @@
     },
     {
       "id": "dsssb-notification-0fdc25ec",
-      "title": "DSSSB MTS Recruitment 2026: Last Date To Apply for 1075 Posts, Check Direct Link Here",
+      "title": "DSSSB MTS Exam Date 2026, Check Notification, Exam Schedule and Important Dates for 1,075 Posts",
       "category": "Notification",
       "kind": "job",
       "conductingBody": "DSSSB",
@@ -426,20 +478,20 @@
       "officialUrl": "https://dsssb.delhi.gov.in",
       "official_url": "https://dsssb.delhi.gov.in",
       "discoveredOn": [
-        "Jagran Josh"
+        "Adda247"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "DSSSB MTS Recruitment 2026, Apply Online Ends on 11 December for 1075 Posts - Career Power",
+      "googleEvidenceTitle": "DSSSB MTS Notification 2026, Apply Online for 1,075 Posts (Advt. 06/2026) - PW",
       "officialPortalLive": true,
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "24 Dec 2026, 14:19 IST",
+      "checkedAt": "28 Dec 2026, 23:16 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-24T08:49:51Z",
-      "carried": true
+      "lastVerifiedAt": "2026-12-28T17:46:03Z",
+      "carried": false
     },
     {
       "id": "ibps-result-fa0a106c",
@@ -487,11 +539,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 11:55 IST",
+      "checkedAt": "28 Dec 2026, 23:16 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-28T06:25:30Z",
+      "lastVerifiedAt": "2026-12-28T17:46:03Z",
       "carried": false
     },
     {
@@ -505,21 +557,20 @@
       "official_url": "https://uppsc.up.nic.in",
       "discoveredOn": [
         "The Indian Express",
-        "LawChakra",
         "Telegraph India",
         "News18"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "Allahabad HC Bars UPPSC PCS 2026 Prelims Result, Recalls Assurance Order - LawChakra",
+      "googleEvidenceTitle": "UPPSC PCS Prelims 2026: Check Allahabad HC’s Order on Result Release Amid Recruitment Row - Telegraph India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 11:55 IST",
+      "checkedAt": "28 Dec 2026, 23:16 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-28T06:25:30Z",
+      "lastVerifiedAt": "2026-12-28T17:46:03Z",
       "carried": false
     },
     {
@@ -565,11 +616,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 11:55 IST",
+      "checkedAt": "28 Dec 2026, 23:16 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-28T06:25:30Z",
+      "lastVerifiedAt": "2026-12-28T17:46:03Z",
       "carried": false
     }
   ]
