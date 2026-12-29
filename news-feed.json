@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T01:52:26Z",
-  "lastCheckedIst": "29 Dec 2026, 07:22 IST",
+  "generatedAt": "2026-12-29T09:31:26Z",
+  "lastCheckedIst": "29 Dec 2026, 15:01 IST",
   "contentHash": "473fb5d3ba74fbfa",
-  "preservedPreviousFeed": false,
+  "preservedPreviousFeed": true,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
   "discoveryHealth": {
     "SSC Official API": false,
     "UPSC Official RSS": false,
-    "Google News India RSS": true,
+    "Google News India RSS": false,
     "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
@@ -22,9 +22,9 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 23,
-    "newlyVerified": 5,
-    "carriedForward": 18,
-    "heldUnverified": 25
+    "newlyVerified": 0,
+    "carriedForward": 23,
+    "heldUnverified": 30
   },
   "boardAudit": {
     "auditedAt": "2026-12-29T01:52:26Z",
@@ -56,7 +56,10 @@
       }
     ]
   },
-  "warnings": [],
+  "warnings": [
+    "Time budget reached: 5 candidate(s) deferred to the next run.",
+    "No story passed strict verification this run; showing previously verified stories."
+  ],
   "items": [
     {
       "id": "gate-official-notification-ea67b5da",
@@ -82,7 +85,7 @@
       "firstSeenAt": "2026-12-29T01:52:26Z",
       "published_at": "2026-12-29",
       "lastVerifiedAt": "2026-12-29T01:52:26Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "isro-admit-card-8178306c",
@@ -508,7 +511,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-29T01:52:26Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-fa0a106c",
@@ -559,7 +562,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-29T01:52:26Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
@@ -586,7 +589,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-29T01:52:26Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "uppsc-result-ca028bd8",
@@ -613,7 +616,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-29T01:52:26Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-befa0465",

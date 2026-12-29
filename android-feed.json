@@ -1,8 +1,85 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:52:26Z",
-  "contentHash": "d021177f4b1f2e8f",
+  "generatedAt": "2026-12-29T09:31:26Z",
+  "contentHash": "f9d03198b9efcbbe",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:e05f6256557d6c",
+      "title": "List of shortlisted candidates for document verification – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 dated 29.10.2026) - ONGC Mehsana Asset",
+      "official_url": "https://ongcindia.com/documents/77751/2660534/Mehsana291226.pdf/2c961659-413d-b413-e7b8-de21cbf032e9",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-29",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:d8158388bcc4ad",
+      "title": "List of shortlisted candidates for document verification – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 dated 29.10.2026) - ONGC Rajahmundry Asset",
+      "official_url": "https://ongcindia.com/documents/77751/2660534/Rajahmundry291226.pdf/e6085589-80a5-344e-0d07-371883e70be2",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-29",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers",
+      "advt_no": "ONGC/APPR/1/2026"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:92a450287c9cb8",
+      "title": "List of shortlisted candidates for document verification – NAPS (Advt. No. ONGC/APPR/1/2026 dated 29.10.2026) - ONGC MBA Kolkata Basin",
+      "official_url": "https://ongcindia.com/documents/77751/2660534/mba291226.pdf/15b9975f-d2c5-7dc6-376a-236cfa2c46b9",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-29",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers",
+      "vacancies": "4 Posts",
+      "advt_no": "ONGC/APPR/1/2026"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:8cb1210a8b5462",
+      "title": "Result of Physical Endurance Test (PET) and shortlisting of candidates for calling of e-dossiers for the Post of Assistant Superintendent under Post Code 32/25 in Delhi Prisons.",
+      "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload_1.pdf",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-29",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:01c60515defafa",
+      "title": "Declaration of marks of online examination (Tier-II) held on 21.07.2026 for the post of Assistant Director (Horticulture), Post Code -28/24 in Municipal Corporation of Delhi & Calling of e-dossiers from the shortlisted c",
+      "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/28-24.pdf",
+      "category": "Official Notice",
+      "kind": "other",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-29",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)",
+      "dates": [
+        {
+          "stage": "exam",
+          "date": "2026-07-21",
+          "confidence": "official",
+          "note": "From the notice text: “...didates who appeared in Tier-ll written examination held on 21.07.2026 has been”"
+        }
+      ],
+      "vacancies": "13 Posts"
+    },
     {
       "item_type": "official_notice",
       "id": "official:9a297268db925f",
