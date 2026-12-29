@@ -679,15 +679,27 @@ fun GoogleAccountBottomSheet(
                             }
                         }
                         Spacer(Modifier.height(8.dp))
-                        TextButton(
+                        Surface(
                             onClick = { showDeleteConfirm = true },
+                            shape = RoundedCornerShape(999.dp),
+                            color = colors.paperElevated,
+                            border = BorderStroke(1.dp, colors.stampRed),
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .defaultMinSize(minHeight = 48.dp)
                                 .testTag("account_sheet_delete_account_btn")
                         ) {
-                            Icon(Icons.Filled.DeleteOutline, contentDescription = null, tint = colors.stampRed, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("Delete account & cloud data", style = MaterialTheme.typography.labelMedium, color = colors.stampRed)
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 12.dp)
+                            ) {
+                                Icon(Icons.Filled.DeleteOutline, contentDescription = null, tint = colors.stampRed, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(8.dp))
+                                Text("Delete my account & data", style = MaterialTheme.typography.labelLarge, color = colors.stampRed)
+                            }
                         }
                     }
                 }
@@ -697,7 +709,7 @@ fun GoogleAccountBottomSheet(
                         onDismissRequest = { showDeleteConfirm = false },
                         title = { Text("Delete account & cloud data?") },
                         text = {
-                            Text("This permanently deletes your JobDedo Firebase account, profile, and synced watches from Firestore. To also erase your row from the sign-in log sheet, use the web request page or email albertgomez601@gmail.com. Local exam data on this device stays unaffected.")
+                            Text("This permanently deletes your JobDedo account, your saved eligibility profile and your synced exam watches from our cloud. Google will ask you to confirm your account first. Your row in the sign-in log sheet is erased on request: use the web request page or email albertgomez601@gmail.com. Exams and reminders stored only on this phone are not affected.")
                         },
                         confirmButton = {
                             TextButton(

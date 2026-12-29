@@ -132,6 +132,61 @@ fun onGoogleSignInClicked(
     }
 }
 
+/**
+ * Asks Google to confirm the signed-in account right before deleting it. Stores a fresh ID token in
+ * [lastGoogleIdToken] (used by the repository to re-authenticate) without switching the Firebase user.
+ * Refuses when the chosen Google account differs from the account that is signed in.
+ */
+fun confirmGoogleAccountForDeletion(
+    context: Context,
+    credentialManager: CredentialManager,
+    onConfirmed: () -> Unit,
+    onError: (String) -> Unit,
+    scope: CoroutineScope
+) {
+    val activity = context.findActivity() ?: run {
+        onError("Unable to open Google confirmation without an Activity context")
+        return
+    }
+    val clientId = try {
+        context.getString(R.string.default_web_client_id)
+    } catch (_: Exception) {
+        onError("Google Sign-In configuration missing: default_web_client_id not found")
+        return
+    }
+    val signedInEmail = Firebase.auth.currentUser?.email
+    val request = GetCredentialRequest.Builder()
+        .addCredentialOption(GetSignInWithGoogleOption.Builder(serverClientId = clientId).build())
+        .build()
+    scope.launch {
+        try {
+            val cred = credentialManager.getCredential(activity, request).credential
+            if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                val google = GoogleIdTokenCredential.createFrom(cred.data)
+                if (!signedInEmail.isNullOrBlank() && !google.id.equals(signedInEmail, ignoreCase = true)) {
+                    onError("Choose the Google account you are signed in with ($signedInEmail) to confirm deletion.")
+                } else {
+                    lastGoogleIdToken = google.idToken
+                    onConfirmed()
+                }
+            } else {
+                onError("Unexpected credential type returned by Google. Your account was not deleted.")
+            }
+        } catch (e: GetCredentialCancellationException) {
+            Log.w("Auth", "Deletion confirmation cancelled: ${e.message}", e)
+            onError("Deletion cancelled. Your account was not deleted.")
+        } catch (e: NoCredentialException) {
+            Log.w("Auth", "No Google credential available for deletion confirmation", e)
+            onError("No Google account found on this device. Your account was not deleted.")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e("Auth", "Deletion confirmation failed", e)
+            onError(e.localizedMessage ?: "Could not confirm your Google account. Your account was not deleted.")
+        }
+    }
+}
+
 fun signOutGoogle(
     credentialManager: CredentialManager,
     scope: CoroutineScope,

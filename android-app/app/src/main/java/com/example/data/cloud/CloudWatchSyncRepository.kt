@@ -260,7 +260,7 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
             val sessionAgeMs = System.currentTimeMillis() - lastSignInMs
             if (!reauthed && (lastSignInMs == 0L || sessionAgeMs > 4 * 60 * 1000L)) {
                 return Result.failure(
-                    IllegalStateException("For security, please sign out and sign in again with Google, then tap Delete account & cloud data.")
+                    IllegalStateException("For security, please sign out and sign in again with Google, then tap Delete my account & data.")
                 )
             }
 
@@ -273,7 +273,7 @@ class CloudWatchSyncRepository(private val db: FirebaseFirestore) {
             Result.success(Unit)
         } catch (e: FirebaseAuthRecentLoginRequiredException) {
             Result.failure(
-                IllegalStateException("For security, please sign out and sign in again with Google, then tap Delete account & cloud data.")
+                IllegalStateException("For security, please sign out and sign in again with Google, then tap Delete my account & data.")
             )
         } catch (e: CancellationException) {
             throw e

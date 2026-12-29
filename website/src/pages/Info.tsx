@@ -191,7 +191,7 @@ export function AboutPage() {
 export function PrivacyPage() {
   return (
     <InfoShell
-      kicker="Privacy Policy · Web &amp; Android (in.jobdedo.app) · Updated 25 Dec 2026"
+      kicker="Privacy Policy · Web &amp; Android (in.jobdedo.app) · Updated 29 Dec 2026"
       title="Clear about every byte."
       lede="JobDedo works without an account on both web and Android. When you opt into Google Sign-In or Ask AI, here is exactly what is processed, where it lives, and how to delete it."
       aside={
@@ -266,10 +266,13 @@ export function PrivacyPage() {
           date, reminder offset, active state). Protected by owner-only Firestore Security Rules.
         </li>
         <li>
-          <strong>Google Sheet sign-in log (Google Apps Script):</strong> when you sign in on web or
-          Android, your verified Google name, email, Google user ID, sign-in count, source app
-          (Web or Android), and IST timestamp are appended/updated in JobDedo&apos;s private owner
-          Google Sheet.
+          <strong>Google Sheet sign-in log (Google Apps Script):</strong> when you sign in, JobDedo&apos;s
+          private owner Google Sheet records your verified Google name, email, Google user ID,
+          sign-in count, source app (Web or Android) and IST timestamp. When you sign in on{" "}
+          <strong>Android</strong>, the same row also holds the eligibility profile saved in the app
+          (qualification, reservation category, home state and date of birth) and the names of the
+          exams you have saved. The Sheet is never shared or sold, and you can ask for your row to
+          be erased (see below).
         </li>
       </ul>
 
@@ -364,12 +367,60 @@ export function PrivacyPage() {
   );
 }
 
+function ClearBrowserData() {
+  const app = useApp();
+  const [confirming, setConfirming] = useState(false);
+  const [done, setDone] = useState(false);
+
+  if (done) {
+    return (
+      <p role="status" className="signin-privacy">
+        <Icon name="shield" size={12} /> Done. Your candidate slip, saved exams, reminders,
+        watches and device account were removed from this browser.
+      </p>
+    );
+  }
+  if (!confirming) {
+    return (
+      <p>
+        <button type="button" className="btn-secondary" onClick={() => setConfirming(true)}>
+          Delete my data from this browser
+        </button>
+      </p>
+    );
+  }
+  return (
+    <div role="alertdialog" aria-label="Confirm deleting browser data">
+      <p>
+        <strong>This cannot be undone.</strong> Everything JobDedo stored in this browser will be
+        erased.
+      </p>
+      <p>
+        <button
+          type="button"
+          className="btn-cta"
+          onClick={() => {
+            app.resetDevice();
+            setConfirming(false);
+            setDone(true);
+          }}
+        >
+          Yes, delete everything here
+        </button>{" "}
+        <button type="button" className="btn-secondary" onClick={() => setConfirming(false)}>
+          Cancel
+        </button>
+      </p>
+    </div>
+  );
+}
+
 export function DeleteAccountPage() {
   return (
     <InfoShell
       kicker="Account &amp; Data Deletion · JobDedo (in.jobdedo.app)"
       title="Delete your account &amp; data."
-      lede="You can delete your JobDedo account and synced cloud data immediately inside the Android app, or request full erasure below if you have already uninstalled the app."
+      lede="Delete your synced cloud account inside the Android app, clear everything the website keeps in your browser with one click, or ask us by email to erase the rest."
       aside={
         <div className="side-card">
           <div className="side-card-head">
@@ -383,6 +434,10 @@ export function DeleteAccountPage() {
             <div>
               <dt>In-app deletion</dt>
               <dd>Immediate</dd>
+            </div>
+            <div>
+              <dt>Website data</dt>
+              <dd>Immediate (one click, below)</dd>
             </div>
             <div>
               <dt>Email / Sheet erasure</dt>
@@ -435,6 +490,15 @@ export function DeleteAccountPage() {
         confirm completion.
       </p>
 
+      <h2>Option 3: Delete everything the website keeps in this browser</h2>
+      <p>
+        The website has no server-side account. Your candidate slip, saved exams, reminders,
+        watches, source settings and device account live only in this browser. This button removes
+        all of it right now. It does not touch the Google Sheet sign-in log or any Android cloud
+        account, so use Option 1 or Option 2 for those.
+      </p>
+      <ClearBrowserData />
+      
       <h2>What is deleted vs. retained</h2>
       <div className="table-wrap">
         <table className="data-table">
@@ -457,7 +521,7 @@ export function DeleteAccountPage() {
               <td>Immediate (in-app) or within 7 days (email)</td>
             </tr>
             <tr>
-              <td>Sign-in timestamp, name, email, count &amp; UID row</td>
+              <td>Sign-in log row: name, email, UID, count, timestamp (Android rows also hold the eligibility profile and saved exams)</td>
               <td>Owner Google Sheet login log</td>
               <td>Within 7 days of email request</td>
             </tr>

@@ -84,6 +84,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.R
 import com.example.data.cloud.attemptAutoSignIn
+import com.example.data.cloud.confirmGoogleAccountForDeletion
 import com.example.data.cloud.onGoogleSignInClicked
 import com.example.data.cloud.signOutGoogle
 import com.example.notify.IcsExporter
@@ -774,18 +775,26 @@ fun JobAlertApp(
                     },
                     onSignOutGoogle = ::launchGoogleSignOut,
                     onDeleteAccount = {
-                        viewModel.deleteCloudAccountAndData { deleted ->
-                            if (deleted) {
-                                scope.launch {
-                                    runCatching {
-                                        credentialManager.clearCredentialState(
-                                            androidx.credentials.ClearCredentialStateRequest()
-                                        )
+                        confirmGoogleAccountForDeletion(
+                            context = context,
+                            credentialManager = credentialManager,
+                            scope = scope,
+                            onError = { msg -> viewModel.showToast(msg) },
+                            onConfirmed = {
+                                viewModel.deleteCloudAccountAndData { deleted ->
+                                    if (deleted) {
+                                        scope.launch {
+                                            runCatching {
+                                                credentialManager.clearCredentialState(
+                                                    androidx.credentials.ClearCredentialStateRequest()
+                                                )
+                                            }
+                                            currentUser = null
+                                        }
                                     }
-                                    currentUser = null
                                 }
                             }
-                        }
+                        )
                     },
                     onSyncWatchesNow = { viewModel.syncCloudNow() },
                     onRefreshOwnerUsers = { viewModel.refreshOwnerUsersAndSheetConfig() },
