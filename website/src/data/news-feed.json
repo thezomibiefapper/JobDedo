@@ -1,37 +1,37 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T17:46:03Z",
-  "lastCheckedIst": "28 Dec 2026, 23:16 IST",
-  "contentHash": "93e09aba3793427f",
-  "preservedPreviousFeed": false,
+  "generatedAt": "2026-12-29T09:31:26Z",
+  "lastCheckedIst": "29 Dec 2026, 15:01 IST",
+  "contentHash": "473fb5d3ba74fbfa",
+  "preservedPreviousFeed": true,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
   "discoveryHealth": {
     "SSC Official API": false,
     "UPSC Official RSS": false,
-    "Google News India RSS": true,
-    "Adda247": false,
+    "Google News India RSS": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
     "VacancyJobAlert (Jobs & Offline Forms) RSS": true
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 22,
-    "newlyVerified": 8,
-    "carriedForward": 14,
-    "heldUnverified": 22
+    "publishedCount": 23,
+    "newlyVerified": 0,
+    "carriedForward": 23,
+    "heldUnverified": 30
   },
   "boardAudit": {
-    "auditedAt": "2026-12-28T17:46:03Z",
+    "auditedAt": "2026-12-29T01:52:26Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 2,
+    "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 23,
+    "androidCatalogUrlsLive": 25,
     "tlsWarningCount": 0,
     "failedUrls": [
       {
@@ -40,19 +40,14 @@
         "error": "HTTP 403"
       },
       {
-        "url": "https://www.ibps.in/",
-        "status": null,
-        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
-      },
-      {
         "url": "https://sbi.bank.in/web/careers/current-openings",
         "status": 404,
         "error": "HTTP 404"
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -62,11 +57,36 @@
     ]
   },
   "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
+    "Time budget reached: 5 candidate(s) deferred to the next run.",
+    "No story passed strict verification this run; showing previously verified stories."
   ],
   "items": [
+    {
+      "id": "gate-official-notification-ea67b5da",
+      "title": "GATE Exam Date 2027 Out, Check Subject-Wise Exam Schedule & Shift Timing Here",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "GATE Official",
+      "officialDomain": "gate.iisc.ac.in",
+      "officialUrl": "https://gate.iisc.ac.in",
+      "official_url": "https://gate.iisc.ac.in",
+      "discoveredOn": [
+        "Adda247",
+        "Careers360"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "GATE Exam Date 2027 (OUT) - Schedule, Paper-wise Timings & Important Events - Careers360",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "29 Dec 2026, 07:22 IST",
+      "summary": "GATE Official · Notification (Triple Verified). Verify directly on gate.iisc.ac.in.",
+      "firstSeenAt": "2026-12-29T01:52:26Z",
+      "published_at": "2026-12-29",
+      "lastVerifiedAt": "2026-12-29T01:52:26Z",
+      "carried": true
+    },
     {
       "id": "isro-admit-card-8178306c",
       "title": "ISRO URSC Admit Card 2026 Out, Download Hall Ticket For 61 Technician-B & Driver Posts",
@@ -90,7 +110,7 @@
       "firstSeenAt": "2026-12-28T17:46:03Z",
       "published_at": "2026-12-28",
       "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "jkssb-notification-ee047a1a",
@@ -115,7 +135,7 @@
       "firstSeenAt": "2026-12-28T17:46:03Z",
       "published_at": "2026-12-28",
       "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "isro-answer-key-22e96fe3",
@@ -366,7 +386,7 @@
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-2de87019",
@@ -441,7 +461,7 @@
       "firstSeenAt": "2026-12-19T20:38:04Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "cbse-ctet-admit-card-26d926cd",
@@ -486,12 +506,12 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 23:16 IST",
+      "checkedAt": "29 Dec 2026, 07:22 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": false
+      "lastVerifiedAt": "2026-12-29T01:52:26Z",
+      "carried": true
     },
     {
       "id": "ibps-result-fa0a106c",
@@ -519,6 +539,32 @@
       "carried": true
     },
     {
+      "id": "ibps-result-fc278e4e",
+      "title": "IBPS Clerk Prelims Cut Off 2026 Out: Check State-Wise and Category-Wise Cut Off Marks",
+      "category": "Result",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Jagran Josh",
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Prelims Scorecard 2026 Out @ibps.in, Check Qualifying Marks, Response Sheet, and Answer Key - Adda247",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "29 Dec 2026, 07:22 IST",
+      "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-18T16:06:19Z",
+      "published_at": "2026-12-18",
+      "lastVerifiedAt": "2026-12-29T01:52:26Z",
+      "carried": true
+    },
+    {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
       "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
       "category": "Result",
@@ -530,8 +576,7 @@
       "discoveredOn": [
         "India Today",
         "Telegraph India",
-        "The Times of India",
-        "FlipItMoney"
+        "The Times of India"
       ],
       "googleCrossChecked": true,
       "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
@@ -539,12 +584,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 23:16 IST",
+      "checkedAt": "29 Dec 2026, 07:22 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": false
+      "lastVerifiedAt": "2026-12-29T01:52:26Z",
+      "carried": true
     },
     {
       "id": "uppsc-result-ca028bd8",
@@ -566,12 +611,12 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 23:16 IST",
+      "checkedAt": "29 Dec 2026, 07:22 IST",
       "summary": "UPPSC · Result (Triple Verified). Verify directly on uppsc.up.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": false
+      "lastVerifiedAt": "2026-12-29T01:52:26Z",
+      "carried": true
     },
     {
       "id": "ibps-result-befa0465",
@@ -597,31 +642,6 @@
       "published_at": "2026-12-19",
       "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": true
-    },
-    {
-      "id": "ibps-result-fc278e4e",
-      "title": "IBPS Clerk Prelims Cut Off 2026 Out: Check State-Wise and Category-Wise Cut Off Marks",
-      "category": "Result",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Jagran Josh"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Cut Off 2026 Out, Check State-Wise and Category-Wise Prelims Cut Off - Adda247",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "28 Dec 2026, 23:16 IST",
-      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-18T16:06:19Z",
-      "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": false
     }
   ]
 }
