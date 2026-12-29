@@ -1,8 +1,29 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:58:55Z",
-  "contentHash": "922739a303669a19",
+  "generatedAt": "2026-12-29T23:35:14Z",
+  "contentHash": "230b621a780e0810",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:9d4393f688197d",
+      "title": "Notice for release of marks and calling of e-dossiers for the post of Junior Radiographer in New Delhi Municipal Council (NDMC) under Post code 10/26.",
+      "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/10-26.pdf",
+      "category": "Official Notice",
+      "kind": "other",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-29",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)",
+      "dates": [
+        {
+          "stage": "application_end",
+          "date": "2026-03-28",
+          "confidence": "official",
+          "note": "From the notice text: “...or the Post as on date of Closing date of application' i'e' 28/03/2026. g. The a”"
+        }
+      ]
+    },
     {
       "item_type": "official_notice",
       "id": "official:d32b09bd420a50",
@@ -2655,15 +2676,29 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:gate-official-notification-ea67b5da",
-      "title": "GATE Exam Date 2027 Out, Check Subject-Wise Exam Schedule & Shift Timing Here",
-      "official_url": "https://gate.iisc.ac.in",
+      "id": "news:rbi-notification-e738e328",
+      "title": "RBI Grade A Recruitment 2026: Registration closes today at rbi.org.in, check direct registration link here",
+      "official_url": "https://opportunities.rbi.org.in",
       "category": "Notification",
-      "summary": "GATE Official · Notification (Triple Verified). Verify directly on gate.iisc.ac.in.",
+      "summary": "RBI · Notification (Triple Verified). Verify directly on rbi.org.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
+      "conductingBody": "RBI",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
+      "id": "news:gate-official-notification-143b53f2",
+      "title": "Haryana PWD AE Recruitment 2026 Notification Out, Apply Online For 130 Posts Through GATE Score",
+      "official_url": "https://gate.iisc.ac.in",
+      "category": "Notification",
+      "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "kind": "job",
       "conductingBody": "GATE Official",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2691,7 +2726,7 @@
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "job",
       "conductingBody": "JKSSB",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2775,7 +2810,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2789,7 +2824,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },

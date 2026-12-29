@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T17:58:55Z",
-  "lastCheckedIst": "29 Dec 2026, 23:28 IST",
-  "contentHash": "2ce79d1650dc36a4",
+  "generatedAt": "2026-12-29T23:35:14Z",
+  "lastCheckedIst": "30 Dec 2026, 05:05 IST",
+  "contentHash": "c0f2c955a5dc84dc",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,10 +21,10 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 24,
-    "newlyVerified": 6,
+    "publishedCount": 25,
+    "newlyVerified": 7,
     "carriedForward": 18,
-    "heldUnverified": 24
+    "heldUnverified": 23
   },
   "boardAudit": {
     "auditedAt": "2026-12-29T17:58:55Z",
@@ -63,29 +63,29 @@
   ],
   "items": [
     {
-      "id": "gate-official-notification-ea67b5da",
-      "title": "GATE Exam Date 2027 Out, Check Subject-Wise Exam Schedule & Shift Timing Here",
+      "id": "rbi-notification-e738e328",
+      "title": "RBI Grade A Recruitment 2026: Registration closes today at rbi.org.in, check direct registration link here",
       "category": "Notification",
       "kind": "job",
-      "conductingBody": "GATE Official",
-      "officialDomain": "gate.iisc.ac.in",
-      "officialUrl": "https://gate.iisc.ac.in",
-      "official_url": "https://gate.iisc.ac.in",
+      "conductingBody": "RBI",
+      "officialDomain": "rbi.org.in",
+      "officialUrl": "https://opportunities.rbi.org.in",
+      "official_url": "https://opportunities.rbi.org.in",
       "discoveredOn": [
-        "Adda247",
-        "Careers360"
+        "India Today",
+        "The CSR Journal"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "GATE Exam Date 2027 (OUT) - Schedule, Paper-wise Timings & Important Events - Careers360",
+      "googleEvidenceTitle": "RBI Grade A Officer Recruitment 2026 Closes Today for Applications - The CSR Journal",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
-      "summary": "GATE Official · Notification (Triple Verified). Verify directly on gate.iisc.ac.in.",
-      "firstSeenAt": "2026-12-29T01:52:26Z",
-      "published_at": "2026-12-29",
-      "lastVerifiedAt": "2026-12-29T17:58:55Z",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
+      "summary": "RBI · Notification (Triple Verified). Verify directly on rbi.org.in.",
+      "firstSeenAt": "2026-12-29T23:35:14Z",
+      "published_at": "2026-12-30",
+      "lastVerifiedAt": "2026-12-29T23:35:14Z",
       "carried": false
     },
     {
@@ -106,11 +106,36 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
       "firstSeenAt": "2026-12-29T17:58:55Z",
       "published_at": "2026-12-29",
-      "lastVerifiedAt": "2026-12-29T17:58:55Z",
+      "lastVerifiedAt": "2026-12-29T23:35:14Z",
+      "carried": false
+    },
+    {
+      "id": "gate-official-notification-ea67b5da",
+      "title": "GATE Exam Date 2027 Out, Check Subject-Wise Exam Schedule & Shift Timing Here",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "GATE Official",
+      "officialDomain": "gate.iisc.ac.in",
+      "officialUrl": "https://gate.iisc.ac.in",
+      "official_url": "https://gate.iisc.ac.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "GATE 2027 CS, EC, ME, CE, EE Exam Dates and Shift Timings (OUT): Session-Wise Schedule - Shiksha.com",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
+      "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
+      "firstSeenAt": "2026-12-29T01:52:26Z",
+      "published_at": "2026-12-29",
+      "lastVerifiedAt": "2026-12-29T23:35:14Z",
       "carried": false
     },
     {
@@ -156,11 +181,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": true,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "summary": "JKSSB · Notification (Double Verified). Verify directly on jkssb.nic.in.",
       "firstSeenAt": "2026-12-28T17:46:03Z",
       "published_at": "2026-12-28",
-      "lastVerifiedAt": "2026-12-29T17:58:55Z",
+      "lastVerifiedAt": "2026-12-29T23:35:14Z",
       "carried": false
     },
     {
@@ -532,11 +557,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-29T17:58:55Z",
+      "lastVerifiedAt": "2026-12-29T23:35:14Z",
       "carried": false
     },
     {
@@ -584,11 +609,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-29T17:58:55Z",
+      "lastVerifiedAt": "2026-12-29T23:35:14Z",
       "carried": false
     },
     {
@@ -661,11 +686,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "29 Dec 2026, 23:28 IST",
+      "checkedAt": "30 Dec 2026, 05:05 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-29T17:58:55Z",
+      "lastVerifiedAt": "2026-12-29T23:35:14Z",
       "carried": false
     }
   ]
