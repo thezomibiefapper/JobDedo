@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T09:31:26Z",
-  "lastChangeAt": "2026-12-29T09:31:26Z",
-  "contentHash": "de1e7a1785abd4d8",
+  "generatedAt": "2026-12-29T17:58:55Z",
+  "lastChangeAt": "2026-12-29T17:58:55Z",
+  "contentHash": "adb7742e8c764f47",
   "stats": {
-    "noticesCount": 177,
+    "noticesCount": 178,
     "boardCount": 34,
     "eventsCount": 34,
     "recentCount": 24,
-    "unclassifiedCount": 21,
+    "unclassifiedCount": 22,
     "archivedCount": 5,
-    "officialCount": 161,
+    "officialCount": 162,
     "curatedCount": 16,
     "staleOverridesCount": 0
   },
@@ -750,6 +750,43 @@
       "revisions": [],
       "provenance": "curated",
       "history": []
+    },
+    "opsc-notifications-active-notifications-new-view-not-d7ba07": {
+      "slug": "opsc-notifications-active-notifications-new-view-not-d7ba07",
+      "title": "notifications_active Notifications NEW View Notifications chevron_right",
+      "family": "opsc",
+      "org": "OPSC",
+      "sector": "state",
+      "state_code": "OD",
+      "vacancies": null,
+      "qualification": "Graduate",
+      "advt_no": null,
+      "location": "OD",
+      "application_mode": "Online",
+      "salary_hint": null,
+      "age_limit_hint": null,
+      "kind": "notification",
+      "status": "verified",
+      "official_url": "https://opsc.gov.in/notifications",
+      "pdf_url": null,
+      "last_verified_at": "2026-12-29T17:58:55Z",
+      "is_sample": false,
+      "dates": [],
+      "sources": [
+        {
+          "notice_id": "d32b09bd420a50",
+          "source_id": "opsc",
+          "url": "https://opsc.gov.in/notifications",
+          "seen_at": "2026-12-29T17:58:55Z"
+        }
+      ],
+      "revisions": [],
+      "history": [],
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-29T17:58:55Z",
+      "sourceId": "opsc",
+      "sourceName": "OPSC (Odisha)",
+      "relaxedTls": false
     },
     "ongc-list-of-shortlisted-candidates-for-document-ver-b392e6": {
       "slug": "ongc-list-of-shortlisted-candidates-for-document-ver-b392e6",
@@ -1701,7 +1738,7 @@
           "notice_id": "da4f0ee6330cc7",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/recruitment_calendar",
-          "seen_at": "2026-12-29T01:52:26Z"
+          "seen_at": "2026-12-29T17:58:55Z"
         }
       ],
       "revisions": [],
@@ -1738,7 +1775,7 @@
           "notice_id": "92547399e8e3fa",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/rejection_notice",
-          "seen_at": "2026-12-29T01:52:26Z"
+          "seen_at": "2026-12-29T17:58:55Z"
         }
       ],
       "revisions": [],
@@ -1775,7 +1812,7 @@
           "notice_id": "40d352980de91e",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/advertisement",
-          "seen_at": "2026-12-29T01:52:26Z"
+          "seen_at": "2026-12-29T17:58:55Z"
         }
       ],
       "revisions": [],
@@ -1804,7 +1841,7 @@
       "status": "verified",
       "official_url": "https://opsc.gov.in/results",
       "pdf_url": null,
-      "last_verified_at": "2026-12-29T01:52:26Z",
+      "last_verified_at": "2026-12-29T17:58:55Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1812,7 +1849,7 @@
           "notice_id": "13dbf2e809355c",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/results",
-          "seen_at": "2026-12-29T01:52:26Z"
+          "seen_at": "2026-12-29T17:58:55Z"
         }
       ],
       "revisions": [],
@@ -8190,6 +8227,13 @@
   ],
   "recent": [
     {
+      "slug": "opsc-notifications-active-notifications-new-view-not-d7ba07",
+      "title": "notifications_active Notifications NEW View Notifications chevron_right",
+      "sub": "OPSC · OPSC OAS & Odisha Gazetted Exams · State",
+      "provenance": "official_notice_nodates",
+      "docCheckedAt": "2026-12-29T17:58:55Z"
+    },
+    {
       "slug": "ongc-list-of-shortlisted-candidates-for-document-ver-b392e6",
       "title": "List of shortlisted candidates for document verification – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 dated 29.10.2026) - ONGC Mehsana Asset",
       "sub": "ONGC · ONGC GT & Non-Executive · Psu",
@@ -8349,16 +8393,22 @@
       "sub": "UPPSC · UPPSC PCS, RO/ARO & State Exams · State",
       "provenance": "official_notice_nodates",
       "docCheckedAt": "2026-12-23T14:54:00Z"
-    },
-    {
-      "slug": "ibps-clerk-scores-of-online-preliminary-examination-69c628",
-      "title": "Scores of Online Preliminary Examination for CRP-CSA-XVI",
-      "sub": "IBPS · IBPS Clerk (CSA) · Banking",
-      "provenance": "official_notice_nodates",
-      "docCheckedAt": "2026-12-23T14:54:00Z"
     }
   ],
   "unclassified": [
+    {
+      "id": "3e62f28700a049",
+      "sourceId": "rbi",
+      "sourceName": "Reserve Bank of India Opportunities",
+      "title": "Draft Notifications/ Guidelines",
+      "url": "https://rbi.org.in/Scripts/DraftNotificationsGuildelines.aspx",
+      "kind": "notification",
+      "publishedOn": null,
+      "firstSeenAt": "2026-12-29T17:58:55Z",
+      "docDates": [],
+      "docCheckedAt": "2026-12-29T17:58:55Z",
+      "provenance": "official_notice"
+    },
     {
       "id": "ef1a12c06aacd5",
       "sourceId": "ibps",

@@ -1,8 +1,34 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T09:31:26Z",
-  "contentHash": "f9d03198b9efcbbe",
+  "generatedAt": "2026-12-29T17:58:55Z",
+  "contentHash": "922739a303669a19",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:d32b09bd420a50",
+      "title": "notifications_active Notifications NEW View Notifications chevron_right",
+      "official_url": "https://opsc.gov.in/notifications",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from OPSC (Odisha). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-29",
+      "source_id": "opsc",
+      "source_name": "OPSC (Odisha)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:3e62f28700a049",
+      "title": "Draft Notifications/ Guidelines",
+      "official_url": "https://rbi.org.in/Scripts/DraftNotificationsGuildelines.aspx",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from Reserve Bank of India Opportunities. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-29",
+      "source_id": "rbi",
+      "source_name": "Reserve Bank of India Opportunities"
+    },
     {
       "item_type": "official_notice",
       "id": "official:e05f6256557d6c",
@@ -2637,7 +2663,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "GATE Official",
-      "checkedAt": "29 Dec 2026, 07:22 IST",
+      "checkedAt": "29 Dec 2026, 23:28 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2665,7 +2691,7 @@
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "job",
       "conductingBody": "JKSSB",
-      "checkedAt": "28 Dec 2026, 23:16 IST",
+      "checkedAt": "29 Dec 2026, 23:28 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2749,7 +2775,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "29 Dec 2026, 07:22 IST",
+      "checkedAt": "29 Dec 2026, 23:28 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2763,7 +2789,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "29 Dec 2026, 07:22 IST",
+      "checkedAt": "29 Dec 2026, 23:28 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
