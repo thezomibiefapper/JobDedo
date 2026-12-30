@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T06:20:47Z",
-  "lastCheckedIst": "30 Dec 2026, 11:50 IST",
-  "contentHash": "a356db0e0aa442af",
+  "generatedAt": "2026-12-30T15:06:23Z",
+  "lastCheckedIst": "30 Dec 2026, 20:36 IST",
+  "contentHash": "6c1bd6f94960f54f",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -10,28 +10,28 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": true,
+    "Adda247": false,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": true,
+    "SarkariResult RSS": false,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
-    "VacancyJobAlert (Jobs & Offline Forms) RSS": false
+    "VacancyJobAlert (Jobs & Offline Forms) RSS": true
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 25,
-    "newlyVerified": 5,
-    "carriedForward": 20,
-    "heldUnverified": 25
+    "publishedCount": 28,
+    "newlyVerified": 7,
+    "carriedForward": 21,
+    "heldUnverified": 23
   },
   "boardAudit": {
-    "auditedAt": "2026-12-30T06:20:47Z",
+    "auditedAt": "2026-12-30T15:06:23Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 25,
+    "androidCatalogUrlsLive": 24,
     "tlsWarningCount": 0,
     "failedUrls": [
       {
@@ -46,8 +46,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": 403,
-        "error": "HTTP 403"
+        "status": null,
+        "error": "timed out"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -56,7 +56,11 @@
       }
     ]
   },
-  "warnings": [],
+  "warnings": [
+    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
+    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
+    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
+  ],
   "items": [
     {
       "id": "cbse-ctet-answer-key-04f3938e",
@@ -82,6 +86,82 @@
       "firstSeenAt": "2026-12-30T06:20:47Z",
       "published_at": "2026-12-30",
       "lastVerifiedAt": "2026-12-30T06:20:47Z",
+      "carried": true
+    },
+    {
+      "id": "dsssb-notification-34da17af",
+      "title": "DSSSB Recruitment 2027 Notification Out, Apply Online for 1994 Nursing Officer, Statistical Assistant and Other Vacancies",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "officialDomain": "dsssb.delhi.gov.in",
+      "officialUrl": "https://dsssb.delhi.gov.in",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "discoveredOn": [
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "DSSSB Nursing Officer Recruitment 2027 Notification Out For 1355 Posts, Apply Online - Adda247",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
+      "firstSeenAt": "2026-12-30T15:06:23Z",
+      "published_at": "2026-12-30",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "carried": false
+    },
+    {
+      "id": "india-post-result-8e53d5e3",
+      "title": "India Post GDS 2nd Merit List 2026 Date, Download Result PDF Link @indiapost.gov.in",
+      "category": "Result",
+      "kind": "exam",
+      "conductingBody": "India Post",
+      "officialDomain": "indiapostgdsonline.gov.in",
+      "officialUrl": "https://indiapostgdsonline.gov.in",
+      "official_url": "https://indiapostgdsonline.gov.in",
+      "discoveredOn": [
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "India Post GDS 2nd Merit List 2026 Delayed? Will it be Released or Not - Jagran Josh",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "summary": "India Post · Result (Triple Verified). Verify directly on indiapostgdsonline.gov.in.",
+      "firstSeenAt": "2026-12-30T15:06:23Z",
+      "published_at": "2026-12-30",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "carried": false
+    },
+    {
+      "id": "dsssb-notification-2380c0bd",
+      "title": "DSSSB Nursing Officer Recruitment 2027 Notification Out For 1355 Posts, Apply Online",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "officialDomain": "dsssb.delhi.gov.in",
+      "officialUrl": "https://dsssb.delhi.gov.in",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "discoveredOn": [
+        "Adda247",
+        "Career Power"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "DSSSB Nursing Officer Recruitment 2027 Out for 1355 Vacancies, Official Notification PDF - Career Power",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
+      "firstSeenAt": "2026-12-30T15:06:23Z",
+      "published_at": "2026-12-30",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
       "carried": false
     },
     {
@@ -128,11 +208,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 11:50 IST",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
       "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
       "firstSeenAt": "2026-12-29T17:58:55Z",
       "published_at": "2026-12-29",
-      "lastVerifiedAt": "2026-12-30T06:20:47Z",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
       "carried": false
     },
     {
@@ -553,11 +633,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 11:50 IST",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T06:20:47Z",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
       "carried": false
     },
     {
@@ -586,34 +666,8 @@
       "carried": true
     },
     {
-      "id": "ibps-result-fc278e4e",
-      "title": "IBPS Clerk Prelims Cut Off 2026 Out: Check State-Wise and Category-Wise Cut Off Marks",
-      "category": "Result",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Jagran Josh",
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelims Scorecard 2026 Out @ibps.in, Check Qualifying Marks, Response Sheet, and Answer Key - Adda247",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 11:50 IST",
-      "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-18T16:06:19Z",
-      "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T06:20:47Z",
-      "carried": false
-    },
-    {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
-      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
+      "title": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps",
       "category": "Result",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
@@ -621,21 +675,21 @@
       "officialUrl": "https://kvsangathan.nic.in",
       "official_url": "https://kvsangathan.nic.in",
       "discoveredOn": [
-        "India Today",
         "Telegraph India",
+        "India Today",
         "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
+      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here - India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 11:50 IST",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T06:20:47Z",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
       "carried": false
     },
     {
@@ -689,6 +743,31 @@
       "published_at": "2026-12-19",
       "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": true
+    },
+    {
+      "id": "ibps-result-fc278e4e",
+      "title": "IBPS Clerk Prelims Cut Off 2026 Out: Check State-Wise and Category-Wise Cut Off Marks",
+      "category": "Result",
+      "kind": "exam",
+      "conductingBody": "IBPS",
+      "officialDomain": "ibps.in",
+      "officialUrl": "https://www.ibps.in",
+      "official_url": "https://www.ibps.in",
+      "discoveredOn": [
+        "Jagran Josh"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "IBPS Clerk Prelims Cut Off 2026 Out, Check State-Wise Marks and Previous Year Trends - Bankersadda",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
+      "firstSeenAt": "2026-12-18T16:06:19Z",
+      "published_at": "2026-12-18",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "carried": false
     }
   ]
 }
