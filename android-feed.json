@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T15:06:23Z",
-  "contentHash": "bd411b36e1c532a5",
+  "generatedAt": "2026-12-30T21:21:28Z",
+  "contentHash": "4b3d0778c4774549",
   "items": [
     {
       "item_type": "official_notice",
@@ -726,7 +726,7 @@
     {
       "item_type": "official_notice",
       "id": "official:13dbf2e809355c",
-      "title": "assignment Results View examination results chevron_right",
+      "title": "assignment Results NEW View examination results chevron_right",
       "official_url": "https://opsc.gov.in/results",
       "category": "Official Notice",
       "kind": "result",
@@ -2797,7 +2797,7 @@
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "job",
       "conductingBody": "GATE Official",
-      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "checkedAt": "31 Dec 2026, 02:51 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2881,7 +2881,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "checkedAt": "31 Dec 2026, 02:51 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },

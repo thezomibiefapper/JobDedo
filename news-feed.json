@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T15:06:23Z",
-  "lastCheckedIst": "30 Dec 2026, 20:36 IST",
-  "contentHash": "6c1bd6f94960f54f",
+  "generatedAt": "2026-12-30T21:21:28Z",
+  "lastCheckedIst": "31 Dec 2026, 02:51 IST",
+  "contentHash": "ba65827bb29e2331",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,13 +21,13 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 28,
-    "newlyVerified": 7,
-    "carriedForward": 21,
-    "heldUnverified": 23
+    "publishedCount": 29,
+    "newlyVerified": 6,
+    "carriedForward": 23,
+    "heldUnverified": 24
   },
   "boardAudit": {
-    "auditedAt": "2026-12-30T15:06:23Z",
+    "auditedAt": "2026-12-30T21:21:28Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -111,7 +111,7 @@
       "firstSeenAt": "2026-12-30T15:06:23Z",
       "published_at": "2026-12-30",
       "lastVerifiedAt": "2026-12-30T15:06:23Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "india-post-result-8e53d5e3",
@@ -136,7 +136,7 @@
       "firstSeenAt": "2026-12-30T15:06:23Z",
       "published_at": "2026-12-30",
       "lastVerifiedAt": "2026-12-30T15:06:23Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "dsssb-notification-2380c0bd",
@@ -157,11 +157,36 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "checkedAt": "31 Dec 2026, 02:51 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-30T15:06:23Z",
       "published_at": "2026-12-30",
-      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "lastVerifiedAt": "2026-12-30T21:21:28Z",
+      "carried": false
+    },
+    {
+      "id": "dsssb-notification-deaffee2",
+      "title": "DSSSB Vacancy 2027 Out for 1994 Teaching and Non-teaching Posts, Apply Online from 7 January",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "officialDomain": "dsssb.delhi.gov.in",
+      "officialUrl": "https://dsssb.delhi.gov.in",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "discoveredOn": [
+        "Career Power"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "DSSSB Nursing Officer Recruitment 07/2026 Out for 1994 Vacancies, Apply Online from 7 January - FreeJobAlert.Com",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "31 Dec 2026, 02:51 IST",
+      "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
+      "firstSeenAt": "2026-12-30T21:21:28Z",
+      "published_at": "2026-12-31",
+      "lastVerifiedAt": "2026-12-30T21:21:28Z",
       "carried": false
     },
     {
@@ -208,11 +233,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "checkedAt": "31 Dec 2026, 02:51 IST",
       "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
       "firstSeenAt": "2026-12-29T17:58:55Z",
       "published_at": "2026-12-29",
-      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "lastVerifiedAt": "2026-12-30T21:21:28Z",
       "carried": false
     },
     {
@@ -633,11 +658,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "checkedAt": "31 Dec 2026, 02:51 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "lastVerifiedAt": "2026-12-30T21:21:28Z",
       "carried": false
     },
     {
@@ -685,11 +710,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "checkedAt": "31 Dec 2026, 02:51 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "lastVerifiedAt": "2026-12-30T21:21:28Z",
       "carried": false
     },
     {
@@ -762,11 +787,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "checkedAt": "31 Dec 2026, 02:51 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "lastVerifiedAt": "2026-12-30T21:21:28Z",
       "carried": false
     }
   ]
