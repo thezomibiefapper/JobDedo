@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T23:35:14Z",
-  "lastCheckedIst": "30 Dec 2026, 05:05 IST",
-  "contentHash": "c0f2c955a5dc84dc",
+  "generatedAt": "2026-12-30T15:06:23Z",
+  "lastCheckedIst": "30 Dec 2026, 20:36 IST",
+  "contentHash": "6c1bd6f94960f54f",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,13 +21,13 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 25,
+    "publishedCount": 28,
     "newlyVerified": 7,
-    "carriedForward": 18,
+    "carriedForward": 21,
     "heldUnverified": 23
   },
   "boardAudit": {
-    "auditedAt": "2026-12-29T17:58:55Z",
+    "auditedAt": "2026-12-30T15:06:23Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -46,8 +46,8 @@
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": 403,
-        "error": "HTTP 403"
+        "status": null,
+        "error": "timed out"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -62,6 +62,108 @@
     "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
   ],
   "items": [
+    {
+      "id": "cbse-ctet-answer-key-04f3938e",
+      "title": "CTET 2026 Answer Key LIVE: CBSE December provisional key, response sheet likely this week; past-trends",
+      "category": "Answer Key",
+      "kind": "exam",
+      "conductingBody": "CBSE CTET",
+      "officialDomain": "ctet.nic.in",
+      "officialUrl": "https://ctet.nic.in",
+      "official_url": "https://ctet.nic.in",
+      "discoveredOn": [
+        "Careers360",
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "CTET Answer Key 2026, Download 12 and 13 December Unofficial Paper 1 and Paper 2 Response Sheet - Testbook News",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 11:50 IST",
+      "summary": "CBSE CTET · Answer Key (Triple Verified). Verify directly on ctet.nic.in.",
+      "firstSeenAt": "2026-12-30T06:20:47Z",
+      "published_at": "2026-12-30",
+      "lastVerifiedAt": "2026-12-30T06:20:47Z",
+      "carried": true
+    },
+    {
+      "id": "dsssb-notification-34da17af",
+      "title": "DSSSB Recruitment 2027 Notification Out, Apply Online for 1994 Nursing Officer, Statistical Assistant and Other Vacancies",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "officialDomain": "dsssb.delhi.gov.in",
+      "officialUrl": "https://dsssb.delhi.gov.in",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "discoveredOn": [
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "DSSSB Nursing Officer Recruitment 2027 Notification Out For 1355 Posts, Apply Online - Adda247",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
+      "firstSeenAt": "2026-12-30T15:06:23Z",
+      "published_at": "2026-12-30",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "carried": false
+    },
+    {
+      "id": "india-post-result-8e53d5e3",
+      "title": "India Post GDS 2nd Merit List 2026 Date, Download Result PDF Link @indiapost.gov.in",
+      "category": "Result",
+      "kind": "exam",
+      "conductingBody": "India Post",
+      "officialDomain": "indiapostgdsonline.gov.in",
+      "officialUrl": "https://indiapostgdsonline.gov.in",
+      "official_url": "https://indiapostgdsonline.gov.in",
+      "discoveredOn": [
+        "Testbook News"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "India Post GDS 2nd Merit List 2026 Delayed? Will it be Released or Not - Jagran Josh",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "summary": "India Post · Result (Triple Verified). Verify directly on indiapostgdsonline.gov.in.",
+      "firstSeenAt": "2026-12-30T15:06:23Z",
+      "published_at": "2026-12-30",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "carried": false
+    },
+    {
+      "id": "dsssb-notification-2380c0bd",
+      "title": "DSSSB Nursing Officer Recruitment 2027 Notification Out For 1355 Posts, Apply Online",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "officialDomain": "dsssb.delhi.gov.in",
+      "officialUrl": "https://dsssb.delhi.gov.in",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "discoveredOn": [
+        "Adda247",
+        "Career Power"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "DSSSB Nursing Officer Recruitment 2027 Out for 1355 Vacancies, Official Notification PDF - Career Power",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
+      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
+      "firstSeenAt": "2026-12-30T15:06:23Z",
+      "published_at": "2026-12-30",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
+      "carried": false
+    },
     {
       "id": "rbi-notification-e738e328",
       "title": "RBI Grade A Recruitment 2026: Registration closes today at rbi.org.in, check direct registration link here",
@@ -86,7 +188,7 @@
       "firstSeenAt": "2026-12-29T23:35:14Z",
       "published_at": "2026-12-30",
       "lastVerifiedAt": "2026-12-29T23:35:14Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "gate-official-notification-143b53f2",
@@ -106,11 +208,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 05:05 IST",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
       "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
       "firstSeenAt": "2026-12-29T17:58:55Z",
       "published_at": "2026-12-29",
-      "lastVerifiedAt": "2026-12-29T23:35:14Z",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
       "carried": false
     },
     {
@@ -136,7 +238,7 @@
       "firstSeenAt": "2026-12-29T01:52:26Z",
       "published_at": "2026-12-29",
       "lastVerifiedAt": "2026-12-29T23:35:14Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "isro-admit-card-8178306c",
@@ -186,7 +288,7 @@
       "firstSeenAt": "2026-12-28T17:46:03Z",
       "published_at": "2026-12-28",
       "lastVerifiedAt": "2026-12-29T23:35:14Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "isro-answer-key-22e96fe3",
@@ -389,32 +491,6 @@
       "carried": true
     },
     {
-      "id": "sidbi-admit-card-5ea5f33b",
-      "title": "SIDBI Grade A and B Admit Card 2026 Out @sidbi.in for Phase 1 and 2, Download Call Letter",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "SIDBI",
-      "officialDomain": "sidbi.in",
-      "officialUrl": "https://www.sidbi.in",
-      "official_url": "https://www.sidbi.in",
-      "discoveredOn": [
-        "Adda247",
-        "Testbook News"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "SIDBI Grade A & B Admit Card 2026 Out, Download Hall Ticket for Phase 1 & 2 Exam - Testbook News",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "20 Dec 2026, 07:25 IST",
-      "summary": "SIDBI · Admit Card (Triple Verified). Verify directly on sidbi.in.",
-      "firstSeenAt": "2026-12-20T01:55:14Z",
-      "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-20T01:55:14Z",
-      "carried": true
-    },
-    {
       "id": "ibps-admit-card-860719a5",
       "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
       "category": "Admit Card",
@@ -557,11 +633,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 05:05 IST",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-29T23:35:14Z",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
       "carried": false
     },
     {
@@ -591,7 +667,7 @@
     },
     {
       "id": "kendriya-vidyalaya-sanga-result-0c2f3ea0",
-      "title": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here",
+      "title": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps",
       "category": "Result",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
@@ -599,21 +675,21 @@
       "officialUrl": "https://kvsangathan.nic.in",
       "official_url": "https://kvsangathan.nic.in",
       "discoveredOn": [
-        "India Today",
         "Telegraph India",
+        "India Today",
         "The Times of India"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "KVS TGT Result 2026 Released at kvs.gov.in; Check Selection Panel PDF, Download Steps - Telegraph India",
+      "googleEvidenceTitle": "KVS TGT result 2026 out at kvs.gov.in: Check librarian, TGT Sanskrit selection panel PDF and download steps here - India",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 05:05 IST",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-29T23:35:14Z",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
       "carried": false
     },
     {
@@ -686,11 +762,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 05:05 IST",
+      "checkedAt": "30 Dec 2026, 20:36 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-29T23:35:14Z",
+      "lastVerifiedAt": "2026-12-30T15:06:23Z",
       "carried": false
     }
   ]
