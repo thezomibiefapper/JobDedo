@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T21:21:28Z",
-  "lastCheckedIst": "31 Dec 2026, 02:51 IST",
+  "generatedAt": "2026-12-31T02:40:15Z",
+  "lastCheckedIst": "31 Dec 2026, 08:10 IST",
   "contentHash": "ba65827bb29e2331",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -22,9 +22,9 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 29,
-    "newlyVerified": 6,
-    "carriedForward": 23,
-    "heldUnverified": 24
+    "newlyVerified": 5,
+    "carriedForward": 24,
+    "heldUnverified": 25
   },
   "boardAudit": {
     "auditedAt": "2026-12-30T21:21:28Z",
@@ -157,11 +157,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "31 Dec 2026, 02:51 IST",
+      "checkedAt": "31 Dec 2026, 08:10 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-30T15:06:23Z",
       "published_at": "2026-12-30",
-      "lastVerifiedAt": "2026-12-30T21:21:28Z",
+      "lastVerifiedAt": "2026-12-31T02:40:15Z",
       "carried": false
     },
     {
@@ -187,7 +187,7 @@
       "firstSeenAt": "2026-12-30T21:21:28Z",
       "published_at": "2026-12-31",
       "lastVerifiedAt": "2026-12-30T21:21:28Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "rbi-notification-e738e328",
@@ -233,11 +233,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "31 Dec 2026, 02:51 IST",
+      "checkedAt": "31 Dec 2026, 08:10 IST",
       "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
       "firstSeenAt": "2026-12-29T17:58:55Z",
       "published_at": "2026-12-29",
-      "lastVerifiedAt": "2026-12-30T21:21:28Z",
+      "lastVerifiedAt": "2026-12-31T02:40:15Z",
       "carried": false
     },
     {
@@ -658,11 +658,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "31 Dec 2026, 02:51 IST",
+      "checkedAt": "31 Dec 2026, 08:10 IST",
       "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T21:21:28Z",
+      "lastVerifiedAt": "2026-12-31T02:40:15Z",
       "carried": false
     },
     {
@@ -710,11 +710,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "31 Dec 2026, 02:51 IST",
+      "checkedAt": "31 Dec 2026, 08:10 IST",
       "summary": "Kendriya Vidyalaya Sangathan · Result (Triple Verified). Verify directly on kvsangathan.nic.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T21:21:28Z",
+      "lastVerifiedAt": "2026-12-31T02:40:15Z",
       "carried": false
     },
     {
@@ -787,11 +787,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "31 Dec 2026, 02:51 IST",
+      "checkedAt": "31 Dec 2026, 08:10 IST",
       "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
-      "lastVerifiedAt": "2026-12-30T21:21:28Z",
+      "lastVerifiedAt": "2026-12-31T02:40:15Z",
       "carried": false
     }
   ]
