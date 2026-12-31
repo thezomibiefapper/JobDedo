@@ -1,8 +1,168 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T10:50:45Z",
-  "contentHash": "38803f7006feda17",
+  "generatedAt": "2026-12-31T18:43:46Z",
+  "contentHash": "bcb6ac4f54452504",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:fd11dfd3de08c8",
+      "title": "OICL Recruitment of 596 Administrative Officers (Scale-I) Registration From 29-Dec-2026",
+      "official_url": "https://ibpsreg.ibps.in/oiclaoapr26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:f698d1366e41d4",
+      "title": "NABFID Recruitment of Officers (Senior Analyst Grade) On Full Term (Regular Basis) Registration From 31-Dec-2026",
+      "official_url": "https://ibpsreg.ibps.in/nabsagnov26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 31/12/2026 C”"
+        }
+      ],
+      "advt_no": "NaBFID/REC/SNA/2026-27/01"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:e98bf5c297eca0",
+      "title": "UIICL Recruitment of Assistant Registration From 26-Dec-2026",
+      "official_url": "https://ibpsreg.ibps.in/uiiclajul26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-26",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 26/12/2026 C”"
+        }
+      ]
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:dd132dcab19d98",
+      "title": "List of shortlisted candidates for Apprenticeship Training – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 Dated: 29.10.2026) - ONGC Cauvery Basin, Chennai",
+      "official_url": "https://ongcindia.com/documents/77751/2659209/result-CauveryChennai.pdf/184a4dec-4f37-418c-e7f2-de866bd37b1b",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:da8279a14f7c46",
+      "title": "NABFID Recruitment of Officers (Senior Analyst Grade) on Fixed Term Basis (On Contract) Registration From 31-Dec-2026",
+      "official_url": "https://ibpsreg.ibps.in/naboftnov26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 31/12/2026 C”"
+        }
+      ],
+      "advt_no": "NaBFID/REC/SNA/2026-27/02"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:d53c4653dbd919",
+      "title": "List of shortlisted candidates for document verification - NAPS/NATS (Advt. No. ONGC/APPR/1/2026 dated 29.10.2026) - ONGC Ahmedabad Asset",
+      "official_url": "https://ongcindia.com/documents/77751/2659209/apprentices-docVeriAhmedabad.pdf/33d84c08-a2b2-8a32-4e52-d59a86d03ed6",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers",
+      "advt_no": "ONGC/APPR/1/2026"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:6a3290e159ebf9",
+      "title": "List of shortlisted candidates for Apprenticeship Training – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 Dated: 29.10.2026) ONGC Delhi",
+      "official_url": "https://ongcindia.com/documents/77751/2659209/resultNAPS-NATS-delhi.pdf/617fb798-f6e9-8768-0c5e-5859cd166dac",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers",
+      "advt_no": "ONGC/APPR/1/2026"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:32ae2ea1aef5d7",
+      "title": "MAIN RESULT NOTICE NO: 1078 FOR THE POST OF PERSONAL ASSISTNAT UNDER POST CODE - 66/24 IN DELHI STATE INDUSTRIAL AND INFRASTRUCTURE DEVELOPMENT CORPORATION Ltd. (DSIIDC)",
+      "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/66-24.pdf",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:18ad06eea3e983",
+      "title": "Notice for release of marks and calling of e-dossiers for the post of Caretaker (Male) under Post Code - 35/24 in Department of Women and Child Development.",
+      "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/35-24.pdf",
+      "category": "Official Notice",
+      "kind": "other",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)",
+      "vacancies": "84 Posts",
+      "advt_no": "05/24"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:03f1f649c2f4ad",
+      "title": "List of shortlisted candidates for Secretarial Assistant trade - NAPS (Advt No: ONGC/APPR/1/2026 dated 29.10.2026) ONGC Tel Bhavan, Dehradun",
+      "official_url": "https://ongcindia.com/documents/77751/2659209/result-secretarial-dehradun.pdf/cc20771d-8fd9-3082-61ab-6914f8dd61c6",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from ONGC Careers. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "ongc",
+      "source_name": "ONGC Careers"
+    },
     {
       "item_type": "official_notice",
       "id": "official:659a9e806ae97e",
@@ -2801,6 +2961,20 @@
     },
     {
       "item_type": "verified_news",
+      "id": "news:gate-official-notification-ea67b5da",
+      "title": "BARC OCES 2027 Recruitment via GATE Application Out; Apply Now at barcocesexam.in",
+      "official_url": "https://gate.iisc.ac.in",
+      "category": "Notification",
+      "summary": "GATE Official · Notification (Triple Verified). Verify directly on gate.iisc.ac.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "job",
+      "conductingBody": "GATE Official",
+      "checkedAt": "01 Jan 2027, 00:13 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
       "id": "news:rbi-notification-e738e328",
       "title": "RBI Grade A Recruitment 2026: Registration closes today at rbi.org.in, check direct registration link here",
       "official_url": "https://opportunities.rbi.org.in",
@@ -2809,20 +2983,6 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "RBI",
-      "checkedAt": "31 Dec 2026, 16:20 IST",
-      "googleCrossChecked": true,
-      "officialPortalLive": true
-    },
-    {
-      "item_type": "verified_news",
-      "id": "news:gate-official-notification-143b53f2",
-      "title": "Haryana PWD AE Recruitment 2026 Notification Out, Apply Online For 130 Posts Through GATE Score",
-      "official_url": "https://gate.iisc.ac.in",
-      "category": "Notification",
-      "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "kind": "job",
-      "conductingBody": "GATE Official",
       "checkedAt": "31 Dec 2026, 16:20 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
