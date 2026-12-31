@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T02:40:15Z",
-  "contentHash": "12af1be39352b7f6",
+  "generatedAt": "2026-12-31T10:50:45Z",
+  "contentHash": "38803f7006feda17",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:659a9e806ae97e",
+      "title": "Recruitment related Announcements",
+      "official_url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from Reserve Bank of India Opportunities. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2026-12-31",
+      "source_id": "rbi",
+      "source_name": "Reserve Bank of India Opportunities"
+    },
     {
       "item_type": "official_notice",
       "id": "official:0a781ae973a470",
@@ -2746,6 +2759,20 @@
     },
     {
       "item_type": "verified_news",
+      "id": "news:dsssb-notification-63d084f3",
+      "title": "DSSSB Nursing Officer Recruitment 2026-27 Notification OUT for 1,355 Posts, Downlaod PDF",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "category": "Notification",
+      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "checkedAt": "31 Dec 2026, 16:20 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
       "id": "news:cbse-ctet-answer-key-04f3938e",
       "title": "CTET 2026 Answer Key LIVE: CBSE December provisional key, response sheet likely this week; past-trends",
       "official_url": "https://ctet.nic.in",
@@ -2755,20 +2782,6 @@
       "kind": "exam",
       "conductingBody": "CBSE CTET",
       "checkedAt": "30 Dec 2026, 11:50 IST",
-      "googleCrossChecked": true,
-      "officialPortalLive": true
-    },
-    {
-      "item_type": "verified_news",
-      "id": "news:dsssb-notification-34da17af",
-      "title": "DSSSB Recruitment 2027 Notification Out, Apply Online for 1994 Nursing Officer, Statistical Assistant and Other Vacancies",
-      "official_url": "https://dsssb.delhi.gov.in",
-      "category": "Notification",
-      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "kind": "job",
-      "conductingBody": "DSSSB",
-      "checkedAt": "30 Dec 2026, 20:36 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2796,7 +2809,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "RBI",
-      "checkedAt": "30 Dec 2026, 05:05 IST",
+      "checkedAt": "31 Dec 2026, 16:20 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2810,7 +2823,7 @@
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "job",
       "conductingBody": "GATE Official",
-      "checkedAt": "31 Dec 2026, 08:10 IST",
+      "checkedAt": "31 Dec 2026, 16:20 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -2894,7 +2907,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "exam",
       "conductingBody": "Kendriya Vidyalaya Sangathan",
-      "checkedAt": "31 Dec 2026, 08:10 IST",
+      "checkedAt": "31 Dec 2026, 16:20 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
