@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T10:50:45Z",
-  "lastCheckedIst": "31 Dec 2026, 16:20 IST",
-  "contentHash": "7a143c6d661382fd",
+  "generatedAt": "2027-01-01T00:32:14Z",
+  "lastCheckedIst": "01 Jan 2027, 06:02 IST",
+  "contentHash": "6285fc30ab2dc1a9",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -10,39 +10,34 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
     "VacancyJobAlert (Jobs & Offline Forms) RSS": true
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 32,
-    "newlyVerified": 7,
-    "carriedForward": 25,
-    "heldUnverified": 23
+    "publishedCount": 33,
+    "newlyVerified": 4,
+    "carriedForward": 29,
+    "heldUnverified": 26
   },
   "boardAudit": {
-    "auditedAt": "2026-12-31T10:50:45Z",
+    "auditedAt": "2026-12-31T18:43:46Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 23,
+    "androidCatalogUrlsLive": 22,
     "tlsWarningCount": 0,
     "failedUrls": [
       {
         "url": "https://ugcnet.nta.nic.in/",
         "status": 403,
         "error": "HTTP 403"
-      },
-      {
-        "url": "https://www.ibps.in/",
-        "status": null,
-        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
       },
       {
         "url": "https://sbi.bank.in/web/careers/current-openings",
@@ -55,17 +50,18 @@
         "error": "timed out"
       },
       {
+        "url": "https://www.rbi.org.in/",
+        "status": null,
+        "error": "timed out"
+      },
+      {
         "url": "https://jeemain.nta.nic.in/",
         "status": 403,
         "error": "HTTP 403"
       }
     ]
   },
-  "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
-  ],
+  "warnings": [],
   "items": [
     {
       "id": "dsssb-notification-63d084f3",
@@ -90,7 +86,7 @@
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
       "lastVerifiedAt": "2026-12-31T10:50:45Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "dsssb-notification-2ff99c21",
@@ -110,11 +106,36 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "31 Dec 2026, 16:20 IST",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2026-12-31T10:50:45Z",
+      "lastVerifiedAt": "2027-01-01T00:32:14Z",
+      "carried": false
+    },
+    {
+      "id": "dsssb-notification-985b6e9e",
+      "title": "DSSSB Recruitment 2027 Out for 1,994 Vacancies, Download Post-Wise Notification PDF",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "officialDomain": "dsssb.delhi.gov.in",
+      "officialUrl": "https://dsssb.delhi.gov.in",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "discoveredOn": [
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "DSSSB Recruitment 2027: Notification released for 1,994 Group B and C vacancies, including 1,355 nursing officer posts; ",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
+      "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "published_at": "2027-01-01",
+      "lastVerifiedAt": "2027-01-01T00:32:14Z",
       "carried": false
     },
     {
@@ -135,11 +156,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "31 Dec 2026, 16:20 IST",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2026-12-31T10:50:45Z",
+      "lastVerifiedAt": "2027-01-01T00:32:14Z",
       "carried": false
     },
     {
@@ -270,6 +291,33 @@
       "carried": true
     },
     {
+      "id": "gate-official-notification-ea67b5da",
+      "title": "BARC OCES 2027 Recruitment via GATE Application Out; Apply Now at barcocesexam.in",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "GATE Official",
+      "officialDomain": "gate.iisc.ac.in",
+      "officialUrl": "https://gate.iisc.ac.in",
+      "official_url": "https://gate.iisc.ac.in",
+      "discoveredOn": [
+        "Shiksha.com",
+        "Careers360",
+        "PW"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "GATE Schedule 2027 (Out) – Check Branch-wise Exam Dates, Shifts & Timings - Careers360",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
+      "summary": "GATE Official · Notification (Triple Verified). Verify directly on gate.iisc.ac.in.",
+      "firstSeenAt": "2026-12-29T01:52:26Z",
+      "published_at": "2026-12-29",
+      "lastVerifiedAt": "2027-01-01T00:32:14Z",
+      "carried": false
+    },
+    {
       "id": "rbi-notification-e738e328",
       "title": "RBI Grade A Recruitment 2026: Registration closes today at rbi.org.in, check direct registration link here",
       "category": "Notification",
@@ -293,7 +341,7 @@
       "firstSeenAt": "2026-12-29T23:35:14Z",
       "published_at": "2026-12-30",
       "lastVerifiedAt": "2026-12-31T10:50:45Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "gate-official-notification-143b53f2",
@@ -318,31 +366,6 @@
       "firstSeenAt": "2026-12-29T17:58:55Z",
       "published_at": "2026-12-29",
       "lastVerifiedAt": "2026-12-31T10:50:45Z",
-      "carried": false
-    },
-    {
-      "id": "gate-official-notification-ea67b5da",
-      "title": "GATE Exam Date 2027 Out, Check Subject-Wise Exam Schedule & Shift Timing Here",
-      "category": "Notification",
-      "kind": "job",
-      "conductingBody": "GATE Official",
-      "officialDomain": "gate.iisc.ac.in",
-      "officialUrl": "https://gate.iisc.ac.in",
-      "official_url": "https://gate.iisc.ac.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "GATE 2027 CS, EC, ME, CE, EE Exam Dates and Shift Timings (OUT): Session-Wise Schedule - Shiksha.com",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "30 Dec 2026, 05:05 IST",
-      "summary": "GATE Official · Notification (Double Verified). Verify directly on gate.iisc.ac.in.",
-      "firstSeenAt": "2026-12-29T01:52:26Z",
-      "published_at": "2026-12-29",
-      "lastVerifiedAt": "2026-12-29T23:35:14Z",
       "carried": true
     },
     {
@@ -743,7 +766,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-31T10:50:45Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "ibps-result-fa0a106c",
@@ -795,7 +818,7 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-31T10:50:45Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "uppsc-result-ca028bd8",

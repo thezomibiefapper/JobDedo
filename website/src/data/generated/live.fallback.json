@@ -1,19 +1,384 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T10:50:45Z",
-  "lastChangeAt": "2026-12-31T10:50:45Z",
-  "contentHash": "af9a649c8c2d1da1",
+  "generatedAt": "2027-01-01T00:32:14Z",
+  "lastChangeAt": "2027-01-01T00:32:14Z",
+  "contentHash": "ff31b37426806c1d",
   "stats": {
     "sourcesTotal": 46,
-    "sourcesOk": 21,
-    "sourcesFailing": 0,
+    "sourcesOk": 20,
+    "sourcesFailing": 1,
     "sourcesDegraded": 25,
     "sourcesPending": 0,
-    "noticesTotal": 191,
-    "newLast24h": 6,
-    "newsItems": 32
+    "noticesTotal": 204,
+    "newLast24h": 15,
+    "newsItems": 33
   },
   "notices": [
+    {
+      "id": "f33d64420351d7",
+      "sourceId": "rbi",
+      "sourceName": "Reserve Bank of India Opportunities",
+      "title": "Notifications, Centralized Digital Repository of Legacy FC-GPR filings in FIRMS Portal , 31/12/2026",
+      "url": "https://www.rbi.org.in/notifications/centralized-digital-repository-legacy-fc-gpr-filings-firms-portal-645726",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2027-01-01T00:32:14Z",
+      "lastSeenAt": "2027-01-01T00:32:14Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2027-01-01T00:32:14Z",
+      "docVersion": 3,
+      "docDates": []
+    },
+    {
+      "id": "dfc616cf35b135",
+      "sourceId": "rbi",
+      "sourceName": "Reserve Bank of India Opportunities",
+      "title": "Press Releases, Result: Conversion/Switch Auction of State Government Securities , 31/12/2026",
+      "url": "https://www.rbi.org.in/press-releases/result-conversionswitch-auction-state-government-securities-645748",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2027-01-01T00:32:14Z",
+      "lastSeenAt": "2027-01-01T00:32:14Z",
+      "backfill": false
+    },
+    {
+      "id": "c3cd0bb5caaf24",
+      "sourceId": "rbi",
+      "sourceName": "Reserve Bank of India Opportunities",
+      "title": "Press Releases, Result: Conversion/Switch Auction of State Government Securities , 31/12/2026",
+      "url": "https://www.rbi.org.in/press-releases/result-conversionswitch-auction-state-government-securities-645749",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2027-01-01T00:32:14Z",
+      "lastSeenAt": "2027-01-01T00:32:14Z",
+      "backfill": false
+    },
+    {
+      "id": "fd11dfd3de08c8",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "OICL Recruitment of 596 Administrative Officers (Scale-I) Registration From 29-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/oiclaoapr26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-29",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 2,
+      "docError": "http_5xx"
+    },
+    {
+      "id": "f698d1366e41d4",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "NABFID Recruitment of Officers (Senior Analyst Grade) On Full Term (Regular Basis) Registration From 31-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/nabsagnov26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-31T18:43:46Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 31/12/2026 C”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "NaBFID/REC/SNA/2026-27/01"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "e98bf5c297eca0",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "UIICL Recruitment of Assistant Registration From 26-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/uiiclajul26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-26",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-31T18:43:46Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-26",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 26/12/2026 C”"
+        }
+      ],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "dd132dcab19d98",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "List of shortlisted candidates for Apprenticeship Training – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 Dated: 29.10.2026) - ONGC Cauvery Basin, Chennai",
+      "url": "https://ongcindia.com/documents/77751/2659209/result-CauveryChennai.pdf/184a4dec-4f37-418c-e7f2-de866bd37b1b",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": "2026-12-31",
+      "dates": [
+        {
+          "start": "2026-10-29",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-31T18:43:46Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docAmbiguous": 1
+    },
+    {
+      "id": "da8279a14f7c46",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "NABFID Recruitment of Officers (Senior Analyst Grade) on Fixed Term Basis (On Contract) Registration From 31-Dec-2026",
+      "url": "https://ibpsreg.ibps.in/naboftnov26",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": null,
+      "dates": [
+        {
+          "start": "2026-12-31",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-31T18:43:46Z",
+      "docVersion": 3,
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2026-12-31",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 31/12/2026 C”"
+        }
+      ],
+      "docInfo": {
+        "advtNo": "NaBFID/REC/SNA/2026-27/02"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "d53c4653dbd919",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "List of shortlisted candidates for document verification - NAPS/NATS (Advt. No. ONGC/APPR/1/2026 dated 29.10.2026) - ONGC Ahmedabad Asset",
+      "url": "https://ongcindia.com/documents/77751/2659209/apprentices-docVeriAhmedabad.pdf/33d84c08-a2b2-8a32-4e52-d59a86d03ed6",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": "2026-12-31",
+      "dates": [
+        {
+          "start": "2026-10-29",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-31T18:43:46Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "advtNo": "ONGC/APPR/1/2026"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "6a3290e159ebf9",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "List of shortlisted candidates for Apprenticeship Training – NAPS/NATS (Advt. No. ONGC/APPR/1/2026 Dated: 29.10.2026) ONGC Delhi",
+      "url": "https://ongcindia.com/documents/77751/2659209/resultNAPS-NATS-delhi.pdf/617fb798-f6e9-8768-0c5e-5859cd166dac",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": "2026-12-31",
+      "dates": [
+        {
+          "start": "2026-10-29",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-31T18:43:46Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "advtNo": "ONGC/APPR/1/2026"
+      },
+      "docAmbiguous": 1
+    },
+    {
+      "id": "32ae2ea1aef5d7",
+      "sourceId": "dsssb",
+      "sourceName": "DSSSB (Delhi)",
+      "title": "MAIN RESULT NOTICE NO: 1078 FOR THE POST OF PERSONAL ASSISTNAT UNDER POST CODE - 66/24 IN DELHI STATE INDUSTRIAL AND INFRASTRUCTURE DEVELOPMENT CORPORATION Ltd. (DSIIDC)",
+      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/66-24.pdf",
+      "linkKind": "notice",
+      "kind": "result",
+      "publishedOn": "2026-12-31",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false
+    },
+    {
+      "id": "18ad06eea3e983",
+      "sourceId": "dsssb",
+      "sourceName": "DSSSB (Delhi)",
+      "title": "Notice for release of marks and calling of e-dossiers for the post of Caretaker (Male) under Post Code - 35/24 in Department of Women and Child Development.",
+      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/35-24.pdf",
+      "linkKind": "notice",
+      "kind": "other",
+      "publishedOn": "2026-12-31",
+      "dates": [],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-31T18:43:46Z",
+      "docVersion": 3,
+      "docDates": [],
+      "docInfo": {
+        "vacancies": "84 Posts",
+        "advtNo": "05/24",
+        "revision": true
+      }
+    },
+    {
+      "id": "03f1f649c2f4ad",
+      "sourceId": "ongc",
+      "sourceName": "ONGC Careers",
+      "title": "List of shortlisted candidates for Secretarial Assistant trade - NAPS (Advt No: ONGC/APPR/1/2026 dated 29.10.2026) ONGC Tel Bhavan, Dehradun",
+      "url": "https://ongcindia.com/documents/77751/2659209/result-secretarial-dehradun.pdf/cc20771d-8fd9-3082-61ab-6914f8dd61c6",
+      "linkKind": "notice",
+      "kind": "notification",
+      "publishedOn": "2026-12-31",
+      "dates": [
+        {
+          "start": "2026-10-29",
+          "end": null,
+          "month": null,
+          "precision": "day",
+          "tentative": false
+        }
+      ],
+      "integrity": "verified-tls",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
+      "backfill": false,
+      "docAttempts": 1,
+      "docChecked": "2026-12-31T18:43:46Z",
+      "docVersion": 3,
+      "docError": "no readable text"
+    },
     {
       "id": "659a9e806ae97e",
       "sourceId": "rbi",
@@ -119,7 +484,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-30T15:06:23Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-30T15:06:23Z",
@@ -174,7 +539,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-30T15:06:23Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false
     },
     {
@@ -189,7 +554,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-29T23:35:14Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-29T23:35:14Z",
@@ -215,7 +580,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-29T17:58:55Z",
-      "lastSeenAt": "2026-12-31T10:50:45Z",
+      "lastSeenAt": "2027-01-01T00:32:14Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-29T17:58:55Z",
@@ -347,7 +712,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-29T09:31:26Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false
     },
     {
@@ -370,7 +735,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-29T09:31:26Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-29T09:31:26Z",
@@ -399,7 +764,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-28T17:46:03Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-28T17:46:03Z",
@@ -421,7 +786,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-28T17:46:03Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false
     },
     {
@@ -436,7 +801,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-27T00:45:12Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false
     },
     {
@@ -612,7 +977,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-25T17:43:40Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-25T17:43:40Z",
@@ -635,7 +1000,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-25T17:43:40Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-25T17:43:40Z",
@@ -666,7 +1031,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-24T16:29:16Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-24T16:29:16Z",
@@ -689,7 +1054,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-24T16:29:16Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false
     },
     {
@@ -758,7 +1123,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-24T16:29:16Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-24T16:29:16Z",
@@ -789,7 +1154,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-24T16:29:16Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-24T16:29:16Z",
@@ -829,7 +1194,7 @@
       ],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-24T16:29:16Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-24T16:29:16Z",
@@ -856,7 +1221,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-24T16:29:16Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false
     },
     {
@@ -932,7 +1297,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -959,7 +1324,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -991,7 +1356,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 3,
       "docError": "http_5xx",
@@ -1010,7 +1375,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -1033,7 +1398,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -1060,7 +1425,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -1149,7 +1514,7 @@
       "dates": [],
       "integrity": "verified-tls",
       "firstSeenAt": "2026-12-23T14:54:00Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
+      "lastSeenAt": "2026-12-31T18:43:46Z",
       "backfill": false,
       "docAttempts": 1,
       "docChecked": "2026-12-23T14:54:00Z",
@@ -1182,489 +1547,255 @@
         "revision": true
       },
       "docAmbiguous": 1
-    },
-    {
-      "id": "da4f0ee6330cc7",
-      "sourceId": "opsc",
-      "sourceName": "OPSC (Odisha)",
-      "title": "calendar_month Recruitment Calendar View recruitment schedule chevron_right",
-      "url": "https://opsc.gov.in/recruitment_calendar",
-      "linkKind": "notice",
-      "kind": "notification",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-22T19:17:44Z",
-      "lastSeenAt": "2026-12-31T10:50:45Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-22T19:17:44Z",
-      "docVersion": 3,
-      "docDates": [],
-      "docAmbiguous": 1
-    },
-    {
-      "id": "92547399e8e3fa",
-      "sourceId": "opsc",
-      "sourceName": "OPSC (Odisha)",
-      "title": "person_cancel Rejection Notice",
-      "url": "https://opsc.gov.in/rejection_notice",
-      "linkKind": "notice",
-      "kind": "other",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-22T19:17:44Z",
-      "lastSeenAt": "2026-12-31T10:50:45Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-22T19:17:44Z",
-      "docVersion": 3,
-      "docDates": [],
-      "docAmbiguous": 1
-    },
-    {
-      "id": "40d352980de91e",
-      "sourceId": "opsc",
-      "sourceName": "OPSC (Odisha)",
-      "title": "campaign Advertisement Check Advertisement chevron_right",
-      "url": "https://opsc.gov.in/advertisement",
-      "linkKind": "notice",
-      "kind": "notification",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-22T19:17:44Z",
-      "lastSeenAt": "2026-12-31T10:50:45Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-22T19:17:44Z",
-      "docVersion": 3,
-      "docDates": [],
-      "docInfo": {
-        "advtNo": "tice",
-        "revision": true
-      },
-      "docAmbiguous": 1
-    },
-    {
-      "id": "13dbf2e809355c",
-      "sourceId": "opsc",
-      "sourceName": "OPSC (Odisha)",
-      "title": "assignment Results NEW View examination results chevron_right",
-      "url": "https://opsc.gov.in/results",
-      "linkKind": "notice",
-      "kind": "result",
-      "publishedOn": null,
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-22T19:17:44Z",
-      "lastSeenAt": "2026-12-31T10:50:45Z",
-      "backfill": true
-    },
-    {
-      "id": "11c0406fbc2549",
-      "sourceId": "dsssb",
-      "sourceName": "DSSSB (Delhi)",
-      "title": "Display of Final Answer Keys for online computer based examination for various examinations. Date",
-      "url": "https://dsssb.delhi.gov.in/dsssb/display-final-answer-keys-online-computer-based-examination-various-examinations-3",
-      "linkKind": "notice",
-      "kind": "answer_key",
-      "publishedOn": "2026-12-22",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-22T11:34:21Z",
-      "lastSeenAt": "2026-12-31T02:40:15Z",
-      "backfill": false
-    },
-    {
-      "id": "83af5f9f967f07",
-      "sourceId": "ibps",
-      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
-      "title": "Online Exam Call Letter for Direct Recruitment of Server Administrator, Assistant & Programming Assistant on Regular Basis",
-      "url": "https://www.ibps.in/index.php/careers",
-      "linkKind": "notice",
-      "kind": "admit_card",
-      "publishedOn": "2026-12-21",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-21T22:38:50Z",
-      "lastSeenAt": "2026-12-30T15:06:23Z",
-      "backfill": false
-    },
-    {
-      "id": "338595053331b1",
-      "sourceId": "dsssb",
-      "sourceName": "DSSSB (Delhi)",
-      "title": "NOTICE No. 1680 :- Release of One Tier (General) Exam marks and shortlisting of candidates for Skill test for the post of Stenographer, Grade-l under Post Code 17/26 in DPCC.",
-      "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/docs_0001_3.pdf",
-      "linkKind": "notice",
-      "kind": "other",
-      "publishedOn": "2026-12-21",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-21T22:38:50Z",
-      "lastSeenAt": "2026-12-29T09:31:26Z",
-      "backfill": false,
-      "docAttempts": 1,
-      "docChecked": "2026-12-21T22:38:50Z",
-      "docVersion": 3,
-      "docDates": []
-    },
-    {
-      "id": "99327ba4573da1",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, CHIKITSA ADHIKARI (AYURVED) (SCREENING) EXAM- 2025, DATED:-20/12/2026...",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdT0mxBhStGXU=",
-      "linkKind": "notice",
-      "kind": "admit_card",
-      "publishedOn": "2026-12-20",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-20T08:07:31Z",
-      "backfill": true
-    },
-    {
-      "id": "91934a0fbd7dbc",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "RESULT OF ADVT. NO. D-1/E-1/2026, MEDICAL EDUCATION DEPARTMENT U.P. (ALLOPATHY) / PROFESSOR GENERAL SURGERY, S-08/11...",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rv13cFQp166b=",
-      "linkKind": "notice",
-      "kind": "result",
-      "publishedOn": "2026-12-20",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-20T08:07:31Z",
-      "backfill": true
-    },
-    {
-      "id": "11bb8960fdf710",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, CHIKITSA ADHIKARI (AYURVED) S-09/05",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjKKsih8bLTaq=",
-      "linkKind": "notice",
-      "kind": "notification",
-      "publishedOn": "2026-12-20",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-20T08:07:31Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:27:31Z",
-      "docVersion": 3,
-      "docDates": [],
-      "docInfo": {
-        "revision": true
-      },
-      "docAmbiguous": 1
-    },
-    {
-      "id": "3bfaad9354684e",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING ANSWER KEY FOR ADVT. NO. A-1/E-1/2026, COMBINED STATE / UPPER SUBORDINATE SERVICES (PRE.) EXAMINATION - 2026",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdZ7bJ9EmQn9n=",
-      "linkKind": "notice",
-      "kind": "answer_key",
-      "publishedOn": "2026-12-19",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T16:43:31Z",
-      "backfill": true
-    },
-    {
-      "id": "298bc57126365f",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING ADVT. NO. D-6/E-1/2025, DIRECTORATE OF AYURVEDA UTTAR PRADESH, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) S-09/06",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagnQ0%2FTjMEfCjI+X70XaoE7Y=",
-      "linkKind": "notice",
-      "kind": "notification",
-      "publishedOn": "2026-12-19",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T16:43:31Z",
-      "backfill": true,
-      "docAttempts": 1,
-      "docChecked": "2026-12-18T16:21:59Z",
-      "docVersion": 2,
-      "docDates": [],
-      "docInfo": {
-        "revision": true
-      },
-      "docAmbiguous": 1
-    },
-    {
-      "id": "1426bf0db6cfd9",
-      "sourceId": "uppsc",
-      "sourceName": "UPPSC (Uttar Pradesh)",
-      "title": "NOTICE REGARDING DISTRICT INFORMATION SLIP/ADMIT CARD FOR ADVT. NO:-D-6/E-1/2025, MEDICAL OFFICER COMMUNITY HEALTH (AYURVEDIC AND UNANI) (SCREENING) EXAM- 2025, DATED:-19/12/2026...",
-      "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdXTix3EUgE4v=",
-      "linkKind": "notice",
-      "kind": "admit_card",
-      "publishedOn": "2026-12-19",
-      "dates": [],
-      "integrity": "verified-tls",
-      "firstSeenAt": "2026-12-18T16:12:57Z",
-      "lastSeenAt": "2026-12-19T16:43:31Z",
-      "backfill": true
     }
   ],
   "sources": [
     {
       "id": "upsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 33,
+      "consecutiveFailures": 35,
       "itemsSeen": 0
     },
     {
       "id": "ssc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 34,
+      "consecutiveFailures": 36,
       "itemsSeen": 0
     },
     {
       "id": "ibps",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 13
+      "itemsSeen": 16
     },
     {
       "id": "nta-exams",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ugcnet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
+      "lastSuccessAt": "2027-01-01T00:32:14Z",
       "consecutiveFailures": 0,
       "itemsSeen": 14
     },
     {
       "id": "csirnet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 9
     },
     {
       "id": "gate",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "rrb",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
       "id": "cuet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "neet",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
       "id": "nbe",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "ctet",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
     {
       "id": "aiims",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
-      "lastSuccessAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "sbi",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
       "id": "rbi",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
-      "lastSuccessAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
+      "lastSuccessAt": "2027-01-01T00:32:14Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 1
+      "itemsSeen": 3
     },
     {
       "id": "isro",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "drdo",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 27,
-      "itemsSeen": 0
-    },
-    {
-      "id": "indian-army",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 27,
-      "itemsSeen": 0
-    },
-    {
-      "id": "indian-navy",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 27,
-      "itemsSeen": 0
-    },
-    {
-      "id": "indian-airforce",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 27,
-      "itemsSeen": 0
-    },
-    {
-      "id": "coast-guard",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
       "lastSuccessAt": null,
       "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
+      "id": "indian-army",
+      "status": "degraded",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 28,
+      "itemsSeen": 0
+    },
+    {
+      "id": "indian-navy",
+      "status": "degraded",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 28,
+      "itemsSeen": 0
+    },
+    {
+      "id": "indian-airforce",
+      "status": "degraded",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 28,
+      "itemsSeen": 0
+    },
+    {
+      "id": "coast-guard",
+      "status": "degraded",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 29,
+      "itemsSeen": 0
+    },
+    {
       "id": "uppsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 14
+      "itemsSeen": 10
     },
     {
       "id": "mppsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
       "id": "rpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
       "id": "gpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
       "id": "tnpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": "2026-12-18T16:12:57Z",
-      "consecutiveFailures": 26,
+      "consecutiveFailures": 27,
       "itemsSeen": 7
     },
     {
       "id": "appsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 39,
+      "consecutiveFailures": 40,
       "itemsSeen": 0
     },
     {
       "id": "keralapsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "hpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
       "id": "jpsc",
-      "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
+      "status": "failing",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": "2026-12-31T02:40:15Z",
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 2,
       "itemsSeen": 28
     },
     {
       "id": "ukpsc",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
@@ -1758,33 +1889,33 @@
     {
       "id": "ongc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
-      "itemsSeen": 4
+      "itemsSeen": 5
     },
     {
       "id": "bhel",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 29,
+      "consecutiveFailures": 30,
       "itemsSeen": 0
     },
     {
       "id": "pgcil",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 1
     },
     {
       "id": "hal",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
@@ -1814,16 +1945,16 @@
     {
       "id": "sebi",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "lic",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 2
     },
@@ -1838,25 +1969,25 @@
     {
       "id": "kvs",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 0
     },
     {
       "id": "sci",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
       "id": "esic",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
@@ -1870,40 +2001,40 @@
     {
       "id": "opsc",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
-      "lastSuccessAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
+      "lastSuccessAt": "2027-01-01T00:32:14Z",
       "consecutiveFailures": 0,
       "itemsSeen": 5
     },
     {
       "id": "mpsc-mh",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
-      "lastSuccessAt": null,
-      "consecutiveFailures": 27,
-      "itemsSeen": 0
-    },
-    {
-      "id": "cgpsc",
-      "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
       "lastSuccessAt": null,
       "consecutiveFailures": 28,
       "itemsSeen": 0
     },
     {
+      "id": "cgpsc",
+      "status": "degraded",
+      "lastAttemptAt": "2027-01-01T00:32:14Z",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 29,
+      "itemsSeen": 0
+    },
+    {
       "id": "apsc-assam",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 39,
+      "consecutiveFailures": 40,
       "itemsSeen": 0
     },
     {
       "id": "dsssb",
       "status": "ok",
-      "lastAttemptAt": "2026-12-31T02:40:15Z",
-      "lastSuccessAt": "2026-12-31T02:40:15Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
+      "lastSuccessAt": "2026-12-31T18:43:46Z",
       "consecutiveFailures": 0,
       "itemsSeen": 30
     },
@@ -1974,9 +2105,9 @@
     {
       "id": "apprenticeshipindia",
       "status": "degraded",
-      "lastAttemptAt": "2026-12-31T10:50:45Z",
+      "lastAttemptAt": "2026-12-31T18:43:46Z",
       "lastSuccessAt": null,
-      "consecutiveFailures": 39,
+      "consecutiveFailures": 40,
       "itemsSeen": 0
     },
     {
