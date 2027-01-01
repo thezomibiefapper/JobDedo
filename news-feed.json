@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T16:44:49Z",
-  "lastCheckedIst": "01 Jan 2027, 22:14 IST",
-  "contentHash": "9685dc15dac808b8",
+  "generatedAt": "2027-01-01T22:44:24Z",
+  "lastCheckedIst": "02 Jan 2027, 04:14 IST",
+  "contentHash": "20ae9894f8bb0c8d",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,9 +21,9 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 33,
+    "publishedCount": 34,
     "newlyVerified": 6,
-    "carriedForward": 27,
+    "carriedForward": 28,
     "heldUnverified": 24
   },
   "boardAudit": {
@@ -85,11 +85,36 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 04:14 IST",
       "summary": "BARC · Notification (Triple Verified). Verify directly on barc.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-01T22:44:24Z",
+      "carried": false
+    },
+    {
+      "id": "hssc-notification-d60982c7",
+      "title": "HSSC Recruitment 2027: 11,317 Vacancies Announced Across 9 Notifications, Check Posts and Details",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "HSSC",
+      "officialDomain": "hssc.gov.in",
+      "officialUrl": "https://hssc.gov.in",
+      "official_url": "https://hssc.gov.in",
+      "discoveredOn": [
+        "Jagran Josh"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "HSSC Recruitment 2027: Notification out for 11,317 vacancies, check SI, Patwari, TGT, conductor posts and application da",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "02 Jan 2027, 04:14 IST",
+      "summary": "HSSC · Notification (Triple Verified). Verify directly on hssc.gov.in.",
+      "firstSeenAt": "2027-01-01T22:44:24Z",
+      "published_at": "2027-01-02",
+      "lastVerifiedAt": "2027-01-01T22:44:24Z",
       "carried": false
     },
     {
@@ -110,11 +135,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 04:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-01T22:44:24Z",
       "carried": false
     },
     {
@@ -160,11 +185,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 04:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-01T22:44:24Z",
       "carried": false
     },
     {
@@ -185,11 +210,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 04:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T18:43:46Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-01T22:44:24Z",
       "carried": false
     },
     {
@@ -205,16 +230,16 @@
         "Career Power"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "DSSSB Nursing Officer Recruitment 07/2026 Out for 1994 Vacancies, Apply Online from 7 January - FreeJobAlert.Com",
+      "googleEvidenceTitle": "DSSSB Nursing Officer Vacancy 2027 Notification Out For 1355 Posts, Apply Online - Adda247",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 04:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-01T22:44:24Z",
       "carried": false
     },
     {
@@ -368,7 +393,7 @@
       "firstSeenAt": "2026-12-29T01:52:26Z",
       "published_at": "2026-12-29",
       "lastVerifiedAt": "2027-01-01T16:44:49Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "rbi-notification-e738e328",
