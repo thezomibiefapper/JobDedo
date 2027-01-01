@@ -1,8 +1,47 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T18:43:46Z",
-  "contentHash": "bcb6ac4f54452504",
+  "generatedAt": "2027-01-01T00:32:14Z",
+  "contentHash": "475ba6957d134b05",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:f33d64420351d7",
+      "title": "Notifications, Centralized Digital Repository of Legacy FC-GPR filings in FIRMS Portal , 31/12/2026",
+      "official_url": "https://www.rbi.org.in/notifications/centralized-digital-repository-legacy-fc-gpr-filings-firms-portal-645726",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from Reserve Bank of India Opportunities. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2027-01-01",
+      "source_id": "rbi",
+      "source_name": "Reserve Bank of India Opportunities"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:dfc616cf35b135",
+      "title": "Press Releases, Result: Conversion/Switch Auction of State Government Securities , 31/12/2026",
+      "official_url": "https://www.rbi.org.in/press-releases/result-conversionswitch-auction-state-government-securities-645748",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from Reserve Bank of India Opportunities. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2027-01-01",
+      "source_id": "rbi",
+      "source_name": "Reserve Bank of India Opportunities"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:c3cd0bb5caaf24",
+      "title": "Press Releases, Result: Conversion/Switch Auction of State Government Securities , 31/12/2026",
+      "official_url": "https://www.rbi.org.in/press-releases/result-conversionswitch-auction-state-government-securities-645749",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from Reserve Bank of India Opportunities. Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2027-01-01",
+      "source_id": "rbi",
+      "source_name": "Reserve Bank of India Opportunities"
+    },
     {
       "item_type": "official_notice",
       "id": "official:fd11dfd3de08c8",
@@ -2969,7 +3008,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "GATE Official",
-      "checkedAt": "01 Jan 2027, 00:13 IST",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },

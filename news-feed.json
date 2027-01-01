@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T18:43:46Z",
-  "lastCheckedIst": "01 Jan 2027, 00:13 IST",
+  "generatedAt": "2027-01-01T00:32:14Z",
+  "lastCheckedIst": "01 Jan 2027, 06:02 IST",
   "contentHash": "6285fc30ab2dc1a9",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -10,11 +10,11 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
     "VacancyJobAlert (Jobs & Offline Forms) RSS": true
@@ -61,11 +61,7 @@
       }
     ]
   },
-  "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
-  ],
+  "warnings": [],
   "items": [
     {
       "id": "dsssb-notification-63d084f3",
@@ -110,11 +106,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 00:13 IST",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2026-12-31T18:43:46Z",
+      "lastVerifiedAt": "2027-01-01T00:32:14Z",
       "carried": false
     },
     {
@@ -135,11 +131,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 00:13 IST",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T18:43:46Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2026-12-31T18:43:46Z",
+      "lastVerifiedAt": "2027-01-01T00:32:14Z",
       "carried": false
     },
     {
@@ -160,11 +156,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 00:13 IST",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2026-12-31T18:43:46Z",
+      "lastVerifiedAt": "2027-01-01T00:32:14Z",
       "carried": false
     },
     {
@@ -314,11 +310,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 00:13 IST",
+      "checkedAt": "01 Jan 2027, 06:02 IST",
       "summary": "GATE Official · Notification (Triple Verified). Verify directly on gate.iisc.ac.in.",
       "firstSeenAt": "2026-12-29T01:52:26Z",
       "published_at": "2026-12-29",
-      "lastVerifiedAt": "2026-12-31T18:43:46Z",
+      "lastVerifiedAt": "2027-01-01T00:32:14Z",
       "carried": false
     },
     {
