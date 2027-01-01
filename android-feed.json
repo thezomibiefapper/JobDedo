@@ -1,8 +1,79 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T00:32:14Z",
-  "contentHash": "475ba6957d134b05",
+  "generatedAt": "2027-01-01T08:15:47Z",
+  "contentHash": "1840aa87ba5f4d88",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:df4dd303f8649a",
+      "title": "Apply Online for Various Posts in IBPS",
+      "official_url": "https://ibpsreg.ibps.in/ibpsvapdec26",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2027-01-01",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_start",
+          "date": "2027-01-01",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 01/01/2027 C”"
+        }
+      ]
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:8cb36ce1511921",
+      "title": "Advertisement for Direct Recruitment of Professor & Deputy Manager - AI Application Developer on Regular Basis in IBPS",
+      "official_url": "https://www.ibps.in/wp-content/uploads/1.ADVERTISEMENT_FOR_PROFESSOR_AND_DM-AI_APPLICATION_DEVELOPER.pdf",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2027-01-01",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_end",
+          "date": "2027-01-01",
+          "confidence": "official",
+          "note": "From the notice text: “...on of Applications with Fee through website www.ibps.in. 01.01.2027 Last dat”"
+        },
+        {
+          "stage": "exam",
+          "date": "2027-01-01",
+          "confidence": "official",
+          "note": "From the notice text: “...Application Fees/ Intimation Charges Payable from 01.01.2027 to 14.01”"
+        }
+      ],
+      "advt_no": "IBPS/2026-27/07"
+    },
+    {
+      "item_type": "official_notice",
+      "id": "official:897f250e1d2762",
+      "title": "Advertisement for appointment of Executive Secretary to Director & Chief Hindi Officer on Fixed-term Full-time Contract basis",
+      "official_url": "https://www.ibps.in/wp-content/uploads/ADVERTISEMENT_FOR_EXEC_SECT__CH_HINDI_OFFICER_ON_CONTRACT_2.pdf",
+      "category": "Official Notice",
+      "kind": "notification",
+      "summary": "Official notice from IBPS (Institute of Banking Personnel Selection). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2027-01-01",
+      "source_id": "ibps",
+      "source_name": "IBPS (Institute of Banking Personnel Selection)",
+      "dates": [
+        {
+          "stage": "application_end",
+          "date": "2027-01-01",
+          "confidence": "official",
+          "note": "From the notice text: “...on of Applications with Fee through website www.ibps.in. 01.01.2027 Last dat”"
+        }
+      ],
+      "advt_no": "IBPS/2026-27/08"
+    },
     {
       "item_type": "official_notice",
       "id": "official:f33d64420351d7",
@@ -2958,15 +3029,29 @@
     },
     {
       "item_type": "verified_news",
-      "id": "news:dsssb-notification-63d084f3",
-      "title": "DSSSB Nursing Officer Recruitment 2026-27 Notification OUT for 1,355 Posts, Downlaod PDF",
-      "official_url": "https://dsssb.delhi.gov.in",
+      "id": "news:barc-notification-556491b5",
+      "title": "BARC OCES / DGFS Scientific Officer Recruitment 2027 Apply Online | Last Date 12-01-2027",
+      "official_url": "https://www.barc.gov.in",
       "category": "Notification",
-      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
+      "summary": "BARC · Notification (Triple Verified). Verify directly on barc.gov.in.",
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
+      "conductingBody": "BARC",
+      "checkedAt": "01 Jan 2027, 13:45 IST",
+      "googleCrossChecked": true,
+      "officialPortalLive": true
+    },
+    {
+      "item_type": "verified_news",
+      "id": "news:dsssb-notification-3f4cc685",
+      "title": "DSSSB recruitment 2027: Applications for 1,994 vacancies to begin on January 7",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "category": "Notification",
+      "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "31 Dec 2026, 16:20 IST",
+      "checkedAt": "01 Jan 2027, 13:45 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -3008,7 +3093,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "GATE Official",
-      "checkedAt": "01 Jan 2027, 06:02 IST",
+      "checkedAt": "01 Jan 2027, 13:45 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },

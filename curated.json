@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T00:32:14Z",
-  "lastChangeAt": "2027-01-01T00:32:14Z",
-  "contentHash": "d00799f7a261fb7b",
+  "generatedAt": "2027-01-01T08:15:47Z",
+  "lastChangeAt": "2027-01-01T08:15:47Z",
+  "contentHash": "7f416ecb3b26fd4d",
   "stats": {
     "noticesCount": 189,
     "boardCount": 34,
     "eventsCount": 34,
     "recentCount": 24,
-    "unclassifiedCount": 31,
+    "unclassifiedCount": 34,
     "archivedCount": 6,
     "officialCount": 173,
     "curatedCount": 16,
@@ -784,7 +784,7 @@
           "notice_id": "dd132dcab19d98",
           "source_id": "ongc",
           "url": "https://ongcindia.com/documents/77751/2659209/result-CauveryChennai.pdf/184a4dec-4f37-418c-e7f2-de866bd37b1b",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         },
         {
           "notice_id": "011045ff717a96",
@@ -836,7 +836,7 @@
           "notice_id": "d53c4653dbd919",
           "source_id": "ongc",
           "url": "https://ongcindia.com/documents/77751/2659209/apprentices-docVeriAhmedabad.pdf/33d84c08-a2b2-8a32-4e52-d59a86d03ed6",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -873,7 +873,7 @@
           "notice_id": "6a3290e159ebf9",
           "source_id": "ongc",
           "url": "https://ongcindia.com/documents/77751/2659209/resultNAPS-NATS-delhi.pdf/617fb798-f6e9-8768-0c5e-5859cd166dac",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -902,7 +902,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/66-24.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/66-24.pdf",
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -910,7 +910,7 @@
           "notice_id": "32ae2ea1aef5d7",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/66-24.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -947,7 +947,7 @@
           "notice_id": "18ad06eea3e983",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/35-24.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -984,7 +984,7 @@
           "notice_id": "03f1f649c2f4ad",
           "source_id": "ongc",
           "url": "https://ongcindia.com/documents/77751/2659209/result-secretarial-dehradun.pdf/cc20771d-8fd9-3082-61ab-6914f8dd61c6",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1132,7 +1132,7 @@
           "notice_id": "844670875d5395",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/vacancy-noticeadvertisement-no-072026-0",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1198,7 +1198,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/54-24.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/54-24.pdf",
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1206,7 +1206,7 @@
           "notice_id": "255bb4aa6a597d",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/54-24.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1250,7 +1250,7 @@
           "notice_id": "9d4393f688197d",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/10-26.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1427,7 +1427,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload_1.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload_1.pdf",
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1435,7 +1435,7 @@
           "notice_id": "8cb1210a8b5462",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload_1.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1479,7 +1479,7 @@
           "notice_id": "01c60515defafa",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/28-24.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1516,7 +1516,7 @@
           "notice_id": "9a297268db925f",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/02-26.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1545,7 +1545,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload.pdf",
       "pdf_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload.pdf",
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1553,7 +1553,7 @@
           "notice_id": "170b1beae3affd",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/result_upload.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1582,7 +1582,7 @@
       "status": "verified",
       "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagn3Lnqaz4gdqx9TZEVjD3pj=",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1590,7 +1590,7 @@
           "notice_id": "a2fdab32f35497",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagn3Lnqaz4gdqx9TZEVjD3pj=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1841,7 +1841,7 @@
       "status": "verified",
       "official_url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdVM8EvZkNeAb=",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1849,7 +1849,7 @@
           "notice_id": "e5b750fa01ba61",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdVM8EvZkNeAb=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -1952,7 +1952,7 @@
       "status": "verified",
       "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdXvQeR%2FEqPVi=",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -1960,7 +1960,7 @@
           "notice_id": "1733cf1199b963",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdXvQeR%2FEqPVi=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -2078,7 +2078,7 @@
           "notice_id": "89aa5849630e99",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdXqjKI7cUxzE=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -2152,7 +2152,7 @@
           "notice_id": "0ba888a68b3201",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYded7A36E6G0R=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -2366,7 +2366,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/display-final-answer-keys-online-computer-based-examination-various-examinations-3",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2374,7 +2374,7 @@
           "notice_id": "11c0406fbc2549",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/display-final-answer-keys-online-computer-based-examination-various-examinations-3",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -3003,7 +3003,7 @@
           "notice_id": "ae2724e103fd57",
           "source_id": "lic",
           "url": "https://licindia.in/recruitment-of-aao-generalists/-specialists/-assistant-engineers-2025",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -3262,7 +3262,7 @@
           "notice_id": "957b29e57c2e2e",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdfIF8nH3Lczl=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -3299,7 +3299,7 @@
           "notice_id": "9446c4cf30c220",
           "source_id": "pgcil",
           "url": "https://www.powergrid.in/hi/job-opportunities/pauuchataacha-adhaikaaraiyaon-kaa-empanelment",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -3410,7 +3410,7 @@
           "notice_id": "8bb8948830a6f4",
           "source_id": "lic",
           "url": "https://licindia.in/engagement-of-chief-financial-officer-on-contract-basis",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -3476,7 +3476,7 @@
       "status": "verified",
       "official_url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq47NrLLiwkPi=",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3484,7 +3484,7 @@
           "notice_id": "6e8bef20efd42b",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagn3Lnqaz4gdq47NrLLiwkPi=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -3521,7 +3521,7 @@
           "notice_id": "6e3e5bff3f6c2c",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdd+9RnmGGZHK=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -3743,7 +3743,7 @@
           "notice_id": "3f09af2be2430d",
           "source_id": "ongc",
           "url": "https://ongcindia.com/web/eng/forex-bank-empanelment",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4298,7 +4298,7 @@
           "notice_id": "f955b81d210703",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/public-notice-csir-june2025opening-of-application-form.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4327,7 +4327,7 @@
       "status": "verified",
       "official_url": "https://ctet.nic.in/admit-card-ctet-dec-2026-link1",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4335,7 +4335,7 @@
           "notice_id": "f946f1e9c35fb9",
           "source_id": "ctet",
           "url": "https://ctet.nic.in/admit-card-ctet-dec-2026-link1",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4490,7 +4490,7 @@
           "notice_id": "f1c8bf8b8a54d2",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/public-notice-schedule-of-joint-csir-ugc-net-june-2025-examination.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4519,7 +4519,7 @@
       "status": "verified",
       "official_url": "https://csirnet.nta.ac.in/images/public_notice_admit_card_csir_june_2025.pdf",
       "pdf_url": "https://csirnet.nta.ac.in/images/public_notice_admit_card_csir_june_2025.pdf",
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4527,7 +4527,7 @@
           "notice_id": "dd492ec56ea122",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/public_notice_admit_card_csir_june_2025.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4749,7 +4749,7 @@
           "notice_id": "b8e9acf3a7cc88",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/public-noticecsir-june2025declaration-of-score-card.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4815,7 +4815,7 @@
       "status": "verified",
       "official_url": "https://csirnet.nta.ac.in/images/FINAL_KEY_CSIR_JUNE_2025.pdf",
       "pdf_url": "https://csirnet.nta.ac.in/images/FINAL_KEY_CSIR_JUNE_2025.pdf",
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4823,7 +4823,7 @@
           "notice_id": "9b776c3ec4aaa2",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/FINAL_KEY_CSIR_JUNE_2025.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4897,7 +4897,7 @@
           "notice_id": "9883f2a7e2d354",
           "source_id": "keralapsc",
           "url": "https://www.keralapsc.gov.in/sites/default/files/inline-files/ariyippu-97-26.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4926,7 +4926,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notice-display-draft-answer-keys-online-computer-based-examination-various-examinations-3",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4934,7 +4934,7 @@
           "notice_id": "97c7b50dd435b0",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notice-display-draft-answer-keys-online-computer-based-examination-various-examinations-3",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -4971,7 +4971,7 @@
           "notice_id": "936a7087b27667",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/tender/inviting-bids-hiring-photography-and-videography-cameras-alongwith-video-recordingstill",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5045,7 +5045,7 @@
           "notice_id": "8fe0cbdd10b0e7",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/tender/request-proposal-rfp-selection-agencyservice-provider-conducting-online-computer-based",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5243,7 +5243,7 @@
           "notice_id": "7bd64ddee37ea6",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/tender/inviting-bids-hiring-photography-and-videography-service-exam-purpose",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5346,7 +5346,7 @@
       "status": "verified",
       "official_url": "https://csirnet.nta.ac.in/images/public-noticecsir-june2025display-of-provisional-answer-keys.pdf",
       "pdf_url": "https://csirnet.nta.ac.in/images/public-noticecsir-june2025display-of-provisional-answer-keys.pdf",
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5354,7 +5354,7 @@
           "notice_id": "65ea8086a5c5e6",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/public-noticecsir-june2025display-of-provisional-answer-keys.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5494,7 +5494,7 @@
       "status": "verified",
       "official_url": "https://ctet.nic.in/admit-card-ctet-dec-2026-link2",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5502,7 +5502,7 @@
           "notice_id": "4ce8052d6a3525",
           "source_id": "ctet",
           "url": "https://ctet.nic.in/admit-card-ctet-dec-2026-link2",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5613,7 +5613,7 @@
           "notice_id": "319e21996c45b7",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/public-notice-regarding-issuance-of-certificate-for-joint-csir-ugc-net-june-2025.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5650,7 +5650,7 @@
           "notice_id": "2f51afdd4309af",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/public-noticeextension-of-last-date-for-online-application-of-csir-june-2025.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5724,7 +5724,7 @@
           "notice_id": "260d38e35d7755",
           "source_id": "csirnet",
           "url": "https://csirnet.nta.ac.in/images/public-notice-advance-city-intimation-for-csir-june-2025.pdf",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5842,7 +5842,7 @@
           "notice_id": "0c85bcc35d8b88",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/vacancy-notice-advertisement-no-032026-various-posts-post-code-2126-4526-closing-date-0",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -5982,7 +5982,7 @@
       "status": "verified",
       "official_url": "https://cuet.nta.nic.in/score-card-for-cuetug-2026",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -5990,7 +5990,7 @@
           "notice_id": "03e4145e183883",
           "source_id": "cuet",
           "url": "https://cuet.nta.nic.in/score-card-for-cuetug-2026",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6138,7 +6138,7 @@
           "notice_id": "a8d1125fdc055e",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notification-online-examination-various-post-codes-various-departments-scheduled-15122026-0",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6225,7 +6225,7 @@
           "notice_id": "bddecc620daf97",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notification-online-examination-post-code-4122-physical-education-teacher-dirctorate-0",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6328,7 +6328,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/tentative-schedule-declaration-results-dsssb-examinations-december-2026-feb-2027",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -6336,7 +6336,7 @@
           "notice_id": "5cad8c50546663",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/tentative-schedule-declaration-results-dsssb-examinations-december-2026-feb-2027",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6521,7 +6521,7 @@
           "notice_id": "1e1de02ab673f4",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notice-conduct-driving-skill-test-post-code-81324-driver-staff-car-driver-ordinary-grade-0",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6558,7 +6558,7 @@
           "notice_id": "9dd50e32703475",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notice-no-1679-release-tier-ii-marks-and-calling-e-dossiers-post-assistant-section-officer",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6595,7 +6595,7 @@
           "notice_id": "9a27c6a2679f84",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notice-no-1678release-marks-and-calling-e-dossier-post-mason-under-post-code-2125-ndmc",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6632,7 +6632,7 @@
           "notice_id": "747a501a8a87be",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notice-no-393-notice-release-marks-and-shortlisting-candidates-trade-skill-test-post-cook",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6661,7 +6661,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/result-notice-no-1677-pgt-english-female-under-post-code-0625-doe",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -6669,7 +6669,7 @@
           "notice_id": "64472f6bd974bb",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/result-notice-no-1677-pgt-english-female-under-post-code-0625-doe",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6706,7 +6706,7 @@
           "notice_id": "2118344ad06795",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/rejection-notice-no-1676-pgt-english-female-under-post-code-0625-doe",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6743,7 +6743,7 @@
           "notice_id": "cdc04f02708599",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/public-notice-wrt-transgender-persons-are-eligible-apply-posts-advertised-vide-advertisement",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6772,7 +6772,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notice-display-draft-answer-keys-online-computer-based-examination-various-examinations-2",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -6780,7 +6780,7 @@
           "notice_id": "2113768ff0100e",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notice-display-draft-answer-keys-online-computer-based-examination-various-examinations-2",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6846,7 +6846,7 @@
       "status": "verified",
       "official_url": "https://dsssb.delhi.gov.in/dsssb/notice-display-final-answer-keys-online-computer-based-examination-various-examinations-1",
       "pdf_url": null,
-      "last_verified_at": "2026-12-31T18:43:46Z",
+      "last_verified_at": "2027-01-01T08:15:47Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -6854,7 +6854,7 @@
           "notice_id": "0c11ac0a68e19e",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/notice-display-final-answer-keys-online-computer-based-examination-various-examinations-1",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6891,7 +6891,7 @@
           "notice_id": "24afd111d485ff",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/order-representationlegal-notice-dated-12102026-ro-non-nomination-ms-usha-rani-post-auxiliary",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6928,7 +6928,7 @@
           "notice_id": "1e7070becda96b",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/order-respect-corrigendum-dated-15042025-advertised-vacancies-recruitment-post-assistant",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -6965,7 +6965,7 @@
           "notice_id": "5777eedb057452",
           "source_id": "dsssb",
           "url": "https://dsssb.delhi.gov.in/dsssb/corrigendum-partial-modification-advertisement-no-042026-dated-30092026-respect-various-0",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -7157,7 +7157,7 @@
           "notice_id": "400002a3b21417",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdU1rAfXJ9TC9=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -7194,7 +7194,7 @@
           "notice_id": "0d1c433d41ea57",
           "source_id": "uppsc",
           "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdWW7gZ%2FtLptc=",
-          "seen_at": "2026-12-31T18:43:46Z"
+          "seen_at": "2027-01-01T08:15:47Z"
         }
       ],
       "revisions": [],
@@ -8811,6 +8811,72 @@
   ],
   "unclassified": [
     {
+      "id": "df4dd303f8649a",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Apply Online for Various Posts in IBPS",
+      "url": "https://ibpsreg.ibps.in/ibpsvapdec26",
+      "kind": "notification",
+      "publishedOn": "2027-01-01",
+      "firstSeenAt": "2027-01-01T08:15:47Z",
+      "docDates": [
+        {
+          "stage": "application_start",
+          "date": "2027-01-01",
+          "confidence": "official",
+          "note": "From the notice text: “...Commencement of online registration of application 01/01/2027 C”"
+        }
+      ],
+      "docCheckedAt": "2027-01-01T08:15:47Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "8cb36ce1511921",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Advertisement for Direct Recruitment of Professor & Deputy Manager - AI Application Developer on Regular Basis in IBPS",
+      "url": "https://www.ibps.in/wp-content/uploads/1.ADVERTISEMENT_FOR_PROFESSOR_AND_DM-AI_APPLICATION_DEVELOPER.pdf",
+      "kind": "notification",
+      "publishedOn": "2027-01-01",
+      "firstSeenAt": "2027-01-01T08:15:47Z",
+      "docDates": [
+        {
+          "stage": "application_end",
+          "date": "2027-01-01",
+          "confidence": "official",
+          "note": "From the notice text: “...on of Applications with Fee through website www.ibps.in. 01.01.2027 Last dat”"
+        },
+        {
+          "stage": "exam",
+          "date": "2027-01-01",
+          "confidence": "official",
+          "note": "From the notice text: “...Application Fees/ Intimation Charges Payable from 01.01.2027 to 14.01”"
+        }
+      ],
+      "docCheckedAt": "2027-01-01T08:15:47Z",
+      "provenance": "official_notice"
+    },
+    {
+      "id": "897f250e1d2762",
+      "sourceId": "ibps",
+      "sourceName": "IBPS (Institute of Banking Personnel Selection)",
+      "title": "Advertisement for appointment of Executive Secretary to Director & Chief Hindi Officer on Fixed-term Full-time Contract basis",
+      "url": "https://www.ibps.in/wp-content/uploads/ADVERTISEMENT_FOR_EXEC_SECT__CH_HINDI_OFFICER_ON_CONTRACT_2.pdf",
+      "kind": "notification",
+      "publishedOn": "2027-01-01",
+      "firstSeenAt": "2027-01-01T08:15:47Z",
+      "docDates": [
+        {
+          "stage": "application_end",
+          "date": "2027-01-01",
+          "confidence": "official",
+          "note": "From the notice text: “...on of Applications with Fee through website www.ibps.in. 01.01.2027 Last dat”"
+        }
+      ],
+      "docCheckedAt": "2027-01-01T08:15:47Z",
+      "provenance": "official_notice"
+    },
+    {
       "id": "f33d64420351d7",
       "sourceId": "rbi",
       "sourceName": "Reserve Bank of India Opportunities",
@@ -8859,7 +8925,7 @@
       "publishedOn": null,
       "firstSeenAt": "2026-12-31T18:43:46Z",
       "docDates": [],
-      "docCheckedAt": null,
+      "docCheckedAt": "2027-01-01T08:15:47Z",
       "provenance": "official_notice"
     },
     {
