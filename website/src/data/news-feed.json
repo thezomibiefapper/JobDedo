@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T00:32:14Z",
-  "lastCheckedIst": "01 Jan 2027, 06:02 IST",
-  "contentHash": "6285fc30ab2dc1a9",
+  "generatedAt": "2027-01-01T16:44:49Z",
+  "lastCheckedIst": "01 Jan 2027, 22:14 IST",
+  "contentHash": "9685dc15dac808b8",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -10,11 +10,11 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": true,
+    "Adda247": false,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": true,
+    "SarkariResult RSS": false,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
     "VacancyJobAlert (Jobs & Offline Forms) RSS": true
@@ -22,12 +22,12 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 33,
-    "newlyVerified": 4,
-    "carriedForward": 29,
-    "heldUnverified": 26
+    "newlyVerified": 6,
+    "carriedForward": 27,
+    "heldUnverified": 24
   },
   "boardAudit": {
-    "auditedAt": "2026-12-31T18:43:46Z",
+    "auditedAt": "2027-01-01T16:44:49Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
@@ -40,6 +40,11 @@
         "error": "HTTP 403"
       },
       {
+        "url": "https://www.ibps.in/",
+        "status": null,
+        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
+      },
+      {
         "url": "https://sbi.bank.in/web/careers/current-openings",
         "status": 404,
         "error": "HTTP 404"
@@ -50,19 +55,68 @@
         "error": "timed out"
       },
       {
-        "url": "https://www.rbi.org.in/",
-        "status": null,
-        "error": "timed out"
-      },
-      {
         "url": "https://jeemain.nta.nic.in/",
         "status": 403,
         "error": "HTTP 403"
       }
     ]
   },
-  "warnings": [],
+  "warnings": [
+    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
+    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
+    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
+  ],
   "items": [
+    {
+      "id": "barc-notification-556491b5",
+      "title": "BARC OCES / DGFS Scientific Officer Recruitment 2027 Apply Online | Last Date 12-01-2027",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "BARC",
+      "officialDomain": "barc.gov.in",
+      "officialUrl": "https://www.barc.gov.in",
+      "official_url": "https://www.barc.gov.in",
+      "discoveredOn": [
+        "IndGovtJobs"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "BARC OCES DGFS Recruitment 2027 Out, Apply Online for Scientist Posts & Check Notification PDF - Adda247",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "summary": "BARC · Notification (Triple Verified). Verify directly on barc.gov.in.",
+      "firstSeenAt": "2027-01-01T08:15:47Z",
+      "published_at": "2027-01-01",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "carried": false
+    },
+    {
+      "id": "dsssb-notification-3f4cc685",
+      "title": "DSSSB recruitment 2027: Applications for 1,994 vacancies to begin on January 7",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "officialDomain": "dsssb.delhi.gov.in",
+      "officialUrl": "https://dsssb.delhi.gov.in",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "discoveredOn": [
+        "India Today"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "DSSSB Recruitment: Apply for 1,994 government positions from January 7 - The Indian Express",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "DOUBLE_VERIFIED",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
+      "firstSeenAt": "2027-01-01T08:15:47Z",
+      "published_at": "2027-01-01",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "carried": false
+    },
     {
       "id": "dsssb-notification-63d084f3",
       "title": "DSSSB Nursing Officer Recruitment 2026-27 Notification OUT for 1,355 Posts, Downlaod PDF",
@@ -106,11 +160,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 06:02 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T00:32:14Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -131,11 +185,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 06:02 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T18:43:46Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T00:32:14Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -156,11 +210,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 06:02 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T00:32:14Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -292,7 +346,7 @@
     },
     {
       "id": "gate-official-notification-ea67b5da",
-      "title": "BARC OCES 2027 Recruitment via GATE Application Out; Apply Now at barcocesexam.in",
+      "title": "DRDO ISSA Delhi Recruitment 2027: Last Date to Apply for JRF Posts; GATE Candidates Eligible",
       "category": "Notification",
       "kind": "job",
       "conductingBody": "GATE Official",
@@ -301,20 +355,19 @@
       "official_url": "https://gate.iisc.ac.in",
       "discoveredOn": [
         "Shiksha.com",
-        "Careers360",
-        "PW"
+        "Careers360"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "GATE Schedule 2027 (Out) – Check Branch-wise Exam Dates, Shifts & Timings - Careers360",
+      "googleEvidenceTitle": "GATE Exam Date 2027 (OUT) - Schedule, Paper-wise Timings & Important Events - Careers360",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 06:02 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "GATE Official · Notification (Triple Verified). Verify directly on gate.iisc.ac.in.",
       "firstSeenAt": "2026-12-29T01:52:26Z",
       "published_at": "2026-12-29",
-      "lastVerifiedAt": "2027-01-01T00:32:14Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -669,31 +722,6 @@
       "carried": true
     },
     {
-      "id": "ibps-admit-card-594bc237",
-      "title": "IBPS SO Interview Admit Card 2026 OUT: Direct Link to Download Call Letter PDF at ibps.in",
-      "category": "Admit Card",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Jagran Josh"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS SO Interview Call Letter 2026 Out @ibps.in, Download Link, Interview Date and Documents Required - Adda247",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
-      "summary": "IBPS · Admit Card (Double Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-19T23:05:45Z",
-      "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
-      "carried": true
-    },
-    {
       "id": "ibps-admit-card-89ff8aa3",
       "title": "IBPS Clerk Mains Admit Card 2026 Released for December 27 Exam; Download Link Here",
       "category": "Admit Card",
@@ -766,31 +794,6 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-31T10:50:45Z",
-      "carried": true
-    },
-    {
-      "id": "ibps-result-fa0a106c",
-      "title": "IBPS CSA Result 2026 Out: Download (CRP CSA-XV) Provisional Allotment PDF, Link at ibps.in",
-      "category": "Result",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Jagran Josh"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS CSA Result 2026 OUT: CRP CSA-XV Reserve List Allotment - PW",
-      "officialPortalLive": true,
-      "officialNoticeMatched": true,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "22 Dec 2026, 09:25 IST",
-      "summary": "IBPS · Result (Triple Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-18T22:52:29Z",
-      "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-22T03:55:33Z",
       "carried": true
     },
     {
