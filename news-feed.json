@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T08:15:47Z",
-  "lastCheckedIst": "01 Jan 2027, 13:45 IST",
+  "generatedAt": "2027-01-01T16:44:49Z",
+  "lastCheckedIst": "01 Jan 2027, 22:14 IST",
   "contentHash": "9685dc15dac808b8",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
@@ -27,11 +27,11 @@
     "heldUnverified": 24
   },
   "boardAudit": {
-    "auditedAt": "2027-01-01T08:15:47Z",
+    "auditedAt": "2027-01-01T16:44:49Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 3,
+    "officialUrlsLive": 2,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 23,
+    "androidCatalogUrlsLive": 22,
     "tlsWarningCount": 0,
     "failedUrls": [
       {
@@ -40,14 +40,19 @@
         "error": "HTTP 403"
       },
       {
+        "url": "https://www.ibps.in/",
+        "status": null,
+        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
+      },
+      {
         "url": "https://sbi.bank.in/web/careers/current-openings",
         "status": 404,
         "error": "HTTP 404"
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": 403,
-        "error": "HTTP 403"
+        "status": null,
+        "error": "timed out"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -80,11 +85,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 13:45 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "BARC · Notification (Triple Verified). Verify directly on barc.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T08:15:47Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -105,11 +110,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 13:45 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T08:15:47Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -155,11 +160,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 13:45 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T08:15:47Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -180,11 +185,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 13:45 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T18:43:46Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T08:15:47Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -205,11 +210,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 13:45 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T08:15:47Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
@@ -341,7 +346,7 @@
     },
     {
       "id": "gate-official-notification-ea67b5da",
-      "title": "BARC OCES 2027 Recruitment via GATE Application Out; Apply Now at barcocesexam.in",
+      "title": "DRDO ISSA Delhi Recruitment 2027: Last Date to Apply for JRF Posts; GATE Candidates Eligible",
       "category": "Notification",
       "kind": "job",
       "conductingBody": "GATE Official",
@@ -350,20 +355,19 @@
       "official_url": "https://gate.iisc.ac.in",
       "discoveredOn": [
         "Shiksha.com",
-        "Careers360",
-        "PW"
+        "Careers360"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "GATE Schedule 2027 (Out) – Check Branch-wise Exam Dates, Shifts & Timings - Careers360",
+      "googleEvidenceTitle": "GATE Exam Date 2027 (OUT) - Schedule, Paper-wise Timings & Important Events - Careers360",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 13:45 IST",
+      "checkedAt": "01 Jan 2027, 22:14 IST",
       "summary": "GATE Official · Notification (Triple Verified). Verify directly on gate.iisc.ac.in.",
       "firstSeenAt": "2026-12-29T01:52:26Z",
       "published_at": "2026-12-29",
-      "lastVerifiedAt": "2027-01-01T08:15:47Z",
+      "lastVerifiedAt": "2027-01-01T16:44:49Z",
       "carried": false
     },
     {
