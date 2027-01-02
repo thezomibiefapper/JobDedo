@@ -887,9 +887,6 @@ class JobAlertViewModel(
         val googleIdToken = currentGoogleIdToken()
         if (googleIdToken.isNullOrBlank()) {
             Log.w(VM_AI_TAG, "Skipping Google Sheet sync: missing Google ID token (no authorized Google account available)")
-            _cloudSyncState.update {
-                it.copy(lastError = "Signed in, but Google Sheet sync needs you to re-authorize Google once.")
-            }
             return
         }
         val nowIst = "${IstTime.today()} ${IstTime.formatScanTime()}"

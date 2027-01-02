@@ -236,7 +236,7 @@ function doPost(e) {
     var rowName = isOwnerBackfill
       ? String(payload.displayName || payloadEmail)
       : String(payload.displayName || verified.name || '');
-    var rowUid = String(payload.uid || (isOwnerBackfill ? payloadEmail : verified.sub));
+    var rowUid = isOwnerBackfill ? String(payload.uid || payloadEmail) : verified.sub;
 
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
