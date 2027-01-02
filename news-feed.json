@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T11:28:06Z",
-  "lastCheckedIst": "02 Jan 2027, 16:58 IST",
-  "contentHash": "23c0cab03d56db0a",
+  "generatedAt": "2027-01-02T18:22:02Z",
+  "lastCheckedIst": "02 Jan 2027, 23:52 IST",
+  "contentHash": "84d441e8df8e96d4",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -22,12 +22,12 @@
   "verificationStats": {
     "candidatesEvaluated": 30,
     "publishedCount": 30,
-    "newlyVerified": 6,
-    "carriedForward": 24,
-    "heldUnverified": 24
+    "newlyVerified": 5,
+    "carriedForward": 25,
+    "heldUnverified": 25
   },
   "boardAudit": {
-    "auditedAt": "2027-01-02T11:28:06Z",
+    "auditedAt": "2027-01-02T18:22:02Z",
     "officialUrlsChecked": 7,
     "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
@@ -85,7 +85,7 @@
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
       "lastVerifiedAt": "2027-01-02T11:28:06Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "hssc-notification-d60982c7",
@@ -105,11 +105,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 16:58 IST",
+      "checkedAt": "02 Jan 2027, 23:52 IST",
       "summary": "HSSC · Notification (Triple Verified). Verify directly on hssc.gov.in.",
       "firstSeenAt": "2027-01-01T22:44:24Z",
       "published_at": "2027-01-02",
-      "lastVerifiedAt": "2027-01-02T11:28:06Z",
+      "lastVerifiedAt": "2027-01-02T18:22:02Z",
       "carried": false
     },
     {
@@ -130,11 +130,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 16:58 IST",
+      "checkedAt": "02 Jan 2027, 23:52 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-02T11:28:06Z",
+      "lastVerifiedAt": "2027-01-02T18:22:02Z",
       "carried": false
     },
     {
@@ -163,6 +163,32 @@
       "carried": true
     },
     {
+      "id": "dsssb-notification-985b6e9e",
+      "title": "DSSSB recruitment 2027: Notification released for 1,994 posts; check post-wise vacancy details and PDF",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "DSSSB",
+      "officialDomain": "dsssb.delhi.gov.in",
+      "officialUrl": "https://dsssb.delhi.gov.in",
+      "official_url": "https://dsssb.delhi.gov.in",
+      "discoveredOn": [
+        "India Today",
+        "Adda247"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "DSSSB Recruitment 2027 Out for 1,994 Vacancies, Download Post-Wise Notification PDF - Adda247",
+      "officialPortalLive": true,
+      "officialNoticeMatched": false,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "02 Jan 2027, 23:52 IST",
+      "summary": "DSSSB · Notification (Triple Verified). Verify directly on dsssb.delhi.gov.in.",
+      "firstSeenAt": "2026-12-31T18:43:46Z",
+      "published_at": "2027-01-01",
+      "lastVerifiedAt": "2027-01-02T18:22:02Z",
+      "carried": false
+    },
+    {
       "id": "dsssb-notification-2ff99c21",
       "title": "DSSSB Vacancy 2027 Notification Out for 1994 Posts, Apply Online from 7 January, Check Post-wise Vacancy",
       "category": "Notification",
@@ -180,36 +206,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 16:58 IST",
+      "checkedAt": "02 Jan 2027, 23:52 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-02T11:28:06Z",
-      "carried": false
-    },
-    {
-      "id": "dsssb-notification-985b6e9e",
-      "title": "DSSSB Recruitment 2027 Out for 1,994 Vacancies, Download Post-Wise Notification PDF",
-      "category": "Notification",
-      "kind": "job",
-      "conductingBody": "DSSSB",
-      "officialDomain": "dsssb.delhi.gov.in",
-      "officialUrl": "https://dsssb.delhi.gov.in",
-      "official_url": "https://dsssb.delhi.gov.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "DSSSB Recruitment 2027: Notification released for 1,994 Group B and C vacancies, including 1,355 nursing officer posts; ",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 16:58 IST",
-      "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
-      "firstSeenAt": "2026-12-31T18:43:46Z",
-      "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-02T11:28:06Z",
+      "lastVerifiedAt": "2027-01-02T18:22:02Z",
       "carried": false
     },
     {
@@ -230,11 +231,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 16:58 IST",
+      "checkedAt": "02 Jan 2027, 23:52 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-02T11:28:06Z",
+      "lastVerifiedAt": "2027-01-02T18:22:02Z",
       "carried": false
     },
     {
