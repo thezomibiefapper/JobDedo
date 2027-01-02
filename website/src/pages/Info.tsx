@@ -158,7 +158,7 @@ export function AboutPage() {
       <p>
         We aim for WCAG 2.2 AA contrast, full keyboard operability, semantic tables and timelines,
         and no critical function that depends on colour alone. If something blocks you, write to{" "}
-        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>.
+        <a href="mailto:prabhatsingh1020@gmail.com">prabhatsingh1020@gmail.com</a>.
       </p>
 
       <h2>Privacy &amp; DPDP Act 2023</h2>
@@ -234,7 +234,7 @@ export function PrivacyPage() {
       <p>
         JobDedo (web app at <code>https://jobdedo.pages.dev</code> and Android app{" "}
         <code>in.jobdedo.app</code>) is an independent student utility operated by Albert Gomez (
-        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>). JobDedo is{" "}
+        <a href="mailto:prabhatsingh1020@gmail.com">prabhatsingh1020@gmail.com</a>). JobDedo is{" "}
         <strong>not affiliated with, endorsed by, or connected to any government agency</strong> or
         examination body.
       </p>
@@ -337,8 +337,8 @@ export function PrivacyPage() {
         </li>
         <li>
           <strong>Google Sheet sign-in row (within 7 days):</strong> email{" "}
-          <a href="mailto:albertgomez601@gmail.com?subject=JobDedo%20Account%20%26%20Data%20Deletion%20Request">
-            albertgomez601@gmail.com
+          <a href="mailto:prabhatsingh1020@gmail.com?subject=JobDedo%20Account%20%26%20Data%20Deletion%20Request">
+            prabhatsingh1020@gmail.com
           </a>{" "}
           from the Google email address you used to sign in, and we will erase your row from the
           login Sheet (and delete any remaining Firebase records if you already uninstalled the app)
@@ -359,7 +359,7 @@ export function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         Privacy, DPDP Act 2023, and erasure requests:{" "}
-        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>. We acknowledge
+        <a href="mailto:prabhatsingh1020@gmail.com">prabhatsingh1020@gmail.com</a>. We acknowledge
         requests promptly and complete verified deletions within 7 days (and within timelines
         required by applicable law).
       </p>
@@ -446,7 +446,7 @@ export function DeleteAccountPage() {
             <div>
               <dt>Contact</dt>
               <dd>
-                <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a>
+                <a href="mailto:prabhatsingh1020@gmail.com">prabhatsingh1020@gmail.com</a>
               </dd>
             </div>
           </dl>
@@ -476,14 +476,14 @@ export function DeleteAccountPage() {
       <p>
         <a
           className="btn-cta"
-          href="mailto:albertgomez601@gmail.com?subject=JobDedo%20Account%20%26%20Data%20Deletion%20Request&body=Please%20permanently%20delete%20my%20JobDedo%20account%20and%20all%20associated%20data%20(Firebase%20Auth%2C%20Firestore%20profile%2Fwatches%2C%20and%20Google%20Sheet%20login%20log%20row)%20for%20this%20email%20address."
+          href="mailto:prabhatsingh1020@gmail.com?subject=JobDedo%20Account%20%26%20Data%20Deletion%20Request&body=Please%20permanently%20delete%20my%20JobDedo%20account%20and%20all%20associated%20data%20(Firebase%20Auth%2C%20Firestore%20profile%2Fwatches%2C%20and%20Google%20Sheet%20login%20log%20row)%20for%20this%20email%20address."
         >
           Email deletion request
         </a>
       </p>
       <p>
         To verify ownership, email us at{" "}
-        <a href="mailto:albertgomez601@gmail.com">albertgomez601@gmail.com</a> from the registered
+        <a href="mailto:prabhatsingh1020@gmail.com">prabhatsingh1020@gmail.com</a> from the registered
         account address with the subject{" "}
         <code>JobDedo Account &amp; Data Deletion Request</code>. We delete all matching Firebase
         Auth, Cloud Firestore, and Google Sheet records within <strong>7 days</strong> and reply to

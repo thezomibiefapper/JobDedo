@@ -709,7 +709,7 @@ fun GoogleAccountBottomSheet(
                         onDismissRequest = { showDeleteConfirm = false },
                         title = { Text("Delete account & cloud data?") },
                         text = {
-                            Text("This permanently deletes your JobDedo account, your saved eligibility profile and your synced exam watches from our cloud. Google will ask you to confirm your account first. Your row in the sign-in log sheet is erased on request: use the web request page or email albertgomez601@gmail.com. Exams and reminders stored only on this phone are not affected.")
+                            Text("This permanently deletes your JobDedo account, your saved eligibility profile and your synced exam watches from our cloud. Google will ask you to confirm your account first. Your row in the sign-in log sheet is erased on request: use the web request page or email prabhatsingh1020@gmail.com. Exams and reminders stored only on this phone are not affected.")
                         },
                         confirmButton = {
                             TextButton(
@@ -730,7 +730,7 @@ fun GoogleAccountBottomSheet(
                     )
                 }
 
-                // Owner-Only Google Sheet Lead Sync Panel (albertgomez601@gmail.com)
+                // Owner-Only Google Sheet Lead Sync Panel (prabhatsingh1020@gmail.com)
                 if (isOwner) {
                     Surface(
                         shape = RoundedCornerShape(16.dp),

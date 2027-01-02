@@ -10,10 +10,10 @@ All code, Firebase setup, release signing, Privacy Policy, and Data Safety align
 - **Signed Release Bundle:** `android-app/app/build/outputs/bundle/release/app-release.aab`
 - **Play Store App Icon (512×512 PNG):** *(use `website/public/static/img/icon-512.png` or frontend team's approved 512×512 export)*
 - **Category:** Education (or News & Magazines)
-- **Contact Email:** `albertgomez601@gmail.com`
+- **Contact Email:** `prabhatsingh1020@gmail.com`
 - **Privacy Policy URL:** `https://jobdedo.pages.dev/#/privacy`
 - **Account Deletion URL:** `https://jobdedo.pages.dev/#/delete-account`
-- **After upload:** Copy the **Play App Signing SHA-1 & SHA-256** from Play Console → *App integrity* and add them to Firebase Console → Project `jobdedo-79d5c` → *Project Settings → Your apps → `in.jobdedo.app`*.
+- **After upload:** Copy the **Play App Signing SHA-1 & SHA-256** from Play Console → *App integrity* and add them to Firebase Console → Project `jobdedo-b11d7` → *Project Settings → Your apps → `in.jobdedo.app`*.
 
 ---
 

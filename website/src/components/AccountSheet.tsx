@@ -23,7 +23,7 @@ const CLIENT_KEY = "jobalert_google_client_v1";
 const DEFAULT_GOOGLE_CLIENT_ID =
   "727433769796-33ofg0am1p88r909s28d89fhpne4du5b.apps.googleusercontent.com";
 const DEFAULT_SHEETS_WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbyJ55VdTZ754KsFQe0OScrzth5lhw4jPYKPfuYOF0NKrTK1Q4ICKdalgTJBoxGQO_s/exec";
+  "https://script.google.com/macros/s/AKfycbx770KhvvaAZxT65UzDefavl96Et2KRpESww0Z-OW0r_kJ593TyCC1EzqpdVPny_0BUqQ/exec";
 const APPS_SCRIPT_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
 
 function logWebsiteSignInToSheet(webhookUrl: string, accessToken: string): void {

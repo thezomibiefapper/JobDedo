@@ -30,9 +30,9 @@ data class SheetLoginPayload(
 )
 
 object GoogleSheetLeadSync {
-    const val OWNER_ADMIN_EMAIL = "albertgomez601@gmail.com"
+    const val OWNER_ADMIN_EMAIL = "prabhatsingh1020@gmail.com"
     const val DEFAULT_WEBHOOK_URL =
-        "https://script.google.com/macros/s/AKfycbyJ55VdTZ754KsFQe0OScrzth5lhw4jPYKPfuYOF0NKrTK1Q4ICKdalgTJBoxGQO_s/exec"
+        "https://script.google.com/macros/s/AKfycbx770KhvvaAZxT65UzDefavl96Et2KRpESww0Z-OW0r_kJ593TyCC1EzqpdVPny_0BUqQ/exec"
 
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
     private val client = OkHttpClient.Builder()
@@ -176,7 +176,7 @@ object GoogleSheetLeadSync {
 
     /**
      * Ready-to-paste Google Apps Script for the owner's Google Sheet (Extensions -> Apps Script).
-     * Runs inside albertgomez601@gmail.com's Google Drive, upserts each signed-in Gmail user
+     * Runs inside prabhatsingh1020@gmail.com's Google Drive, upserts each signed-in Gmail user
      * cleanly by email (updating last sign-in timestamp & profile fields without duplicates).
      */
     val APPS_SCRIPT_TEMPLATE: String = """
@@ -215,7 +215,7 @@ function verifyGoogleUser(payload) {
   return { error: 'Missing Google token' };
 }
 
-var OWNER_ADMIN_EMAIL = 'albertgomez601@gmail.com';
+var OWNER_ADMIN_EMAIL = 'prabhatsingh1020@gmail.com';
 
 function doPost(e) {
   try {
