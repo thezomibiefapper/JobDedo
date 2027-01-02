@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T22:44:24Z",
+  "generatedAt": "2027-01-02T03:28:30Z",
   "lastChangeAt": "2027-01-01T22:44:24Z",
   "contentHash": "1bf0844aa2ef0b40",
   "stats": {
@@ -1664,7 +1664,7 @@
           "notice_id": "d32b09bd420a50",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/notifications",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -2603,7 +2603,7 @@
           "notice_id": "da4f0ee6330cc7",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/recruitment_calendar",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -2640,7 +2640,7 @@
           "notice_id": "92547399e8e3fa",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/rejection_notice",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -2677,7 +2677,7 @@
           "notice_id": "40d352980de91e",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/advertisement",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -2706,7 +2706,7 @@
       "status": "verified",
       "official_url": "https://opsc.gov.in/results",
       "pdf_url": null,
-      "last_verified_at": "2027-01-01T16:44:49Z",
+      "last_verified_at": "2027-01-02T03:28:30Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -2714,7 +2714,7 @@
           "notice_id": "13dbf2e809355c",
           "source_id": "opsc",
           "url": "https://opsc.gov.in/results",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -3076,7 +3076,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
-      "last_verified_at": "2027-01-01T16:44:49Z",
+      "last_verified_at": "2027-01-02T03:28:30Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -3084,7 +3084,7 @@
           "notice_id": "ed751736cab759",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -3158,7 +3158,7 @@
           "notice_id": "e254bace758807",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202526and27-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -3195,7 +3195,7 @@
           "notice_id": "d7135f2b307dde",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-extension-of-dates-for-ugc-net-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -3565,7 +3565,7 @@
           "notice_id": "9e7307908b0dae",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-opening-of-the-online-portal-for-submission-of-online-application-form-for-ugc-net-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -3750,7 +3750,7 @@
           "notice_id": "8f7f30ae73cac4",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202528-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -3824,7 +3824,7 @@
           "notice_id": "89a30f819ec1bc",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4001,7 +4001,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
-      "last_verified_at": "2027-01-01T16:44:49Z",
+      "last_verified_at": "2027-01-02T03:28:30Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4009,7 +4009,7 @@
           "notice_id": "5c0a2977200772",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4046,7 +4046,7 @@
           "notice_id": "5bdae378aa3d10",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4231,7 +4231,7 @@
           "notice_id": "2f5cfe705554f5",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4260,7 +4260,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/AnswerKey_june2025.html",
       "pdf_url": null,
-      "last_verified_at": "2027-01-01T16:44:49Z",
+      "last_verified_at": "2027-01-02T03:28:30Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4268,7 +4268,7 @@
           "notice_id": "2dc18751aa99e0",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/AnswerKey_june2025.html",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4371,7 +4371,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
-      "last_verified_at": "2027-01-01T16:44:49Z",
+      "last_verified_at": "2027-01-02T03:28:30Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4379,7 +4379,7 @@
           "notice_id": "25f4af83ba6e73",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4408,7 +4408,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
-      "last_verified_at": "2027-01-01T16:44:49Z",
+      "last_verified_at": "2027-01-02T03:28:30Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4416,7 +4416,7 @@
           "notice_id": "1290cbe859e5f4",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4490,7 +4490,7 @@
           "notice_id": "0fa5638492df8f",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4556,7 +4556,7 @@
       "status": "verified",
       "official_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
       "pdf_url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
-      "last_verified_at": "2027-01-01T16:44:49Z",
+      "last_verified_at": "2027-01-02T03:28:30Z",
       "is_sample": false,
       "dates": [],
       "sources": [
@@ -4564,7 +4564,7 @@
           "notice_id": "0313779b8abbe2",
           "source_id": "ugcnet",
           "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4638,7 +4638,7 @@
           "notice_id": "febf1768c620c4",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13039",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4749,7 +4749,7 @@
           "notice_id": "f8ae3ff3ba3252",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13041",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4830,7 +4830,7 @@
           "notice_id": "f76e871528c452",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Notice.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4941,7 +4941,7 @@
           "notice_id": "cddcb0cbd9164b",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Press_Release_22_23_dated_17_07_2026.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -4978,7 +4978,7 @@
           "notice_id": "c666a30a340225",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13042",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5015,7 +5015,7 @@
           "notice_id": "c589e61afd6867",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_14_07_2026.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5052,7 +5052,7 @@
           "notice_id": "c000792d6f59ab",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13034",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5089,7 +5089,7 @@
           "notice_id": "bf1dcf8d71be84",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13038",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5163,7 +5163,7 @@
           "notice_id": "a92f75847a909c",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Online%20Application%20System.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5237,7 +5237,7 @@
           "notice_id": "9a062bcfef9bb5",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13033",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5385,7 +5385,7 @@
           "notice_id": "919f72fa17509b",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13043",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5459,7 +5459,7 @@
           "notice_id": "8c9b8f19376e24",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13030",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5496,7 +5496,7 @@
           "notice_id": "7f4d7ada609080",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5533,7 +5533,7 @@
           "notice_id": "7d8b0af3684984",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5570,7 +5570,7 @@
           "notice_id": "7d2b6565bd59a1",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5657,7 +5657,7 @@
           "notice_id": "759dcd4c69901d",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13044",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5694,7 +5694,7 @@
           "notice_id": "725ec3d79d9817",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5768,7 +5768,7 @@
           "notice_id": "617abdfc1482ed",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13040",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5805,7 +5805,7 @@
           "notice_id": "5eb49505c1a5c5",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13028",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5842,7 +5842,7 @@
           "notice_id": "5be0612f9bac01",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13045",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5916,7 +5916,7 @@
           "notice_id": "475a299917e649",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13029",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -5953,7 +5953,7 @@
           "notice_id": "38d0dbfbf69d73",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -6064,7 +6064,7 @@
           "notice_id": "26313f7c148763",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13037",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -6138,7 +6138,7 @@
           "notice_id": "1232e23c42c070",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13035",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -6175,7 +6175,7 @@
           "notice_id": "0f60dcc241d528",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13031",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -6256,7 +6256,7 @@
           "notice_id": "0a0c2ca964c82c",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13036",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -6293,7 +6293,7 @@
           "notice_id": "063d90c1e8d64a",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/exam_files.php?id=13032",
-          "seen_at": "2026-12-31T02:40:15Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],
@@ -6330,7 +6330,7 @@
           "notice_id": "05e2c550760d76",
           "source_id": "jpsc",
           "url": "https://www.jpsc.gov.in/uni_notice.php",
-          "seen_at": "2027-01-01T16:44:49Z"
+          "seen_at": "2027-01-02T03:28:30Z"
         }
       ],
       "revisions": [],

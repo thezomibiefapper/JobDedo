@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T22:44:24Z",
-  "lastCheckedIst": "02 Jan 2027, 04:14 IST",
-  "contentHash": "20ae9894f8bb0c8d",
+  "generatedAt": "2027-01-02T03:28:30Z",
+  "lastCheckedIst": "02 Jan 2027, 08:58 IST",
+  "contentHash": "4cc26fa5e5d90d51",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -10,28 +10,28 @@
     "SSC Official API": false,
     "UPSC Official RSS": false,
     "Google News India RSS": true,
-    "Adda247": false,
+    "Adda247": true,
     "Testbook": false,
     "Testbook News RSS": true,
     "FreeJobAlert RSS": false,
-    "SarkariResult RSS": false,
+    "SarkariResult RSS": true,
     "RojgarResult RSS": false,
     "IndGovtJobs RSS": true,
     "VacancyJobAlert (Jobs & Offline Forms) RSS": true
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 34,
+    "publishedCount": 33,
     "newlyVerified": 6,
-    "carriedForward": 28,
+    "carriedForward": 27,
     "heldUnverified": 24
   },
   "boardAudit": {
-    "auditedAt": "2027-01-01T16:44:49Z",
+    "auditedAt": "2027-01-02T03:28:30Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 2,
+    "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 22,
+    "androidCatalogUrlsLive": 23,
     "tlsWarningCount": 0,
     "failedUrls": [
       {
@@ -40,19 +40,14 @@
         "error": "HTTP 403"
       },
       {
-        "url": "https://www.ibps.in/",
-        "status": null,
-        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
-      },
-      {
         "url": "https://sbi.bank.in/web/careers/current-openings",
         "status": 404,
         "error": "HTTP 404"
       },
       {
         "url": "https://upsc.gov.in/",
-        "status": null,
-        "error": "timed out"
+        "status": 403,
+        "error": "HTTP 403"
       },
       {
         "url": "https://jeemain.nta.nic.in/",
@@ -61,11 +56,7 @@
       }
     ]
   },
-  "warnings": [
-    "Adda247 (https://www.adda247.com/jobs/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/admit-card/): http_4xx: HTTP 403",
-    "Adda247 (https://www.adda247.com/jobs/result/): http_4xx: HTTP 403"
-  ],
+  "warnings": [],
   "items": [
     {
       "id": "barc-notification-556491b5",
@@ -85,11 +76,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 04:14 IST",
+      "checkedAt": "02 Jan 2027, 08:58 IST",
       "summary": "BARC · Notification (Triple Verified). Verify directly on barc.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T22:44:24Z",
+      "lastVerifiedAt": "2027-01-02T03:28:30Z",
       "carried": false
     },
     {
@@ -110,11 +101,11 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 04:14 IST",
+      "checkedAt": "02 Jan 2027, 08:58 IST",
       "summary": "HSSC · Notification (Triple Verified). Verify directly on hssc.gov.in.",
       "firstSeenAt": "2027-01-01T22:44:24Z",
       "published_at": "2027-01-02",
-      "lastVerifiedAt": "2027-01-01T22:44:24Z",
+      "lastVerifiedAt": "2027-01-02T03:28:30Z",
       "carried": false
     },
     {
@@ -135,11 +126,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 04:14 IST",
+      "checkedAt": "02 Jan 2027, 08:58 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T22:44:24Z",
+      "lastVerifiedAt": "2027-01-02T03:28:30Z",
       "carried": false
     },
     {
@@ -185,11 +176,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 04:14 IST",
+      "checkedAt": "02 Jan 2027, 08:58 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T22:44:24Z",
+      "lastVerifiedAt": "2027-01-02T03:28:30Z",
       "carried": false
     },
     {
@@ -210,11 +201,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 04:14 IST",
+      "checkedAt": "02 Jan 2027, 08:58 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T18:43:46Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T22:44:24Z",
+      "lastVerifiedAt": "2027-01-02T03:28:30Z",
       "carried": false
     },
     {
@@ -235,11 +226,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "02 Jan 2027, 04:14 IST",
+      "checkedAt": "02 Jan 2027, 08:58 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T22:44:24Z",
+      "lastVerifiedAt": "2027-01-02T03:28:30Z",
       "carried": false
     },
     {
@@ -669,31 +660,6 @@
       "firstSeenAt": "2026-12-23T07:13:44Z",
       "published_at": "2026-12-23",
       "lastVerifiedAt": "2026-12-23T07:13:44Z",
-      "carried": true
-    },
-    {
-      "id": "aiims-notification-51517b07",
-      "title": "AIIMS Gorakhpur Faculty Recruitment 2026 - Apply Online for 56 Posts | Last Date 24-12-2026",
-      "category": "Notification",
-      "kind": "job",
-      "conductingBody": "AIIMS",
-      "officialDomain": "aiimsexams.ac.in",
-      "officialUrl": "https://www.aiimsexams.ac.in",
-      "official_url": "https://www.aiimsexams.ac.in",
-      "discoveredOn": [
-        "IndGovtJobs"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "AIIMS Gorakhpur Faculty Recruitment 2026 – Apply Online for 56 Professor, Associate Professor and More Posts - FreeJobAl",
-      "officialPortalLive": true,
-      "officialNoticeMatched": true,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
-      "summary": "AIIMS · Notification (Triple Verified). Verify directly on aiimsexams.ac.in.",
-      "firstSeenAt": "2026-12-22T11:34:21Z",
-      "published_at": "2026-12-22",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
       "carried": true
     },
     {
