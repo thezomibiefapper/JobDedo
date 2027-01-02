@@ -73,7 +73,8 @@ data class CloudSyncUiState(
 )
 
 class JobAlertViewModel(
-    private val repository: JobAlertRepository
+    private val repository: JobAlertRepository,
+    private val freshGoogleIdTokenProvider: suspend () -> String? = { null }
 ) : ViewModel() {
 
     val deadlines: StateFlow<List<DeadlineRowUi>> = repository.observeUpcomingDeadlines()
@@ -830,6 +831,19 @@ class JobAlertViewModel(
         }
     }
 
+    /**
+     * Returns a non-blank Google ID token, refreshing it through Credential Manager when the
+     * in-memory token is missing (returning session / process restart) or older than its max age.
+     */
+    private suspend fun currentGoogleIdToken(forceRefresh: Boolean = false): String? {
+        val cached = com.example.data.cloud.lastGoogleIdToken
+        if (!forceRefresh && !cached.isNullOrBlank() && !com.example.data.cloud.isRememberedGoogleIdTokenStale()) {
+            return cached
+        }
+        val fresh = runCatching { freshGoogleIdTokenProvider() }.getOrNull()?.takeIf { it.isNotBlank() }
+        return fresh ?: cached?.takeIf { it.isNotBlank() }
+    }
+
     private suspend fun syncUserProfileAndGoogleSheet(
         email: String,
         displayName: String,
@@ -845,7 +859,14 @@ class JobAlertViewModel(
             profile = profile,
             incrementSignIn = incrementSignIn
         )
-        val savedDoc = savedRes.getOrNull() ?: return
+        val savedDoc = savedRes.getOrNull()
+        if (savedDoc == null) {
+            val err = savedRes.exceptionOrNull()
+            Log.w(VM_AI_TAG, "Could not save Firestore user profile; continuing with Sheet sync", err)
+            _cloudSyncState.update {
+                it.copy(lastError = err?.localizedMessage ?: "Could not save your profile to the cloud")
+            }
+        }
         val cfg = repository.cloudSync.getSheetSyncConfig().getOrNull()
         if (cfg != null) {
             _ownerWebhookUrl.value = cfg.webhookUrl
@@ -854,37 +875,51 @@ class JobAlertViewModel(
         val webhook = cfg?.webhookUrl?.trim().orEmpty()
             .ifBlank { GoogleSheetLeadSync.DEFAULT_WEBHOOK_URL }
         val sheetSyncEnabled = cfg == null || cfg.enabled
-        if (sheetSyncEnabled && GoogleSheetLeadSync.isValidAppsScriptUrl(webhook)) {
-            val idToken = runCatching {
-                Firebase.auth.currentUser?.getIdToken(false)?.await()?.token.orEmpty()
-            }.getOrDefault("")
-            val googleIdToken = com.example.data.cloud.lastGoogleIdToken
-            if (googleIdToken.isNullOrBlank()) {
-                Log.w(VM_AI_TAG, "Skipping Google Sheet sync: missing Google ID token on returning session")
-            } else if (idToken.isNotBlank()) {
-                val nowIst = "${IstTime.today()} ${IstTime.formatScanTime()}"
-                val savedTitles = buildList {
-                    watches.value.filter { it.active }.forEach { add(it.noticeTitle) }
-                    if (!extraSavedTitle.isNullOrBlank()) add(extraSavedTitle)
-                }.distinct()
-                GoogleSheetLeadSync.pushUserLoginToSheet(
-                    webhookUrl = webhook,
-                    idToken = idToken,
-                    payload = SheetLoginPayload(
-                        uid = savedDoc.uid,
-                        email = savedDoc.email,
-                        displayName = savedDoc.displayName,
-                        qualification = savedDoc.qualification,
-                        category = savedDoc.category,
-                        homeState = savedDoc.homeState,
-                        dobIso = savedDoc.dobIso,
-                        signInCount = savedDoc.signInCount,
-                        signedInAtIst = nowIst,
-                        savedExamsCount = savedTitles.size,
-                        savedExams = savedTitles.take(10).joinToString(", ")
-                    ),
-                    googleIdToken = googleIdToken
-                )
+        if (!sheetSyncEnabled || !GoogleSheetLeadSync.isValidAppsScriptUrl(webhook)) return
+
+        val idToken = runCatching {
+            Firebase.auth.currentUser?.getIdToken(false)?.await()?.token.orEmpty()
+        }.getOrDefault("")
+        if (idToken.isBlank()) {
+            Log.w(VM_AI_TAG, "Skipping Google Sheet sync: missing Firebase ID token")
+            return
+        }
+        val googleIdToken = currentGoogleIdToken()
+        if (googleIdToken.isNullOrBlank()) {
+            Log.w(VM_AI_TAG, "Skipping Google Sheet sync: missing Google ID token (no authorized Google account available)")
+            _cloudSyncState.update {
+                it.copy(lastError = "Signed in, but Google Sheet sync needs you to re-authorize Google once.")
+            }
+            return
+        }
+        val nowIst = "${IstTime.today()} ${IstTime.formatScanTime()}"
+        val savedTitles = buildList {
+            watches.value.filter { it.active }.forEach { add(it.noticeTitle) }
+            if (!extraSavedTitle.isNullOrBlank()) add(extraSavedTitle)
+        }.distinct()
+        val user = Firebase.auth.currentUser
+        val pushRes = GoogleSheetLeadSync.pushUserLoginToSheet(
+            webhookUrl = webhook,
+            idToken = idToken,
+            payload = SheetLoginPayload(
+                uid = savedDoc?.uid ?: user?.uid.orEmpty(),
+                email = savedDoc?.email ?: email.trim().take(160),
+                displayName = savedDoc?.displayName ?: displayName.trim().ifBlank { email.substringBefore('@') },
+                qualification = savedDoc?.qualification ?: profile.qualification.label,
+                category = savedDoc?.category ?: profile.category.label,
+                homeState = savedDoc?.homeState ?: profile.homeStateCode.orEmpty(),
+                dobIso = savedDoc?.dobIso ?: profile.dobIso,
+                signInCount = savedDoc?.signInCount ?: 1L,
+                signedInAtIst = nowIst,
+                savedExamsCount = savedTitles.size,
+                savedExams = savedTitles.take(10).joinToString(", ")
+            ),
+            googleIdToken = googleIdToken
+        )
+        pushRes.onFailure { err ->
+            Log.w(VM_AI_TAG, "Google Sheet sync failed: ${err.localizedMessage}", err)
+            _cloudSyncState.update {
+                it.copy(lastError = "Google Sheet sync failed: ${err.localizedMessage ?: "unknown error"}")
             }
         }
     }
@@ -926,6 +961,7 @@ class JobAlertViewModel(
 
             val user = Firebase.auth.currentUser
             val idToken = runCatching { user?.getIdToken(false)?.await()?.token.orEmpty() }.getOrDefault("")
+            val googleIdToken = currentGoogleIdToken()
             val profile = studentProfile.value
             val pushRes = GoogleSheetLeadSync.pushUserLoginToSheet(
                 webhookUrl = cleanUrl,
@@ -941,7 +977,7 @@ class JobAlertViewModel(
                     signInCount = 1L,
                     signedInAtIst = "${IstTime.today()} ${IstTime.formatScanTime()}"
                 ),
-                googleIdToken = com.example.data.cloud.lastGoogleIdToken
+                googleIdToken = googleIdToken
             )
             _isTestingSheet.value = false
             if (pushRes.isSuccess) {
@@ -961,6 +997,7 @@ class JobAlertViewModel(
             val idToken = runCatching {
                 Firebase.auth.currentUser?.getIdToken(false)?.await()?.token.orEmpty()
             }.getOrDefault("")
+            val googleIdToken = currentGoogleIdToken()
             val users = _registeredUsers.value
             var okCount = 0
             for (u in users) {
@@ -981,7 +1018,8 @@ class JobAlertViewModel(
                         dobIso = u.dobIso,
                         signInCount = u.signInCount,
                         signedInAtIst = ts
-                    )
+                    ),
+                    googleIdToken = googleIdToken
                 )
                 if (r.isSuccess) okCount++
             }
@@ -1011,7 +1049,7 @@ class JobAlertViewModel(
             _cloudSyncState.update { it.copy(isSyncing = true, lastError = null) }
             val res = repository.cloudSync.deleteUserAccountAndData()
             if (res.isSuccess) {
-                com.example.data.cloud.lastGoogleIdToken = null
+                com.example.data.cloud.clearRememberedGoogleIdToken()
                 onUserSignedOut()
                 showToast("Account and cloud data deleted")
                 onComplete(true)

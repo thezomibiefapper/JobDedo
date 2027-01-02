@@ -48,6 +48,12 @@ cd android-app
 
 *(Place your team-provided `google-services.json` in `android-app/app/` for full Firebase/Google Services builds; never commit it.)*
 
+### Google Sign-In & Owner Google Sheet Sync
+
+- **Credential Manager:** interactive sign-in requests `GetSignInWithGoogleOption` and accepts both Google credential subtypes (`TYPE_GOOGLE_ID_TOKEN_CREDENTIAL` and `TYPE_GOOGLE_ID_TOKEN_SIWG_CREDENTIAL`), falling back to `GetGoogleIdOption` when needed.
+- **Signing certificate:** register the SHA-1 of every build variant you install (`keytool -list -v -keystore <keystore> -alias <alias>`) for package `in.jobdedo.app` in Firebase project `jobdedo-79d5c`, then download the updated `google-services.json`. Registered hashes include the release upload key SHA-1 `E6:5E:E9:02:63:AE:00:D2:10:F7:19:DC:D2:27:78:A8:2F:2B:13:AF` and the local default debug keystore SHA-1 `83:1E:01:DD:06:B3:09:4F:FC:28:6A:24:58:EE:93:6C:00:A6:CD:7`. If your machine generates a different `~/.android/debug.keystore`, add its SHA-1 too, otherwise debug sign-in fails with `DEVELOPER_ERROR` / API exception 10.
+- **Sheet sync:** Android sends Firebase `idToken`, a fresh Google `googleIdToken`, profile fields, sign-in count, IST timestamp, and saved exam names to the configured Apps Script webhook. Returning sessions fetch a fresh `googleIdToken` via Credential Manager automatically. If the owner Sheet script predates the profile columns, paste and redeploy `GoogleSheetLeadSync.APPS_SCRIPT_TEMPLATE` in the Sheet's Apps Script editor.
+
 ## Manual / Device Test Matrix
 
 1. First launch offline seeds `android_feed.json` only when Room has zero notices; legacy `news_feed.json` remains accepted.

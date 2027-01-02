@@ -6,10 +6,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableStateOf
+import androidx.credentials.CredentialManager
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.data.JobAlertRepository
 import com.example.data.ai.configureAppCheck
+import com.example.data.cloud.fetchFreshGoogleIdToken
 import com.example.notify.FeedSyncScheduler
 import com.example.notify.ReminderAlarmReceiver
 import com.example.ui.JobAlertApp
@@ -28,13 +30,19 @@ class MainActivity : ComponentActivity() {
         ReminderAlarmReceiver.ensureChannel(this)
         FeedSyncScheduler.schedulePeriodicSync(this)
 
+        val credentialManager = CredentialManager.create(this)
         // Instantiate repository lazily inside Factory so configuration changes reuse the retained instance
         viewModel = ViewModelProvider(
             this,
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    return JobAlertViewModel(JobAlertRepository(applicationContext)) as T
+                    return JobAlertViewModel(
+                        repository = JobAlertRepository(applicationContext),
+                        freshGoogleIdTokenProvider = {
+                            fetchFreshGoogleIdToken(this@MainActivity, credentialManager)
+                        }
+                    ) as T
                 }
             }
         )[JobAlertViewModel::class.java]

@@ -45,12 +45,6 @@ android {
     }
 
     signingConfigs {
-        create("debugConfig") {
-            storeFile = file("${rootDir}/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
         create("release") {
             if (hasReleaseSigning) {
                 storeFile = file(releaseKeystoreFile)
@@ -73,7 +67,7 @@ android {
             )
         }
         debug {
-            signingConfig = signingConfigs.getByName("debugConfig")
+            // Uses Android's default debug signing (~/.android/debug.keystore); never commit a keystore.
         }
     }
 

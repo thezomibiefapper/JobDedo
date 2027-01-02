@@ -215,38 +215,83 @@ function verifyGoogleUser(payload) {
   return { error: 'Missing Google token' };
 }
 
+var OWNER_ADMIN_EMAIL = 'albertgomez601@gmail.com';
+
 function doPost(e) {
   try {
     var payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var verified = verifyGoogleUser(payload);
     if (verified.error) return jsonResp({ ok: false, error: verified.error });
 
+    var verifiedEmail = String(verified.email || '');
+    var payloadEmail = String(payload.email || '');
+    var isOwnerBackfill = verifiedEmail.toLowerCase() === OWNER_ADMIN_EMAIL &&
+      payloadEmail !== '' && payloadEmail.toLowerCase() !== verifiedEmail.toLowerCase();
+    if (!isOwnerBackfill && payloadEmail !== '' &&
+        payloadEmail.toLowerCase() !== verifiedEmail.toLowerCase()) {
+      return jsonResp({ ok: false, error: 'Email does not match verified Google account' });
+    }
+
+    var rowEmail = isOwnerBackfill ? payloadEmail : verifiedEmail;
+    var rowName = isOwnerBackfill
+      ? String(payload.displayName || payloadEmail)
+      : String(payload.displayName || verified.name || '');
+    var rowUid = String(payload.uid || (isOwnerBackfill ? payloadEmail : verified.sub));
+
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
       var ss = SpreadsheetApp.getActiveSpreadsheet();
       var sheet = ss.getSheetByName('User Logins') || ss.getSheetByName('Website Logins') || ss.getSheets()[0];
+      var headers = [
+        'Timestamp (IST)', 'Full Name', 'Email', 'Sign-In Count', 'Google User ID', 'Source',
+        'Qualification', 'Category', 'Home State', 'DOB', 'Saved Exams Count', 'Saved Exams'
+      ];
+      if (sheet.getMaxColumns() < headers.length) {
+        sheet.insertColumnsAfter(sheet.getMaxColumns(), headers.length - sheet.getMaxColumns());
+      }
       if (sheet.getLastRow() === 0) {
-        sheet.appendRow(['Timestamp (IST)', 'Full Name', 'Email', 'Sign-In Count', 'Google User ID', 'Source']);
-        sheet.getRange(1, 1, 1, 6).setFontWeight('bold');
+        sheet.appendRow(headers);
+        sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+      } else if (!sheet.getRange(1, 7).getValue()) {
+        sheet.getRange(1, 7, 1, headers.length - 6).setValues([headers.slice(6)]).setFontWeight('bold');
       }
       var nowIst = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm:ss') + ' IST';
+      var timestamp = safeCell(payload.signedInAtIst || nowIst);
       var source = safeCell(payload.source || payload.app || 'JobDedo');
       var lastRow = sheet.getLastRow();
+      var existingRow = 0;
       if (lastRow >= 2) {
         var ids = sheet.getRange(2, 5, lastRow - 1, 1).getValues();
         for (var i = 0; i < ids.length; i++) {
-          if (String(ids[i][0]) === verified.sub) {
-            var r = i + 2;
-            var count = Number(sheet.getRange(r, 4).getValue()) || 0;
-            sheet.getRange(r, 1, 1, 6).setValues([[
-              nowIst, safeCell(verified.name), safeCell(verified.email), count + 1, safeCell(verified.sub), source
-            ]]);
-            return jsonResp({ ok: true, action: 'updated' });
+          if (String(ids[i][0]) === rowUid) {
+            existingRow = i + 2;
+            break;
           }
         }
       }
-      sheet.appendRow([nowIst, safeCell(verified.name), safeCell(verified.email), 1, safeCell(verified.sub), source]);
+      var previousCount = existingRow ? (Number(sheet.getRange(existingRow, 4).getValue()) || 0) : 0;
+      var payloadCount = Number(payload.signInCount || 0);
+      var count = payloadCount > 0 ? payloadCount : previousCount + 1;
+      var row = [
+        timestamp,
+        safeCell(rowName),
+        safeCell(rowEmail),
+        count,
+        safeCell(rowUid),
+        source,
+        safeCell(payload.qualification || ''),
+        safeCell(payload.category || ''),
+        safeCell(payload.homeState || ''),
+        safeCell(payload.dobIso || ''),
+        Number(payload.savedExamsCount || 0),
+        safeCell(payload.savedExams || '')
+      ];
+      if (existingRow) {
+        sheet.getRange(existingRow, 1, 1, row.length).setValues([row]);
+        return jsonResp({ ok: true, action: 'updated' });
+      }
+      sheet.appendRow(row);
       return jsonResp({ ok: true, action: 'appended' });
     } finally {
       lock.releaseLock();
