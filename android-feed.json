@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T03:28:30Z",
-  "contentHash": "33f5ed6b9563cbeb",
+  "generatedAt": "2027-01-02T11:28:06Z",
+  "contentHash": "a18ae8da21d050a0",
   "items": [
+    {
+      "item_type": "official_notice",
+      "id": "official:ce6b0cf7b1c26b",
+      "title": "RESULT NOTICE NO. 1685 Combined Examination Post Code: 832/24 Post Name- PGT (Geography) Male & Female in DoE",
+      "official_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/cc-2_0001.pdf",
+      "category": "Official Notice",
+      "kind": "result",
+      "summary": "Official notice from DSSSB (Delhi). Verify directly on the official website.",
+      "verificationStatus": "OFFICIAL_SOURCE",
+      "published_at": "2027-01-01",
+      "source_id": "dsssb",
+      "source_name": "DSSSB (Delhi)"
+    },
     {
       "item_type": "official_notice",
       "id": "official:d325e5790648ce",
@@ -3202,7 +3215,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "BARC",
-      "checkedAt": "02 Jan 2027, 08:58 IST",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -3216,7 +3229,7 @@
       "verificationStatus": "TRIPLE_VERIFIED",
       "kind": "job",
       "conductingBody": "HSSC",
-      "checkedAt": "02 Jan 2027, 08:58 IST",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
@@ -3230,7 +3243,7 @@
       "verificationStatus": "DOUBLE_VERIFIED",
       "kind": "job",
       "conductingBody": "DSSSB",
-      "checkedAt": "02 Jan 2027, 08:58 IST",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
       "googleCrossChecked": true,
       "officialPortalLive": true
     },
