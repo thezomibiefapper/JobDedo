@@ -51,12 +51,12 @@ jobs:
           JOBDEDO_KEYSTORE_BASE64: ${{ secrets.JOBDEDO_KEYSTORE_BASE64 }}
         run: |
           printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > app/google-services.json
-          printf '%s' "$JOBDEDO_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/jobdedo-upload.jks"
+          printf '%s' "$JOBDEDO_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/jobdedo-upload.p12"
           chmod +x gradlew
 
       - name: Build signed release AAB
         env:
-          JOBDEDO_KEYSTORE_FILE: ${{ runner.temp }}/jobdedo-upload.jks
+          JOBDEDO_KEYSTORE_FILE: ${{ runner.temp }}/jobdedo-upload.p12
           JOBDEDO_KEYSTORE_PASSWORD: ${{ secrets.JOBDEDO_KEYSTORE_PASSWORD }}
           JOBDEDO_KEY_ALIAS: ${{ secrets.JOBDEDO_KEY_ALIAS }}
           JOBDEDO_KEY_PASSWORD: ${{ secrets.JOBDEDO_KEY_PASSWORD }}
@@ -65,7 +65,7 @@ jobs:
       - name: Clean up sensitive files
         if: always()
         run: |
-          rm -f "$RUNNER_TEMP/jobdedo-upload.jks" app/google-services.json
+          rm -f "$RUNNER_TEMP/jobdedo-upload.p12" app/google-services.json
 
       - name: Upload app-release.aab
         uses: actions/upload-artifact@v4
