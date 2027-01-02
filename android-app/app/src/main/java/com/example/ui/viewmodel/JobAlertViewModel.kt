@@ -748,6 +748,10 @@ class JobAlertViewModel(
         _isSigningIn.value = active
     }
 
+    fun setAuthError(message: String?) {
+        _cloudSyncState.value = _cloudSyncState.value.copy(lastError = message)
+    }
+
     // --- Cloud Sync (Strictly gated behind signed-in Google user) ---
     fun onUserSignedIn(uid: String, email: String?, displayName: String?, photoUrl: String? = null) {
         val current = _cloudSyncState.value

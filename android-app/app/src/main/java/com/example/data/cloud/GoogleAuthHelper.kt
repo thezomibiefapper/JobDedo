@@ -82,7 +82,7 @@ private fun extractGoogleIdToken(credential: Credential): String? {
         ?.takeIf { it.isNotBlank() }
 }
 
-fun describeGoogleAuthError(error: Throwable): String {
+private fun isMisconfiguredAuthError(error: Throwable): Boolean {
     val raw = buildString {
         append(error.javaClass.simpleName)
         val message = error.message
@@ -90,14 +90,26 @@ fun describeGoogleAuthError(error: Throwable): String {
             append(": ")
             append(message)
         }
-    }
-    val lower = raw.lowercase()
-    if ("developer_error" in lower ||
-        "api exception: 10" in lower ||
-        "apiexception: 10" in lower ||
-        "status{statuscode=developer_error" in lower
-    ) {
-        return "Google Sign-In is misconfigured for this build (DEVELOPER_ERROR). " +
+        if (error is GetCredentialException) {
+            val errMsg = error.errorMessage?.toString()
+            if (!errMsg.isNullOrBlank()) {
+                append(": ")
+                append(errMsg)
+            }
+        }
+    }.lowercase()
+    return "developer_error" in raw ||
+        "api exception: 10" in raw ||
+        "apiexception: 10" in raw ||
+        "status{statuscode=developer_error" in raw ||
+        "28444" in raw ||
+        "developer console is not set up" in raw ||
+        "caller is not allowed" in raw
+}
+
+fun describeGoogleAuthError(error: Throwable): String {
+    if (isMisconfiguredAuthError(error)) {
+        return "Google Sign-In is misconfigured for this build (DEVELOPER_ERROR / 28444). " +
             "Register this build's signing certificate SHA-1 for package in.jobdedo.app in Firebase, " +
             "download the updated google-services.json, and rebuild."
     }
@@ -231,7 +243,11 @@ private suspend fun requestInteractiveGoogleToken(
         if (!token.isNullOrBlank()) return token
         Log.w(AUTH_TAG, "GetSignInWithGoogleOption returned an unexpected credential; falling back to GetGoogleIdOption")
     } catch (e: GetCredentialCancellationException) {
-        throw e
+        if (isMisconfiguredAuthError(e)) {
+            Log.w(AUTH_TAG, "GetSignInWithGoogleOption misconfigured, trying GetGoogleIdOption: ${describeGoogleAuthError(e)}", e)
+        } else {
+            throw e
+        }
     } catch (e: NoCredentialException) {
         throw e
     } catch (e: CancellationException) {
@@ -279,8 +295,13 @@ fun onGoogleSignInClicked(
             Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
             onAuthSuccess()
         } catch (e: GetCredentialCancellationException) {
-            Log.w(AUTH_TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
-            onAuthCancelled()
+            if (isMisconfiguredAuthError(e)) {
+                Log.e(AUTH_TAG, "Google Sign-In failed with configuration error wrapped in cancellation", e)
+                onAuthError(describeGoogleAuthError(e))
+            } else {
+                Log.w(AUTH_TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
+                onAuthCancelled()
+            }
         } catch (e: NoCredentialException) {
             Log.w(AUTH_TAG, "No Google credential available on device", e)
             onAuthError("No Google account found on this device. Add one in Settings and try again.")

@@ -229,6 +229,7 @@ fun JobAlertApp(
 
     fun launchGoogleSignIn() {
         loginPromptError = null
+        viewModel.setAuthError(null)
         viewModel.setSigningIn(true)
         onGoogleSignInClicked(
             context = context,
@@ -236,12 +237,14 @@ fun JobAlertApp(
             onAuthSuccess = {
                 viewModel.setSigningIn(false)
                 loginPromptError = null
+                viewModel.setAuthError(null)
                 currentUser = Firebase.auth.currentUser
                 viewModel.showToast("Signed in with Google · Cloud Sync active")
             },
             onAuthError = { err ->
                 viewModel.setSigningIn(false)
                 loginPromptError = err
+                viewModel.setAuthError(err)
                 viewModel.showToast(err)
             },
             onAuthCancelled = {
