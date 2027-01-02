@@ -26,7 +26,9 @@ Build and test the signed Play bundle:
 cd android-app
 ./gradlew bundleRelease
 ```
-- Optional hardening: flip `isMinifyEnabled = true` and `isShrinkResources = true` in `android-app/app/build.gradle.kts` (`proguard-rules.pro` already keeps Firestore and `kotlinx.serialization` models), then smoke-test the signed release build on a physical device before rolling out.
+- **R8 minification is enabled** (`isMinifyEnabled = true`, `isShrinkResources = true` in `android-app/app/build.gradle.kts`). For every release upload, also upload `android-app/app/build/outputs/mapping/release/mapping.txt` to Play Console (App Bundle Explorer → Deobfuscation file) so Java/Kotlin crashes and ANRs are deobfuscated.
+- The AAB still contains two tiny prebuilt AndroidX native libraries (`libandroidx.graphics.path.so`, `libdatastore_shared_counter.so`). They are shipped pre-stripped with no debug symbols, so AGP does not emit `native-debug-symbols.zip`; Play Console's native-symbol warning is informational for these and requires no upload. If a future dependency adds unstripped native code, `ndk { debugSymbolLevel = "FULL" }` will emit the symbols zip under `android-app/app/build/outputs/native-debug-symbols/release/` for upload.
+- Smoke-test the signed release APK (not just debug) on a device/emulator after changing ProGuard/R8 rules, especially Google Sign-In, Firestore sync, and navigation.
 
 ## 4. Play Console Policy & Store Listing
 - **Privacy Policy URL:** `https://jobdedo.pages.dev/#/privacy` (updated for Firebase Auth, Firestore, Google Sheet, Firebase AI Logic Gemini, Play Integrity, Cloudflare feed Worker, contact email `albertgomez601@gmail.com`).

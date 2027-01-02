@@ -40,10 +40,14 @@ Pass these via Gradle properties (`-P...`), `gradle.properties`, or environment 
 
 Release tasks (`preReleaseBuild`, `bundleRelease`, `assembleRelease`, `validateSigningRelease`) run `verifyReleaseConfig`, which **fails fast** if `FEED_URL`/`FEED_FALLBACK_URL` contain `REPLACE_ME`/`YOUR_WORKER`, do not use `https://`, or if real release signing properties are missing. Debug signing is never used for release builds.
 
+Release builds have R8 minification and resource shrinking enabled. Every release upload needs the generated `app/build/outputs/mapping/release/mapping.txt` uploaded to Play Console as the deobfuscation file; keep that mapping file for the release version before cleaning `build/`. The bundled AndroidX `.so` files are pre-stripped, so no native debug symbols zip is produced for them.
+
 ```bash
 cd android-app
 ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest
 ./gradlew :app:bundleRelease   # requires real JOBDEDO_FEED_URL + release signing env vars
+# Play Console deobfuscation file:
+# app/build/outputs/mapping/release/mapping.txt
 ```
 
 *(Place your team-provided `google-services.json` in `android-app/app/` for full Firebase/Google Services builds; never commit it.)*

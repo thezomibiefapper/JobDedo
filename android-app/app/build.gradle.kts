@@ -57,7 +57,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 code shrinking + obfuscation produce mapping.txt for Play Console deobfuscation.
+            isMinifyEnabled = true
+            isShrinkResources = true
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -65,6 +67,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Include native debug symbols in a separate Play Console upload when any dependency
+            // ships them. The bundled AndroidX .so files are pre-stripped, so AGP omits the zip.
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
         }
         debug {
             // Uses Android's default debug signing (~/.android/debug.keystore); never commit a keystore.
