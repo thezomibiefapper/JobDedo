@@ -102,6 +102,7 @@ import com.example.ui.components.TopBarAccountPill
 import com.example.ui.screens.BoardScreen
 import com.example.ui.screens.CalendarScreen
 import com.example.ui.screens.ExamHubScreen
+import com.example.ui.screens.LoginPromptScreen
 import com.example.ui.screens.NoticeDetailScreen
 import com.example.ui.screens.OnboardingSetupScreen
 import com.example.ui.screens.SourcesDeskScreen
@@ -167,6 +168,7 @@ fun JobAlertApp(
     val completedSyllabusUnits by viewModel.completedSyllabusUnits.collectAsStateWithLifecycle()
     val isOperatorMode by viewModel.isOperatorMode.collectAsStateWithLifecycle()
     val hasCompletedOnboarding by viewModel.hasCompletedOnboarding.collectAsStateWithLifecycle()
+    val hasSkippedLoginPrompt by viewModel.hasSkippedLoginPrompt.collectAsStateWithLifecycle()
     val primaryTargetFamilyId by viewModel.primaryTargetFamilyId.collectAsStateWithLifecycle()
     val studiedDomains by viewModel.studiedDomains.collectAsStateWithLifecycle()
     val aiBriefState by viewModel.aiBriefState.collectAsStateWithLifecycle()
@@ -190,6 +192,7 @@ fun JobAlertApp(
 
     // Firebase Auth state observer (strictly optional - app runs local-first when signed out)
     var currentUser by remember { mutableStateOf<FirebaseUser?>(Firebase.auth.currentUser) }
+    var loginPromptError by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) {
         val listener = FirebaseAuth.AuthStateListener { auth ->
             currentUser = auth.currentUser
@@ -225,17 +228,20 @@ fun JobAlertApp(
     }
 
     fun launchGoogleSignIn() {
+        loginPromptError = null
         viewModel.setSigningIn(true)
         onGoogleSignInClicked(
             context = context,
             credentialManager = credentialManager,
             onAuthSuccess = {
                 viewModel.setSigningIn(false)
+                loginPromptError = null
                 currentUser = Firebase.auth.currentUser
                 viewModel.showToast("Signed in with Google · Cloud Sync active")
             },
             onAuthError = { err ->
                 viewModel.setSigningIn(false)
+                loginPromptError = err
                 viewModel.showToast(err)
             },
             onAuthCancelled = {
@@ -309,22 +315,33 @@ fun JobAlertApp(
     ExamHallTheme(nightMode = isNightMode) {
         val colors = LocalExamHallColors.current
 
-        when (hasCompletedOnboarding) {
-            null -> {
-                // Brief DataStore resolution frame on matching Exam Hall canvas (zero flicker)
-                Box(modifier = Modifier.fillMaxSize().background(colors.paper))
-                return@ExamHallTheme
-            }
-            false -> {
-                OnboardingSetupScreen(
-                    deadlines = deadlines,
-                    families = families,
-                    onComplete = { profile -> viewModel.completeOnboarding(profile) },
-                    onSkip = { viewModel.skipOnboarding() }
-                )
-                return@ExamHallTheme
-            }
-            true -> Unit
+        if (hasSkippedLoginPrompt == null || hasCompletedOnboarding == null) {
+            // Brief DataStore resolution frame on matching Exam Hall canvas (zero flicker)
+            Box(modifier = Modifier.fillMaxSize().background(colors.paper))
+            return@ExamHallTheme
+        }
+
+        if (currentUser == null && hasSkippedLoginPrompt == false) {
+            LoginPromptScreen(
+                isSigningIn = isSigningIn,
+                authError = loginPromptError,
+                onSignInWithGoogle = ::launchGoogleSignIn,
+                onSkip = {
+                    loginPromptError = null
+                    viewModel.skipLoginPrompt()
+                }
+            )
+            return@ExamHallTheme
+        }
+
+        if (hasCompletedOnboarding == false) {
+            OnboardingSetupScreen(
+                deadlines = deadlines,
+                families = families,
+                onComplete = { profile -> viewModel.completeOnboarding(profile) },
+                onSkip = { viewModel.skipOnboarding() }
+            )
+            return@ExamHallTheme
         }
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {

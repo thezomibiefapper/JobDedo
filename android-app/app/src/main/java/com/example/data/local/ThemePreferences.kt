@@ -35,6 +35,7 @@ class ThemePreferences(private val context: Context) {
     private val keyLastDirectScanMillis = longPreferencesKey("last_direct_scan_epoch_ms")
     private val keyOperatorMode = booleanPreferencesKey("operator_desk_mode")
     private val keyOnboardingDone = booleanPreferencesKey("onboarding_done_v2")
+    private val keyLoginPromptSkipped = booleanPreferencesKey("login_prompt_skipped_v1")
     private val keyPrimaryTargetFamily = stringPreferencesKey("primary_target_family_id")
     private val keyStudiedDomains = stringSetPreferencesKey("studied_skill_domains")
 
@@ -83,6 +84,10 @@ class ThemePreferences(private val context: Context) {
         prefs[keyOnboardingDone] ?: false
     }
 
+    val hasSkippedLoginPrompt: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[keyLoginPromptSkipped] ?: false
+    }
+
     val primaryTargetFamilyId: Flow<String?> = context.dataStore.data.map { prefs ->
         prefs[keyPrimaryTargetFamily]?.takeIf { it.isNotBlank() }
     }
@@ -125,9 +130,14 @@ class ThemePreferences(private val context: Context) {
         context.dataStore.edit { it[keyOnboardingDone] = done }
     }
 
+    suspend fun setLoginPromptSkipped(skipped: Boolean) {
+        context.dataStore.edit { it[keyLoginPromptSkipped] = skipped }
+    }
+
     suspend fun resetForFirstTimeUser() {
         context.dataStore.edit { prefs ->
             prefs[keyOnboardingDone] = false
+            prefs[keyLoginPromptSkipped] = false
             prefs.remove(keyDobIso)
             prefs.remove(keyQual)
             prefs.remove(keyCategory)

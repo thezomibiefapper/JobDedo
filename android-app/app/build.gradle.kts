@@ -37,8 +37,8 @@ android {
         applicationId = "in.jobdedo.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.1.2"
+        versionCode = 5
+        versionName = "1.1.3"
 
         buildConfigField("String", "FEED_URL", "\"${escapeBuildConfig(feedUrl)}\"")
         buildConfigField("String", "FEED_FALLBACK_URL", "\"${escapeBuildConfig(fallbackFeedUrl)}\"")

@@ -123,6 +123,10 @@ class JobAlertViewModel(
     val hasCompletedOnboarding: StateFlow<Boolean?> = repository.hasCompletedOnboarding
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    // Null while DataStore resolves initial value so signed-out users who already skipped never see a login flash
+    val hasSkippedLoginPrompt: StateFlow<Boolean?> = repository.hasSkippedLoginPrompt
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     val primaryTargetFamilyId: StateFlow<String?> = repository.primaryTargetFamilyId
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -345,6 +349,12 @@ class JobAlertViewModel(
     fun skipOnboarding() {
         viewModelScope.launch {
             repository.setOnboardingCompleted(true)
+        }
+    }
+
+    fun skipLoginPrompt() {
+        viewModelScope.launch {
+            repository.setLoginPromptSkipped(true)
         }
     }
 
@@ -755,6 +765,7 @@ class JobAlertViewModel(
         )
 
         cloudObserverJob = viewModelScope.launch {
+            repository.setLoginPromptSkipped(true)
             // Complete any bookmark the guest tapped right before signing in
             val pendingReq = _pendingBookmarkRequest.value
             if (pendingReq != null) {

@@ -175,7 +175,7 @@ fun OnboardingSetupScreen(
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
-                            text = "NO LOGIN · NO PHONE · 10-SECOND SETUP",
+                            text = "NO PHONE · 10-SECOND SETUP",
                             fontFamily = MonoFont,
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.5.sp,

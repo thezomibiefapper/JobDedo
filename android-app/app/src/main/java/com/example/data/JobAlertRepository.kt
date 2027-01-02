@@ -106,12 +106,14 @@ class JobAlertRepository(context: Context) {
     val remoteCatalogUrl: Flow<String> = themePreferences.remoteCatalogUrl
     val isOperatorMode: Flow<Boolean> = themePreferences.isOperatorMode
     val hasCompletedOnboarding: Flow<Boolean> = themePreferences.hasCompletedOnboarding
+    val hasSkippedLoginPrompt: Flow<Boolean> = themePreferences.hasSkippedLoginPrompt
     val primaryTargetFamilyId: Flow<String?> = themePreferences.primaryTargetFamilyId
     val studiedDomains: Flow<Set<ExamSkillDomain>> = themePreferences.studiedDomains
 
     suspend fun setNightMode(enabled: Boolean) = themePreferences.setNightMode(enabled)
     suspend fun saveStudentProfile(profile: StudentProfile) = themePreferences.saveStudentProfile(profile)
     suspend fun setOnboardingCompleted(done: Boolean) = themePreferences.setOnboardingCompleted(done)
+    suspend fun setLoginPromptSkipped(skipped: Boolean) = themePreferences.setLoginPromptSkipped(skipped)
     suspend fun resetForFirstTimeUser() = themePreferences.resetForFirstTimeUser()
     suspend fun setPrimaryTargetFamilyId(familyId: String?) = themePreferences.setPrimaryTargetFamilyId(familyId)
     suspend fun toggleStudiedDomain(domain: ExamSkillDomain) = themePreferences.toggleStudiedDomain(domain)
