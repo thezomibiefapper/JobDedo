@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T16:44:49Z",
-  "lastCheckedIst": "01 Jan 2027, 22:14 IST",
-  "contentHash": "9685dc15dac808b8",
+  "generatedAt": "2027-01-02T11:28:06Z",
+  "lastCheckedIst": "02 Jan 2027, 16:58 IST",
+  "contentHash": "23c0cab03d56db0a",
   "preservedPreviousFeed": false,
   "protocol": "Strict 3-Step Verification: Official feeds (UPSC/SSC) + 14-day Google News India RSS + Adda247/Testbook discovery -> Non-circular exam-token corroboration -> Official portal & notice check",
   "disclaimer": "Third-party sources are used only as discovery signals. JobDedo rejects speculative or circular matches, verifies headlines against independent Google News and official domains, and links strictly to the conducting body's official portal. Always confirm final dates on the official website.",
@@ -21,28 +21,23 @@
   },
   "verificationStats": {
     "candidatesEvaluated": 30,
-    "publishedCount": 33,
+    "publishedCount": 30,
     "newlyVerified": 6,
-    "carriedForward": 27,
+    "carriedForward": 24,
     "heldUnverified": 24
   },
   "boardAudit": {
-    "auditedAt": "2027-01-01T16:44:49Z",
+    "auditedAt": "2027-01-02T11:28:06Z",
     "officialUrlsChecked": 7,
-    "officialUrlsLive": 2,
+    "officialUrlsLive": 3,
     "androidCatalogUrlsChecked": 40,
-    "androidCatalogUrlsLive": 22,
+    "androidCatalogUrlsLive": 24,
     "tlsWarningCount": 0,
     "failedUrls": [
       {
         "url": "https://ugcnet.nta.nic.in/",
         "status": 403,
         "error": "HTTP 403"
-      },
-      {
-        "url": "https://www.ibps.in/",
-        "status": null,
-        "error": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)"
       },
       {
         "url": "https://sbi.bank.in/web/careers/current-openings",
@@ -85,11 +80,36 @@
       "officialNoticeMatched": true,
       "officialTlsWarning": false,
       "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
       "summary": "BARC · Notification (Triple Verified). Verify directly on barc.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-02T11:28:06Z",
+      "carried": false
+    },
+    {
+      "id": "hssc-notification-d60982c7",
+      "title": "HSSC Recruitment 2027: 11,317 Vacancies Announced Across 9 Notifications, Check Posts and Details",
+      "category": "Notification",
+      "kind": "job",
+      "conductingBody": "HSSC",
+      "officialDomain": "hssc.gov.in",
+      "officialUrl": "https://hssc.gov.in",
+      "official_url": "https://hssc.gov.in",
+      "discoveredOn": [
+        "Jagran Josh"
+      ],
+      "googleCrossChecked": true,
+      "googleEvidenceTitle": "HSSC Recruitment 2027: Haryana announces 11,317 additional vacancies for CET Group C Phase 2, TGT posts - Careers360",
+      "officialPortalLive": true,
+      "officialNoticeMatched": true,
+      "officialTlsWarning": false,
+      "verificationStatus": "TRIPLE_VERIFIED",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
+      "summary": "HSSC · Notification (Triple Verified). Verify directly on hssc.gov.in.",
+      "firstSeenAt": "2027-01-01T22:44:24Z",
+      "published_at": "2027-01-02",
+      "lastVerifiedAt": "2027-01-02T11:28:06Z",
       "carried": false
     },
     {
@@ -110,11 +130,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2027-01-01T08:15:47Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-02T11:28:06Z",
       "carried": false
     },
     {
@@ -155,16 +175,16 @@
         "Career Power"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "DSSSB Recruitment 2027 Notification OUT For 1994 Posts, Check Eligibility Criteria and Apply Online Link Here - Jagran J",
+      "googleEvidenceTitle": "DSSSB Announces 1,994 Vacancies, Applications To Open On 7 January - BW Education",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-02T11:28:06Z",
       "carried": false
     },
     {
@@ -185,11 +205,11 @@
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T18:43:46Z",
       "published_at": "2027-01-01",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-02T11:28:06Z",
       "carried": false
     },
     {
@@ -205,16 +225,16 @@
         "Career Power"
       ],
       "googleCrossChecked": true,
-      "googleEvidenceTitle": "DSSSB Nursing Officer Recruitment 07/2026 Out for 1994 Vacancies, Apply Online from 7 January - FreeJobAlert.Com",
+      "googleEvidenceTitle": "DSSSB Nursing Officer Vacancy 2027 Notification Out For 1355 Posts, Apply Online - Adda247",
       "officialPortalLive": true,
       "officialNoticeMatched": false,
       "officialTlsWarning": false,
       "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "01 Jan 2027, 22:14 IST",
+      "checkedAt": "02 Jan 2027, 16:58 IST",
       "summary": "DSSSB · Notification (Double Verified). Verify directly on dsssb.delhi.gov.in.",
       "firstSeenAt": "2026-12-31T10:50:45Z",
       "published_at": "2026-12-31",
-      "lastVerifiedAt": "2027-01-01T16:44:49Z",
+      "lastVerifiedAt": "2027-01-02T11:28:06Z",
       "carried": false
     },
     {
@@ -368,7 +388,7 @@
       "firstSeenAt": "2026-12-29T01:52:26Z",
       "published_at": "2026-12-29",
       "lastVerifiedAt": "2027-01-01T16:44:49Z",
-      "carried": false
+      "carried": true
     },
     {
       "id": "rbi-notification-e738e328",
@@ -622,56 +642,6 @@
       "carried": true
     },
     {
-      "id": "ibps-result-1aeb8578",
-      "title": "IBPS Clerk Mains Score Card 2026, Check Mains Marks, Cut Off and Download Link",
-      "category": "Result",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk prelims result 2026 declared; check Mains exam date - Education Times",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 12:43 IST",
-      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-23T07:13:44Z",
-      "published_at": "2026-12-23",
-      "lastVerifiedAt": "2026-12-23T07:13:44Z",
-      "carried": true
-    },
-    {
-      "id": "aiims-notification-51517b07",
-      "title": "AIIMS Gorakhpur Faculty Recruitment 2026 - Apply Online for 56 Posts | Last Date 24-12-2026",
-      "category": "Notification",
-      "kind": "job",
-      "conductingBody": "AIIMS",
-      "officialDomain": "aiimsexams.ac.in",
-      "officialUrl": "https://www.aiimsexams.ac.in",
-      "official_url": "https://www.aiimsexams.ac.in",
-      "discoveredOn": [
-        "IndGovtJobs"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "AIIMS Gorakhpur Faculty Recruitment 2026 – Apply Online for 56 Professor, Associate Professor and More Posts - FreeJobAl",
-      "officialPortalLive": true,
-      "officialNoticeMatched": true,
-      "officialTlsWarning": false,
-      "verificationStatus": "TRIPLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 05:58 IST",
-      "summary": "AIIMS · Notification (Triple Verified). Verify directly on aiimsexams.ac.in.",
-      "firstSeenAt": "2026-12-22T11:34:21Z",
-      "published_at": "2026-12-22",
-      "lastVerifiedAt": "2026-12-23T00:28:28Z",
-      "carried": true
-    },
-    {
       "id": "ibps-admit-card-860719a5",
       "title": "IBPS Clerk Main 2026 Admit Card OUT @ibps.in; Exam on December 27",
       "category": "Admit Card",
@@ -694,31 +664,6 @@
       "firstSeenAt": "2026-12-20T14:31:13Z",
       "published_at": "2026-12-20",
       "lastVerifiedAt": "2026-12-28T17:46:03Z",
-      "carried": true
-    },
-    {
-      "id": "ibps-result-2de87019",
-      "title": "IBPS Clerk Cut Off 2026, Check State and Category Wise Minimum Qualifying Marks",
-      "category": "Result",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS Clerk Prelims Result 2026 Out @ibps.in, [CRP CSA-XVI] Check Qualifying Marks - Bankersadda",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 12:43 IST",
-      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-20T01:55:14Z",
-      "published_at": "2026-12-20",
-      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": true
     },
     {
@@ -848,31 +793,6 @@
       "firstSeenAt": "2026-12-18T16:06:19Z",
       "published_at": "2026-12-18",
       "lastVerifiedAt": "2026-12-29T01:52:26Z",
-      "carried": true
-    },
-    {
-      "id": "ibps-result-befa0465",
-      "title": "IBPS SO Mains Cut Off 2026 Out, Check Post-Wise and Category-Wise Marks",
-      "category": "Result",
-      "kind": "exam",
-      "conductingBody": "IBPS",
-      "officialDomain": "ibps.in",
-      "officialUrl": "https://www.ibps.in",
-      "official_url": "https://www.ibps.in",
-      "discoveredOn": [
-        "Adda247"
-      ],
-      "googleCrossChecked": true,
-      "googleEvidenceTitle": "IBPS SO Mains Result 2026 Out at ibps.in, Specialist Officer Result Link - Career Power",
-      "officialPortalLive": true,
-      "officialNoticeMatched": false,
-      "officialTlsWarning": false,
-      "verificationStatus": "DOUBLE_VERIFIED",
-      "checkedAt": "23 Dec 2026, 12:43 IST",
-      "summary": "IBPS · Result (Double Verified). Verify directly on ibps.in.",
-      "firstSeenAt": "2026-12-18T22:52:29Z",
-      "published_at": "2026-12-19",
-      "lastVerifiedAt": "2026-12-23T07:13:44Z",
       "carried": true
     },
     {
